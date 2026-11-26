@@ -136,7 +136,7 @@ export const tools = [
     topic: 'daten',
     live: 'https://memory.tinfo.space/',
     repo: 'https://github.com/HansTydecks/memory-visualizer',
-    updated: '2025-09-28'
+    updated: '2026-11-24'
   },
   {
     id: 'pfade',
@@ -171,7 +171,7 @@ export const tools = [
     topic: 'technik',
     live: 'https://tinyjohnny.tinfo.space/',
     repo: 'https://github.com/HansTydecks/Tiny-Johnny',
-    updated: '2026-09-22'
+    updated: '2026-10-04'
   },
   {
     id: 'eva-stationen',
@@ -184,6 +184,17 @@ export const tools = [
     note: 'Fünf Stationen – Links auf dieser Seite',
     repo: null,
     updated: '2025-11-09'
+  },
+  {
+    id: 'eva-werkstatt',
+    name: 'EVA-Werkstatt',
+    icon: '🔌',
+    short: 'EVA(S)-Prinzip in 3D',
+    category: 'informatik',
+    topic: 'technik',
+    live: 'https://eva-sim.tinfo.space/',
+    repo: 'https://github.com/HansTydecks/EVA-Sim',
+    updated: '2026-11-05'
   },
   {
     id: 'understand-3d',
@@ -199,6 +210,17 @@ export const tools = [
 
   // ---------------------------------------------------------------- Informatik: Algorithmen & Programmieren
   {
+    id: 'robofight',
+    name: 'RoboFight',
+    icon: '🦾',
+    short: 'Roboter in Python steuern',
+    category: 'informatik',
+    topic: 'programmieren',
+    live: 'https://hanstydecks.github.io/RoboFight/',
+    repo: 'https://github.com/HansTydecks/RoboFight',
+    updated: '2026-11-12'
+  },
+  {
     id: 'lories',
     name: 'Logic Stories',
     icon: '📖',
@@ -207,7 +229,7 @@ export const tools = [
     topic: 'programmieren',
     live: 'https://lories.tinfo.space/',
     repo: 'https://github.com/HansTydecks/logic-story',
-    updated: '2025-09-29'
+    updated: '2026-11-24'
   },
   {
     id: 'hase-und-schildkroete',
@@ -218,7 +240,7 @@ export const tools = [
     topic: 'programmieren',
     live: 'https://callianimal.tinfo.space/',
     repo: 'https://github.com/HansTydecks/Calliope-Hare-And-Turtoise',
-    updated: '2026-03-09'
+    updated: '2026-11-18'
   },
   {
     id: 'calliope',
@@ -332,7 +354,7 @@ export const tools = [
     category: 'organisation',
     live: 'https://hanstydecks.github.io/classroom-arranger/',
     repo: 'https://github.com/HansTydecks/classroom-arranger',
-    updated: '2026-08-30'
+    updated: '2026-10-08'
   },
   {
     id: 'klassenverwaltung',
