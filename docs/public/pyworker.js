@@ -313,6 +313,9 @@ def _reset():
     sys.meta_path[:] = _META_PATH
     sys.path[:] = _PATH
     sys.setrecursionlimit(_REKURSION)
+    # Ein liegengebliebener Tracer (Algorithmus-Animation) wuerde jeden
+    # weiteren Lauf ausbremsen.
+    sys.settrace(None)
 `
 
   // ---------------------------------------------------------------------------
@@ -361,7 +364,12 @@ def _reset():
       ns = pyodide.toPy({ __name__: '__main__' })
       await pyodide.runPythonAsync(nachricht.code, { globals: ns })
       flush()
-      post({ type: 'done', id: laufId })
+      // Ein Programm kann ein Ergebnis als Text in `__ergebnis__` hinterlegen –
+      // so holen die Algorithmus-Animationen ihre Schritt-Aufzeichnung ab,
+      // ohne sie durch die (gekappte) Ausgabe schleusen zu müssen.
+      const ergebnis = ns.get('__ergebnis__')
+      post({ type: 'done', id: laufId, ergebnis: typeof ergebnis === 'string' ? ergebnis : undefined })
+      if (ergebnis && ergebnis.destroy) ergebnis.destroy()
     } catch (err) {
       flush()
       post({ type: 'error', id: laufId, message: String((err && err.message) || err) })

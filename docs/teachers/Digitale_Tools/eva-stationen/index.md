@@ -22,3 +22,7 @@ Eine Sammlung interaktiver Stationen zum EVA-Prinzip (Eingabe – Verarbeitung �
 ## Benötigtes Material
 
 Mikrofon, MIDI-Keyboard (alternativ eine Tastatur), Beamer, Lautsprecher, Barcodescanner, ein Laptop mit Kamera und ein Drucker.
+
+::: tip Ohne Hardware
+Die [EVA-Werkstatt](../eva-werkstatt/) bildet alle Stationen als 3D-Simulation nach – praktisch, wenn die Geräte fehlen.
+:::

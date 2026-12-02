@@ -39,6 +39,11 @@ export default {
     app.component('ToolOverview', ToolOverview)
     app.component('ToolInfo', ToolInfo)
     // Das Spiel samt aller Aufgaben wird nur auf der Silent-Teacher-Seite nachgeladen
+    // Algorithmus-Animationen (Sortieren/Suchen): nur auf den /animationen/-Seiten laden
+    app.component(
+      'AlgoAnimation',
+      defineAsyncComponent(() => import('./components/algo-animation/AlgoAnimation.vue')),
+    )
     // Modulo-Visualizer: Canvas-Animationen nur auf der Visualizer-Seite laden
     app.component(
       'ModuloVisualizer',
