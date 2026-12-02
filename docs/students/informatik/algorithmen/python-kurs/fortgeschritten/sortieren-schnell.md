@@ -33,20 +33,14 @@ hänge alles zusammen.
 
 <PyRunner>
 
-```python
-def quicksort(liste):
-    if len(liste) <= 1:
-        return liste
-    pivot = liste[0]
-    kleiner = [x for x in liste if x < pivot]
-    gleich  = [x for x in liste if x == pivot]
-    groesser = [x for x in liste if x > pivot]
-    return quicksort(kleiner) + gleich + quicksort(groesser)
-
-print(quicksort([5, 2, 9, 1, 7, 3, 5]))
-```
+<<< @/snippets/algorithmen/quicksort.py
 
 </PyRunner>
+
+::: tip 🎬 Interaktive Animation
+<a href="/animationen/quicksort/" target="_blank" rel="noopener">→ Animation: Quicksort</a>
+<!-- ANIM: quicksort -->
+:::
 
 :::details Erklärung am Beispiel
 `[5, 2, 9, 1, 7, 3, 5]` mit Pivot `5`:
@@ -74,34 +68,14 @@ kleinere der beiden vordersten Elemente nimmt.
 
 <PyRunner>
 
-```python
-def merge(links, rechts):
-    ergebnis = []
-    i = j = 0
-    while i < len(links) and j < len(rechts):
-        if links[i] <= rechts[j]:
-            ergebnis.append(links[i])
-            i += 1
-        else:
-            ergebnis.append(rechts[j])
-            j += 1
-    ergebnis += links[i:]      # Rest anhängen (eine der beiden ist leer)
-    ergebnis += rechts[j:]
-    return ergebnis
-
-def mergesort(liste):
-    if len(liste) <= 1:
-        return liste
-    mitte = len(liste) // 2
-    links = mergesort(liste[:mitte])
-    rechts = mergesort(liste[mitte:])
-    return merge(links, rechts)
-
-print(merge([1, 4, 8], [2, 3, 9]))
-print(mergesort([5, 2, 9, 1, 7, 3, 5]))
-```
+<<< @/snippets/algorithmen/mergesort.py
 
 </PyRunner>
+
+::: tip 🎬 Interaktive Animation
+<a href="/animationen/mergesort/" target="_blank" rel="noopener">→ Animation: Mergesort</a>
+<!-- ANIM: mergesort -->
+:::
 
 :::details Warum O(n log n)?
 Die Liste wird so lange halbiert, bis nur noch Einzelelemente übrig sind – das sind etwa `log₂ n`

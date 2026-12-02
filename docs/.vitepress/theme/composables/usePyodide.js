@@ -23,7 +23,7 @@ export const ABGESCHNITTEN =
 // Pages liefert sie mit max-age aus. Nach jeder Änderung an
 // docs/public/pyworker.js diese Zahl hochzählen, sonst bekommen Schüler bis zu
 // zehn Minuten lang die alte Fassung aus dem Browser-Cache.
-const PYWORKER_VERSION = '3'
+const PYWORKER_VERSION = '4'
 
 let worker = null
 let naechsteId = 1
@@ -88,7 +88,7 @@ function onMessage(ereignis) {
       lauf.onOutput(ABGESCHNITTEN, 'err')
       break
     case 'done':
-      beenden(lauf, { status: 'ok' })
+      beenden(lauf, { status: 'ok', ergebnis: nachricht.ergebnis })
       break
     case 'error':
       beenden(lauf, { status: 'error', message: nachricht.message })
@@ -110,7 +110,8 @@ function onError(ereignis) {
 
 /**
  * Führt Code im Worker aus. Lehnt nie ab, sondern liefert immer
- * { status: 'ok' | 'error' | 'timeout' | 'stopped' | 'load-error', message? },
+ * { status: 'ok' | 'error' | 'timeout' | 'stopped' | 'load-error', message?, ergebnis? },
+ * wobei `ergebnis` der Text ist, den das Programm in `__ergebnis__` hinterlegt hat.
  * damit die Komponente nur einen Pfad behandeln muss.
  */
 export function runInWorker({ code, stdin = [], onOutput, timeoutMs = 10000 }) {

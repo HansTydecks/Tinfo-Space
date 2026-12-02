@@ -34,17 +34,7 @@ Nach jedem Durchlauf „blubbert" das größte Element ganz nach rechts.
 
 <PyRunner>
 
-```python
-def bubblesort(liste):
-    n = len(liste)
-    for runde in range(n - 1):
-        for i in range(n - 1 - runde):
-            if liste[i] > liste[i + 1]:
-                liste[i], liste[i + 1] = liste[i + 1], liste[i]
-    return liste
-
-print(bubblesort([5, 2, 9, 1, 7, 3]))
-```
+<<< @/snippets/algorithmen/bubblesort.py
 
 </PyRunner>
 
@@ -65,19 +55,7 @@ Anfang um eins weiterschieben.
 
 <PyRunner>
 
-```python
-def selectionsort(liste):
-    n = len(liste)
-    for start in range(n - 1):
-        min_index = start
-        for i in range(start + 1, n):
-            if liste[i] < liste[min_index]:
-                min_index = i
-        liste[start], liste[min_index] = liste[min_index], liste[start]
-    return liste
-
-print(selectionsort([5, 2, 9, 1, 7, 3]))
-```
+<<< @/snippets/algorithmen/selectionsort.py
 
 </PyRunner>
 
@@ -94,21 +72,14 @@ Elemente rücken dabei um eins nach rechts.
 
 <PyRunner>
 
-```python
-def insertionsort(liste):
-    for i in range(1, len(liste)):
-        aktuell = liste[i]
-        j = i - 1
-        while j >= 0 and liste[j] > aktuell:
-            liste[j + 1] = liste[j]     # größeres Element nach rechts schieben
-            j -= 1
-        liste[j + 1] = aktuell          # in die Lücke einfügen
-    return liste
-
-print(insertionsort([5, 2, 9, 1, 7, 3]))
-```
+<<< @/snippets/algorithmen/insertionsort.py
 
 </PyRunner>
+
+::: tip 🎬 Interaktive Animation
+<a href="/animationen/insertionsort/" target="_blank" rel="noopener">→ Animation: Insertion Sort</a>
+<!-- ANIM: insertionsort -->
+:::
 
 :::details Erklärung
 Ablauf für `[5, 2, 9, 1, 7, 3]` (der sortierte Teil steht vor dem `|`):
