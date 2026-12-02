@@ -8,6 +8,9 @@ description: "Mehrere Werte ausgeben, direkt in print() rechnen und Text mit f-S
 - Den Unterschied zwischen `,` und `+` in `print()` kennen
 - f-Strings für lesbare Ausgaben nutzen
 
+<VideoBox lang="de" title="Python #3 – Ausgabe mit print()" youtube="d1PGSJDmEGI" duration="5:17" playlist="PLLKLhPAU3JKg" />
+<VideoBox title="Python #3 – Output with print() (English)" youtube="Pn0PvITfjUs" duration="4:39" playlist="PLUsgVBE6J_zc" />
+
 <SilentTeacherButton kapitel="ausgabe" />
 
 ## Mehrere Werte mit Komma

@@ -8,6 +8,9 @@ description: "Dein erstes Python-Programm, Variablen als Behälter für Werte un
 - Variablen anlegen und benutzen
 - Fehlermeldungen nicht fürchten
 
+<VideoBox lang="de" title="Python #1 – Erste Schritte" youtube="0OCJ-lV_Z2Y" duration="5:37" playlist="PLLKLhPAU3JKg" />
+<VideoBox title="Python #1 – First steps (English)" youtube="iaTcct4p-zk" duration="5:04" playlist="PLUsgVBE6J_zc" />
+
 <SilentTeacherButton kapitel="erste-schritte" />
 
 ## Jede Zeile ein Befehl

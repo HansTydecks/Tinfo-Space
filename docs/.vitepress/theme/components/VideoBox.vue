@@ -11,7 +11,15 @@ const props = defineProps({
   note: { type: String, default: 'Video coming soon' },
   duration: String,
   playlist: { type: String, default: '' },
+  // 'de' → deutsche Beschriftung (Standard: Englisch)
+  lang: { type: String, default: 'en' },
 })
+
+const TEXTE = {
+  en: { play: 'Play explainer video', label: 'Explainer video:', hint: 'Opens the video from YouTube.', alle: 'All episodes ↗', zu: 'Close video' },
+  de: { play: 'Erklärvideo abspielen', label: 'Erklärvideo:', hint: 'Öffnet das Video von YouTube.', alle: 'Alle Folgen ↗', zu: 'Video schließen' },
+}
+const t = computed(() => TEXTE[props.lang] || TEXTE.en)
 
 const embedUrl = computed(() => {
   const list = props.playlist ? `&list=${encodeURIComponent(props.playlist)}` : ''
@@ -58,22 +66,22 @@ onUnmounted(() => {
       ref="ausloeser"
       type="button"
       class="vb-btn"
-      :aria-label="`Play explainer video: ${title}`"
+      :aria-label="`${t.play}: ${title}`"
       @click="oeffnen"
     >
       <span class="vb-icon" aria-hidden="true">▶</span>
-      <span><strong>Explainer video:</strong> {{ title }}</span>
+      <span><strong>{{ t.label }}</strong> {{ title }}</span>
       <span v-if="duration" class="vb-dauer">· {{ duration }}</span>
     </button>
     <span v-else class="vb-btn is-bald">🎬 {{ title }} – {{ note }}</span>
     <span v-if="youtube" class="vb-hint">
-      Opens the video from YouTube.
+      {{ t.hint }}
       <a
         v-if="playlist"
         :href="`https://www.youtube.com/playlist?list=${playlist}`"
         target="_blank"
         rel="noopener"
-      >All episodes ↗</a>
+      >{{ t.alle }}</a>
     </span>
 
     <Teleport to="body">
@@ -81,7 +89,7 @@ onUnmounted(() => {
         <div class="vb-fenster" role="dialog" aria-modal="true" :aria-label="title">
           <div class="vb-kopf">
             <strong>{{ title }}</strong>
-            <button ref="schliessenBtn" type="button" class="vb-zu" aria-label="Close video" @click="schliessen">✕</button>
+            <button ref="schliessenBtn" type="button" class="vb-zu" :aria-label="t.zu" @click="schliessen">✕</button>
           </div>
           <div class="vb-frame">
             <iframe

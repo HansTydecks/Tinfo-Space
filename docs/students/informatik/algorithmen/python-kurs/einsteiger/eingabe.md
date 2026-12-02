@@ -8,6 +8,9 @@ description: "Die letzte Zutat: Programme, die den Nutzer nach Werten fragen."
 - Eingaben in Zahlen umwandeln
 - Eine einfache Prüfung der Eingabe einbauen
 
+<VideoBox lang="de" title="Python #12 – Eingabe mit input()" youtube="eRZIz-gRl8o" duration="4:57" playlist="PLLKLhPAU3JKg" />
+<VideoBox title="Python #12 – Input with input() (English)" youtube="LyhTeQUQg3U" duration="4:25" playlist="PLUsgVBE6J_zc" />
+
 <SilentTeacherButton kapitel="eingabe" />
 
 ## Bisher stand alles fest im Code

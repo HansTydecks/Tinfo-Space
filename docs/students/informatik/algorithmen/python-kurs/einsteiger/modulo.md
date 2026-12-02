@@ -10,6 +10,9 @@ description: "Der Operator % an vielen Beispielen: gerade/ungerade, Teilbarkeit,
 - Typische Anwendungen erkennen: Teilbarkeit, Ziffern, Uhrzeit, Kreisläufe
 - Modulo in eigenen Programmen sicher einsetzen
 
+<VideoBox lang="de" title="Python #5 – Modulo" youtube="tpSWa0Ut1QE" duration="9:10" playlist="PLLKLhPAU3JKg" />
+<VideoBox title="Python #5 – Modulo (English)" youtube="3K6FGcUFSUo" duration="8:17" playlist="PLUsgVBE6J_zc" />
+
 ::: tip 🌀 Modulo sehen statt nur rechnen
 Im [**Modulo-Visualizer**](./modulo-visualizer) läuft Modulo als Tabelle, als leuchtende
 3D-Spirale, als Uhr, als Multiplikationskreis, als Pascal-Dreieck und als Sägezahn – endlos.

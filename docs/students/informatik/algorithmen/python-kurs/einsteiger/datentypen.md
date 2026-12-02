@@ -9,6 +9,9 @@ description: "Zahlen, Text, Wahrheitswerte und Sammlungen: die Datentypen von Py
 - Werte gezielt umwandeln
 - Auf einzelne Zeichen und Listenelemente zugreifen
 
+<VideoBox lang="de" title="Python #2 – Datentypen" youtube="WaMDpuYLXSM" duration="5:35" playlist="PLLKLhPAU3JKg" />
+<VideoBox title="Python #2 – Data types (English)" youtube="INZ4CrnfBPQ" duration="4:55" playlist="PLUsgVBE6J_zc" />
+
 <SilentTeacherButton kapitel="datentypen" />
 
 ## Was ist ein Datentyp?

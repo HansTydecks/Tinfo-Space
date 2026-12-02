@@ -8,6 +8,10 @@ description: "Vom ersten Programm über Datentypen, Operatoren, Verzweigungen un
 Hier lernst du das Programmieren von Grund auf. Arbeite die Seiten **der Reihe nach** durch – jede
 baut auf der vorigen auf.
 
+::: tip 🎬 Zu jeder Seite gibt es ein Erklärvideo
+Alle Folgen als Playlist: [**Deutsch** ↗](https://www.youtube.com/playlist?list=PLLKLhPAU3JKg) · [**English** ↗](https://www.youtube.com/playlist?list=PLUsgVBE6J_zc)
+:::
+
 ## Inhalt
 
 1. [Erste Schritte](./erste-schritte) – dein erstes Programm, Variablen, Kommentare

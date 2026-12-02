@@ -8,6 +8,9 @@ description: "Rechnen, vergleichen und logisch verknüpfen: die Operatoren von P
 - Vergleiche formulieren und ihr Ergebnis (`True`/`False`) verstehen
 - Bedingungen mit `and`, `or`, `not` verknüpfen
 
+<VideoBox lang="de" title="Python #4 – Operatoren" youtube="9QkBxeMuj7Y" duration="6:05" playlist="PLLKLhPAU3JKg" />
+<VideoBox title="Python #4 – Operators (English)" youtube="Jd5zgpDQnMM" duration="5:29" playlist="PLUsgVBE6J_zc" />
+
 <SilentTeacherButton kapitel="operatoren" />
 
 ## Arithmetische Operatoren

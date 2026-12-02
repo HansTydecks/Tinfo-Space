@@ -8,6 +8,9 @@ description: "Programme, die Entscheidungen treffen: Verzweigungen mit if, elif 
 - Mehrere Fälle mit `elif` und `else` abdecken
 - Einrückung und Doppelpunkt korrekt setzen
 
+<VideoBox lang="de" title="Python #6 – Selektion: if, elif, else" youtube="5pK5kbHifxY" duration="5:00" playlist="PLLKLhPAU3JKg" />
+<VideoBox title="Python #6 – Selection: if, elif, else (English)" youtube="4CoquNA3wbY" duration="4:31" playlist="PLUsgVBE6J_zc" />
+
 <SilentTeacherButton kapitel="selektion" />
 
 ## Die einfache Verzweigung
