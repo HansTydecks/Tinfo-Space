@@ -8,6 +8,9 @@ description: "Eigene Bausteine schreiben: Funktionen mit Parametern und Rückgab
 - Parameter übergeben
 - Ergebnisse mit `return` zurückgeben
 
+<VideoBox lang="de" title="Python #11 – Funktionen" youtube="zeNnWyAEtMQ" duration="5:37" playlist="PLLKLhPAU3JKg" />
+<VideoBox title="Python #11 – Functions (English)" youtube="0IpVgHHDhXU" duration="4:56" playlist="PLUsgVBE6J_zc" />
+
 <SilentTeacherButton kapitel="funktionen" />
 
 ## Von „benutzen" zu „schreiben"

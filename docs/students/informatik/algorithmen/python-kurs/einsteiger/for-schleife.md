@@ -8,6 +8,9 @@ description: "Jedes Element einer Folge abarbeiten – mit for und range()."
 - `range()` in seinen drei Varianten nutzen
 - for- und while-Schleife unterscheiden
 
+<VideoBox lang="de" title="Python #8 – for-Schleife" youtube="QcZ6lIZyvFM" duration="5:11" playlist="PLLKLhPAU3JKg" />
+<VideoBox title="Python #8 – The for loop (English)" youtube="EvBRjY5uzE0" duration="4:45" playlist="PLUsgVBE6J_zc" />
+
 <SilentTeacherButton kapitel="for-schleife" />
 
 ## for über eine Folge

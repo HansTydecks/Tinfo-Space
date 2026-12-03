@@ -8,6 +8,9 @@ description: "Eingebaute Werkzeuge für Strings und Listen – und Zufallszahlen
 - Wichtige String- und Listen-Methoden anwenden
 - Mit `random` Zufallswerte erzeugen
 
+<VideoBox lang="de" title="Python #10 – Methoden" youtube="JS-32_mZURI" duration="4:46" playlist="PLLKLhPAU3JKg" />
+<VideoBox title="Python #10 – Methods (English)" youtube="V3JAOZBX6cM" duration="4:18" playlist="PLUsgVBE6J_zc" />
+
 <SilentTeacherButton kapitel="methoden" />
 
 ## Funktion oder Methode?

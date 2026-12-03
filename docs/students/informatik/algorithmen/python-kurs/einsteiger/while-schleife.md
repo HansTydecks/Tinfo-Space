@@ -8,6 +8,9 @@ description: "Code wiederholen, solange eine Bedingung erfüllt ist – mit Zäh
 - Eine Zählvariable korrekt hoch- oder runterzählen
 - Endlosschleifen erkennen und vermeiden
 
+<VideoBox lang="de" title="Python #7 – while-Schleife" youtube="IGT_HhjcEFc" duration="5:24" playlist="PLLKLhPAU3JKg" />
+<VideoBox title="Python #7 – The while loop (English)" youtube="6KEB823Lh2s" duration="5:07" playlist="PLUsgVBE6J_zc" />
+
 <SilentTeacherButton kapitel="while-schleife" />
 
 ## Wozu Schleifen?

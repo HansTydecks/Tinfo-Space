@@ -8,6 +8,9 @@ description: "Mehrere Werte in einer Variablen: Listen anlegen, ändern und durc
 - Elemente hinzufügen und entfernen
 - Eine Liste mit einer Schleife auswerten
 
+<VideoBox lang="de" title="Python #9 – Listen" youtube="WIWqdcx9XgE" duration="4:48" playlist="PLLKLhPAU3JKg" />
+<VideoBox title="Python #9 – Lists (English)" youtube="9eSLR850eqs" duration="4:27" playlist="PLUsgVBE6J_zc" />
+
 <SilentTeacherButton kapitel="listen" />
 
 ## Warum Listen?

@@ -261,6 +261,15 @@ const netzwerke: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
+    text: 'Verschlüsselungen · Klasse 8',
+    items: [
+      { text: 'Vor dem Abhören schützen', link: `${N}/verschluesselungen/` },
+      { text: 'Cäsar', link: `${N}/verschluesselungen/caesar` },
+      { text: 'Vigenère', link: `${N}/verschluesselungen/vigenere` },
+      { text: 'Skytale', link: `${N}/verschluesselungen/skytale` }
+    ]
+  },
+  {
     text: 'Netzwerke & Internet · Klasse 9',
     items: [
       { text: 'Grundlagen', link: `${N}/grundlagen` },
