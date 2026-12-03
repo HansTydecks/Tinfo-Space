@@ -7,6 +7,10 @@ description: "Warum wir verschlüsseln, die Caesar-Verschlüsselung, das Schlüs
 
 Woher weißt du eigentlich, dass niemand deine Nachricht **unterwegs liest**? Dieses Problem ist viel älter als das Internet.
 
+::: tip Einstieg in Klasse 8
+Cäsar, Vigenère und Skytale mit Animationen findest du im Kapitel [Verschlüsselungen](../netzwerke/verschluesselungen/).
+:::
+
 ## Caesar und Kleopatra
 
 Julius Caesar schickte Botschaften über weite Strecken, zu Pferd oder per Schiff. Fiel ein Bote in feindliche Hände, war die Nachricht verraten. Caesars Lösung: Er **verschob jeden Buchstaben** um eine feste Anzahl von Stellen im Alphabet.
@@ -71,4 +75,5 @@ Man kann sich den öffentlichen Schlüssel wie ein **offenes Vorhängeschloss** 
 ## Weiterlesen
 
 - Mathematik dahinter: [RSA](./rsa) <Badge type="info" text="Oberstufe" />
-- Historische Verfahren wie Vigenère oder Gartenzaun: [CrypTool Online](https://www.cryptool.org/de/cto/)
+- Historische Verfahren Schritt für Schritt: [Cäsar](../netzwerke/verschluesselungen/caesar) · [Vigenère](../netzwerke/verschluesselungen/vigenere) · [Skytale](../netzwerke/verschluesselungen/skytale)
+- Weitere Verfahren wie der Gartenzaun: [CrypTool Online](https://www.cryptool.org/de/cto/)

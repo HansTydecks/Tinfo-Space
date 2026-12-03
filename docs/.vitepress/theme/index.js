@@ -44,6 +44,11 @@ export default {
       'AlgoAnimation',
       defineAsyncComponent(() => import('./components/algo-animation/AlgoAnimation.vue')),
     )
+    // Verschlüsselungs-Animationen (Cäsar, Vigenère, Skytale): nur auf den Kapitelseiten laden
+    app.component(
+      'KryptoAnimation',
+      defineAsyncComponent(() => import('./components/krypto/KryptoAnimation.vue')),
+    )
     // Modulo-Visualizer: Canvas-Animationen nur auf der Visualizer-Seite laden
     app.component(
       'ModuloVisualizer',
