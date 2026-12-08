@@ -18,33 +18,43 @@ ist. Der Zwischenstand steckt in Variablen.
 **Rekursiv** heißt: Eine Funktion **ruft sich selbst** auf – mit einem kleineren Teilproblem – bis
 ein einfachster Fall erreicht ist (der **Basisfall**). Dann lösen sich die Aufrufe rückwärts auf.
 
-## Beispiel: Summe von 1 bis n
+## Merkbild: die Matrjoschka
 
-Iterativ:
+Eine Matrjoschka ist eine russische Holzpuppe. Öffnest du sie, steckt darin **dieselbe Puppe, nur kleiner**.
+Die öffnest du auch – und so weiter, bis die **kleinste Puppe** kommt, die sich nicht mehr öffnen lässt.
+Danach steckst du alles rückwärts wieder zusammen.
 
-<PyRunner>
+Genau so arbeitet Rekursion: dieselbe Aufgabe in kleiner (**Rekursionsfall**), bis es nicht mehr kleiner geht
+(**Basisfall**), dann lösen sich die Aufrufe rückwärts auf.
 
-```python
-def summe_iterativ(n):
-    ergebnis = 0
-    for i in range(1, n + 1):
-        ergebnis += i
-    return ergebnis
+<RekursionAnimation bild="matrjoschka" />
 
-print(summe_iterativ(5))
-```
+::: tip Eselsbrücke
+Rekursion = Matrjoschka: **Gleiches im Kleineren** – und irgendwo muss die **kleinste Puppe** sein.
+:::
 
-</PyRunner>
+## Beispiel: Summe von 1 bis n – die Würfeltreppe
 
-Rekursiv:
+Wie viele Würfel braucht man für eine Treppe mit `n` Stufen? Oben liegt 1 Würfel, darunter 2, darunter 3 …
+Die Treppe hat also `1 + 2 + … + n` Würfel.
+
+Der rekursive Trick: Eine Treppe mit `n` Stufen ist **die Treppe mit `n − 1` Stufen plus eine neue Reihe
+mit `n` Würfeln** darunter.
+
+- **Basisfall:** Eine Treppe mit 1 Stufe ist ein einzelner Würfel → `summe(1) = 1`
+- **Rekursionsfall:** `summe(n) = summe(n − 1) + n`
+
+<RekursionAnimation bild="treppe" />
+
+Rekursiv – genau wie die Treppe gebaut:
 
 <PyRunner>
 
 ```python
 def summe_rekursiv(n):
-    if n == 0:          # Basisfall
-        return 0
-    return n + summe_rekursiv(n - 1)   # Rekursionsfall
+    if n == 1:                         # Basisfall: ein einzelner Würfel
+        return 1
+    return summe_rekursiv(n - 1) + n   # Rekursionsfall: kleinere Treppe + neue Reihe
 
 print(summe_rekursiv(5))
 ```
@@ -53,16 +63,37 @@ print(summe_rekursiv(5))
 
 :::details Wie läuft die Rekursion ab?
 ```
-summe_rekursiv(3)
-= 3 + summe_rekursiv(2)
-= 3 + (2 + summe_rekursiv(1))
-= 3 + (2 + (1 + summe_rekursiv(0)))
-= 3 + (2 + (1 + 0))
-= 6
+summe_rekursiv(4)
+= summe_rekursiv(3) + 4
+= (summe_rekursiv(2) + 3) + 4
+= ((summe_rekursiv(1) + 2) + 3) + 4
+= ((1 + 2) + 3) + 4        ← Basisfall erreicht
+= 10
 ```
 Jeder Aufruf wartet auf das Ergebnis des nächsten. Diese wartenden Aufrufe liegen auf dem
 **Aufrufstapel**. Ohne Basisfall würde der Stapel überlaufen (`RecursionError`).
 :::
+
+::: info Basisfall n == 0
+Man kann auch bei `n == 0` aufhören (`return 0` – eine Treppe ohne Stufen hat keine Würfel).
+Das ergibt dasselbe Ergebnis und funktioniert zusätzlich für `n = 0`. Diese Form siehst du in den Übungen.
+:::
+
+Iterativ – Reihe für Reihe mit einer Schleife stapeln:
+
+<PyRunner>
+
+```python
+def summe_iterativ(n):
+    ergebnis = 0
+    for reihe in range(1, n + 1):
+        ergebnis += reihe
+    return ergebnis
+
+print(summe_iterativ(5))
+```
+
+</PyRunner>
 
 ## Fakultät – beide Varianten
 

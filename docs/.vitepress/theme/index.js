@@ -49,6 +49,11 @@ export default {
       'KryptoAnimation',
       defineAsyncComponent(() => import('./components/krypto/KryptoAnimation.vue')),
     )
+    // Rekursion: Matrjoschka (Merkbild) und Würfeltreppe (summe(n)) im Python-Kurs
+    app.component(
+      'RekursionAnimation',
+      defineAsyncComponent(() => import('./components/rekursion/RekursionAnimation.vue')),
+    )
     // Modulo-Visualizer: Canvas-Animationen nur auf der Visualizer-Seite laden
     app.component(
       'ModuloVisualizer',
