@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Problemlöseprozess – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Problemlöseprozess" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/problemloeseprozess">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Problemlöseprozess: in fünf Phasen zum Programm</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die fünf Phasen des Problemlöseprozesses beschreiben, eine Aufgabe analysieren und einen Entwurf in Pseudocode in Python umsetzen und testen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="230" height="124" viewBox="0 0 230 124" aria-label="Links ein wirres Knäuel als Weg zum Ziel, rechts eine geordnete Treppe mit fünf Stufen">
+          <!-- Chaos -->
+          <path d="M8 104 C30 20 60 120 40 60 C20 10 90 40 60 80 C40 110 100 100 80 50 C70 20 104 30 100 18" fill="none" stroke="#D64545" stroke-width="1.6" stroke-dasharray="4 2"/>
+          <circle cx="100" cy="16" r="5" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+          <text x="56" y="120" text-anchor="middle" font-size="10.5" fill="#5B6272">sofort lostippen</text>
+          <!-- Treppe -->
+          <path d="M124 104 H144 V86 H164 V68 H184 V50 H204 V32 H224 V104 Z" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.5"/>
+          <g font-size="10.5" font-weight="600" fill="#1F2433" text-anchor="middle">
+            <text x="134" y="100">1</text><text x="154" y="100">2</text><text x="174" y="100">3</text><text x="194" y="100">4</text><text x="214" y="100">5</text>
+          </g>
+          <circle cx="214" cy="20" r="5" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+          <text x="174" y="120" text-anchor="middle" font-size="10.5" fill="#5B6272">mit Plan</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Einfach mal lostippen? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Lena tippt sofort los. Nach einer halben Stunde hat sie 80 Zeilen Code, der nicht läuft, und sie weiß nicht, wo der Fehler steckt.</p>
+        <p><b class="op">Notiere</b> zwei Dinge, die Lena hätte anders machen können.</p>
+        <div class="linien" style="--z:2"><span class="loes">Vorher klären, was das Programm können soll, und einen Plan machen. Nach jedem kleinen Teil testen.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 Phasen -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Die fünf Phasen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>Analyse</span><span>Entwurf</span><span>Implementierung</span><span>Test</span><span>Dokumentation</span><span>Installation</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die fünf Phasen in der richtigen Reihenfolge. Die Leitfragen helfen dir. <span class="afb">AFB I</span></p>
+      <svg width="640" height="92" viewBox="0 0 640 92" aria-label="Fünf Phasen als Kästen mit Pfeilen, Namen fehlen, darunter Leitfragen" style="margin-left:19px">
+        <defs>
+          <marker id="plp-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+        </defs>
+        <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4">
+          <rect x="1" y="1" width="112" height="48" rx="6"/><rect x="132" y="1" width="112" height="48" rx="6"/><rect x="263" y="1" width="112" height="48" rx="6"/><rect x="394" y="1" width="112" height="48" rx="6"/><rect x="525" y="1" width="112" height="48" rx="6"/>
+        </g>
+        <g stroke="#1F2433" stroke-width="1.8">
+          <line x1="114" y1="25" x2="128" y2="25" marker-end="url(#plp-pf)"/><line x1="245" y1="25" x2="259" y2="25" marker-end="url(#plp-pf)"/><line x1="376" y1="25" x2="390" y2="25" marker-end="url(#plp-pf)"/><line x1="507" y1="25" x2="521" y2="25" marker-end="url(#plp-pf)"/>
+        </g>
+        <g font-size="11" font-weight="700" fill="#1F63C6"><text x="8" y="16">1</text><text x="139" y="16">2</text><text x="270" y="16">3</text><text x="401" y="16">4</text><text x="532" y="16">5</text></g>
+        <g stroke="#1F2433" stroke-width="1"><line x1="10" y1="40" x2="104" y2="40"/><line x1="141" y1="40" x2="235" y2="40"/><line x1="272" y1="40" x2="366" y2="40"/><line x1="403" y1="40" x2="497" y2="40"/><line x1="534" y1="40" x2="628" y2="40"/></g>
+        <g font-size="10.5" fill="#5B6272" text-anchor="middle" font-style="italic">
+          <text x="57" y="68">Was ist zu tun?</text><text x="188" y="68">Wie gehe ich vor?</text><text x="319" y="68">Code schreiben</text><text x="450" y="68">Funktioniert es</text><text x="450" y="82">wirklich?</text><text x="581" y="68">Verständlich</text><text x="581" y="82">machen</text>
+        </g>
+        <g class="loes" font-size="11.5" text-anchor="middle"><text x="57" y="36">Analyse</text><text x="188" y="36">Entwurf</text><text x="319" y="36">Implementierung</text><text x="450" y="36">Test</text><text x="581" y="36">Dokumentation</text></g>
+      </svg>
+      <p class="teil"><span class="tb">b)</span><b class="op">Ordne</b> jede Tätigkeit einer Phase <b class="op">zu</b>. <b class="op">Trage</b> die Nummer der Phase <b class="op">ein</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">1</span></span> Eingaben und erwartete Ausgabe festlegen</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">4</span></span> mit typischen und mit fiesen Eingaben testen</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">2</span></span> das Problem in Teilprobleme zerlegen</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">5</span></span> Kommentare an kniffligen Stellen schreiben</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">3</span></span> nach jedem Teilstück kurz ausführen</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">1</span></span> Sonderfälle wie negative Zahlen bedenken</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">2</span></span> den Ablauf als Pseudocode aufschreiben</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">4</span></span> Fehler suchen und beheben (debuggen)</div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Problemlöseprozess</div>
+      <p class="lueckentext">Erfahrene Programmiererinnen und Programmierer arbeiten in fünf Phasen. Die Reihenfolge lautet: erst <span class="luecke" style="--b:28mm"><span class="loes">verstehen</span></span>, dann <span class="luecke" style="--b:28mm"><span class="loes">zerlegen</span></span>, dann <span class="luecke" style="--b:24mm"><span class="loes">coden</span></span>, dann <span class="luecke" style="--b:24mm"><span class="loes">testen</span></span>. Große Probleme zerlegt man in kleinere Teilprobleme („Teile und <span class="luecke" style="--b:26mm"><span class="loes">herrsche</span></span>“). Den Ablauf schreibt man vorher als <span class="luecke" style="--b:30mm"><span class="loes">Pseudocode</span></span> oder Programmablaufplan auf.</p>
+    </div>
+
+    <!-- A2 Analyse -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Analyse üben: Palindrom</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Aufgabe: „Prüfe, ob ein fest vorgegebenes Wort ein Palindrom ist.“ (Ein Palindrom liest sich vorwärts und rückwärts gleich, z. B. „otto“.) <b class="op">Notiere</b> Eingabe, Ausgabe und mindestens zwei Sonderfälle. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:28%">Eingabe</th><th style="width:28%">Ausgabe</th><th>Sonderfälle</th></tr>
+        <tr style="height:44px"><td><span class="loes">ein Wort als Text (str), z. B. „otto“</span></td><td><span class="loes">„ist ein Palindrom“ oder „ist keins“ (True/False)</span></td><td><span class="loes">leeres Wort; Großbuchstabe am Anfang („Anna“); ein einziges Zeichen; Leerzeichen</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Begründe</b>, warum man Sonderfälle schon in der Analyse überlegt und nicht erst beim Testen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Dann kann man sie im Entwurf gleich einplanen. Später muss man sonst fertigen Code wieder umbauen, und Sonderfälle werden leicht vergessen.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Vom Pseudocode zum getesteten Programm</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 Quersumme -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Quersumme: Plan, Code, Test</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="klein">Entwurf (Pseudocode)</p>
+<pre class="code neutral">setze summe auf 0
+solange die Zahl größer als 0 ist:
+    hole die letzte Ziffer (Zahl modulo 10)
+    addiere sie zu summe
+    entferne die letzte Ziffer
+        (Zahl ganzzahlig durch 10)
+gib summe aus</pre>
+        </div>
+        <div>
+          <p class="klein">Implementierung (Python)</p>
+<pre class="code">zahl = <span class="z">4827</span>
+summe = <span class="z">0</span>
+<span class="k">while</span> zahl &gt; <span class="z">0</span>:
+    summe += zahl % <span class="z">10</span>
+    zahl = zahl // <span class="z">10</span>
+<span class="f">print</span>(summe)</pre>
+          <p class="klein mt-s"><code>%</code> liefert den Rest, <code>//</code> teilt ganzzahlig: <code>4827 % 10</code> ist 7, <code>4827 // 10</code> ist 482.</p>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> das Programm in der Tracetabelle. <b class="op">Gib</b> die Ausgabe <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:22%">Durchlauf</th><th>zahl % 10</th><th>summe</th><th>zahl</th></tr>
+        <tr><td class="k">vor der Schleife</td><td>–</td><td>0</td><td>4827</td></tr>
+        <tr><td class="k">1</td><td><span class="loes">7</span></td><td><span class="loes">7</span></td><td><span class="loes">482</span></td></tr>
+        <tr><td class="k">2</td><td><span class="loes">2</span></td><td><span class="loes">9</span></td><td><span class="loes">48</span></td></tr>
+        <tr><td class="k">3</td><td><span class="loes">8</span></td><td><span class="loes">17</span></td><td><span class="loes">4</span></td></tr>
+        <tr><td class="k">4</td><td><span class="loes">4</span></td><td><span class="loes">21</span></td><td><span class="loes">0</span></td></tr>
+        <tr><td class="k">Ausgabe</td><td colspan="3"><span class="loes">21</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span>Phase Test: <b class="op">Prüfe</b>, was das Programm für <code>zahl = -12</code> ausgibt, und <b class="op">beurteile</b> das Ergebnis. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Ausgabe 0: Die Bedingung zahl &gt; 0 ist sofort falsch, die Schleife läuft nie. Erwartet wäre 3. Negative Zahlen sind ein Sonderfall, der fehlt.</span></div>
+    </section>
+
+    <!-- A4 Maximum -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Erst planen, dann coden: das Maximum</h2><span class="zusatz">zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="mb">Aufgabe: „Finde die größte Zahl in einer festen Liste.“</p>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Entwerft</b> gemeinsam einen Pseudocode. <span class="afb">AFB III</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile">Pseudocode</div>
+            <div class="zeilen" style="--z:5"><span class="loes">merke das erste Element als maximum
+für jede zahl in der Liste:
+    wenn zahl größer als maximum:
+        setze maximum auf zahl
+gib maximum aus</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Implementiert</b> euren Pseudocode in Python. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile">zahlen = [3, 17, 9, 42, 8]</div>
+            <div class="zeilen" style="--z:5"><span class="loes">maximum = zahlen[0]
+for zahl in zahlen:
+    if zahl &gt; maximum:
+        maximum = zahl
+print(maximum)</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tipp mt-s"><b>Tipp:</b> Merkt euch das erste Element als bisheriges Maximum und vergleicht es nacheinander mit allen anderen.</div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Nennt</b> eine fiese Testliste und das erwartete Ergebnis. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">z. B. [-5, -2, -9] → −2 (nur negative Zahlen) oder [7] → 7</span></div>
+      <p class="teil"><span class="tb">d)</span>Phase Dokumentation: <b class="op">Formuliert</b> einen sinnvollen Kommentar (<code>#</code>) für euer Programm und <b class="op">nennt</b> die Zeile, über die er gehört. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes"># erstes Element als bisheriges Maximum merken (über maximum = zahlen[0]); auch sprechende Namen wie maximum helfen.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

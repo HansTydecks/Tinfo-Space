@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Blockbasiert programmieren – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Blockbasiert programmieren" data-url="https://tinfo.space/students/informatik/algorithmen/blockbasiert-programmieren">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Blockbasiert programmieren mit dem Calliope mini</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die Bauteile des Calliope mini benennen, wichtige MakeCode-Blöcke erklären und ein Blockprogramm lesen und selbst planen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="120" viewBox="0 0 236 120" aria-label="Links ein Blockprogramm „beim Start: zeige Text Hallo“, rechts derselbe Befehl als getippter Code">
+          <!-- Block beim Start (C-Form) -->
+          <path d="M2 8 H128 V32 H16 V62 H128 V74 H2 Z" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <text x="10" y="25" font-size="11.5" font-weight="600" fill="#1F2433">beim Start</text>
+          <rect x="16" y="34" width="112" height="26" rx="3" fill="#fff" stroke="#3F8CF0" stroke-width="1.4"/>
+          <text x="22" y="51" font-size="10.5" fill="#1F2433">zeige Text „Hallo“</text>
+          <text x="65" y="96" text-anchor="middle" font-size="10.5" fill="#5B6272">Blöcke</text>
+          <!-- Code -->
+          <rect x="140" y="14" width="94" height="60" rx="4" fill="#F3F4F7" stroke="#A3A9B5" stroke-width="1"/>
+          <text x="146" y="32" font-size="10.5" class="mono" fill="#1F2433">basic.</text>
+          <text x="146" y="48" font-size="10.5" class="mono" fill="#1F2433">showString(</text>
+          <text x="146" y="64" font-size="10.5" class="mono" fill="#1F2433">  "Hallo")</text>
+          <text x="187" y="96" text-anchor="middle" font-size="10.5" fill="#5B6272">getippter Code</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Puzzleteile statt Tippen <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Beide Programme lassen den Text „Hallo“ über die LED-Matrix des Calliope mini laufen. Links wurde es aus <b>Blöcken</b> zusammengesetzt, rechts getippt.</p>
+        <p><b class="op">Nenne</b> zwei Vorteile der Blöcke gegenüber dem Tippen.</p>
+        <div class="linien" style="--z:2"><span class="loes">Man muss sich keine Befehle merken. Man kann keine Tippfehler machen.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 Calliope beschriften -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Der Calliope mini</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Der <b>Calliope mini</b> ist ein Einplatinenrechner. Programmiert wird er im Browser mit <b>MakeCode</b>.</p>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>LED-Matrix</span><span>Knopf A</span><span>Knopf B</span><span>RGB-LED</span><span>Mikrofon</span><span>Lautsprecher</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die Bauteile mit Begriffen aus dem Wortspeicher. <span class="afb">AFB I</span></p>
+      <svg width="640" height="178" viewBox="0 0 640 178" aria-label="Schematische Zeichnung des Calliope mini mit sechs unbeschrifteten Bauteilen" style="margin-left:19px">
+        <!-- Platine -->
+        <rect x="240" y="8" width="160" height="162" rx="18" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.5"/>
+        <text x="320" y="166" text-anchor="middle" font-size="10" fill="#5B6272">(schematisch)</text>
+        <!-- LED-Matrix -->
+        <rect x="280" y="50" width="80" height="80" rx="4" fill="#fff" stroke="#1F2433" stroke-width="1.2"/>
+        <g fill="#FDF2E0" stroke="#C77A0A" stroke-width="1">
+          <circle cx="288" cy="58" r="4"/><circle cx="304" cy="58" r="4"/><circle cx="320" cy="58" r="4"/><circle cx="336" cy="58" r="4"/><circle cx="352" cy="58" r="4"/>
+          <circle cx="288" cy="74" r="4"/><circle cx="304" cy="74" r="4"/><circle cx="320" cy="74" r="4"/><circle cx="336" cy="74" r="4"/><circle cx="352" cy="74" r="4"/>
+          <circle cx="288" cy="90" r="4"/><circle cx="304" cy="90" r="4"/><circle cx="320" cy="90" r="4"/><circle cx="336" cy="90" r="4"/><circle cx="352" cy="90" r="4"/>
+          <circle cx="288" cy="106" r="4"/><circle cx="304" cy="106" r="4"/><circle cx="320" cy="106" r="4"/><circle cx="336" cy="106" r="4"/><circle cx="352" cy="106" r="4"/>
+          <circle cx="288" cy="122" r="4"/><circle cx="304" cy="122" r="4"/><circle cx="320" cy="122" r="4"/><circle cx="336" cy="122" r="4"/><circle cx="352" cy="122" r="4"/>
+        </g>
+        <!-- Knöpfe -->
+        <rect x="250" y="80" width="20" height="20" rx="3" fill="#fff" stroke="#1F2433" stroke-width="1.2"/><circle cx="260" cy="90" r="6" fill="#1F2433"/>
+        <rect x="370" y="80" width="20" height="20" rx="3" fill="#fff" stroke="#1F2433" stroke-width="1.2"/><circle cx="380" cy="90" r="6" fill="#1F2433"/>
+        <!-- RGB-LED -->
+        <circle cx="320" cy="30" r="8" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4"/>
+        <!-- Mikrofon -->
+        <rect x="256" y="140" width="14" height="10" rx="2" fill="#fff" stroke="#1F2433" stroke-width="1.2"/>
+        <!-- Lautsprecher -->
+        <circle cx="378" cy="146" r="11" fill="#fff" stroke="#1F2433" stroke-width="1.2"/>
+        <circle cx="378" cy="146" r="5" fill="none" stroke="#1F2433" stroke-width="1"/>
+        <!-- Hinweislinien -->
+        <g stroke="#5B6272" stroke-width="1" fill="none">
+          <polyline points="312,30 220,30 200,30"/>
+          <polyline points="250,90 200,90"/>
+          <polyline points="256,145 200,145"/>
+          <polyline points="360,62 440,62"/>
+          <polyline points="390,90 440,90"/>
+          <polyline points="389,146 440,146"/>
+        </g>
+        <g fill="#5B6272"><circle cx="312" cy="30" r="2"/><circle cx="250" cy="90" r="2"/><circle cx="256" cy="145" r="2"/><circle cx="360" cy="62" r="2"/><circle cx="390" cy="90" r="2"/><circle cx="389" cy="146" r="2"/></g>
+        <!-- Schreiblinien -->
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="50" y1="30" x2="196" y2="30"/><line x1="50" y1="90" x2="196" y2="90"/><line x1="50" y1="145" x2="196" y2="145"/>
+          <line x1="444" y1="62" x2="590" y2="62"/><line x1="444" y1="90" x2="590" y2="90"/><line x1="444" y1="146" x2="590" y2="146"/>
+        </g>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="123" y="26">RGB-LED</text><text x="123" y="86">Knopf A</text><text x="123" y="141">Mikrofon</text>
+          <text x="517" y="58">LED-Matrix</text><text x="517" y="86">Knopf B</text><text x="517" y="142">Lautsprecher</text>
+        </g>
+      </svg>
+      <p class="teil"><span class="tb">b)</span><b class="op">Ordne</b> die sechs Bauteile und den <b>Lagesensor</b> nach dem EVA-Prinzip <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:50%">Eingabe</th><th>Ausgabe</th></tr>
+        <tr><td><span class="loes">Knopf A, Knopf B, Mikrofon, Lagesensor</span></td><td><span class="loes">LED-Matrix, RGB-LED, Lautsprecher</span></td></tr>
+      </table>
+    </section>
+
+    <!-- Merke Blöcke -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Wichtige Blöcke in MakeCode</div>
+      <p class="lueckentext mb">In einer <b>Blocksprache</b> setzt du Programme aus farbigen <span class="luecke" style="--b:30mm"><span class="loes">Puzzleteilen</span></span> zusammen. Teste dein Programm zuerst im <span class="luecke" style="--b:28mm"><span class="loes">Simulator</span></span>, dann lade es per USB auf den Calliope. Den Ablauf planst du vorher mit einem <span class="luecke" style="--b:34mm"><span class="loes">Struktogramm</span></span> oder Flussdiagramm.</p>
+      <table class="raster">
+        <tr><th style="width:40%">Block</th><th>Bedeutung / Kontrollstruktur</th></tr>
+        <tr><td class="mono">beim Start</td><td><span class="loes">Anweisungen einmal ausführen</span></td></tr>
+        <tr><td class="mono">dauerhaft</td><td><span class="loes">Endlosschleife</span></td></tr>
+        <tr><td class="mono">wenn Knopf A gedrückt</td><td><span class="loes">Ereignis (Eingabe)</span></td></tr>
+        <tr><td class="mono">wenn … dann … ansonsten</td><td><span class="loes">Verzweigung</span></td></tr>
+        <tr><td class="mono">wiederhole 4-mal</td><td><span class="loes">Zählschleife</span></td></tr>
+        <tr><td class="mono">pausiere (ms)</td><td><span class="loes">warten</span></td></tr>
+      </table>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Projekte planen: Lautstärkemesser und Ampel</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 Lautstärkemesser -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Ein Blockprogramm lesen: der Lautstärkemesser</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+        <figure>
+          <svg width="300" height="150" viewBox="0 0 300 150" aria-label="Blockprogramm: dauerhaft, wenn Lautstärke größer 128 dann zeige Symbol traurig, ansonsten zeige Symbol fröhlich">
+            <!-- dauerhaft -->
+            <path d="M2 2 H296 V26 H16 V134 H296 V146 H2 Z" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+            <text x="10" y="19" font-size="11.5" font-weight="600" fill="#1F2433">dauerhaft</text>
+            <!-- wenn dann ansonsten -->
+            <path d="M16 28 H290 V52 H30 V76 H290 V98 H30 V122 H290 V132 H16 Z" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 2"/>
+            <text x="24" y="45" font-size="11" fill="#1F2433">wenn</text>
+            <rect x="58" y="32" width="122" height="17" rx="8" fill="#fff" stroke="#C77A0A" stroke-width="1.1"/>
+            <text x="119" y="45" text-anchor="middle" font-size="10.5" fill="#1F2433">Lautstärke &gt; 128</text>
+            <text x="186" y="45" font-size="11" fill="#1F2433">dann</text>
+            <text x="24" y="91" font-size="11" fill="#1F2433">ansonsten</text>
+            <rect x="30" y="54" width="200" height="20" rx="3" fill="#fff" stroke="#3F8CF0" stroke-width="1.2"/>
+            <text x="38" y="68" font-size="10.5" fill="#1F2433">zeige Symbol „traurig“</text>
+            <rect x="30" y="100" width="200" height="20" rx="3" fill="#fff" stroke="#3F8CF0" stroke-width="1.2"/>
+            <text x="38" y="114" font-size="10.5" fill="#1F2433">zeige Symbol „fröhlich“</text>
+          </svg>
+          <p class="klein">Grenzwert 128: Beispielwert</p>
+        </figure>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle für das Programm. <span class="afb">AFB I</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k" style="width:34%">Eingabe</td><td><span class="loes">Mikrofon misst die Lautstärke</span></td></tr>
+            <tr><td class="k">Verarbeitung</td><td><span class="loes">lauter als der Grenzwert?</span></td></tr>
+            <tr><td class="k">Ausgabe</td><td><span class="loes">trauriges oder fröhliches Gesicht</span></td></tr>
+          </table>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum der Block <code>dauerhaft</code> nötig ist und <code>beim Start</code> nicht reicht. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">Die Lautstärke ändert sich ständig und muss immer wieder gemessen werden. „beim Start“ prüft nur ein einziges Mal.</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span>Der Calliope zeigt schon bei normalem Reden ein trauriges Gesicht. <b class="op">Beschreibe</b>, was du am Programm änderst. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Den Grenzwert erhöhen, z. B. von 128 auf 180 (Beispielwert), damit es erst bei Lärm traurig wird.</span></div>
+    </section>
+
+    <!-- A3 Ampel -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Projekt Ampelschaltung</h2><span class="zusatz">zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Plant</b> ein Struktogramm für eine Ampel mit der RGB-LED: Welche Farben leuchten in welcher Reihenfolge und wie lange? <span class="afb">AFB II</span></p>
+      <div class="spalten" style="margin-left:19px; grid-template-columns: 1fr 210px">
+        <div class="feld kariert" style="--h:50mm"><svg width="330" height="176" viewBox="0 0 330 176" aria-label="Lösung: Struktogramm der Ampel" style="margin:6px 0 0 8px"><g class="loes" font-size="11.5">
+          <g fill="none" stroke="#C0262D" stroke-width="1.2">
+            <rect x="1" y="1" width="326" height="172"/>
+            <line x1="1" y1="22" x2="327" y2="22"/><line x1="22" y1="22" x2="22" y2="173"/>
+            <line x1="22" y1="43" x2="327" y2="43"/><line x1="22" y1="64" x2="327" y2="64"/>
+            <line x1="22" y1="85" x2="327" y2="85"/><line x1="22" y1="106" x2="327" y2="106"/>
+            <line x1="22" y1="127" x2="327" y2="127"/><line x1="22" y1="148" x2="327" y2="148"/>
+          </g>
+          <text x="8" y="16">dauerhaft</text>
+          <text x="30" y="37">setze RGB-LED auf Grün</text>
+          <text x="30" y="58">pausiere 5000 ms</text>
+          <text x="30" y="79">setze RGB-LED auf Gelb</text>
+          <text x="30" y="100">pausiere 1000 ms</text>
+          <text x="30" y="121">setze RGB-LED auf Rot</text>
+          <text x="30" y="142">pausiere 5000 ms</text>
+          <text x="30" y="164">(Gelb, pausiere 1000 ms)</text>
+        </g></svg></div>
+        <div class="tipp" style="align-self:start"><b>Tipp:</b> Ihr braucht die Blöcke <code>dauerhaft</code>, <code>setze RGB-LED</code> und <code>pausiere</code>. Die Zeiten sind eure Wahl.</div>
+      </div>
+      <p class="teil"><span class="tb">b)</span>Erweiterung: Die Autoampel ist dauerhaft grün. Erst wenn ein Fußgänger <b>Knopf A</b> drückt, schaltet sie auf Gelb und Rot. <b class="op">Beschreibt</b>, wie ihr das Programm dafür ändert. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">In „dauerhaft“ eine Verzweigung: wenn Knopf A gedrückt, dann Gelb, pausiere, Rot, pausiere; ansonsten Grün. (Alternativ: Ereignis „wenn Knopf A gedrückt“.)</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… die Bauteile des Calliope mini und wichtige Blöcke erklären.</td><td></td><td></td><td></td></tr>
+        <tr><td>… ein Blockprogramm lesen und mit einem Struktogramm planen.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. Bei Problemen gilt: erst selbst nachdenken und im Simulator testen, dann Nachbarin oder Nachbarn fragen, dann die Lehrkraft. <b class="op">Notiere</b>, was dir beim Programmieren am meisten hilft.</p>
+      <div class="linien" style="--z:1"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Algorithmen im Alltag – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Algorithmen im Alltag" data-url="https://tinfo.space/students/informatik/algorithmen/algorithmen-im-alltag">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Algorithmen im Alltag: Wer entscheidet mit?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Algorithmen in meinem Alltag erkennen, sie mit dem EVA-Prinzip beschreiben und begründet Stellung nehmen, wer für maschinelle Entscheidungen verantwortlich ist.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="220" height="130" viewBox="0 0 220 130" aria-label="Smartphone mit Video-Feed und dem Hinweis: Als Nächstes für dich">
+          <defs>
+            <marker id="aa-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <rect x="70" y="2" width="80" height="126" rx="12" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <rect x="78" y="14" width="64" height="48" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.2"/>
+          <path d="M104 29 L104 47 L119 38 Z" fill="#1F2433"/>
+          <text x="110" y="76" text-anchor="middle" font-size="9.5" fill="#5B6272">Als Nächstes</text>
+          <rect x="78" y="82" width="64" height="34" rx="4" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.2" stroke-dasharray="4 2"/>
+          <path d="M106 92 L106 106 L118 99 Z" fill="#1F2433"/>
+          <!-- Daten links -->
+          <g font-size="10.5" fill="#1F2433">
+            <text x="2" y="34">angesehen</text>
+            <text x="2" y="66">geliked</text>
+            <text x="2" y="98">Dauer</text>
+          </g>
+          <g stroke="#1F2433" stroke-width="1.5">
+            <line x1="44" y1="44" x2="64" y2="56" marker-end="url(#aa-pf)"/>
+            <line x1="44" y1="70" x2="64" y2="70" marker-end="url(#aa-pf)"/>
+            <line x1="36" y1="96" x2="64" y2="84" marker-end="url(#aa-pf)"/>
+          </g>
+          <!-- Herz -->
+          <path d="M184 44 C176 34 164 40 170 50 L184 62 L198 50 C204 40 192 34 184 44 Z" fill="#FBEAEA" stroke="#D64545" stroke-width="1.4"/>
+          <text x="184" y="84" text-anchor="middle" font-size="10.5" fill="#1F2433">dein Feed</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Das nächste Video <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Du schaust ein kurzes Video zu Ende. Sofort startet das nächste, und es passt genau zu deinem Geschmack.</p>
+        <p><b class="op">Notiere</b> eine Vermutung, woher die App weiß, was dir gefällt.</p>
+        <div class="linien" style="--z:2"><span class="loes">Ein Algorithmus wertet aus, was ich angesehen und geliked habe und wie lange ich zugeschaut habe.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 Zuordnen -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Wo steckt ein Algorithmus?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jedem Bereich <b class="op">zu</b>, was der Algorithmus dort entscheidet. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 1 Soziale Medien</div>
+        <div class="eintrag"><b>A</b> welche Route am schnellsten ist</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 2 Smarthome</div>
+        <div class="eintrag"><b>B</b> welche Anzeige zu deinem Profil passt</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">F</span></span> 3 In-App-Käufe</div>
+        <div class="eintrag"><b>C</b> welches Video als Nächstes im Feed erscheint</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 4 Werbung</div>
+        <div class="eintrag"><b>D</b> welche Songs dir vorgeschlagen werden</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 5 Navigation</div>
+        <div class="eintrag"><b>E</b> wann die Heizung anspringt oder das Licht angeht</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 6 Musik und Streaming</div>
+        <div class="eintrag"><b>F</b> wann ein „nur heute!“-Angebot erscheint</div>
+      </div>
+      <p class="teil"><span class="tb">b)</span>Das „nur heute!“-Angebot erscheint oft genau dann, wenn du im Spiel feststeckst. <b class="op">Erkläre</b>, warum der Algorithmus diesen Zeitpunkt wählt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Wer feststeckt, ist frustriert und will weiterkommen. Dann ist die Chance am größten, dass man Geld ausgibt.</span></div>
+    </section>
+
+    <!-- A2 EVA -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Alltagsalgorithmen mit EVA untersuchen</h2><span class="zusatz">a) allein, b) zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle mit dem EVA-Prinzip. Wähle in der letzten Zeile selbst einen Bereich aus A1. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:19%">Bereich</th><th style="width:27%">Eingabe</th><th style="width:27%">Verarbeitung</th><th>Ausgabe</th></tr>
+        <tr><td class="k">Navigation</td><td>Start, Ziel, aktuelle Verkehrslage</td><td>schnellste Route berechnen</td><td>Route auf der Karte, Ansagen</td></tr>
+        <tr style="height:45px"><td class="k">Soziale Medien</td><td><span class="loes">angesehene und gelikte Videos, Zuschaudauer</span></td><td><span class="loes">passende Videos auswählen</span></td><td><span class="loes">nächstes Video im Feed</span></td></tr>
+        <tr style="height:45px"><td class="k">Smarthome</td><td><span class="loes">Temperatur, Uhrzeit, Bewegung</span></td><td><span class="loes">prüfen: zu kalt? dunkel?</span></td><td><span class="loes">Heizung an, Licht an</span></td></tr>
+        <tr style="height:45px"><td><span class="loes">In-App-Käufe</span></td><td><span class="loes">Spielverlauf: Level, Fehlversuche</span></td><td><span class="loes">erkennen: Spieler steckt fest</span></td><td><span class="loes">„nur heute!“-Angebot</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Tabellen zu zweit. <b class="op">Ergänzt</b> fehlende Angaben in einer anderen Farbe. <span class="afb">AFB II</span></p>
+      <p class="teil"><span class="tb">c)</span><b>Determiniert</b> heißt: Gleiche Eingaben liefern immer das gleiche Ergebnis. <b class="op">Prüfe</b>, ob der Feed-Algorithmus determiniert ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Nicht immer: Er nutzt Zufall und ständig neue Daten. Gleicher Verlauf führt nicht sicher zum gleichen Video.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Maschinelle Entscheidungen und Verantwortung</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Algorithmen entscheiden mit</div>
+      <p class="lueckentext">Algorithmen entscheiden jeden Tag mit, was du <span class="luecke" style="--b:20mm"><span class="loes">siehst</span></span>, kaufst und erlebst, meistens ohne dass du es <span class="luecke" style="--b:20mm"><span class="loes">merkst</span></span>. Immer öfter treffen sie auch Entscheidungen über <span class="luecke" style="--b:26mm"><span class="loes">Menschen</span></span>, z. B. beim autonomen Fahren oder bei Bewerbungen. Im Kern sind das oft <span class="luecke" style="--b:28mm"><span class="loes">verknüpfte</span></span> Bedingungen. Heute werden solche Regeln häufig nicht mehr von Menschen geschrieben, sondern aus <span class="luecke" style="--b:22mm"><span class="loes">Daten</span></span> gelernt.</p>
+    </div>
+
+    <!-- A3 Autonomes Fahren -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Bremsen beim autonomen Fahren</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten-40-60">
+        <div>
+<pre class="code"><span class="k">if</span> hindernis_erkannt <span class="k">and</span> geschwindigkeit &gt; <span class="z">30</span>:
+    <span class="f">bremse_stark</span>()
+<span class="k">elif</span> hindernis_erkannt:
+    <span class="f">bremse_leicht</span>()</pre>
+          <p class="klein mt-s"><code>and</code> heißt „und“, <code>elif</code> heißt „sonst, wenn“. Geschwindigkeit in km/h (Beispielwerte).</p>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ermittle</b>, was das Auto in jeder Situation tut. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th>Hindernis?</th><th>Tempo</th><th>Das Auto …</th></tr>
+            <tr><td class="k">ja</td><td>50</td><td><span class="loes">bremst stark</span></td></tr>
+            <tr><td class="k">ja</td><td>20</td><td><span class="loes">bremst leicht</span></td></tr>
+            <tr><td class="k">nein</td><td>50</td><td><span class="loes">bremst nicht</span></td></tr>
+            <tr><td class="k">ja</td><td>30</td><td><span class="loes">bremst leicht</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum das Auto bei Tempo 30 mit Hindernis nur leicht bremst. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">30 &gt; 30 ist falsch, also ist die erste Bedingung (beide Teile mit and) nicht erfüllt. Dann gilt elif: Hindernis erkannt → leicht bremsen.</span></div>
+      <p class="teil"><span class="tb">c)</span>Algorithmen entscheiden auch bei Gesichtserkennung, Wahlcomputern, Bewerbungen und Krediten. <b class="op">Wähle</b> einen Bereich und <b class="op">formuliere</b> eine mögliche verknüpfte Bedingung als <code>if</code>-Zeile. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">z. B. if gesicht_erkannt and person_hat_zutritt: tuer_oeffnen()</span></div>
+    </section>
+
+    <!-- A4 Diskussion -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Wer ist verantwortlich?</h2><span class="zusatz">Diskussion in der Gruppe</span>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <div class="info mb">Ein selbstfahrendes Auto bremst zu spät, weil der Algorithmus ein Hindernis nicht erkannt hat.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Sammelt</b> in der Gruppe für jede Seite ein Argument, warum sie verantwortlich sein könnte. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:24%">Wer?</th><th>Argument</th></tr>
+        <tr><td class="k">die Programmiererin</td><td><span class="loes">Sie hat die Regeln geschrieben und nicht ausreichend getestet.</span></td></tr>
+        <tr><td class="k">das Unternehmen</td><td><span class="loes">Es verkauft das Auto, verdient daran und muss es prüfen.</span></td></tr>
+        <tr><td class="k">die Nutzer:innen</td><td><span class="loes">Sie haben sich für das Auto entschieden und hätten eingreifen können.</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Diskutiert</b>, ob Plattformen offenlegen müssen, wie ihr Feed-Algorithmus funktioniert. <b class="op">Notiert</b> je ein Argument. <span class="afb">AFB III</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:50%">dafür</th><th>dagegen</th></tr>
+        <tr style="height:45px"><td><span class="loes">Nutzer:innen verstehen, warum sie etwas sehen, und können Manipulation erkennen.</span></td><td><span class="loes">Der Algorithmus ist ein Firmengeheimnis; andere könnten ihn ausnutzen.</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">c)</span><b class="op">Nimm</b> allein <b class="op">Stellung</b>: Welche Entscheidungen sollten immer Menschen treffen? <b class="op">Begründe</b> mit einem Beispiel. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Z. B. Entscheidungen über Menschen wie Bewerbungen: Ein Mensch kann Einzelfälle abwägen und muss sich verantworten; ein Algorithmus kann Fehler aus seinen Daten übernehmen.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Erste Schritte in Python – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Erste Schritte" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/einsteiger/erste-schritte">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Erste Schritte in Python: Ausgabe und Variablen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die Ausgabe eines kurzen Python-Programms vorhersagen, Variablen sinnvoll benennen und verändern und eine Fehlermeldung deuten.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="220" height="124" viewBox="0 0 220 124" aria-label="Ein Behälter mit dem Namensschild alter enthält den Wert 16; ein Pfeil zeigt, dass 16 plus 1 als 17 zurück in den Behälter kommt">
+          <defs>
+            <marker id="es-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Behälter -->
+          <path d="M20 40 L20 104 Q20 112 28 112 L92 112 Q100 112 100 104 L100 40" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.6"/>
+          <rect x="30" y="20" width="60" height="22" rx="4" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="60" y="35" text-anchor="middle" font-size="11.5" class="mono" fill="#1F2433">alter</text>
+          <text x="60" y="86" text-anchor="middle" font-size="20" font-weight="700" fill="#1F2433">16</text>
+          <!-- Rechnung -->
+          <path d="M100 76 C130 76 136 60 150 60" fill="none" stroke="#1F2433" stroke-width="1.6" marker-end="url(#es-pf)"/>
+          <rect x="154" y="46" width="62" height="28" rx="6" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="4 2"/>
+          <text x="185" y="65" text-anchor="middle" font-size="12" fill="#1F2433">16 + 1</text>
+          <path d="M185 74 C185 110 140 104 104 98" fill="none" stroke="#1F2433" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#es-pf)"/>
+          <text x="160" y="118" text-anchor="middle" font-size="10.5" fill="#5B6272">Ergebnis zurück?</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> alter = alter + 1 <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>In der Mathematik ist die Gleichung <code>alter = alter + 1</code> Unsinn. In einem Python-Programm ist diese Zeile ganz normal.</p>
+        <p><b class="op">Notiere</b> eine Vermutung, was die Zeile in Python bewirkt.</p>
+        <div class="linien" style="--z:2"><span class="loes">Rechts wird der alte Wert plus 1 gerechnet (16 + 1). Das Ergebnis 17 kommt zurück in den Behälter alter.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 Ausgabe vorhersagen -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Programme lesen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> für beide Programme die Ausgabe <b class="op">an</b>. Python arbeitet die Zeilen von oben nach unten ab. <span class="afb">AFB II</span></p>
+      <div class="spalten" style="grid-template-columns: 1fr 230px; margin-left:19px">
+<pre class="code">name = <span class="s">"Mia"</span>
+alter = <span class="z">16</span>
+<span class="f">print</span>(name, <span class="s">"ist"</span>, alter, <span class="s">"Jahre alt"</span>)
+
+alter = alter + <span class="z">1</span>
+<span class="f">print</span>(<span class="s">"Nächstes Jahr:"</span>, alter)</pre>
+        <div><p class="klein">Ausgabe ①</p><div class="linien" style="--z:2"><span class="loes">Mia ist 16 Jahre alt<br>Nächstes Jahr: 17</span></div></div>
+      </div>
+      <div class="spalten mt-s" style="grid-template-columns: 1fr 230px; margin-left:19px">
+<pre class="code"><span class="c"># Umrechnung Euro -&gt; Cent</span>
+euro = <span class="z">3.5</span>
+cent = euro * <span class="z">100</span>
+<span class="f">print</span>(cent)</pre>
+        <div><p class="klein">Ausgabe ②</p><div class="linien" style="--z:1"><span class="loes">350.0</span></div></div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Nenne</b> die Zeile in Programm ②, die Python ignoriert, und <b class="op">erkläre</b>, wozu sie dient. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Zeile 1 mit # ist ein Kommentar. Er erklärt Menschen, warum der Code etwas tut.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Ausgabe, Variablen, Kommentare</div>
+      <p class="lueckentext">In Python steht in jeder Zeile normalerweise ein <span class="luecke" style="--b:22mm"><span class="loes">Befehl</span></span>. <code>print(...)</code> gibt aus, was in den Klammern steht; Text muss in <span class="luecke" style="--b:40mm"><span class="loes">Anführungszeichen</span></span>. Eine <b>Variable</b> ist ein benannter <span class="luecke" style="--b:26mm"><span class="loes">Behälter</span></span>. Mit <code>=</code> legst du einen <span class="luecke" style="--b:18mm"><span class="loes">Wert</span></span> hinein; dabei wird zuerst die <span class="luecke" style="--b:20mm"><span class="loes">rechte</span></span> Seite berechnet. Alles hinter <code>#</code> ist ein <span class="luecke" style="--b:28mm"><span class="loes">Kommentar</span></span>.</p>
+    </div>
+
+    <!-- A2 Variablennamen -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Gute Variablennamen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil">Regeln aus dem Kurs: klein anfangen, keine Umlaute, keine Leerzeichen (nimm <code>_</code>), sprechend wählen. <b class="op">Prüfe</b> jeden Namen an den Regeln. <b class="op">Kreuze</b> „gut“ oder „nicht gut“ <b class="op">an</b> und <b class="op">verbessere</b> schlechte Namen. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:24%">Name</th><th class="kreuz" style="width:11%">gut</th><th class="kreuz" style="width:13%">nicht gut</th><th>Verbesserung bzw. Grund</th></tr>
+        <tr><td class="mono">breite_rechteck</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td><span class="loes">passt: klein, mit _, sprechend</span></td></tr>
+        <tr><td class="mono">punkt zahl</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">punktzahl (kein Leerzeichen)</span></td></tr>
+        <tr><td class="mono">x</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">sagt nichts, z. B. punktzahl</span></td></tr>
+        <tr><td class="mono">größe</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">groesse (keine Umlaute)</span></td></tr>
+        <tr><td class="mono">Lieblingsfach</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">lieblingsfach (klein anfangen)</span></td></tr>
+        <tr><td class="mono">wohnort</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td><span class="loes">passt</span></td></tr>
+      </table>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Variablen verfolgen, Fehler lesen, selbst coden</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 Vorhersagen -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Vorhersagen: Was steht in a und b?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 200px 1fr">
+<pre class="code">a = <span class="z">5</span>
+b = a
+a = <span class="z">10</span>
+<span class="f">print</span>(a, b)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> die Werte von <code>a</code> und <code>b</code> nach jeder Zeile. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th style="width:34%">nach Zeile</th><th>a</th><th>b</th></tr>
+            <tr><td class="k">1</td><td>5</td><td>–</td></tr>
+            <tr><td class="k">2</td><td><span class="loes">5</span></td><td><span class="loes">5</span></td></tr>
+            <tr><td class="k">3</td><td><span class="loes">10</span></td><td><span class="loes">5</span></td></tr>
+            <tr><td class="k">Ausgabe</td><td colspan="2"><span class="loes">10 5</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum <code>b</code> nicht auf 10 wechselt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">b = a kopiert nur den Wert 5 in b. Dass a später auf 10 geändert wird, betrifft b nicht.</span></div>
+      <p class="teil"><span class="tb">c)</span>Zeile 2 und 3 werden vertauscht. <b class="op">Gib</b> die neue Ausgabe <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">10 10 (b bekommt erst nach der Änderung den Wert von a)</span></div>
+    </section>
+
+    <!-- A4 Fehlermeldung -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Fehlermeldungen lesen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+<pre class="code"><span class="f">print</span>(<span class="s">"Start"</span>)
+<span class="f">print</span>(Hallo)</pre>
+<pre class="code fehler">Start
+Traceback (most recent call last):
+  File "main.py", line 2, in &lt;module&gt;
+    print(Hallo)
+NameError: name 'Hallo' is not defined</pre>
+      </div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Nenne</b> die zwei Informationen, die dir Python in der Meldung gibt. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">die Zeile (line 2) und die Art des Fehlers (NameError)</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b> die Ursache des Fehlers und <b class="op">korrigiere</b> Zeile 2. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Ohne Anführungszeichen hält Python Hallo für eine Variable, die es nicht gibt. Richtig: print("Hallo")</span></div>
+    </section>
+
+    <!-- A5 Selbst coden -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Selbst programmieren</h2><span class="zusatz">a) allein, b) zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Berechne</b> Fläche und Umfang des Rechtecks. <b class="op">Gib</b> beide beschriftet <b class="op">aus</b>. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile">breite = 8<br>hoehe = 3</div>
+            <div class="zeilen" style="--z:4"><span class="loes">flaeche = breite * hoehe
+umfang = 2 * (breite + hoehe)
+print("Fläche:", flaeche)
+print("Umfang:", umfang)</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Schreibt</b> je einen Steckbrief mit Variablen für Name, Wohnort und Lieblingsfach, der einen Satz ausgibt. <span class="afb">AFB III</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"># Steckbrief</div>
+            <div class="zeilen" style="--z:4"><span class="loes">name = "Mia"
+wohnort = "Dresden"
+fach = "Informatik"
+print(name, "aus", wohnort, "mag", fach)</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Tauscht</b> eure Steckbriefe. <b class="op">Sagt</b> die Ausgabe des anderen Programms <b class="op">voraus</b> und notiert sie. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">z. B.: Mia aus Dresden mag Informatik</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Datentypen in Python – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Datentypen" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/einsteiger/datentypen">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Datentypen: Welche Art von Wert ist das?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die wichtigsten Datentypen unterscheiden, den Datentyp mit <code>type()</code> bestimmen, Werte gezielt umwandeln und über den Index auf Zeichen und Listenelemente zugreifen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="230" height="120" viewBox="0 0 230 120" aria-label="Oben: 2 plus 3 ergibt 5. Unten: Apfel minus l ergibt einen Fehler">
+          <defs>
+            <marker id="dt-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <rect x="2" y="10" width="110" height="34" rx="6" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="57" y="32" text-anchor="middle" font-size="12" class="mono" fill="#1F2433">2 + 3</text>
+          <line x1="116" y1="27" x2="144" y2="27" stroke="#1F2433" stroke-width="1.8" marker-end="url(#dt-pf)"/>
+          <rect x="150" y="10" width="76" height="34" rx="6" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4"/>
+          <text x="188" y="32" text-anchor="middle" font-size="12" class="mono" fill="#1F2433">5  ✓</text>
+          <rect x="2" y="66" width="110" height="34" rx="6" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="57" y="88" text-anchor="middle" font-size="12" class="mono" fill="#1F2433">"Apfel" - "l"</text>
+          <line x1="116" y1="83" x2="144" y2="83" stroke="#1F2433" stroke-width="1.8" marker-end="url(#dt-pf)"/>
+          <rect x="150" y="66" width="76" height="34" rx="6" fill="#FBEAEA" stroke="#D64545" stroke-width="1.4" stroke-dasharray="4 2"/>
+          <text x="188" y="88" text-anchor="middle" font-size="11.5" fill="#1F2433">Fehler ✗</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Rechnen mit Text? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Mit <code>2 + 3</code> kann Python etwas anfangen, mit <code>"Apfel" - "l"</code> nicht.</p>
+        <p><b class="op">Stelle</b> eine Vermutung <b class="op">auf</b>, warum Python den zweiten Ausdruck nicht berechnen kann.</p>
+        <div class="linien" style="--z:1"><span class="loes">Es sind Texte; für Text ist Minus nicht erlaubt.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 Typ bestimmen -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Welcher Datentyp?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><b class="op">Trage</b> unter jedem Wert seinen Datentyp <b class="op">ein</b>: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code> oder <code>NoneType</code>. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><td class="k">Wert</td><td class="mono">42</td><td class="mono">-9.3</td><td class="mono">"hallo"</td><td class="mono">True</td><td class="mono">None</td></tr>
+        <tr><td class="k">Datentyp</td><td><span class="loes">int</span></td><td><span class="loes">float</span></td><td><span class="loes">str</span></td><td><span class="loes">bool</span></td><td><span class="loes">NoneType</span></td></tr>
+        <tr><td class="k">Wert</td><td class="mono">"42"</td><td class="mono">3.0</td><td class="mono">-3</td><td class="mono">""</td><td class="mono">False</td></tr>
+        <tr><td class="k">Datentyp</td><td><span class="loes">str</span></td><td><span class="loes">float</span></td><td><span class="loes">int</span></td><td><span class="loes">str</span></td><td><span class="loes">bool</span></td></tr>
+      </table>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Datentypen</div>
+      <p class="lueckentext mb">Jeder Wert hat einen <b>Datentyp</b>. Er legt fest, welche <span class="luecke" style="--b:20mm"><span class="loes">Werte</span></span> möglich und welche <span class="luecke" style="--b:44mm"><span class="loes">Rechenoperationen</span></span> erlaubt sind. Mit <span class="luecke" style="--b:22mm"><span class="loes">type()</span></span> fragst du den Datentyp ab.</p>
+      <table class="raster">
+        <tr><th style="width:18%">Datentyp</th><th style="width:34%">Bedeutung</th><th>Beispiele</th></tr>
+        <tr><td class="mono">int</td><td><span class="loes">ganze Zahl</span></td><td class="mono">-3, 0, 42</td></tr>
+        <tr><td class="mono">float</td><td><span class="loes">Kommazahl</span></td><td class="mono">-9.3, 0.5, 3.0</td></tr>
+        <tr><td class="mono">str</td><td><span class="loes">Text (string)</span></td><td class="mono">"hallo", 'A', ""</td></tr>
+        <tr><td class="mono">bool</td><td><span class="loes">Wahrheitswert</span></td><td class="mono">True, False</td></tr>
+        <tr><td class="mono">NoneType</td><td><span class="loes">„nichts“</span></td><td class="mono">None</td></tr>
+      </table>
+      <p class="lueckentext mt-s">Sobald ein <span class="luecke" style="--b:18mm"><span class="loes">Punkt</span></span> im Spiel ist, rechnet Python mit Kommazahlen. Auch <code>10 / 2</code> ergibt <span class="luecke" style="--b:16mm"><span class="loes">5.0</span></span>.</p>
+    </div>
+
+    <!-- A2 Typen raten -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Typen raten</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> für jede Zeile <b class="op">an</b>, welchen Datentyp <code>type(...)</code> ausgibt, und <b class="op">begründe</b> kurz. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:34%">Code</th><th style="width:14%">Datentyp</th><th>Begründung</th></tr>
+        <tr><td class="mono">print(type(5 + 5))</td><td><span class="loes">int</span></td><td><span class="loes">zwei ganze Zahlen addiert ergeben eine ganze Zahl</span></td></tr>
+        <tr><td class="mono">print(type(5 / 5))</td><td><span class="loes">float</span></td><td><span class="loes"><code>/</code> ergibt immer eine Kommazahl (1.0)</span></td></tr>
+        <tr><td class="mono">print(type("5" + "5"))</td><td><span class="loes">str</span></td><td><span class="loes">zwei Texte werden aneinandergehängt: "55"</span></td></tr>
+        <tr><td class="mono">print(type(5 == 5))</td><td><span class="loes">bool</span></td><td><span class="loes">ein Vergleich ist wahr oder falsch (True)</span></td></tr>
+      </table>
+      <div class="tipp mt-s" style="margin-left:19px"><b>Tipp:</b> Achte auf <code>/</code> und auf die Anführungszeichen bei <code>"5"</code>.</div>
+      <p class="teil"><span class="tb">b)</span><code>print("42" + 1)</code> erzeugt einen Fehler. <b class="op">Begründe</b> das mit den Datentypen und <b class="op">gib</b> eine Korrektur <b class="op">an</b>, die 43 ausgibt. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">"42" ist ein str, 1 ein int: Text und Zahl kann man nicht addieren. Korrektur: print(int("42") + 1)</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Umwandeln, Index und Slicing</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 Umwandeln -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Datentypen umwandeln</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Die Namen der Datentypen sind zugleich <b>Umwandlungsfunktionen</b>: <code>int("17")</code> macht aus dem Text <code>"17"</code> die Zahl <code>17</code>.</p>
+      <div class="spalten" style="grid-template-columns: 370px 1fr">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> an, was jede Zeile ausgibt. <span class="afb">AFB II</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th style="width:66%">Code</th><th>Ausgabe</th></tr>
+            <tr><td class="mono">print(int("17") + 3)</td><td class="mono"><span class="loes">20</span></td></tr>
+            <tr><td class="mono">print(float("2.5") * 2)</td><td class="mono"><span class="loes">5.0</span></td></tr>
+            <tr><td class="mono">print(str(100) + " Punkte")</td><td class="mono"><span class="loes">100 Punkte</span></td></tr>
+            <tr><td class="mono">print(int(float("3.5")))</td><td class="mono"><span class="loes">3</span></td></tr>
+          </table>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><code>int("3.5")</code> stürzt ab. <b class="op">Erkläre</b> den Grund und den Umweg in Zeile 4. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:4"><span class="loes">int() wandelt nur saubere ganze Zahlen um. Erst float("3.5") ergibt 3.5, dann schneidet int() die Nachkommastellen ab: 3.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merke Sammlungen -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Sammlungen und Index</div>
+      <div class="spalten" style="grid-template-columns: 1fr 1fr">
+        <table class="raster">
+          <tr><th style="width:22%">Typ</th><th>Schreibweise</th><th style="width:30%">veränderbar?</th></tr>
+          <tr><td class="mono">str</td><td class="mono">"Apfel"</td><td><span class="loes">nein</span></td></tr>
+          <tr><td class="mono">list</td><td class="mono">["rot", "grün"]</td><td><span class="loes">ja</span></td></tr>
+          <tr><td class="mono">tuple</td><td class="mono">("x", "y")</td><td><span class="loes">nein</span></td></tr>
+        </table>
+        <p class="lueckentext">Sammlungen enthalten mehrere Elemente in fester <span class="luecke" style="--b:28mm"><span class="loes">Reihenfolge</span></span>. Über den <span class="luecke" style="--b:18mm"><span class="loes">Index</span></span> greifst du auf ein Element zu; gezählt wird ab <span class="luecke" style="--b:10mm"><span class="loes">0</span></span>. <code>wort[0:3]</code> heißt: ab Index 0 bis <span class="luecke" style="--b:14mm"><span class="loes">vor</span></span> Index 3 (<i>Slicing</i>).</p>
+      </div>
+    </div>
+
+    <!-- A4 Buchstabensalat -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Buchstabensalat: Index und Slicing</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Trage</b> unter jedem Zeichen von <code>name = "Informatik"</code> seinen Index <b class="op">ein</b>. <span class="afb">AFB I</span></p>
+      <svg width="440" height="70" viewBox="0 0 440 70" aria-label="Zehn Kästchen mit den Buchstaben von Informatik, darunter leere Felder für die Indizes" style="margin-left:19px">
+        <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3">
+          <rect x="1" y="1" width="40" height="30"/><rect x="41" y="1" width="40" height="30"/><rect x="81" y="1" width="40" height="30"/><rect x="121" y="1" width="40" height="30"/><rect x="161" y="1" width="40" height="30"/>
+          <rect x="201" y="1" width="40" height="30"/><rect x="241" y="1" width="40" height="30"/><rect x="281" y="1" width="40" height="30"/><rect x="321" y="1" width="40" height="30"/><rect x="361" y="1" width="40" height="30"/>
+        </g>
+        <g font-size="14" class="mono" fill="#1F2433" text-anchor="middle">
+          <text x="21" y="21">I</text><text x="61" y="21">n</text><text x="101" y="21">f</text><text x="141" y="21">o</text><text x="181" y="21">r</text><text x="221" y="21">m</text><text x="261" y="21">a</text><text x="301" y="21">t</text><text x="341" y="21">i</text><text x="381" y="21">k</text>
+        </g>
+        <g fill="#fff" stroke="#A3A9B5" stroke-width="1">
+          <rect x="1" y="35" width="40" height="26"/><rect x="41" y="35" width="40" height="26"/><rect x="81" y="35" width="40" height="26"/><rect x="121" y="35" width="40" height="26"/><rect x="161" y="35" width="40" height="26"/>
+          <rect x="201" y="35" width="40" height="26"/><rect x="241" y="35" width="40" height="26"/><rect x="281" y="35" width="40" height="26"/><rect x="321" y="35" width="40" height="26"/><rect x="361" y="35" width="40" height="26"/>
+        </g>
+        <text x="410" y="52" font-size="10.5" fill="#5B6272">Index</text>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="21" y="53">0</text><text x="61" y="53">1</text><text x="101" y="53">2</text><text x="141" y="53">3</text><text x="181" y="53">4</text><text x="221" y="53">5</text><text x="261" y="53">6</text><text x="301" y="53">7</text><text x="341" y="53">8</text><text x="381" y="53">9 / −1</text>
+        </g>
+      </svg>
+      <p class="teil"><span class="tb">b)</span><b class="op">Schreibe</b> drei <code>print</code>-Befehle, die nur mit Index bzw. Slicing ausgeben: das erste Zeichen, das letzte Zeichen und die ersten vier Zeichen. <span class="afb">AFB II</span></p>
+      <div class="spalten" style="margin-left:19px; grid-template-columns: 1fr 1fr">
+        <div class="codefeld">
+          <div class="kopfzeile">name = "Informatik"</div>
+          <div class="zeilen" style="--z:3"><span class="loes">print(name[0])     # I
+print(name[-1])    # k
+print(name[0:4])   # Info</span></div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Gib</b> die Ausgabe von <code>print(name[2:6])</code> <b class="op">an</b>. <span class="afb">AFB II</span></p>
+          <div class="linien" style="--z:1"><span class="loes">form</span></div>
+          <p class="teil"><span class="tb">d)</span><b class="op">Gib</b> die Ausgabe von <code>print(len(name))</code> <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <div class="linien" style="--z:1"><span class="loes">10</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 Liste -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Liste umbauen</h2><span class="zusatz">a) allein, b) zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="spalten" style="grid-template-columns: 1fr 1fr">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ersetze</b> das mittlere Gericht durch ein anderes und <b class="op">gib</b> die Anzahl der Elemente <b class="op">aus</b>. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile">gerichte = ["Pizza", "Pasta", "Pommes"]</div>
+            <div class="zeilen" style="--z:2"><span class="loes">gerichte[1] = "Lasagne"
+print(len(gerichte))   # 3</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span>Bei <code>wort = "Python"</code> stürzt <code>wort[1] = "x"</code> ab, <code>gerichte[1] = "Lasagne"</code> nicht. <b class="op">Erklärt</b> euch gegenseitig den Grund und <b class="op">notiert</b> ihn. <span class="afb">AFB III</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">Strings sind nicht veränderbar, man kann kein einzelnes Zeichen ersetzen. Listen sind veränderbar.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>
