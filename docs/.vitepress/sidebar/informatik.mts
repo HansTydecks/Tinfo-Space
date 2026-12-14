@@ -166,6 +166,7 @@ const algorithmen: DefaultTheme.SidebarItem[] = [
       { text: 'Kursübersicht', link: `${PK}/` },
       { text: '🤫 Silent Teacher', link: `${PK}/silent-teacher` },
       { text: '📖 Wiki', link: `${PK}/wiki` },
+      { text: 'Problemlösen', link: `${PK}/problemloesen` },
       {
         text: '1 · Für Einsteiger',
         collapsed: true,
