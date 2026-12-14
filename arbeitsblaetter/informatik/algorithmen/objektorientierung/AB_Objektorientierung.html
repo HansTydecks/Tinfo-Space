@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Objektorientierung – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Objektorientierung" data-url="https://tinfo.space/students/informatik/algorithmen/objektorientierung">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Objektorientierung: Klassen als Baupläne für Objekte</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Klasse, Objekt, Attribut, Methode und Konstruktor an Python-Code erläutern, Klassen als Klassendiagramm darstellen und Kapselung, Vererbung und Polymorphie anwenden.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="270" height="142" viewBox="0 0 270 142" aria-label="Ein Bauplan Haustier links, rechts zwei danach erzeugte Exemplare bello und mimi mit eigenen Werten">
+          <defs>
+            <marker id="oo-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Bauplan -->
+          <rect x="4" y="22" width="104" height="100" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <line x1="4" y1="44" x2="108" y2="44" stroke="#3F8CF0" stroke-width="1.2"/>
+          <line x1="4" y1="96" x2="108" y2="96" stroke="#3F8CF0" stroke-width="1.2"/>
+          <text x="56" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#1F63C6">Haustier</text>
+          <g class="mono" font-size="10.5" fill="#1F2433"><text x="12" y="60">name</text><text x="12" y="74">art</text><text x="12" y="88">hunger</text><text x="12" y="113">fuettern()</text></g>
+          <text x="56" y="14" text-anchor="middle" font-size="10.5" fill="#5B6272">Bauplan</text>
+          <!-- Pfeile -->
+          <line x1="112" y1="58" x2="146" y2="40" stroke="#1F2433" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#oo-pf)"/>
+          <line x1="112" y1="86" x2="146" y2="104" stroke="#1F2433" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#oo-pf)"/>
+          <!-- Objekte -->
+          <rect x="152" y="6" width="114" height="62" rx="5" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+          <text x="209" y="21" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2433" class="mono">bello</text>
+          <g class="mono" font-size="10.5" fill="#1F2433"><text x="160" y="36">name = "Bello"</text><text x="160" y="49">art = "Hund"</text><text x="160" y="62">hunger = 5</text></g>
+          <rect x="152" y="76" width="114" height="62" rx="5" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+          <text x="209" y="91" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2433" class="mono">mimi</text>
+          <g class="mono" font-size="10.5" fill="#1F2433"><text x="160" y="106">name = "Mimi"</text><text x="160" y="119">art = "Katze"</text><text x="160" y="132">hunger = 5</text></g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein Bauplan, viele Exemplare <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>In Klasse 7 hast du Vektorgrafiken als <b>Objekte mit Attributen</b> beschrieben. In der OOP baust du solche Objekte selbst.</p>
+        <p><b class="op">Beschreibe</b> den Zusammenhang zwischen dem linken Kasten und den beiden rechten.</p>
+        <div class="linien" style="--z:2"><span class="loes">Links steht der Bauplan mit Attributen und Methode. Rechts sind zwei Exemplare danach gebaut, jedes mit eigenen Werten.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Code analysieren: Die Klasse Haustier</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten-60-40">
+        <div>
+<pre class="code"><span class="k">class</span> <span class="f">Haustier</span>:
+    <span class="k">def</span> <span class="f">__init__</span>(self, name, art):
+        self.name = name
+        self.art = art
+        self.hunger = <span class="z">5</span>
+
+    <span class="k">def</span> <span class="f">fuettern</span>(self):
+        self.hunger = max(<span class="z">0</span>, self.hunger - <span class="z">3</span>)
+        print(<span class="s">f"{self.name} ist satt."</span>,
+              <span class="s">f"Hunger: {self.hunger}"</span>)
+
+bello = Haustier(<span class="s">"Bello"</span>, <span class="s">"Hund"</span>)
+mimi = Haustier(<span class="s">"Mimi"</span>, <span class="s">"Katze"</span>)
+bello.fuettern()
+print(mimi.hunger)</pre>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> zu jedem Begriff ein Beispiel aus dem Code <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k" style="width:42%">Klasse</td><td><span class="loes">Haustier</span></td></tr>
+            <tr><td class="k">Objekt</td><td><span class="loes">bello (oder mimi)</span></td></tr>
+            <tr><td class="k">Attribut</td><td><span class="loes">hunger (name, art)</span></td></tr>
+            <tr><td class="k">Methode</td><td><span class="loes">fuettern()</span></td></tr>
+            <tr><td class="k">Konstruktor</td><td><span class="loes">__init__</span></td></tr>
+          </table>
+          <p class="teil mt"><span class="tb">b)</span><b class="op">Gib</b> die Ausgabe des Programms <b class="op">an</b>. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="zeilen" style="--z:2"><span class="loes">Bello ist satt. Hunger: 2
+5</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt"><span class="tb">c)</span><b class="op">Erkläre</b> mithilfe der Ausgabe, wofür <code>self</code> in der Methode <code>fuettern</code> steht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">self ist das Objekt selbst: bello.fuettern() ändert nur Bellos Hunger, Mimi bleibt bei 5.</span></div>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">d)</span><b class="op">Ergänze</b> die Klasse um eine Methode <code>spielen()</code>, die den Hunger um 1 erhöht. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="kopfzeile">    <span class="k">def</span> spielen(self):</div>
+            <div class="zeilen" style="--z:1"><span class="loes">        self.hunger += 1</span></div>
+          </div>
+          <p class="klein mt" style="margin-left:19px">Klassendiagramm: oben der Klassenname, in der Mitte die Attribute, unten die Methoden. <code>−</code> bedeutet privat, <code>+</code> öffentlich.</p>
+        </div>
+        <div>
+            <p class="teil"><span class="tb">e)</span><b class="op">Stelle</b> eine Klasse <code>Rechteck</code> mit <code>breite</code>, <code>hoehe</code>, <code>flaeche()</code> und <code>umfang()</code> als Klassendiagramm <b class="op">dar</b>. <span class="afb">AFB II</span></p>
+          <svg width="230" height="108" viewBox="0 0 230 108" aria-label="Leeres Klassendiagramm mit drei Feldern" style="margin-left:19px">
+            <rect x="1" y="1" width="228" height="106" rx="3" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+            <line x1="1" y1="26" x2="229" y2="26" stroke="#1F2433" stroke-width="1.2"/>
+            <line x1="1" y1="64" x2="229" y2="64" stroke="#1F2433" stroke-width="1.2"/>
+            <g class="loes" font-size="11.5">
+              <text x="115" y="18" text-anchor="middle" font-weight="700">Rechteck</text>
+              <text x="10" y="42">− breite: Zahl</text><text x="10" y="58">− hoehe: Zahl</text>
+              <text x="10" y="81">+ flaeche(): Zahl</text><text x="10" y="98">+ umfang(): Zahl</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Grundbegriffe der OOP</div>
+      <p class="lueckentext">Eine <b>Klasse</b> ist ein <span class="luecke" style="--b:24mm"><span class="loes">Bauplan</span></span>, der festlegt, welche Attribute und Methoden Objekte haben. Ein <b>Objekt</b> (Instanz) ist ein konkretes <span class="luecke" style="--b:24mm"><span class="loes">Exemplar</span></span> nach diesem Bauplan. Ein <b>Attribut</b> ist eine Eigenschaft; der aktuelle <span class="luecke" style="--b:30mm"><span class="loes">Attributwert</span></span> beschreibt den Zustand des Objekts. Eine <b>Methode</b> ist eine <span class="luecke" style="--b:24mm"><span class="loes">Fähigkeit</span></span> des Objekts, also eine Funktion der Klasse. Der <b>Konstruktor</b> <code>__init__</code> setzt beim <span class="luecke" style="--b:24mm"><span class="loes">Erzeugen</span></span> eines Objekts die Attribute. In Methoden steht <code>self</code> für <span class="luecke" style="--b:40mm"><span class="loes">das Objekt selbst</span></span>.</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Kapselung, Vererbung und Polymorphie</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Kapselung am Beispiel Konto</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+<pre class="code"><span class="k">class</span> <span class="f">Konto</span>:
+    <span class="k">def</span> <span class="f">__init__</span>(self, inhaber):
+        self.inhaber = inhaber
+        self._kontostand = <span class="z">0</span>
+    <span class="k">def</span> <span class="f">einzahlen</span>(self, betrag):
+        <span class="k">if</span> betrag &gt; <span class="z">0</span>:
+            self._kontostand += betrag
+    <span class="k">def</span> <span class="f">abheben</span>(self, betrag):
+        <span class="k">if</span> <span class="z">0</span> &lt; betrag &lt;= self._kontostand:
+            self._kontostand -= betrag
+        <span class="k">else</span>:
+            print(<span class="s">"Abheben nicht möglich!"</span>)
+    <span class="c"># … get_kontostand() wie auf der Website</span></pre>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span>Ausgeführt wird <code>k = Konto("Emma")</code>, <code>k.einzahlen(50)</code>, <code>k.abheben(80)</code>. <b class="op">Bestimme</b> Ausgabe und Kontostand. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Ausgabe „Abheben nicht möglich!“, Kontostand bleibt 50.</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erläutere</b>, warum man <code>k._kontostand = -500</code> nicht schreiben soll. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">Der Unterstrich heißt „nicht direkt benutzen“. Der direkte Zugriff umgeht die Prüfung in abheben(); das Konto wäre unerlaubt im Minus.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Kapselung, Vererbung, Polymorphie</div>
+      <p class="lueckentext"><b>Kapselung:</b> Attribute werden nicht beliebig von außen verändert, sondern über <span class="luecke" style="--b:24mm"><span class="loes">Methoden</span></span>, die prüfen, ob eine Änderung erlaubt ist. <b>Vererbung:</b> Eine <span class="luecke" style="--b:26mm"><span class="loes">Unterklasse</span></span> übernimmt alle Attribute und Methoden der <span class="luecke" style="--b:26mm"><span class="loes">Oberklasse</span></span>, kann eigene ergänzen oder vorhandene <span class="luecke" style="--b:28mm"><span class="loes">überschreiben</span></span> („ist ein“-Beziehung). <b>Polymorphie:</b> Derselbe Methodenaufruf verhält sich je nach <span class="luecke" style="--b:36mm"><span class="loes">Klasse des Objekts</span></span> unterschiedlich.</p>
+    </div>
+
+    <!-- A3 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A3</span><h2>Vererbung und Polymorphie</h2><span class="zusatz">a)–c) allein, d) zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+<pre class="code"><span class="k">class</span> <span class="f">Haustier</span>:
+    <span class="k">def</span> <span class="f">__init__</span>(self, name):
+        self.name = name
+    <span class="k">def</span> <span class="f">geraeusch</span>(self):
+        <span class="k">return</span> <span class="s">"..."</span>
+    <span class="k">def</span> <span class="f">vorstellen</span>(self):
+        print(<span class="s">f"{self.name} sagt {self.geraeusch()}"</span>)
+<span class="k">class</span> <span class="f">Hund</span>(Haustier): <span class="loes">◄ erbt</span>
+    <span class="k">def</span> <span class="f">geraeusch</span>(self): <span class="loes">◄ überschreibt</span>
+        <span class="k">return</span> <span class="s">"Wuff!"</span>
+<span class="k">class</span> <span class="f">Katze</span>(Haustier):
+    <span class="k">def</span> <span class="f">geraeusch</span>(self):
+        <span class="k">return</span> <span class="s">"Miau!"</span>
+tiere = [Hund(<span class="s">"Bello"</span>), Katze(<span class="s">"Mimi"</span>),
+         Haustier(<span class="s">"Nemo"</span>)]
+<span class="k">for</span> tier <span class="k">in</span> tiere:
+    tier.vorstellen()</pre>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> die Ausgabe <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="zeilen" style="--z:3"><span class="loes">Bello sagt Wuff!
+Mimi sagt Miau!
+Nemo sagt ...</span></div>
+          </div>
+          <p class="teil mt"><span class="tb">b)</span><b class="op">Markiere</b> im Code, wo <code>Hund</code> erbt und wo er überschreibt. <span class="afb">AFB I</span></p>
+          <p class="teil"><span class="tb">c)</span><b class="op">Erläutere</b> am Beispiel, was Polymorphie bedeutet. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">Derselbe Aufruf tier.vorstellen() gibt je nach Klasse „Wuff!“, „Miau!“ oder „...“ aus.</span></div>
+        </div>
+      </div>
+      <p class="teil mt"><span class="tb">d)</span><b class="op">Entwickelt</b> eine Unterklasse <code>Sparkonto</code> von <code>Konto</code> (A2) mit der Methode <code>zinsen_gutschreiben(prozent)</code>. <b class="op">Vergleicht</b> danach eure Lösungen. <span class="afb">AFB III</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile"><span class="k">class</span> Sparkonto(Konto):</div>
+        <div class="zeilen" style="--z:2"><span class="loes">    def zinsen_gutschreiben(self, prozent):
+        self.einzahlen(self._kontostand * prozent / 100)</span></div>
+      </div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

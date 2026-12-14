@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Wasserfallmodell – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Wasserfallmodell" data-url="https://tinfo.space/students/informatik/algorithmen/softwareentwicklung/wasserfallmodell">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Das Wasserfallmodell in fünf Phasen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die fünf Phasen des Wasserfallmodells nennen und beschreiben, sie auf ein Beispielprojekt anwenden und Vor- und Nachteile des Modells beurteilen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="230" height="130" viewBox="0 0 230 130" aria-label="Messlatte an einer Achterbahn mit Markierung bei 140 cm, daneben ein größeres und ein kleineres Kind">
+          <line x1="4" y1="124" x2="226" y2="124" stroke="#A3A9B5" stroke-width="1.2"/>
+          <!-- Messlatte -->
+          <rect x="20" y="10" width="16" height="114" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3"/>
+          <g stroke="#1F2433" stroke-width="1"><line x1="20" y1="30" x2="28" y2="30"/><line x1="20" y1="50" x2="28" y2="50"/><line x1="20" y1="70" x2="28" y2="70"/><line x1="20" y1="90" x2="28" y2="90"/><line x1="20" y1="110" x2="28" y2="110"/></g>
+          <line x1="14" y1="40" x2="190" y2="40" stroke="#D64545" stroke-width="1.6" stroke-dasharray="5 3"/>
+          <text x="44" y="34" font-size="11" font-weight="700" fill="#D64545">140 cm</text>
+          <!-- Kind groß -->
+          <g stroke="#1F2433" stroke-width="1.6" fill="none">
+            <circle cx="110" cy="38" r="9" fill="#E6F4EC" stroke="#1E8449"/>
+            <line x1="110" y1="47" x2="110" y2="90"/><line x1="110" y1="58" x2="96" y2="74"/><line x1="110" y1="58" x2="124" y2="74"/>
+            <line x1="110" y1="90" x2="100" y2="123"/><line x1="110" y1="90" x2="120" y2="123"/>
+          </g>
+          <!-- Kind klein -->
+          <g stroke="#1F2433" stroke-width="1.6" fill="none">
+            <circle cx="170" cy="62" r="8" fill="#FDF2E0" stroke="#F2A12E"/>
+            <line x1="170" y1="70" x2="170" y2="100"/><line x1="170" y1="78" x2="158" y2="92"/><line x1="170" y1="78" x2="182" y2="92"/>
+            <line x1="170" y1="100" x2="162" y2="123"/><line x1="170" y1="100" x2="178" y2="123"/>
+          </g>
+          <text x="196" y="56" font-size="18" font-weight="700" fill="#1F2433">?</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein Auftrag vom Freizeitpark <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Ein Freizeitpark möchte eine Software, die automatisch erkennt, ob eine Person zu klein für eine Achterbahn ist.</p>
+        <p><b class="op">Notiere</b>, was du vor dem Programmieren klären musst.</p>
+        <div class="linien" style="--z:2"><span class="loes">Was ist die Eingabe (Körpergröße)? Was soll herauskommen? Wie groß ist die Mindestgröße? Wie löst das Programm das?</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Die fünf Phasen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die Phasen mit Begriffen aus dem Wortspeicher. Ein Begriff bleibt übrig. <span class="afb">AFB I</span></p>
+      <svg width="660" height="196" viewBox="0 0 660 196" aria-label="Fünf Kästen, die treppenförmig von links oben nach rechts unten angeordnet und mit Pfeilen verbunden sind">
+        <defs>
+          <marker id="wf-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#3F8CF0"/></marker>
+        </defs>
+        <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5">
+          <rect x="6" y="4" width="170" height="34" rx="6"/>
+          <rect x="128" y="42" width="170" height="34" rx="6"/>
+          <rect x="250" y="80" width="170" height="34" rx="6"/>
+          <rect x="372" y="118" width="170" height="34" rx="6"/>
+          <rect x="484" y="156" width="170" height="34" rx="6"/>
+        </g>
+        <g fill="none" stroke="#3F8CF0" stroke-width="2" marker-end="url(#wf-pf)">
+          <path d="M176 21 H212 V38"/><path d="M298 59 H334 V76"/><path d="M420 97 H456 V114"/><path d="M542 135 H568 V152"/>
+        </g>
+        <g font-size="12" font-weight="700" fill="#1F63C6"><text x="16" y="26">1</text><text x="138" y="64">2</text><text x="260" y="102">3</text><text x="382" y="140">4</text><text x="494" y="178">5</text></g>
+        <g stroke="#1F2433" stroke-width="1"><line x1="30" y1="30" x2="166" y2="30"/><line x1="152" y1="68" x2="288" y2="68"/><line x1="274" y1="106" x2="410" y2="106"/><line x1="396" y1="144" x2="532" y2="144"/><line x1="508" y1="182" x2="644" y2="182"/></g>
+        <g font-size="11" fill="#5B6272">
+          <text x="222" y="25">Anforderungen analysieren</text>
+          <text x="122" y="63" text-anchor="end">Entwurf erstellen</text>
+          <text x="244" y="101" text-anchor="end">Entwurf umsetzen</text>
+          <text x="366" y="139" text-anchor="end">Test durchführen</text>
+          <text x="478" y="177" text-anchor="end">In Betrieb nehmen</text>
+        </g>
+        <rect x="6" y="130" width="250" height="60" rx="6" fill="none" stroke="#A3A9B5" stroke-dasharray="4 3"/>
+        <text x="16" y="148" font-size="11" font-weight="600" fill="#5B6272">Wortspeicher</text>
+        <text x="16" y="166" font-size="12" fill="#1F2433">Test · Analyse · Werbung · Betrieb</text>
+        <text x="16" y="183" font-size="12" fill="#1F2433">Implementierung · Design</text>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="98" y="27">Analyse</text><text x="220" y="65">Design</text><text x="342" y="103">Implementierung</text><text x="464" y="141">Test</text><text x="576" y="179">Betrieb</text>
+        </g>
+      </svg>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Erkläre</b> mithilfe des Namens, in welcher Reihenfolge die Phasen bearbeitet werden. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Wie Wasser nur abwärts fließt: Phase für Phase, ohne Rücksprung nach oben.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Wasserfallmodell</div>
+      <p class="lueckentext">Das Wasserfallmodell stammt aus dem <span class="luecke" style="--b:38mm"><span class="loes">Projektmanagement</span></span>. Es teilt große Aufgaben vorab in kleinere Schritte. Das Prinzip heißt <span class="luecke" style="--b:40mm"><span class="loes">Teile-und-Herrsche</span></span> (Divide-and-Conquer). Die fünf Phasen werden von <span class="luecke" style="--b:18mm"><span class="loes">oben</span></span> nach <span class="luecke" style="--b:18mm"><span class="loes">unten</span></span> abgearbeitet. In eine bereits <span class="luecke" style="--b:30mm"><span class="loes">abgeschlossene</span></span> Phase springt man nicht zurück.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Phasen im Projekt Achterbahn</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jede Tätigkeit der passenden Phase <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px; grid-template-columns: 1.5fr 0.5fr">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 1 Eingaben wie Text oder Kommazahlen ausprobieren</div>
+        <div class="eintrag"><b>A</b> Analyse</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 2 einen Programmablaufplan zeichnen</div>
+        <div class="eintrag"><b>B</b> Design</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 3 auf Rückmeldung des Parkbetreibers warten</div>
+        <div class="eintrag"><b>C</b> Implementierung</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 4 klären: Was ist die Eingabe, wo wollen wir hin?</div>
+        <div class="eintrag"><b>D</b> Test</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 5 den Plan in Python-Code umsetzen</div>
+        <div class="eintrag"><b>E</b> Betrieb</div>
+      </div>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Begründe</b>, warum die Analyse besonders wichtig ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Wer die Aufgabe falsch versteht, baut ein Programm, das das Ziel verfehlt. Das richtige Lösen steht und fällt mit dem Verstehen.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Design, Implementierung und Test am Beispiel</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Design: Programmablaufplan</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Die Mindestgröße ist schon in <code>min_groesse</code> gespeichert. Das Programm bekommt die Körpergröße der Person, vergleicht und gibt je nach Entscheidung eine Ausgabe.</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> den Programmablaufplan: Eingabe, Pfeilbeschriftungen und beide Ausgaben. <span class="afb">AFB II</span></p>
+      <svg width="660" height="170" viewBox="0 0 660 170" aria-label="Programmablaufplan mit Start, Eingabe, Verzweigung und zwei Ausgaben; Felder zum Ausfüllen">
+        <defs>
+          <marker id="wf-pap" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+        </defs>
+        <!-- Start -->
+        <rect x="4" y="52" width="62" height="34" rx="17" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.5"/>
+        <text x="35" y="73" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2433">Start</text>
+        <line x1="66" y1="69" x2="88" y2="69" stroke="#1F2433" stroke-width="1.8" marker-end="url(#wf-pap)"/>
+        <!-- Eingabe -->
+        <path d="M108 50 L236 50 L222 88 L94 88 Z" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+        <text x="110" y="64" font-size="10.5" fill="#5B6272">Eingabe:</text>
+        <line x1="108" y1="81" x2="216" y2="81" stroke="#1F2433" stroke-width="1"/>
+        <line x1="230" y1="69" x2="252" y2="69" stroke="#1F2433" stroke-width="1.8" marker-end="url(#wf-pap)"/>
+        <!-- Raute -->
+        <path d="M360 24 L462 69 L360 114 L258 69 Z" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+        <text x="360" y="66" text-anchor="middle" font-size="10.5" class="mono" fill="#1F2433">gast_hoehe &lt;</text>
+        <text x="360" y="80" text-anchor="middle" font-size="10.5" class="mono" fill="#1F2433">min_groesse ?</text>
+        <!-- ja-Zweig -->
+        <path d="M462 69 L482 69 L482 34 L496 34" fill="none" stroke="#1F2433" stroke-width="1.8" marker-end="url(#wf-pap)"/>
+        <!-- nein-Zweig -->
+        <path d="M360 114 L360 140 L496 140" fill="none" stroke="#1F2433" stroke-width="1.8" marker-end="url(#wf-pap)"/>
+        <!-- Ausgaben -->
+        <path d="M516 14 L656 14 L644 54 L504 54 Z" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+        <path d="M516 120 L656 120 L644 160 L504 160 Z" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+        <text x="518" y="27" font-size="10.5" fill="#5B6272">Ausgabe:</text>
+        <text x="518" y="133" font-size="10.5" fill="#5B6272">Ausgabe:</text>
+        <!-- Schreiblinien -->
+        <g stroke="#1F2433" stroke-width="1">
+          <line x1="514" y1="47" x2="640" y2="47"/><line x1="514" y1="153" x2="640" y2="153"/>
+          <line x1="430" y1="24" x2="478" y2="24"/><line x1="382" y1="134" x2="440" y2="134"/>
+        </g>
+        <g class="loes" font-size="11.5" text-anchor="middle">
+          <text x="162" y="78">gast_hoehe</text>
+          <text x="454" y="20">ja</text><text x="411" y="130">nein</text>
+          <text x="577" y="44">„zu klein“</text><text x="577" y="150">„Sie dürfen fahren.“</text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Implementierung und Test</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+<pre class="code"><span class="k">import</span> turtle
+t = turtle.Turtle()
+
+min_groesse = <span class="z">140</span>
+gast_hoehe = int(input())
+
+<span class="k">if</span> gast_hoehe &lt; min_groesse:
+  t.write(<span class="s">"Sie sind zu klein fuer diese Fahrt."</span>)
+<span class="k">else</span>:
+  t.write(<span class="s">"Sie duerfen fahren."</span>)</pre>
+          <p class="teil mt"><span class="tb">b)</span><b class="op">Erläutere</b>, warum man beim Testen auch „unsinnige“ Eingaben ausprobiert. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Nutzer vertippen sich. Der Test soll zeigen, dass sich das Programm immer wie erwartet verhält.</span></div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Testtabelle. <span class="afb">AFB II</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th style="width:26%">Eingabe</th><th>Was passiert?</th></tr>
+            <tr><td class="k">150</td><td><span class="loes">„Sie duerfen fahren.“</span></td></tr>
+            <tr><td class="k">120</td><td><span class="loes">„Sie sind zu klein …“</span></td></tr>
+            <tr><td class="k">140</td><td><span class="loes">„Sie duerfen fahren.“ (Grenzfall)</span></td></tr>
+            <tr><td class="k">1,40</td><td><span class="loes">Absturz: int() kann den Text nicht umwandeln</span></td></tr>
+            <tr><td class="k">abc</td><td><span class="loes">Absturz (Fehlermeldung ValueError)</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Vor- und Nachteile beurteilen</h2><span class="zusatz">a) allein, b) in der Gruppe</span>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> die Aussagen als Vorteil (V) oder Nachteil (N) <b class="op">ein</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">V</span></span> klare Struktur mit festgelegten Abläufen</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">N</span></span> Fehler werden meist erst am Ende erkannt</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">N</span></span> wenig Flexibilität durch strikten Ablauf</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">V</span></span> Kosten und Zeit früh abschätzbar</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">V</span></span> gute Dokumentation dank Meilensteinen</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">N</span></span> Endnutzer wird erst am Ende eingebunden</div>
+      </div>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Beurteilt</b>, ob das Wasserfallmodell für die Achterbahn-Software und für eine neue Spiele-App mit vielen Wünschen der Nutzer passt. <span class="afb">AFB III</span></p>
+      <div class="tipp mb" style="margin-left:19px"><b>Tipp:</b> Denkt an Flexibilität, an die Einbindung der Nutzer und daran, wann Fehler auffallen.</div>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Achterbahn: passt, die Anforderungen sind klar und klein. Spiele-App: eher nicht, Wünsche ändern sich, Nutzer sehen das Produkt erst am Ende, Fehler fallen spät auf.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>
