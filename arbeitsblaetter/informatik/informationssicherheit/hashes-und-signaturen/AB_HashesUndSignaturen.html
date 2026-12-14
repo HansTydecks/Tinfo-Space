@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Hashes, Signaturen und Zertifikate – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Informationssicherheit" data-thema="Hashes, Signaturen und Zertifikate" data-url="https://tinfo.space/students/informatik/informationssicherheit/hashes-und-signaturen">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Hashwerte und digitale Signaturen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Eigenschaften von Hashfunktionen erklären, den Ablauf einer digitalen Signatur darstellen, einen Man-in-the-Middle-Angriff erklären und die Rolle von Zertifizierungsstellen beurteilen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="122" viewBox="0 0 250 122" aria-label="Zwei Nachrichten, die sich in einer Ziffer unterscheiden, und ihre völlig verschiedenen SHA-256-Hashwerte">
+          <defs>
+            <marker id="hs-pf0" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#5B6272"/></marker>
+          </defs>
+          <rect x="4" y="4" width="116" height="26" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <text x="62" y="21" text-anchor="middle" font-size="11" fill="#1F2433">Treffen um <tspan font-weight="700">15</tspan> Uhr</text>
+          <rect x="130" y="4" width="116" height="26" rx="5" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <text x="188" y="21" text-anchor="middle" font-size="11" fill="#1F2433">Treffen um <tspan font-weight="700">16</tspan> Uhr</text>
+          <g stroke="#5B6272" stroke-width="1.4" marker-end="url(#hs-pf0)"><line x1="62" y1="33" x2="62" y2="50"/><line x1="188" y1="33" x2="188" y2="50"/></g>
+          <text x="125" y="47" text-anchor="middle" font-size="10.5" fill="#5B6272">SHA-256</text>
+          <g font-size="10.5" class="mono" fill="#1F2433" text-anchor="middle">
+            <text x="62" y="68">aca9317f66e499af</text><text x="62" y="81">f61dae582f3fb510</text><text x="62" y="94">950e035f54ae74be</text><text x="62" y="107">722f2db7771af949</text>
+            <text x="188" y="68">6573f6f1720e1e3a</text><text x="188" y="81">192b8dc53dc09c8a</text><text x="188" y="94">8377f5b608a2f9a5</text><text x="188" y="107">b58991123190ec12</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Eine Ziffer Unterschied <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Die <b>Hashfunktion</b> SHA-256 berechnet aus jeder Nachricht einen <b>Hashwert</b>.</p>
+        <p><b class="op">Beschreibe</b> zwei Auffälligkeiten an den Hashwerten.</p>
+        <div class="linien" style="--z:2"><span class="loes">Beide sind gleich lang (64 Zeichen). Obwohl nur eine Ziffer anders ist, sind die Hashwerte völlig verschieden.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke Hash -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Hashfunktion</div>
+      <p class="lueckentext">Eine Hashfunktion berechnet aus einer <span class="luecke" style="--b:32mm"><span class="loes">beliebig langen</span></span> Eingabe einen kurzen Wert <span class="luecke" style="--b:28mm"><span class="loes">fester Länge</span></span>, den Hashwert („digitaler <span class="luecke" style="--b:26mm"><span class="loes">Fingerabdruck</span></span>“). Gleiche Eingabe → <span class="luecke" style="--b:24mm"><span class="loes">gleicher</span></span> Hashwert, kleinste Änderung → <span class="luecke" style="--b:28mm"><span class="loes">völlig anderer</span></span> Hashwert. Die Eingabe lässt sich <span class="luecke" style="--b:28mm"><span class="loes">praktisch nicht</span></span> zurückrechnen (Einwegfunktion).</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Integrität mit Hashwerten prüfen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschreibe</b>, wie Bob mit einem mitgeschickten Hashwert prüft, ob eine Nachricht verändert wurde. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Bob berechnet selbst den Hashwert der empfangenen Nachricht und vergleicht ihn mit dem mitgeschickten. Sind sie verschieden, wurde die Nachricht verändert.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum ein mitgeschickter Hashwert allein keinen Schutz vor Mallory bietet. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Mallory kann die Nachricht ändern, den Hashwert der neuen Nachricht berechnen und beides austauschen. Bob bemerkt nichts.</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Die digitale Signatur</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <svg width="660" height="238" viewBox="0 0 660 238" aria-label="Ablauf der digitalen Signatur: Alice signiert, Bob prüft; Schlüssel und Ergebnis sind leer" style="margin-left:19px">
+        <defs>
+          <marker id="hs-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          <g id="hs-key"><circle cx="0" cy="0" r="6" fill="#fff" stroke="#1F2433" stroke-width="1.5"/><path d="M6 0 H22 M16 0 V5 M20 0 V5" fill="none" stroke="#1F2433" stroke-width="1.5"/></g>
+        </defs>
+        <text x="4" y="14" font-size="12" font-weight="700" fill="#1E8449">Alice signiert</text>
+        <text x="4" y="110" font-size="12" font-weight="700" fill="#1F63C6">Bob prüft</text>
+        <line x1="0" y1="92" x2="660" y2="92" stroke="#A3A9B5" stroke-width="1" stroke-dasharray="5 3"/>
+        <!-- Alice -->
+        <rect x="4" y="24" width="92" height="30" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+        <text x="50" y="44" text-anchor="middle" font-size="12" fill="#1F2433">Nachricht</text>
+        <ellipse cx="170" cy="39" rx="50" ry="17" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+        <text x="170" y="43" text-anchor="middle" font-size="11.5" fill="#1F2433">Hashfunktion</text>
+        <rect x="244" y="24" width="86" height="30" rx="5" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+        <text x="287" y="44" text-anchor="middle" font-size="12" fill="#1F2433">Hashwert</text>
+        <ellipse cx="406" cy="39" rx="52" ry="17" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+        <text x="406" y="43" text-anchor="middle" font-size="11.5" fill="#1F2433">verschlüsseln</text>
+        <rect x="484" y="22" width="120" height="34" rx="5" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <g stroke="#1F2433" stroke-width="2" marker-end="url(#hs-pf)">
+          <line x1="98" y1="39" x2="114" y2="39"/><line x1="222" y1="39" x2="238" y2="39"/>
+          <line x1="332" y1="39" x2="348" y2="39"/><line x1="460" y1="39" x2="478" y2="39"/>
+        </g>
+        <path d="M406 56 V72 H416" fill="none" stroke="#1F2433" stroke-width="1.2"/>
+        <use href="#hs-key" transform="translate(424 72)"/>
+        <line x1="452" y1="80" x2="656" y2="80" stroke="#1F2433" stroke-width="1.1"/>
+        <!-- Bob, Zeile 1 -->
+        <rect x="4" y="120" width="92" height="30" rx="5" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <text x="50" y="140" text-anchor="middle" font-size="12" fill="#1F2433">Signatur</text>
+        <ellipse cx="170" cy="135" rx="52" ry="17" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+        <text x="170" y="139" text-anchor="middle" font-size="11.5" fill="#1F2433">entschlüsseln</text>
+        <rect x="244" y="120" width="96" height="30" rx="5" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+        <text x="292" y="140" text-anchor="middle" font-size="12" fill="#1F2433">Hashwert 1</text>
+        <!-- Bob, Zeile 2 -->
+        <rect x="4" y="196" width="92" height="30" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+        <text x="50" y="216" text-anchor="middle" font-size="12" fill="#1F2433">Nachricht</text>
+        <ellipse cx="170" cy="211" rx="50" ry="17" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+        <text x="170" y="215" text-anchor="middle" font-size="11.5" fill="#1F2433">Hashfunktion</text>
+        <rect x="244" y="196" width="96" height="30" rx="5" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+        <text x="292" y="216" text-anchor="middle" font-size="12" fill="#1F2433">Hashwert 2</text>
+        <circle cx="400" cy="173" r="20" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+        <text x="400" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2433">= ?</text>
+        <g stroke="#1F2433" stroke-width="2" marker-end="url(#hs-pf)">
+          <line x1="98" y1="135" x2="112" y2="135"/><line x1="224" y1="135" x2="238" y2="135"/>
+          <line x1="98" y1="211" x2="114" y2="211"/><line x1="222" y1="211" x2="238" y2="211"/>
+          <line x1="342" y1="138" x2="380" y2="162"/><line x1="342" y1="208" x2="380" y2="184"/>
+          <line x1="422" y1="173" x2="446" y2="173"/>
+        </g>
+        <line x1="170" y1="152" x2="170" y2="162" stroke="#1F2433" stroke-width="1.2"/>
+        <use href="#hs-key" transform="translate(16 176)"/>
+        <line x1="46" y1="184" x2="300" y2="184" stroke="#1F2433" stroke-width="1.1"/>
+        <rect x="452" y="148" width="200" height="50" rx="6" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4"/>
+        <text x="452" y="142" font-size="10.5" fill="#1E8449">wenn gleich:</text>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="544" y="44" font-weight="700">Signatur</text>
+          <text x="554" y="76">Alices privater Schlüssel</text>
+          <text x="173" y="180">Alices öffentlicher Schlüssel</text>
+          <text x="552" y="166">unverändert (Integrität),</text>
+          <text x="552" y="186">von Alice (Authentizität)</text>
+        </g>
+      </svg>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> das Ergebnis bei Alice, die beiden verwendeten Schlüssel und das grüne Feld. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Begründe</b>, warum Bob sicher sein kann, dass die Nachricht von Alice stammt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Nur Alice besitzt ihren privaten Schlüssel. Nur eine damit erzeugte Signatur ergibt mit ihrem öffentlichen Schlüssel den passenden Hashwert.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Wem gehört der Schlüssel? Zertifikate und PKI</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Welcher Schlüssel wird benutzt?</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Tragt</b> jeweils den verwendeten Schlüssel <b class="op">ein</b>: wessen Schlüssel und ob öffentlich oder privat. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:55%">Situation</th><th>verwendeter Schlüssel</th></tr>
+        <tr><td>Alice verschlüsselt eine Nachricht an Bob.</td><td><span class="loes">Bobs öffentlicher Schlüssel</span></td></tr>
+        <tr><td>Bob entschlüsselt die Nachricht von Alice.</td><td><span class="loes">Bobs privater Schlüssel</span></td></tr>
+        <tr><td>Alice signiert eine Nachricht.</td><td><span class="loes">Alices privater Schlüssel</span></td></tr>
+        <tr><td>Bob prüft die Signatur von Alice.</td><td><span class="loes">Alices öffentlicher Schlüssel</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Formuliert</b> eine Merkregel für die Richtung beim Verschlüsseln und beim Signieren. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Verschlüsseln: öffentlicher Schlüssel des Empfängers. Signieren: privater Schlüssel des Absenders.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Man-in-the-Middle-Angriff</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">Mallory schaltet sich <b>zwischen</b> Alice und Bob. Er schickt Alice <b>seinen eigenen</b> öffentlichen Schlüssel und behauptet, es sei Bobs. Beide glauben, direkt miteinander zu sprechen.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Erkläre</b>, warum Mallory alles mitlesen und verändern kann, obwohl Alice verschlüsselt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Alice verschlüsselt mit Mallorys Schlüssel. Mallory entschlüsselt mit seinem privaten Schlüssel, liest/ändert und verschlüsselt neu mit Bobs echtem Schlüssel.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Nenne</b> das eigentliche Problem, das der Angriff ausnutzt. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Ein öffentlicher Schlüssel allein beweist nicht, wem er gehört.</span></div>
+    </section>
+
+    <!-- Merke CA -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Zertifizierungsstelle und PKI</div>
+      <p class="lueckentext">Eine <b>Zertifizierungsstelle</b> (CA) prüft, ob ein öffentlicher Schlüssel wirklich zu einer Website oder Person gehört, und bestätigt das mit einem digitalen <span class="luecke" style="--b:28mm"><span class="loes">Zertifikat</span></span>. Dieses enthält Domain, <span class="luecke" style="--b:42mm"><span class="loes">öffentlichen Schlüssel</span></span>, Gültigkeitsdauer und Aussteller. Die CA <span class="luecke" style="--b:24mm"><span class="loes">signiert</span></span> es mit ihrem <span class="luecke" style="--b:32mm"><span class="loes">privaten Schlüssel</span></span>. Ein System aus CAs, die Zertifikate ausstellen, verteilen und prüfen, heißt <span class="luecke" style="--b:50mm"><span class="loes">Public-Key-Infrastruktur (PKI)</span></span>.</p>
+    </div>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Vertrauen im Internet</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Erklärt</b>, wie dein Browser prüfen kann, dass das Zertifikat von <span class="mono">bank24.de</span> echt ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Die öffentlichen Schlüssel vertrauenswürdiger CAs sind im Browser/Betriebssystem eingebaut. Damit prüft er die Signatur der CA; das Schloss zeigt den Erfolg.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Beurteilt</b>, warum ein erfolgreicher Angriff auf eine Zertifizierungsstelle besonders gefährlich wäre. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Er könnte gültige Zertifikate für beliebige Domains ausstellen. Browser vertrauen dann gefälschten Seiten, Man-in-the-Middle-Angriffe bleiben unbemerkt.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erläutert</b> den Satz „Das Internet basiert auf Vertrauen.“ <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Wir müssen den CAs und den im Browser eingebauten Schlüsseln vertrauen, ohne sie selbst zu prüfen. Signaturen belegen nur die Herkunft, nicht die gute Absicht.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Codierung – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Daten &amp; Informationen" data-thema="Codierung" data-url="https://tinfo.space/students/informatik/daten-und-informationen/codierung">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Codierung: Wie kommt eine Information beim Empfänger an?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Codieren und Decodieren erklären, das Sender-Empfänger-Modell anwenden und Nachrichten mit Morsecode und ASCII codieren und decodieren.</p>
+
+    <!-- Einstieg: Stille Post -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="118" viewBox="0 0 250 118" aria-label="Stille Post: Satz über eine Katze auf dem Sofa, daraus eine Zeichnung, daraus ein neuer Satz über einen Hund auf einer Kiste">
+          <defs>
+            <marker id="cod-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <rect x="2" y="22" width="68" height="62" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <g font-size="10.5" fill="#1F2433" text-anchor="middle">
+            <text x="36" y="44">Die Katze</text><text x="36" y="58">schläft auf</text><text x="36" y="72">dem Sofa.</text>
+          </g>
+          <line x1="74" y1="53" x2="88" y2="53" stroke="#1F2433" stroke-width="2" marker-end="url(#cod-pf)"/>
+          <!-- Zeichnung -->
+          <rect x="92" y="22" width="68" height="62" rx="6" fill="#fff" stroke="#1F2433" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <rect x="102" y="58" width="48" height="16" rx="3" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.2"/>
+          <ellipse cx="124" cy="52" rx="14" ry="7" fill="#fff" stroke="#1F2433" stroke-width="1.2"/>
+          <circle cx="139" cy="46" r="6" fill="#fff" stroke="#1F2433" stroke-width="1.2"/>
+          <path d="M135 41 L136 36 L139 40 M141 40 L144 36 L144 42" fill="none" stroke="#1F2433" stroke-width="1.1"/>
+          <line x1="164" y1="53" x2="178" y2="53" stroke="#1F2433" stroke-width="2" marker-end="url(#cod-pf)"/>
+          <rect x="182" y="22" width="66" height="62" rx="6" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+          <g font-size="10.5" fill="#1F2433" text-anchor="middle">
+            <text x="215" y="44">Ein Hund</text><text x="215" y="58">liegt auf</text><text x="215" y="72">einer Kiste.</text>
+          </g>
+          <g font-size="10.5" fill="#5B6272" text-anchor="middle">
+            <text x="36" y="102">Satz</text><text x="126" y="102">Bild</text><text x="215" y="102">Satz</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Stille Post mit Bildern <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Beim Spiel „Satz → Bild → Satz“ malt eine Person einen Satz. Die nächste schreibt auf, was sie im Bild sieht.</p>
+        <p><b class="op">Erkläre</b>, warum unterwegs Information verloren geht.</p>
+        <div class="linien" style="--z:2"><span class="loes">Nicht alle benutzen denselben Code, und Bilder sind mehrdeutig: Das Tier kann eine Katze oder ein Hund sein.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke 1 -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Codieren und Decodieren</div>
+      <p class="lueckentext">Ein Computer versteht nur Nullen und Einsen. <b>Codieren</b> heißt, eine Information in eine andere <span class="luecke" style="--b:40mm"><span class="loes">Darstellungsform</span></span> umzuwandeln, sodass bestimmte Personen oder Maschinen sie verstehen. <b>Decodieren</b> heißt, aus den Daten die <span class="luecke" style="--b:30mm"><span class="loes">Information</span></span> zurückzugewinnen.</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Das Sender-Empfänger-Modell</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> das Modell mit den Begriffen <b>Sender</b>, <b>Empfänger</b>, <b>codieren</b>, <b>übertragen</b> und <b>decodieren</b>. <span class="afb">AFB I</span></p>
+      <svg width="660" height="124" viewBox="0 0 660 124" aria-label="Sender-Empfänger-Modell: Information wird zu SOS, übertragen, und beim Empfänger wieder zu einer Information" style="margin-left:19px">
+        <defs>
+          <marker id="cod-pf2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+        </defs>
+        <!-- Sender -->
+        <rect x="2" y="30" width="132" height="54" rx="8" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+        <text x="68" y="61" text-anchor="middle" font-size="12" fill="#1F2433">„Ich bin in Gefahr!“</text>
+        <!-- Daten -->
+        <rect x="208" y="38" width="64" height="38" rx="6" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <text x="240" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2433" class="mono">SOS</text>
+        <rect x="346" y="38" width="64" height="38" rx="6" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <text x="378" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2433" class="mono">SOS</text>
+        <!-- Empfänger -->
+        <rect x="484" y="30" width="172" height="54" rx="8" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+        <text x="570" y="61" text-anchor="middle" font-size="12" fill="#1F2433">„Da braucht jemand Hilfe!“</text>
+        <!-- Pfeile -->
+        <g stroke="#1F2433" stroke-width="2">
+          <line x1="138" y1="57" x2="200" y2="57" marker-end="url(#cod-pf2)"/>
+          <line x1="276" y1="57" x2="338" y2="57" marker-end="url(#cod-pf2)"/>
+          <line x1="414" y1="57" x2="476" y2="57" marker-end="url(#cod-pf2)"/>
+        </g>
+        <g font-size="10.5" fill="#5B6272" text-anchor="middle">
+          <text x="240" y="92">Daten</text><text x="378" y="92">Daten</text>
+        </g>
+        <!-- Schreiblinien -->
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="18" y1="22" x2="118" y2="22"/>
+          <line x1="510" y1="22" x2="630" y2="22"/>
+          <line x1="114" y1="118" x2="224" y2="118"/>
+          <line x1="252" y1="118" x2="362" y2="118"/>
+          <line x1="390" y1="118" x2="500" y2="118"/>
+        </g>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="68" y="17">Sender</text><text x="570" y="17">Empfänger</text>
+          <text x="169" y="113">codieren</text><text x="307" y="113">übertragen</text><text x="445" y="113">decodieren</text>
+        </g>
+      </svg>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Wende</b> das Modell auf zwei Fälle <b class="op">an</b>. Ergänze dazu die Tabelle. <span class="afb">AFB II</span></p>
+      <p class="eingerueckt mb" style="margin-left:19px">Fall 1: Lea will ihrem Freund Tom im Nachbarhaus abends mitteilen: „Ich komme gleich rüber.“ Sie blinkt dazu mit der Taschenlampe Morsezeichen. Fall 2: Du schreibst deiner Oma eine Handynachricht: „Bin gut angekommen.“</p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:8%">Fall</th><th style="width:13%">Sender</th><th style="width:22%">Information</th><th style="width:20%">Code</th><th style="width:22%">übertragen durch</th><th>Empfänger</th></tr>
+        <tr><td class="k">1</td><td><span class="loes">Lea</span></td><td><span class="loes">Ich komme gleich rüber.</span></td><td><span class="loes">Morsecode</span></td><td><span class="loes">Licht der Lampe</span></td><td><span class="loes">Tom</span></td></tr>
+        <tr><td class="k">2</td><td><span class="loes">ich</span></td><td><span class="loes">Bin gut angekommen.</span></td><td><span class="loes">Nullen und Einsen (z. B. ASCII)</span></td><td><span class="loes">Funk (Handynetz)</span></td><td><span class="loes">Oma</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Erkläre</b>, was passiert, wenn Tom den Morsecode nicht kennt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Tom sieht zwar das Blinken (die Daten), kann es aber nicht decodieren. Die Information kommt nicht bei ihm an.</span></div>
+    </section>
+
+    <!-- Merke 2 -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Eigenschaften eines guten Codes</div>
+      <p class="lueckentext">Ein guter Code ist <span class="luecke" style="--b:28mm"><span class="loes">eindeutig</span></span>: Jedes Zeichen hat genau <span class="luecke" style="--b:18mm"><span class="loes">eine</span></span> Bedeutung. Sender und Empfänger nutzen <span class="luecke" style="--b:34mm"><span class="loes">denselben Code</span></span> (eine gemeinsame „Tabelle“). Die Codewörter lassen sich <span class="luecke" style="--b:34mm"><span class="loes">voneinander trennen</span></span>.</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Morsecode, ASCII und ein eigener Code</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 Morse -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Morsecode</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Der Morsecode besteht aus kurzen (·) und langen (−) Signalen. Zwischen zwei Buchstaben macht man eine <b>Pause</b>, hier geschrieben als /.</p>
+      <table class="raster zentriert mb">
+        <tr><td class="k">Buchstabe</td><td>A</td><td>E</td><td>F</td><td>H</td><td>I</td><td>L</td><td>N</td><td>O</td><td>S</td><td>T</td></tr>
+        <tr style="font-weight:700; letter-spacing:2px; font-size:13.5px"><td class="k" style="font-weight:600; letter-spacing:0; font-size:12px">Morsezeichen</td><td>·−</td><td>·</td><td>··−·</td><td>····</td><td>··</td><td>·−··</td><td>−·</td><td>−−−</td><td>···</td><td>−</td></tr>
+      </table>
+      <p class="teil"><span class="tb">a)</span><b class="op">Codiere</b> das Wort HALLO. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes" style="font-weight:700; letter-spacing:2px; font-size:13.5px">···· / ·− / ·−·· / ·−·· / −−−</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Decodiere</b> die Nachricht <span style="font-weight:700; letter-spacing:2px; font-size:13.5px">·· / −· / ··−· / −−−</span>. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">INFO</span></div>
+      <p class="teil"><span class="tb">c)</span>Jemand vergisst die Pausen und sendet <span style="font-weight:700; letter-spacing:2px; font-size:13.5px">····</span>. <b class="op">Notiere</b> drei Wörter oder Buchstabenfolgen, die gemeint sein könnten. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">H oder II oder EEEE (auch ES, SE, IEE …)</span></div>
+      <p class="teil"><span class="tb">d)</span><b class="op">Begründe</b>, warum man Morsecode nicht einfach mit 0 und 1 schreiben kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Morsezeichen sind unterschiedlich lang. Die Pause ist deshalb ein drittes Zeichen, ohne sie lassen sich die Codewörter nicht trennen.</span></div>
+    </section>
+
+    <!-- A3 ASCII + Vergleich -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>ASCII und drei Codes im Vergleich</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Im <b>ASCII</b> ist jedes Zeichen eine Zahl mit genau 8 Bit. Ausschnitt aus der Tabelle:</p>
+      <table class="raster zentriert mono mb">
+        <tr><td>A = 01000001</td><td>H = 01001000</td><td>I = 01001001</td><td>L = 01001100</td><td>O = 01001111</td></tr>
+      </table>
+      <p class="teil"><span class="tb">a)</span><b class="op">Decodiere</b> <span class="mono">01001000 01001001</span>. <span class="afb">AFB I</span> <span class="luecke" style="--b:24mm; margin-left:6px"><span class="loes">HI</span></span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Berechne</b>, wie viele Bit das Wort HALLO in ASCII braucht. <span class="afb">AFB II</span> <span class="luecke" style="--b:40mm; margin-left:6px"><span class="loes">5 · 8 Bit = 40 Bit</span></span></p>
+      <p class="teil"><span class="tb">c)</span><b class="op">Vervollständige</b> die Tabelle. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:20%">Code</th><th style="width:42%">Woraus bestehen die Zeichen?</th><th>Beispiel</th></tr>
+        <tr><td class="k">Balkentelegrafie</td><td><span class="loes">Stellungen beweglicher Balken auf Türmen</span></td><td><span class="loes">Telegrafenlinie Berlin–Koblenz (19. Jh.)</span></td></tr>
+        <tr><td class="k">Morsecode</td><td><span class="loes">kurze und lange Signale mit Pausen</span></td><td><span class="loes">SOS = <span style="font-weight:700; letter-spacing:2px; font-size:13.5px">··· −−− ···</span></span></td></tr>
+        <tr><td class="k">ASCII</td><td><span class="loes">8 Bit (Nullen und Einsen) pro Zeichen</span></td><td><span class="loes">A = 01000001</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">d)</span><b class="op">Erkläre</b>, warum ASCII keine Pausen zwischen den Zeichen braucht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Jedes Zeichen ist genau 8 Bit lang, man kann also immer nach 8 Bit trennen.</span></div>
+    </section>
+
+    <!-- A4 eigener Code -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Einen eigenen Code entwickeln</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Beim Fußball wollt ihr euch über das Feld vier Nachrichten geben: „Pass zu mir“, „Schieß“, „Zurück“ und „Pause“. <b class="op">Entwickelt</b> dafür einen Code aus Handzeichen. <span class="afb">AFB III</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:25%">Pass zu mir</th><th style="width:25%">Schieß</th><th style="width:25%">Zurück</th><th>Pause</th></tr>
+        <tr><td><span class="loes">Arm nach oben</span></td><td><span class="loes">Faust nach vorn</span></td><td><span class="loes">Daumen nach hinten</span></td><td><span class="loes">Hände als „T“</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Prüft</b> euren Code an den drei Eigenschaften eines guten Codes. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Eindeutig: jedes Zeichen nur eine Bedeutung. Gleicher Code: Beide kennen die Tabelle. Trennbar: Jedes Zeichen ist eine eigene, deutlich getrennte Geste.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

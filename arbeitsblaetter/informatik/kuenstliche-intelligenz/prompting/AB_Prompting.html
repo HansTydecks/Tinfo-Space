@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Prompting – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Künstliche Intelligenz" data-thema="Prompting" data-url="https://tinfo.space/students/informatik/kuenstliche-intelligenz/prompting">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Prompting: Wie frage ich eine KI richtig?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die Bausteine eines guten Prompts nennen, vage Prompts verbessern und KI-Antworten kritisch prüfen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="118" viewBox="0 0 250 118" aria-label="EVA-Prinzip beim Sprachmodell: Prompt als Eingabe, Sprachmodell als Verarbeitung, Antwort als Ausgabe">
+          <defs>
+            <marker id="pr-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <rect x="1" y="26" width="76" height="46" rx="6" fill="#fff" stroke="#1F2433" stroke-width="1.3" stroke-dasharray="4 2"/>
+          <text x="39" y="46" text-anchor="middle" font-size="10.5" fill="#1F2433">„Schreib was</text>
+          <text x="39" y="60" text-anchor="middle" font-size="10.5" fill="#1F2433">über Hunde.“</text>
+          <line x1="80" y1="49" x2="94" y2="49" stroke="#1F2433" stroke-width="1.8" marker-end="url(#pr-pf)"/>
+          <rect x="100" y="26" width="64" height="46" rx="8" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <text x="132" y="46" text-anchor="middle" font-size="10.5" fill="#1F63C6">Sprach-</text>
+          <text x="132" y="60" text-anchor="middle" font-size="10.5" fill="#1F63C6">modell</text>
+          <line x1="167" y1="49" x2="181" y2="49" stroke="#1F2433" stroke-width="1.8" marker-end="url(#pr-pf)"/>
+          <rect x="187" y="26" width="60" height="46" rx="6" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+          <text x="217" y="53" text-anchor="middle" font-size="16" font-weight="700" fill="#C77A0A">???</text>
+          <g font-size="11" font-weight="600" fill="#5B6272" text-anchor="middle">
+            <text x="39" y="16">Prompt</text><text x="132" y="16">Verarbeitung</text><text x="217" y="16">Antwort</text>
+            <text x="39" y="92">Eingabe</text><text x="217" y="92">Ausgabe</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Vage Frage, vage Antwort <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Ein Sprachmodell antwortet auf das, was du eingibst. Die Eingabe heißt <b>Prompt</b>.</p>
+        <p><b class="op">Erkläre</b> mit dem EVA-Prinzip, warum dieser Prompt kaum zu einer brauchbaren Antwort führt.</p>
+        <div class="linien" style="--z:2"><span class="loes">Die Ausgabe hängt von der Eingabe ab: Ein vager Prompt ergibt eine vage Antwort.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 Bausteine -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Bausteine eines guten Prompts</h2>
+        <div class="rechts"><span class="afb">AFB I</span><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Mia lernt für einen Vokabeltest in Englisch. Ihr Prompt besteht aus sechs Sätzen. <b class="op">Ordne</b> jedem Baustein den passenden Satz <b class="op">zu</b>.</p>
+      <div class="zuordnen" style="grid-template-columns: 250px 1fr">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> <span>1 <b>Rolle</b> – aus welcher Sicht?</span></div>
+        <div class="eintrag"><b>A</b> <span>„Erstelle zehn Übungssätze mit diesen Vokabeln.“</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> <span>2 <b>Kontext</b> – was muss die KI wissen?</span></div>
+        <div class="eintrag"><b>B</b> <span>„Du bist eine geduldige Englischlehrerin.“</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> <span>3 <b>Aufgabe</b> – was genau?</span></div>
+        <div class="eintrag"><b>C</b> <span>„Ich schreibe am Freitag einen Vokabeltest zu Unit 3.“</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> <span>4 <b>Format</b> – wie soll es aussehen?</span></div>
+        <div class="eintrag"><b>D</b> <span>„So soll ein Satz aussehen: Ich gehe ins Kino. – I’m going to the cinema.“</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> <span>5 <b>Beispiele</b> – wie sieht gut aus?</span></div>
+        <div class="eintrag"><b>E</b> <span>„Als Tabelle: links Deutsch, rechts Englisch.“</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">F</span></span> <span>6 <b>Grenzen</b> – was soll sie nicht tun?</span></div>
+        <div class="eintrag"><b>F</b> <span>„Verwende nur Wörter aus meiner Liste.“</span></div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Guter Prompt</div>
+      <p class="lueckentext">Ein guter Prompt sagt, aus welcher Sicht die KI antworten soll (<span class="luecke" style="--b:22mm"><span class="loes">Rolle</span></span>), was sie wissen muss&nbsp;(<span class="luecke" style="--b:24mm"><span class="loes">Kontext</span></span>), was genau passieren soll (<span class="luecke" style="--b:24mm"><span class="loes">Aufgabe</span></span>) und wie das Ergebnis aussehen soll (<span class="luecke" style="--b:22mm"><span class="loes">Format</span></span>). <span class="luecke" style="--b:26mm"><span class="loes">Beispiele</span></span> zeigen ein gutes Ergebnis, <span class="luecke" style="--b:24mm"><span class="loes">Grenzen</span></span> sagen, was die KI nicht tun soll. Ein Prompt muss nicht beim ersten Mal perfekt sein: Man kann <span class="luecke" style="--b:28mm"><span class="loes">nachfragen</span></span> und verbessern.</p>
+    </div>
+
+    <!-- A2 Prompt verbessern -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Einen Prompt verbessern</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">Jonas tippt: <span class="mono">Mach mir was zu Fotosynthese.</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Nenne</b> drei Bausteine, die in Jonas’ Prompt fehlen. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">z. B. Kontext (wofür?), Aufgabe (was genau?), Format (wie lang, welche Form?)</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Schreibe</b> für Jonas einen besseren Prompt mit mindestens vier Bausteinen. Er bereitet sich auf einen Biologietest in Klasse 7 vor. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:4"><span class="loes">„Du bist Biologielehrer:in (Rolle). Ich schreibe nächste Woche einen Test zur Fotosynthese, Klasse 7 (Kontext). Stelle mir acht Übungsfragen (Aufgabe) als nummerierte Liste mit Lösungen am Ende (Format). Erfinde keine Fakten (Grenzen).“</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Nachfragen, verbessern, prüfen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 Feedback Partner -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Prompt-Check zu zweit</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Tauscht</b> eure Prompts aus A2 b). <b class="op">Markiert</b> im Prompt der anderen Person jeden Baustein mit seinem Anfangsbuchstaben (R, K, A, F, B, G). <span class="afb">AFB II</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Notiert</b>, welcher Baustein den Prompt am meisten verbessern würde, und <b class="op">begründet</b>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">z. B. Format: Ohne Vorgabe kommt evtl. ein langer Fließtext; als nummerierte Liste mit Lösungen kann Jonas besser üben.</span></div>
+    </section>
+
+    <!-- A4 Nachfragen -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Nachfragen und verbessern</h2>
+        <div class="rechts"><span class="afb">AFB II</span><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Die erste Antwort passt noch nicht. <b class="op">Formuliere</b> für jede Situation einen passenden Folge-Prompt.</p>
+      <table class="raster">
+        <tr><th style="width:44%">Situation</th><th>Folge-Prompt</th></tr>
+        <tr><td>Die Antwort ist eine halbe Seite lang, du brauchst nur das Wichtigste.</td><td><span class="loes">„Das ist zu lang. Fasse es in drei Sätzen zusammen.“</span></td></tr>
+        <tr><td>Du verstehst den zweiten Punkt der Antwort nicht.</td><td><span class="loes">„Begründe Punkt 2 genauer und gib ein Beispiel.“</span></td></tr>
+        <tr><td>Die KI rechnet eine schwere Matheaufgabe in einem Schritt vor.</td><td><span class="loes">„Löse die Aufgabe schrittweise und erkläre jeden Schritt.“</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A5 Prüfen -->
+    <section class="aufgabe">
+      <header><span class="badge">A5</span><h2>Immer prüfen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> für jede Aussage <b class="op">an</b>, ob sie richtig (r) oder falsch (f) ist. <b class="op">Berichtige</b> die falschen. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:42%">Aussage</th><th class="kreuz">r</th><th class="kreuz">f</th><th>Berichtigung</th></tr>
+        <tr><td>Wenn eine KI eine Quelle nennt, gibt es diese Quelle sicher.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">KI kann Quellen und Zitate erfinden.</span></td></tr>
+        <tr><td>Damit der Brief persönlicher wird, gebe ich meine Adresse ein.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">Keine persönlichen Daten in KI-Tools eingeben.</span></td></tr>
+        <tr><td>Wichtige Aussagen prüfe ich mit verlässlichen Quellen.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td></td></tr>
+        <tr><td>Ob ich KI für Hausaufgaben nutzen darf, entscheide ich allein.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">Die Regeln der Schule gelten.</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span>Lena schreibt in jeden Prompt: „Erfinde keine Studien. Sag, wenn du etwas nicht weißt.“ <b class="op">Beurteile</b>, ob sie die Antworten dann nicht mehr prüfen muss. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Der Baustein „Grenzen“ ist sinnvoll und kann Fehler verringern. Das Modell weiß aber nicht, was wahr ist, und kann trotzdem etwas erfinden. Lena muss wichtige Aussagen weiter prüfen.</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… einen Prompt mit Rolle, Kontext, Aufgabe und Format schreiben.</td><td></td><td></td><td></td></tr>
+        <tr><td>… erklären, warum ich KI-Antworten prüfen muss.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Notiere</b>, was du künftig öfter nutzt. <span class="satzanfang">Künftig nutze ich öfter …</span></p>
+      <div class="linien" style="--z:1"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

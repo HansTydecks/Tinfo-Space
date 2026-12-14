@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kryptoanalyse – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Informationssicherheit" data-thema="Kryptoanalyse" data-url="https://tinfo.space/students/informatik/informationssicherheit/kryptoanalyse">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Kryptoanalyse: Brute Force und Häufigkeitsanalyse</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Brute-Force-Angriffe und die Häufigkeitsanalyse erklären und anwenden, ihre Grenzen begründen und Social Engineering als Angriff auf den Menschen beurteilen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="230" height="118" viewBox="0 0 230 118" aria-label="Fahrradschloss mit drei Zahlenrädern, auf denen jeweils 0 bis 9 eingestellt werden kann">
+          <path d="M70 52 V30 a45 26 0 0 1 90 0 V52" fill="none" stroke="#A3A9B5" stroke-width="9"/>
+          <path d="M70 52 V30 a45 26 0 0 1 90 0 V52" fill="none" stroke="#1F2433" stroke-width="1.2"/>
+          <rect x="40" y="50" width="150" height="62" rx="8" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.5"/>
+          <g fill="#fff" stroke="#1F2433" stroke-width="1.3">
+            <rect x="60" y="64" width="30" height="36" rx="4"/><rect x="100" y="64" width="30" height="36" rx="4"/><rect x="140" y="64" width="30" height="36" rx="4"/>
+          </g>
+          <g font-size="17" font-weight="700" text-anchor="middle" class="mono" fill="#1F63C6">
+            <text x="75" y="88">?</text><text x="115" y="88">?</text><text x="155" y="88">?</text>
+          </g>
+          <text x="200" y="76" font-size="10.5" fill="#5B6272">je</text>
+          <text x="200" y="90" font-size="10.5" fill="#5B6272">0 – 9</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Das vergessene Zahlenschloss <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Du hast den Code deines Fahrradschlosses vergessen. Jeder Versuch dauert 2 Sekunden.</p>
+        <p><b class="op">Berechne</b>, wie lange es höchstens dauert, alle Kombinationen auszuprobieren.</p>
+        <div class="linien" style="--z:2"><span class="loes">10 · 10 · 10 = 1000 Kombinationen (000 bis 999); 1000 · 2 s = 2000 s ≈ 33 Minuten.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Kryptoanalyse</div>
+      <p class="lueckentext"><b>Kryptoanalyse</b> ist die Wissenschaft, verschlüsselte Informationen <span class="luecke" style="--b:44mm"><span class="loes">ohne den vorgesehenen Schlüssel</span></span> zu entziffern oder die Sicherheit eines Verfahrens zu überprüfen. Man unterscheidet <span class="luecke" style="--b:26mm"><span class="loes">Brute Force</span></span> (systematisch alle Schlüssel ausprobieren) und <span class="luecke" style="--b:40mm"><span class="loes">analytische Verfahren</span></span> (Schwächen ausnutzen).</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Brute Force</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle. Nimm an, ein Rechner testet 10⁹ Schlüssel pro Sekunde (Beispielwert). <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:22%">Verfahren</th><th style="width:34%">Anzahl sinnvoller Schlüssel</th><th>Zeit für alle Schlüssel</th></tr>
+        <tr><td class="k">Caesar</td><td><span class="loes">25</span></td><td><span class="loes">25 · 10⁻⁹ s, also sofort (per Hand: Minuten)</span></td></tr>
+        <tr><td class="k">AES-256</td><td><span class="loes">2²⁵⁶ ≈ 1,2 · 10⁷⁷</span></td><td><span class="loes">≈ 1,2 · 10⁶⁸ s ≈ 4 · 10⁶⁰ Jahre</span></td></tr>
+      </table>
+      <div class="tipp mt-s"><b>Tipp:</b> 2²⁵⁶ ≈ 1,2 · 10⁷⁷; ein Jahr hat etwa 3,2 · 10⁷ Sekunden.</div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erläutere</b> die Aussage: „Theoretisch führt Brute Force immer zum Ziel, praktisch nicht.“ <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Irgendwann ist jeder Schlüssel probiert. Bei riesigen Schlüsselräumen (AES-256) fehlen aber Zeit und Rechenleistung. Sichere Verfahren machen den Schlüsselraum deshalb riesig.</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Häufigkeitsanalyse: einen Geheimtext knacken</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="info mb mono" style="font-size:12px">Nhufnkriiv' Sulqcls ehvdjw: „Glh Vlfkhukhlw hlqhv Nubswrvbvwhpv gdui qlfkw yrq ghu Jhkhlpkdowxqj ghv Dojrulwkpxv dekäqjhq.“</div>
+      <div class="spalten-60-40">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Zählt</b> im Caesar-Geheimtext, wie oft die Buchstaben vorkommen. <span class="afb">AFB I</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k">Buchstabe</td><td class="mono">h</td><td class="mono">l</td><td class="mono">q</td><td class="mono">v</td></tr>
+            <tr><td class="k">Anzahl</td><td><span class="loes">13</span></td><td><span class="loes">9</span></td><td><span class="loes">7</span></td><td><span class="loes">9</span></td></tr>
+          </table>
+        </div>
+        <div>
+          <table class="raster zentriert">
+            <tr><td class="k">Deutsch</td><td>E</td><td>N</td><td>I</td><td>S</td><td>R</td></tr>
+            <tr><td class="k">in %</td><td>17</td><td>10</td><td>8</td><td>7</td><td>7</td></tr>
+          </table>
+          <p class="klein mt-s">ungefähre Buchstabenhäufigkeit im Deutschen (Anteil in %)</p>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Stellt</b> eine Hypothese für den Schlüssel <b class="op">auf</b> und <b class="op">entschlüsselt</b> die ersten drei Wörter. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">h → E, also Verschiebung um 3 (l = I, q = N, v = S): „Kerckhoffs' Prinzip besagt“</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erläutert</b>, welche Hinweise die Formatierung (Großbuchstaben, Satzzeichen, Wortlängen) liefert. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Großbuchstaben zeigen Satzanfang und Nomen, der Apostroph einen Namen im Genitiv, der Doppelpunkt ein Zitat. Kurze Wörter wie „ghu“, „ghv“ sind wohl der/des.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Vigenère und Social Engineering</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Häufigkeitsanalyse</div>
+      <p class="lueckentext">Bei <span class="luecke" style="--b:36mm"><span class="loes">monoalphabetischen</span></span> Substitutionen wird jeder Buchstabe immer durch <span class="luecke" style="--b:26mm"><span class="loes">denselben</span></span> ersetzt. Die <span class="luecke" style="--b:42mm"><span class="loes">Buchstabenhäufigkeit</span></span> der Sprache bleibt erhalten. Vorgehen: Zeichen im Geheimtext zählen; das häufigste ist wahrscheinlich <span class="luecke" style="--b:10mm"><span class="loes">E</span></span>; Hypothesen testen, kurze Wörter wie „der“, „und“ erkennen und schrittweise ersetzen.</p>
+    </div>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Warum Vigenère widersteht</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">Beim <b>Vigenère-Verfahren</b> wird jeder Buchstabe um den Wert des passenden Schlüsselbuchstabens verschoben (A = 0, B = 1, …). Der Schlüssel wird wiederholt. Beispiel mit dem Schlüssel <span class="mono">KEY</span> (K = 10, E = 4, Y = 24):</div>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><td class="k" style="width:22%">Klartext</td><td>E</td><td>E</td><td>E</td><td>E</td><td>E</td><td>E</td></tr>
+        <tr><td class="k">Schlüssel</td><td>K</td><td>E</td><td>Y</td><td>K</td><td>E</td><td>Y</td></tr>
+        <tr><td class="k">Geheimtext</td><td>O</td><td><span class="loes">I</span></td><td><span class="loes">C</span></td><td><span class="loes">O</span></td><td><span class="loes">I</span></td><td><span class="loes">C</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Vervollständige</b> die Geheimtextzeile. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b> am Beispiel, warum die Häufigkeitsanalyse bei Vigenère kaum hilft. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Dasselbe E wird je nach Position zu O, I oder C (polyalphabetisch). Die Häufigkeiten werden „verschmiert“, das häufigste Zeichen verrät nicht mehr das E.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Social Engineering</h2><span class="zusatz">Lk</span>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <div class="info mb">Beim <b>Social Engineering</b> ist der <b>Mensch</b> die Schwachstelle: Angreifer bringen ihn dazu, Geheimnisse preiszugeben, etwa durch einen gefälschten Anruf „vom IT-Support“ oder Phishing. Mit <b>Open Source Intelligence (OSINT)</b> sammeln sie vorher öffentlich verfügbare Informationen, z. B. aus Social Media.</div>
+      <p class="teil"><span class="tb">a)</span>Lenas Profil zeigt ihren Hund „Bello“ und ihren Geburtstag (14. März). Ihr Passwort lautet <span class="mono">Bello1403</span>. <b class="op">Beurteilt</b> die Sicherheit dieses Passworts. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Unsicher: Beide Bestandteile sind per OSINT öffentlich auffindbar. Ein Angreifer probiert gezielt Kombinationen aus Haustiername und Datum; der Schlüsselraum ist winzig.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Entwickelt</b> zwei Regeln, die vor Social Engineering schützen. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Nie Passwörter am Telefon oder per Mail herausgeben, auch nicht an „IT-Support“; Anfragen über einen anderen Weg prüfen. Wenig Persönliches öffentlich posten.</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… einen Caesar-Text mit der Häufigkeitsanalyse knacken.</td><td></td><td></td><td></td></tr>
+        <tr><td>… begründen, wann Brute Force und Häufigkeitsanalyse scheitern.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Notiere</b> den Schritt der Häufigkeitsanalyse, der dir am schwersten fiel.</p>
+      <div class="linien" style="--z:1"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PyTurtle Block 2 – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="PyTurtle Block 2: Datentypen und einfache Verzweigungen" data-url="https://tinfo.space/students/informatik/algorithmen/pyturtle/block2">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Datentypen: Was steckt in der Variable?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Datentypen unterscheiden, Zahlen in Text umwandeln, Bedingungen mit Vergleichsoperatoren formulieren und if-else-Verzweigungen programmieren.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="310" height="94" viewBox="0 12 310 94" aria-label="Vier Behälter mit den Werten -5, 163.5, Thomas in Anführungszeichen und True">
+          <g stroke-width="1.5">
+            <path d="M4 18 L4 72 Q4 80 12 80 L64 80 Q72 80 72 72 L72 18" fill="#EAF2FD" stroke="#3F8CF0"/>
+            <path d="M82 18 L82 72 Q82 80 90 80 L142 80 Q150 80 150 72 L150 18" fill="#EAF2FD" stroke="#3F8CF0" stroke-dasharray="5 3"/>
+            <path d="M160 18 L160 72 Q160 80 168 80 L226 80 Q234 80 234 72 L234 18" fill="#FDF2E0" stroke="#F2A12E"/>
+            <path d="M244 18 L244 72 Q244 80 252 80 L298 80 Q306 80 306 72 L306 18" fill="#E6F4EC" stroke="#1E8449" stroke-dasharray="2 3"/>
+          </g>
+          <g font-size="13" font-weight="700" fill="#1F2433" text-anchor="middle" class="mono">
+            <text x="38" y="56">-5</text><text x="116" y="56">163.5</text><text x="197" y="56">"Thomas"</text><text x="275" y="56">True</text>
+          </g>
+          <g font-size="11" fill="#5B6272" text-anchor="middle" class="mono">
+            <text x="38" y="98">zahl</text><text x="116" y="98">height</text><text x="197" y="98">name</text><text x="275" y="98">win</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Nicht nur Zahlen <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Im Behältermodell scheinen Variablen nur Zahlen zu speichern. Diese vier Variablen zeigen mehr.</p>
+        <p><b class="op">Beschreibe</b>, welche Art von Wert in jedem Behälter liegt.</p>
+        <div class="linien" style="--z:1"><span class="loes">ganze Zahl, Kommazahl, Text, Wahrheitswert</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Datentypen bestimmen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jedem Wert seinen Datentyp <b class="op">zu</b>: <code>int</code>, <code>float</code>, <code>str</code> oder <code>bool</code>. <span class="afb">AFB I</span></p>
+      <div class="spalten" style="margin-left:19px">
+        <table class="raster zentriert">
+          <tr><th>Wert</th><th class="mitte" style="width:40%">Datentyp</th></tr>
+          <tr><td class="mono">-5</td><td class="mitte mono"><span class="loes">int</span></td></tr>
+          <tr><td class="mono">4.52</td><td class="mitte mono"><span class="loes">float</span></td></tr>
+          <tr><td class="mono">"Hallo Welt"</td><td class="mitte mono"><span class="loes">str</span></td></tr>
+          <tr><td class="mono">False</td><td class="mitte mono"><span class="loes">bool</span></td></tr>
+        </table>
+        <table class="raster zentriert">
+          <tr><th>Wert</th><th class="mitte" style="width:40%">Datentyp</th></tr>
+          <tr><td class="mono">"42"</td><td class="mitte mono"><span class="loes">str</span></td></tr>
+          <tr><td class="mono">2026</td><td class="mitte mono"><span class="loes">int</span></td></tr>
+          <tr><td class="mono">"True"</td><td class="mitte mono"><span class="loes">str</span></td></tr>
+          <tr><td class="mono">7.0</td><td class="mitte mono"><span class="loes">float</span></td></tr>
+        </table>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Begründe</b> deine Zuordnung für <code>"42"</code> und <code>7.0</code>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">"42" steht in Anführungszeichen, ist also Text (str). 7.0 hat einen Dezimalpunkt und ist deshalb eine Gleitkommazahl (float).</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Datentypen</div>
+      <p class="lueckentext">Der Datentyp gibt an, welche Art Wert eine Variable hält: <code>int</code> für <span class="luecke" style="--b:28mm"><span class="loes">ganze Zahlen</span></span>, <code>float</code> für <span class="luecke" style="--b:36mm"><span class="loes">Gleitkommazahlen</span></span>, <code>str</code> für <span class="luecke" style="--b:16mm"><span class="loes">Text</span></span> und <code>bool</code> für <span class="luecke" style="--b:34mm"><span class="loes">Wahrheitswerte</span></span> (<code>True</code> oder <code>False</code>). Mit <code>int</code> und <code>float</code> kann man gemeinsam rechnen. Text und Zahl lassen sich aber nicht verrechnen. Will man eine Zahl mit Text ausgeben, muss man sie mit <span class="luecke mono" style="--b:20mm"><span class="loes">str( )</span></span> in einen String umwandeln. Das nennt man <span class="luecke" style="--b:22mm"><span class="loes">casten</span></span>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Rechnen mit verschiedenen Datentypen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> für jedes Programm <b class="op">an</b>, was Tobi schreibt. Kommt es zu einem Fehler, notiere „Fehler“. <span class="afb">AFB II</span></p>
+      <div class="spalten-3" style="margin-left:19px">
+        <div>
+<pre class="code">i = <span class="z">10</span>
+f = <span class="z">3.6</span>
+t.write(i - f)</pre>
+          <div class="linien" style="--z:1"><span class="loes">6.4</span></div>
+        </div>
+        <div>
+<pre class="code">i = <span class="z">10</span>
+msg = <span class="s">"Hallo"</span>
+t.write(i - msg)</pre>
+          <div class="linien" style="--z:1"><span class="loes">Fehler</span></div>
+        </div>
+        <div>
+<pre class="code">i = <span class="z">1</span>
+msg = <span class="s">"Ich bin"</span>
+t.write(msg + str(i))</pre>
+          <div class="linien" style="--z:1"><span class="loes">Ich bin1</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum im dritten Programm <code>str(i)</code> statt <code>i</code> stehen muss. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Bei Strings hängt + Texte aneinander. Python weiß nicht, wie es Text und Zahl verbinden soll, darum muss die Zahl erst in einen String umgewandelt werden.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Beurteile</b> die Aussage: „Python kümmert sich immer selbst um die Datentypen.“ <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Nur teilweise richtig: int und float verrechnet Python automatisch. Text und Zahlen mischt es nicht, dort muss man selbst casten (Programm 2 und 3).</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Einfache Verzweigungen: Programme entscheiden</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Eine if-else-Verzweigung lesen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 330px 1fr">
+<pre class="code">x = <span class="z">6</span>
+<span class="k">if</span> x &lt; <span class="z">5</span>:
+    t.write(<span class="s">"x ist kleiner 5!"</span>)
+<span class="k">else</span>:
+    t.write(<span class="s">"x ist groesser-gleich 5!"</span>)</pre>
+        <svg width="300" height="122" viewBox="0 0 300 122" aria-label="Ablaufdiagramm der Verzweigung mit Raute und zwei Zweigen, Beschriftungen leer">
+          <defs>
+            <marker id="v2-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <path d="M150 4 L214 34 L150 64 L86 34 Z" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+          <line x1="116" y1="34" x2="184" y2="34" stroke="#1F2433" stroke-width="1"/>
+          <text x="150" y="31" class="loes mono" font-size="12" text-anchor="middle">x &lt; 5</text>
+          <path d="M86 34 L48 34 L48 78" fill="none" stroke="#1F2433" stroke-width="1.8" marker-end="url(#v2-pf)"/>
+          <path d="M214 34 L252 34 L252 78" fill="none" stroke="#1F2433" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#v2-pf)"/>
+          <line x1="20" y1="24" x2="78" y2="24" stroke="#1F2433" stroke-width="1"/>
+          <line x1="222" y1="24" x2="282" y2="24" stroke="#1F2433" stroke-width="1"/>
+          <text x="49" y="20" class="loes" font-size="11.5" text-anchor="middle">True</text>
+          <text x="252" y="20" class="loes" font-size="11.5" text-anchor="middle">False</text>
+          <rect x="2" y="84" width="128" height="34" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <rect x="170" y="84" width="128" height="34" rx="5" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <line x1="12" y1="108" x2="120" y2="108" stroke="#1F2433" stroke-width="1"/>
+          <line x1="180" y1="108" x2="288" y2="108" stroke="#1F2433" stroke-width="1"/>
+          <text x="66" y="104" class="loes" font-size="10.5" text-anchor="middle">„x ist kleiner 5!“</text>
+          <text x="234" y="104" class="loes" font-size="10.5" text-anchor="middle">„… groesser-gleich 5!“</text>
+        </svg>
+      </div>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Beschrifte</b> das Diagramm: Bedingung in der Raute, <code>True</code>/<code>False</code> an den Pfeilen, Ausgabe in den Kästen. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Gib an</b>, was Tobi für <code>x = 6</code>, <code>x = 5</code> und <code>x = 2</code> schreibt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">6 → „x ist groesser-gleich 5!“, 5 → „x ist groesser-gleich 5!“, 2 → „x ist kleiner 5!“</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Vergleichsoperatoren</h2><span class="zusatz"><b class="op">Vervollständige</b> die Tabelle. Verglichen wird <code>x</code> mit 5.</span>
+        <div class="rechts"><span class="afb">AFB I</span><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <table class="raster">
+        <tr><th class="mitte" style="width:13%">Operator</th><th style="width:27%">Name</th><th class="mitte">Bedingung</th><th class="mitte">x, das True ergibt</th><th class="mitte">x, das False ergibt</th></tr>
+        <tr><td class="mitte mono">==</td><td>Gleichheit</td><td class="mitte mono">x == 5</td><td class="mitte mono">5</td><td class="mitte mono"><span class="loes">3</span></td></tr>
+        <tr><td class="mitte mono">!=</td><td><span class="loes">Ungleichheit</span></td><td class="mitte mono">x != 5</td><td class="mitte mono"><span class="loes">3</span></td><td class="mitte mono"><span class="loes">5</span></td></tr>
+        <tr><td class="mitte mono">&lt;</td><td>Kleiner als</td><td class="mitte mono"><span class="loes">x &lt; 5</span></td><td class="mitte mono"><span class="loes">4</span></td><td class="mitte mono"><span class="loes">5</span></td></tr>
+        <tr><td class="mitte mono">&lt;=</td><td><span class="loes">Kleiner oder gleich</span></td><td class="mitte mono">x &lt;= 5</td><td class="mitte mono"><span class="loes">5</span></td><td class="mitte mono"><span class="loes">6</span></td></tr>
+        <tr><td class="mitte mono"><span class="loes">&gt;</span></td><td>Größer als</td><td class="mitte mono"><span class="loes">x &gt; 5</span></td><td class="mitte mono"><span class="loes">6</span></td><td class="mitte mono"><span class="loes">5</span></td></tr>
+        <tr><td class="mitte mono"><span class="loes">&gt;=</span></td><td>Größer oder gleich</td><td class="mitte mono"><span class="loes">x &gt;= 5</span></td><td class="mitte mono"><span class="loes">5</span></td><td class="mitte mono"><span class="loes">4</span></td></tr>
+      </table>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Verzweigung mit if und else</div>
+      <p class="lueckentext"><code>if</code> prüft eine <span class="luecke" style="--b:26mm"><span class="loes">Bedingung</span></span>. Ist sie <code>True</code>, läuft der <span class="luecke" style="--b:28mm"><span class="loes">eingerückte</span></span> Block darunter, sonst der Block nach <span class="luecke mono" style="--b:14mm"><span class="loes">else</span></span>. Hinter Bedingung und <code>else</code> steht ein <span class="luecke" style="--b:28mm"><span class="loes">Doppelpunkt</span></span>. <code>=</code> ist die <span class="luecke" style="--b:24mm"><span class="loes">Zuweisung</span></span>, <code>==</code> der <span class="luecke" style="--b:24mm"><span class="loes">Vergleich</span></span>.</p>
+    </div>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Entscheidungen programmieren</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Schreibe</b> ein Programm: Alter erfragen, unter 18 „Du bist minderjährig“ ausgeben, sonst „Du bist erwachsen“. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="zeilen" style="--z:5"><span class="loes">alter = int(input())
+if alter &lt; 18:
+    t.write("Du bist minderjährig")
+else:
+    t.write("Du bist erwachsen")</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Entwickle</b> einen Temperatur-Berater: °C einlesen, in °F umrechnen (F = C · 9/5 + 32), beide ausgeben; unter 0 °C „Es ist eiskalt!“, über 30 °C „Es ist sehr heiß!“. <span class="afb">AFB III</span></p>
+          <div class="codefeld">
+            <div class="zeilen" style="--z:7"><span class="loes">c = float(input())
+f = c * 9 / 5 + 32
+t.write(str(c) + " °C = " + str(f) + " °F")
+if c &lt; 0:
+    t.write("Es ist eiskalt!")
+if c &gt; 30:
+    t.write("Es ist sehr heiß!")</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Tauscht</b> eure Programme. <b class="op">Prüft</b> sie gegenseitig mit den Testwerten 17 und 18 bzw. −5, 20 und 35 °C. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">17 → minderjährig, 18 → erwachsen; −5 → 23 °F, eiskalt; 20 → 68 °F; 35 → 95 °F, sehr heiß</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

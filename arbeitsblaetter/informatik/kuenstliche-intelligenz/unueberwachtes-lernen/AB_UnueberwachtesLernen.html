@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Unüberwachtes Lernen – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Künstliche Intelligenz" data-thema="Unüberwachtes Lernen" data-url="https://tinfo.space/students/informatik/kuenstliche-intelligenz/unueberwachtes-lernen">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Unüberwachtes Lernen: Gruppen finden, die niemand vorgibt</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann unüberwachtes Lernen erklären, vom überwachten abgrenzen und k-Means durchführen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="230" height="120" viewBox="0 0 230 120" aria-label="Schatzkarte mit vielen Goldfunden, die in drei Gebieten liegen">
+          <rect x="4" y="4" width="222" height="112" rx="8" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+          <path d="M20 112 C50 80 40 60 80 50 S120 20 150 8" fill="none" stroke="#3F8CF0" stroke-width="2" stroke-dasharray="5 3"/>
+          <text x="98" y="68" font-size="10.5" fill="#1F63C6">Fluss</text>
+          <g fill="#1F2433">
+            <circle cx="40" cy="30" r="3.2"/><circle cx="52" cy="22" r="3.2"/><circle cx="34" cy="44" r="3.2"/><circle cx="58" cy="38" r="3.2"/>
+            <circle cx="160" cy="40" r="3.2"/><circle cx="176" cy="30" r="3.2"/><circle cx="184" cy="48" r="3.2"/><circle cx="168" cy="56" r="3.2"/>
+            <circle cx="110" cy="88" r="3.2"/><circle cx="124" cy="96" r="3.2"/><circle cx="102" cy="100" r="3.2"/><circle cx="130" cy="82" r="3.2"/>
+          </g>
+          <text x="216" y="108" text-anchor="end" font-size="10.5" fill="#5B6272">● Goldfund</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Goldrausch in Kalifornien, 1850 <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Deine Crew kann an <b>drei Orten gleichzeitig</b> graben. Die Punkte zeigen, wo schon Gold gefunden wurde. Niemand sagt dir, welche Funde zusammengehören.</p>
+        <p><b class="op">Beschreibe</b>, wo du die drei Grabungsorte hinlegen würdest, und <b class="op">begründe</b> kurz.</p>
+        <div class="linien" style="--z:2"><span class="loes">Jeweils in die Mitte der drei Fundgebiete (oben links, oben rechts, unten Mitte), weil dort die Funde dicht beieinander liegen.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 Goldrausch-Spiel -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Das Goldrausch-Spiel</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Spielregel: Ziehe eine Hinweiskarte (einen Fundort). Schiebe den <b>nächstgelegenen</b> Grabungsort ein Stück in Richtung des Fundorts, hier um die halbe Strecke. Lege die Karte verdeckt weg und wiederhole.</p>
+      <div class="spalten" style="grid-template-columns: 384px 1fr">
+        <svg width="384" height="192" viewBox="0 0 384 192" aria-label="Karte mit drei Grabungsorten als Quadrate und vier Hinweiskarten H1 bis H4 als gestrichelte Kreise">
+          <defs>
+            <marker id="ul-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#C0262D"/></marker>
+          </defs>
+          <rect x="2" y="2" width="380" height="188" rx="8" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+          <!-- Hinweiskarten -->
+          <g fill="#fff" stroke="#C77A0A" stroke-width="1.4" stroke-dasharray="3 2">
+            <circle cx="110" cy="105" r="13"/><circle cx="260" cy="150" r="13"/><circle cx="330" cy="120" r="13"/><circle cx="160" cy="35" r="13"/>
+          </g>
+          <g font-size="10.5" font-weight="700" fill="#C77A0A" text-anchor="middle">
+            <text x="110" y="109">H1</text><text x="260" y="154">H2</text><text x="330" y="124">H3</text><text x="160" y="39">H4</text>
+          </g>
+          <!-- Grabungsorte -->
+          <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5">
+            <rect x="58" y="48" width="24" height="24" rx="4"/><rect x="288" y="38" width="24" height="24" rx="4"/><rect x="178" y="148" width="24" height="24" rx="4"/>
+          </g>
+          <g font-size="13" font-weight="700" fill="#1F2433" text-anchor="middle">
+            <text x="70" y="65">1</text><text x="300" y="55">2</text><text x="190" y="165">3</text>
+          </g>
+          <g font-size="10.5" fill="#5B6272">
+            <text x="12" y="182">■ Grabungsort</text><text x="104" y="182">◌ Hinweiskarte (Reihenfolge H1 → H4)</text>
+          </g>
+          <!-- Lösung: Verschiebungen -->
+          <g class="loes" stroke="#C0262D" stroke-width="2" fill="none">
+            <line x1="74" y1="66" x2="90" y2="79" marker-end="url(#ul-pf)"/>
+            <line x1="92" y1="77" x2="120" y2="59" marker-end="url(#ul-pf)"/>
+            <line x1="196" y1="159" x2="226" y2="155" marker-end="url(#ul-pf)"/>
+            <line x1="302" y1="56" x2="315" y2="81" marker-end="url(#ul-pf)"/>
+          </g>
+        </svg>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Spiele</b> die vier Hinweiskarten der Reihe nach <b class="op">durch</b>. <b class="op">Trage</b> den jeweils nächsten Grabungsort <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert">
+            <tr><th>Karte</th><th>nächster Grabungsort</th></tr>
+            <tr><td class="k">H1</td><td><span class="loes">1</span></td></tr>
+            <tr><td class="k">H2</td><td><span class="loes">3</span></td></tr>
+            <tr><td class="k">H3</td><td><span class="loes">2</span></td></tr>
+            <tr><td class="k">H4</td><td><span class="loes">1 (schon verschoben)</span></td></tr>
+          </table>
+          <p class="teil mt-s"><span class="tb">b)</span><b class="op">Zeichne</b> jede Verschiebung als Pfeil in die Karte. <span class="afb">AFB I</span></p>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Erkläre</b>, warum man sagen kann: „Du hast die Gruppen selbst gefunden.“ <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Niemand hat die Fundgebiete verraten; die Grabungsorte wandern von allein in ihre Mitte.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Unüberwachtes Lernen</div>
+      <p class="lueckentext">Beim <b>unüberwachten Lernen</b> haben die Daten <span class="luecke" style="--b:40mm"><span class="loes">keine Beschriftungen</span></span>. Das Verfahren sucht selbstständig nach <span class="luecke" style="--b:32mm"><span class="loes">Ähnlichkeiten</span></span>, Gruppen (<span class="luecke" style="--b:22mm"><span class="loes">Cluster</span></span>) oder <span class="luecke" style="--b:34mm"><span class="loes">Auffälligkeiten</span></span>. So macht es Zusammenhänge sichtbar, die man vorher <span class="luecke" style="--b:30mm"><span class="loes">nicht kannte</span></span>.</p>
+    </div>
+
+    <!-- A2 Vergleich -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Überwacht oder unüberwacht?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> für jedes Beispiel <b class="op">an</b>, welche Art von Lernen vorliegt: überwacht (ü) oder unüberwacht (u). <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th>Beispiel</th><th class="kreuz">ü</th><th class="kreuz">u</th></tr>
+        <tr><td>Aus Affen, von denen man weiß, ob sie beißen, lernt ein Modell, neue Affen einzuordnen.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>Ein Onlineshop sucht in Kaufdaten nach Kundengruppen, die er noch nicht kennt.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>Ein Spamfilter lernt aus E-Mails, die als „Spam“ oder „kein Spam“ markiert sind.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>Die Fotogalerie sortiert Bilder nach Gesichtern, ohne Namen zu kennen.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+      </table>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Das k-Means-Verfahren und seine Anwendungen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 k-Means -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>k-Means Schritt für Schritt</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Das Goldrausch-Spiel ist eine Variante des <b>k-Means-Verfahrens</b>. Dabei ist <i>k</i> die Anzahl der Gruppen.</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> die Schritte des Verfahrens, indem du 1 bis 4 in die Kästchen schreibst. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">3</span></span> Verschiebe jedes Zentrum in die Mitte „seiner“ Punkte.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">1</span></span> <span>Wähle <i>k</i> Zentren zufällig.</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">4</span></span> Wiederhole, bis sich die Zentren kaum noch bewegen.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">2</span></span> Ordne jeden Punkt dem nächstgelegenen Zentrum zu.</div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Führe</b> einen Durchgang mit <i>k</i> = 2 <b class="op">durch</b>. <b class="op">Trage</b> die Punkte und die neue Mitte (Mittelwert der x- und der y-Werte) in die Tabelle <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+      <div class="spalten" style="grid-template-columns: 410px 1fr; margin-left:19px; gap:12px">
+        <svg width="410" height="226" viewBox="0 0 410 226" aria-label="Koordinatensystem mit acht Punkten A bis H und zwei Startzentren Z1 und Z2">
+          <g stroke="#E3E6EC" stroke-width="1">
+            <line x1="30" y1="170" x2="400" y2="170"/><line x1="30" y1="140" x2="400" y2="140"/><line x1="30" y1="110" x2="400" y2="110"/>
+            <line x1="30" y1="80" x2="400" y2="80"/><line x1="30" y1="50" x2="400" y2="50"/><line x1="30" y1="20" x2="400" y2="20"/>
+            <line x1="60" y1="200" x2="60" y2="14"/><line x1="90" y1="200" x2="90" y2="14"/><line x1="120" y1="200" x2="120" y2="14"/><line x1="150" y1="200" x2="150" y2="14"/>
+            <line x1="180" y1="200" x2="180" y2="14"/><line x1="210" y1="200" x2="210" y2="14"/><line x1="240" y1="200" x2="240" y2="14"/><line x1="270" y1="200" x2="270" y2="14"/>
+            <line x1="300" y1="200" x2="300" y2="14"/><line x1="330" y1="200" x2="330" y2="14"/><line x1="360" y1="200" x2="360" y2="14"/><line x1="390" y1="200" x2="390" y2="14"/>
+          </g>
+          <line x1="30" y1="200" x2="404" y2="200" stroke="#1F2433" stroke-width="1.3"/>
+          <line x1="30" y1="200" x2="30" y2="10" stroke="#1F2433" stroke-width="1.3"/>
+          <g font-size="10.5" fill="#5B6272" text-anchor="middle">
+            <text x="30" y="214">0</text><text x="90" y="214">2</text><text x="150" y="214">4</text><text x="210" y="214">6</text><text x="270" y="214">8</text><text x="330" y="214">10</text><text x="390" y="214">12</text>
+          </g>
+          <g font-size="10.5" fill="#5B6272" text-anchor="end">
+            <text x="24" y="174">1</text><text x="24" y="144">2</text><text x="24" y="114">3</text><text x="24" y="84">4</text><text x="24" y="54">5</text><text x="24" y="24">6</text>
+          </g>
+          <!-- Punkte -->
+          <g fill="#1F2433">
+            <circle cx="60" cy="170" r="4.5"/><circle cx="120" cy="170" r="4.5"/><circle cx="60" cy="80" r="4.5"/><circle cx="120" cy="140" r="4.5"/>
+            <circle cx="300" cy="50" r="4.5"/><circle cx="360" cy="80" r="4.5"/><circle cx="330" cy="170" r="4.5"/><circle cx="330" cy="140" r="4.5"/>
+          </g>
+          <g font-size="11" font-weight="600" fill="#1F2433">
+            <text x="46" y="164">A</text><text x="126" y="166">B</text><text x="46" y="74">C</text><text x="126" y="136">D</text>
+            <text x="286" y="44">E</text><text x="366" y="76">F</text><text x="337" y="166">G</text><text x="337" y="136">H</text>
+          </g>
+          <!-- Startzentren -->
+          <rect x="173" y="163" width="14" height="14" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.8"/>
+          <text x="192" y="166" font-size="11" font-weight="700" fill="#1F63C6">Z1</text>
+          <path d="M240 72 L248 80 L240 88 L232 80 Z" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.8"/>
+          <text x="252" y="76" font-size="11" font-weight="700" fill="#C77A0A">Z2</text>
+          <!-- Lösung -->
+          <g class="loes" fill="none" stroke="#C0262D" stroke-width="1.4" stroke-dasharray="5 3">
+            <ellipse cx="90" cy="128" rx="58" ry="66"/>
+            <ellipse cx="330" cy="110" rx="52" ry="80"/>
+          </g>
+          <g class="loes" stroke="#C0262D" stroke-width="2.2">
+            <line x1="84" y1="104" x2="96" y2="116"/><line x1="96" y1="104" x2="84" y2="116"/>
+            <line x1="324" y1="104" x2="336" y2="116"/><line x1="336" y1="104" x2="324" y2="116"/>
+          </g>
+          <g class="loes" font-size="10.5"><text x="100" y="108">neu Z1</text><text x="282" y="122">neu Z2</text></g>
+        </svg>
+        <div>
+          <table class="raster">
+            <tr><th style="width:31%">Zentrum</th><th style="width:34%">Punkte</th><th>neue Mitte</th></tr>
+            <tr><td class="k">Z1</td><td><span class="loes">A, B, C, D</span></td><td><span class="loes">(2 | 2)</span></td></tr>
+            <tr><td class="k">Z2</td><td><span class="loes">E, F, G, H</span></td><td><span class="loes">(10 | 3)</span></td></tr>
+          </table>
+          <p class="teil mt"><span class="tb">c)</span><b class="op">Zeichne</b> die neuen Zentren als Kreuz ein. <span class="afb">AFB I</span></p>
+          <div class="tipp mt-s"><b>Tipp:</b> Die Mitte von (1 | 1) und (3 | 5) ist (2 | 3).</div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">d)</span><b class="op">Begründe</b>, warum das Verfahren nach dem nächsten Durchgang endet. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Mit den neuen Zentren bleibt jeder Punkt in seiner Gruppe. Die Mitten ändern sich nicht mehr, die Zentren bewegen sich nicht.</span></div>
+    </section>
+
+    <!-- A4 Anwendungen -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Wofür nutzt man Clustering?</h2><span class="zusatz">a) allein, b) zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Erkläre</b>, wie eine Bank mit unüberwachtem Lernen Kreditkartenbetrug erkennen kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Das Verfahren bildet Gruppen aus normalen Zahlungen. Eine Zahlung, die zu keiner Gruppe passt (Ausreißer), fällt auf und wird geprüft.</span></div>
+      <p class="teil"><span class="tb">b)</span>Ein Onlineshop teilt seine Kundschaft mit k-Means in <i>k</i> = 2 Gruppen ein. <b class="op">Beurteilt</b> gemeinsam, ob <i>k</i> = 2 eine gute Wahl ist, und <b class="op">notiert</b> euer Ergebnis. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Eher nicht: Verschiedene Kundentypen (z. B. Schnäppchenjäger, Markentreue) würden vermischt. Besser mehrere Werte für k ausprobieren und die Gruppen vergleichen.</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… unüberwachtes und überwachtes Lernen unterscheiden.</td><td></td><td></td><td></td></tr>
+        <tr><td>… einen Durchgang des k-Means-Verfahrens durchführen.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Notiere</b> eine Frage, die du noch hast. <span class="satzanfang">Ich frage mich noch, …</span></p>
+      <div class="linien" style="--z:1"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

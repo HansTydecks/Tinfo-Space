@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Steganografie – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Informationssicherheit" data-thema="Steganografie" data-url="https://tinfo.space/students/informatik/informationssicherheit/steganografie">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Steganografie: verstecken statt verschlüsseln</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Steganografie von Kryptographie abgrenzen, Verstecke in Texten und Bildern erklären, das LSB-Verfahren anwenden und Vor- und Nachteile der Steganografie beurteilen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="116" viewBox="0 0 250 116" aria-label="Zwei scheinbar identische Urlaubsfotos mit Sonne, Bergen und Meer">
+          <defs>
+            <g id="st-foto">
+              <rect x="0" y="0" width="112" height="84" rx="4" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+              <circle cx="84" cy="22" r="10" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+              <path d="M4 60 L34 28 L56 50 L74 34 L108 60 Z" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.3"/>
+              <rect x="1" y="60" width="110" height="23" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3"/>
+              <path d="M12 70 q6 -4 12 0 q6 4 12 0 M60 74 q6 -4 12 0 q6 4 12 0" fill="none" stroke="#3F8CF0" stroke-width="1.2"/>
+            </g>
+          </defs>
+          <use href="#st-foto" transform="translate(6 6)"/>
+          <use href="#st-foto" transform="translate(132 6)"/>
+          <text x="62" y="108" text-anchor="middle" font-size="11" fill="#5B6272">Foto A</text>
+          <text x="188" y="108" text-anchor="middle" font-size="11" fill="#5B6272">Foto B</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Finde den Unterschied <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Du siehst keinen Unterschied zwischen den Fotos. Trotzdem steckt in einem der beiden eine <b>geheime Nachricht</b>.</p>
+        <p><b class="op">Stelle</b> eine Vermutung <b class="op">auf</b>, wie man eine Nachricht unsichtbar in einem Bild verstecken könnte.</p>
+        <div class="linien" style="--z:2"><span class="loes">Man verändert die Farbwerte einzelner Pixel nur ganz wenig, sodass das Auge den Unterschied nicht bemerkt.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Steganografie</div>
+      <p class="lueckentext"><b>Kryptographie</b> macht eine Nachricht <span class="luecke" style="--b:26mm"><span class="loes">unlesbar</span></span>, aber jeder sieht, dass es eine Nachricht gibt. <b>Steganografie</b> (griech. <i>verdecktes Schreiben</i>) <span class="luecke" style="--b:30mm"><span class="loes">versteckt</span></span>, dass überhaupt eine Nachricht <span class="luecke" style="--b:26mm"><span class="loes">existiert</span></span>. Sie beantwortet die Frage: Merkt überhaupt jemand, dass <span class="luecke" style="--b:30mm"><span class="loes">kommuniziert</span></span> wird?</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Verstecken in Texten</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten-60-40">
+        <div class="info">Nach der Schule ging ich in die Stadt.<br>Am Marktplatz war viel los.<br>Cafés hatten ihre Tische draußen.<br>Hinter dem Rathaus spielte eine Band.<br>Tanzen wollte aber niemand.</div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ermittle</b> die versteckte Nachricht. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">NACHT</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Benenne</b> das Verfahren. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">Akrostichon</span></div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Nenne</b> zwei weitere Möglichkeiten, eine Nachricht in Texten oder auf Papier zu verstecken. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Leerzeichen/Tabs am Zeilenende, unsichtbare Unicode-Zeichen, Geheimtinte</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Das letzte Bit eines Farbwerts</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">Ein Pixel speichert jede Farbe (Rot, Grün, Blau) als Zahl von 0 bis 255, also mit <b>8 Bit</b>. Das letzte Bit (<i>least significant bit</i>, <b>LSB</b>) ändert den Farbwert höchstens um 1.</div>
+      <p class="teil"><span class="tb">a)</span>Ein Rotwert ist 202 = <span class="mono">11001010</span>. Das letzte Bit wird durch das Nachrichtenbit 1 ersetzt. <b class="op">Gib</b> den neuen Wert binär und dezimal <b class="op">an</b>. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes"><span class="mono">11001011</span> = 203</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum man die Veränderung im Bild nicht erkennt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Der Farbwert ändert sich höchstens um 1 von 256 Stufen. So kleine Farbunterschiede kann das menschliche Auge nicht wahrnehmen.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Berechne</b>, wie viele Zeichen (je 8 Bit) in ein Bild mit 1000 · 1000 Pixeln passen, wenn jeder Farbwert ein Bit trägt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">1 000 000 Pixel · 3 Farbwerte = 3 000 000 Bit; 3 000 000 : 8 = 375 000 Zeichen</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Das LSB-Verfahren anwenden und beurteilen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> LSB-Verfahren (Algorithmus)</div>
+      <p class="lueckentext">Schritt 1: Die geheime Botschaft als <span class="luecke" style="--b:20mm"><span class="loes">Text</span></span> speichern. Schritt 2: Den Text in eine <span class="luecke" style="--b:26mm"><span class="loes">Bitfolge</span></span> umwandeln, z. B. über die <span class="luecke" style="--b:30mm"><span class="loes">ASCII-Tabelle</span></span>. Schritt 3: Die <span class="luecke" style="--b:26mm"><span class="loes">letzten Bits</span></span> der Farbwerte des Bildes nacheinander durch die Bits der Botschaft <span class="luecke" style="--b:24mm"><span class="loes">ersetzen</span></span>.</p>
+    </div>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Einen Buchstaben im Bild verstecken</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Der Buchstabe H hat den ASCII-Code 72 = <span class="mono">01001000</span>. <b class="op">Versteckt</b> ihn in den acht Farbwerten (Beispielwerte) und <b class="op">ergänzt</b> die Tabelle. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:18%">Farbwert</th><th>vorher dezimal</th><th>vorher binär</th><th>Nachrichtenbit</th><th>nachher binär</th><th>nachher dezimal</th></tr>
+        <tr><td class="k">Pixel 1 Rot</td><td>202</td><td class="mono">11001010</td><td class="mono"><span class="loes">0</span></td><td class="mono"><span class="loes">11001010</span></td><td><span class="loes">202</span></td></tr>
+        <tr><td class="k">Pixel 1 Grün</td><td>117</td><td class="mono">01110101</td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">01110101</span></td><td><span class="loes">117</span></td></tr>
+        <tr><td class="k">Pixel 1 Blau</td><td>64</td><td class="mono">01000000</td><td class="mono"><span class="loes">0</span></td><td class="mono"><span class="loes">01000000</span></td><td><span class="loes">64</span></td></tr>
+        <tr><td class="k">Pixel 2 Rot</td><td>255</td><td class="mono">11111111</td><td class="mono"><span class="loes">0</span></td><td class="mono"><span class="loes">11111110</span></td><td><span class="loes">254</span></td></tr>
+        <tr><td class="k">Pixel 2 Grün</td><td>18</td><td class="mono">00010010</td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">00010011</span></td><td><span class="loes">19</span></td></tr>
+        <tr><td class="k">Pixel 2 Blau</td><td>143</td><td class="mono">10001111</td><td class="mono"><span class="loes">0</span></td><td class="mono"><span class="loes">10001110</span></td><td><span class="loes">142</span></td></tr>
+        <tr><td class="k">Pixel 3 Rot</td><td>90</td><td class="mono">01011010</td><td class="mono"><span class="loes">0</span></td><td class="mono"><span class="loes">01011010</span></td><td><span class="loes">90</span></td></tr>
+        <tr><td class="k">Pixel 3 Grün</td><td>33</td><td class="mono">00100001</td><td class="mono"><span class="loes">0</span></td><td class="mono"><span class="loes">00100000</span></td><td><span class="loes">32</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Begründet</b>, warum sich manche Farbwerte gar nicht ändern. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Wenn das letzte Bit schon dem Nachrichtenbit entspricht, bleibt der Wert gleich.</span></div>
+      <p class="teil"><span class="tb">c)</span>Bob erhält die Farbwerte 120, 77, 35, 18, 99, 40, 62, 15. <b class="op">Ermittelt</b> den versteckten Buchstaben (ASCII: a = 97, b = 98, …). <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Letzte Bits: 0 1 1 0 1 0 0 1 = 105 = 97 + 8, also „i“</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Steganografie beurteilen</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vergleicht</b> Steganografie mit Verschlüsselung: Notiert je einen Vor- und einen Nachteil. <span class="afb">AFB II</span></p>
+      <table class="raster hoch" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:20%"></th><th>Vorteil</th><th>Nachteil</th></tr>
+        <tr><td class="k">Steganografie</td><td><span class="loes">fällt nicht auf, niemand vermutet eine Nachricht</span></td><td><span class="loes">wer weiß, wo er suchen muss, liest alles</span></td></tr>
+        <tr><td class="k">Verschlüsselung</td><td><span class="loes">ohne Schlüssel unlesbar, auch wenn entdeckt</span></td><td><span class="loes">jeder sieht, dass geheim kommuniziert wird</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Nennt</b> zwei Bereiche, in denen Steganografie nützlich ist. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Kommunikation in Staaten mit Zensur; digitale Wasserzeichen zum Schutz von Urheberrechten.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Beurteilt</b>, ob Kerckhoffs' Prinzip auch für Steganografie gilt. Bedenkt, was passiert, sobald jemand weiß, wo er suchen muss. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Steganografie allein erfüllt es nicht: Ihre Sicherheit beruht auf der Geheimhaltung des Verfahrens. Kennt ein Angreifer das LSB-Verfahren, liest er die Bits einfach aus (Bildforensik sucht gezielt danach). Sicher wird es erst, wenn man die Nachricht vorher zusätzlich verschlüsselt.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

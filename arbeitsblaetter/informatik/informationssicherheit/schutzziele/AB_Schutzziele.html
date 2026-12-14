@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Schutzziele der Informationssicherheit – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Informationssicherheit" data-thema="Schutzziele der Informationssicherheit" data-url="https://tinfo.space/students/informatik/informationssicherheit/schutzziele">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Schutzziele: Kann Alice den Daten vertrauen?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die Schutzziele der Informationssicherheit definieren, Bedrohungen und Maßnahmen zuordnen und Alltagsfälle begründet den Schutzzielen und Handlungsfeldern zuordnen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="132" viewBox="0 0 250 132" aria-label="Alice erhält über ein Peer-to-Peer-Netz eine Nachricht, die angeblich von Bob stammt; Mallory sitzt dazwischen">
+          <defs>
+            <marker id="sz-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Bob -->
+          <circle cx="222" cy="44" r="10" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <path d="M204 80 Q222 54 240 80 Z" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <text x="222" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#1F63C6">Bob?</text>
+          <!-- Alice -->
+          <circle cx="28" cy="44" r="10" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4"/>
+          <path d="M10 80 Q28 54 46 80 Z" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4"/>
+          <text x="28" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#1E8449">Alice</text>
+          <!-- Nachricht -->
+          <line x1="200" y1="62" x2="58" y2="62" stroke="#1F2433" stroke-width="2" marker-end="url(#sz-pf)"/>
+          <rect x="92" y="46" width="62" height="32" rx="3" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <path d="M92 46 L123 64 L154 46" fill="none" stroke="#1F2433" stroke-width="1.2"/>
+          <rect x="66" y="6" width="116" height="30" rx="6" fill="#F3F4F7" stroke="#A3A9B5" stroke-width="1"/>
+          <text x="124" y="18" text-anchor="middle" font-size="10.5" fill="#1F2433">„Ich bin's, Bob. Hier</text>
+          <text x="124" y="31" text-anchor="middle" font-size="10.5" fill="#1F2433">sind wichtige Daten.“</text>
+          <!-- Mallory -->
+          <circle cx="124" cy="96" r="8" fill="#FBEAEA" stroke="#D64545" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <path d="M110 126 Q124 104 138 126 Z" fill="#FBEAEA" stroke="#D64545" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <text x="146" y="104" font-size="11" fill="#5B6272">Mallory?</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Nachricht im P2P-Netz <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Alice und Bob tauschen in einem Peer-to-Peer-Netz Dateien. Alice erhält eine Datei mit der Nachricht aus der Grafik.</p>
+        <p><b class="op">Notiere</b> zwei Fragen, die Alice klären müsste, bevor sie den Daten vertraut.</p>
+        <div class="linien" style="--z:2"><span class="loes">Stammt die Datei wirklich von Bob? Wurde sie unterwegs verändert? Hat jemand mitgelesen? Meint Bob es gut?</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Bedrohungen und Schutzziele</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jeder Bedrohung das Schutzziel <b class="op">zu</b>, das sie verletzt. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 1 Jemand liest im offenen WLAN mit.</div>
+        <div class="eintrag"><b>A</b> Verfügbarkeit</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 2 Eine Datei wird unterwegs manipuliert.</div>
+        <div class="eintrag"><b>B</b> Verbindlichkeit (Lk)</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 3 Mallory gibt sich als Bob aus.</div>
+        <div class="eintrag"><b>C</b> Vertraulichkeit</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 4 Ransomware sperrt alle Dateien.</div>
+        <div class="eintrag"><b>D</b> Integrität</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 5 Der Absender sagt: „Das war ich nicht!“</div>
+        <div class="eintrag"><b>E</b> Authentizität</div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Nenne</b> zu jedem Schutzziel eine typische Maßnahme, indem du den Merkkasten ergänzt. <span class="afb">AFB I</span></p>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Schutzziele der Informationssicherheit</div>
+      <table class="raster">
+        <tr><th style="width:19%">Schutzziel</th><th>Bedeutung</th><th style="width:21%">Maßnahme</th></tr>
+        <tr><td class="k"><b>Vertraulichkeit</b></td><td class="lueckentext">Nur <span class="luecke" style="--b:28mm"><span class="loes">autorisierte</span></span> Personen können die Daten einsehen.</td><td><span class="loes">Verschlüsselung</span></td></tr>
+        <tr><td class="k"><b>Integrität</b></td><td class="lueckentext">Daten bleiben vollständig und <span class="luecke" style="--b:28mm"><span class="loes">unverändert</span></span>, bzw. Änderungen werden <span class="luecke" style="--b:22mm"><span class="loes">erkannt</span></span>.</td><td><span class="loes">Hashwerte</span></td></tr>
+        <tr><td class="k"><b>Authentizität</b></td><td class="lueckentext"><span class="luecke" style="--b:19mm"><span class="loes">Echtheit</span></span> der Daten und <span class="luecke" style="--b:19mm"><span class="loes">Identität</span></span> des Absenders belegbar.</td><td><span class="loes">digitale Signaturen</span></td></tr>
+        <tr><td class="k"><b>Verfügbarkeit</b></td><td class="lueckentext">Für Berechtigte <span class="luecke" style="--b:24mm"><span class="loes">zugänglich</span></span>, wenn sie gebraucht werden.</td><td><span class="loes">Backups</span></td></tr>
+        <tr><td class="k"><b>Verbindlichkeit</b> (Lk)</td><td class="lueckentext">Der Absender kann das Senden nicht <span class="luecke" style="--b:24mm"><span class="loes">abstreiten</span></span>.</td><td><span class="loes">digitale Signaturen</span></td></tr>
+      </table>
+    </div>
+
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Authentisch heißt nicht vertrauenswürdig</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Die Datei stammt nachweislich von Bob. <b class="op">Erkläre</b>, warum sie trotzdem gefährlich sein kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Authentizität belegt nur die Herkunft, nicht den Inhalt. Bob kann sich irren, selbst getäuscht worden sein oder böse Absichten haben.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erläutere</b> den Unterschied zwischen Integrität und Authentizität an einem eigenen Beispiel. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Integrität: Rechnung unverändert (Kontonummer nicht ausgetauscht). Authentizität: Rechnung kommt wirklich vom Händler. Unverändert kann sie trotzdem von Mallory stammen.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Schutzziele im Alltag und drei Handlungsfelder</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Verletzte Schutzziele im eigenen Alltag</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jedem Schutzziel ein eigenes Alltagsbeispiel für seine Verletzung <b class="op">zu</b>. <span class="afb">AFB II</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Beispiele und <b class="op">ergänzt</b> in der letzten Spalte eine passende Maßnahme. <span class="afb">AFB II</span></p>
+      <table class="raster hoch" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:20%">Schutzziel</th><th>Beispiel für eine Verletzung</th><th style="width:26%">Maßnahme</th></tr>
+        <tr><td class="k">Verfügbarkeit</td><td>Messenger nach Update zwei Tage nicht erreichbar</td><td>zweiten Dienst nutzen</td></tr>
+        <tr><td class="k">Vertraulichkeit</td><td><span class="loes">Mitschüler liest Chats am entsperrten Handy</span></td><td><span class="loes">Bildschirmsperre</span></td></tr>
+        <tr><td class="k">Integrität</td><td><span class="loes">Abgabe in der Schulcloud heimlich geändert</span></td><td><span class="loes">Hashwert vergleichen</span></td></tr>
+        <tr><td class="k">Authentizität</td><td><span class="loes">Fake-Profil schreibt im Namen einer Freundin</span></td><td><span class="loes">digitale Signatur</span></td></tr>
+        <tr><td class="k">Verbindlichkeit</td><td><span class="loes">Verkäufer bestreitet seine Zusage per Mail</span></td><td><span class="loes">signierte Nachricht</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Drei Handlungsfelder</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <table class="raster mb">
+        <tr><th style="width:20%">Handlungsfeld</th><th>Leitfrage</th></tr>
+        <tr><td class="k"><b>Datensicherheit</b></td><td>Wie schütze ich Daten <b>technisch</b> vor Verlust, Manipulation und unbefugtem Zugriff?</td></tr>
+        <tr><td class="k"><b>Datensicherung</b></td><td>Wie stelle ich Daten <b>im Notfall wieder her</b>?</td></tr>
+        <tr><td class="k"><b>Datenschutz</b></td><td><b>Ob</b> und unter welchen Bedingungen <b>darf</b> ich personenbezogene Daten überhaupt verarbeiten?</td></tr>
+      </table>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jeden Fall einem Handlungsfeld und dem wichtigsten betroffenen Schutzziel <b class="op">zu</b>. <span class="afb">AFB II</span></p>
+      <table class="raster hoch" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th>Fall</th><th style="width:20%">Handlungsfeld</th><th style="width:19%">Schutzziel</th></tr>
+        <tr><td>Die Schule speichert Noten nur verschlüsselt.</td><td><span class="loes">Datensicherheit</span></td><td><span class="loes">Vertraulichkeit</span></td></tr>
+        <tr><td>Nach Ransomware wird die Kopie der Vorwoche zurückgespielt.</td><td><span class="loes">Datensicherung</span></td><td><span class="loes">Verfügbarkeit</span></td></tr>
+        <tr><td>Darf eine App Standortdaten an Werbefirmen geben?</td><td><span class="loes">Datenschutz</span></td><td><span class="loes">Vertraulichkeit</span></td></tr>
+        <tr><td>Ein Update wird vor der Installation per Hashwert geprüft.</td><td><span class="loes">Datensicherheit</span></td><td><span class="loes">Integrität</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Schutzziele abwägen</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <div class="info mb">Eine Arztpraxis verschlüsselt alle Patientenakten. Den Schlüssel kennt nur die Praxisleitung. Eines Abends wird ein Notfallpatient eingeliefert, die Praxisleitung ist nicht erreichbar.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beurteilt</b> die Maßnahme mithilfe der Schutzziele. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Vertraulichkeit ist sehr gut geschützt, aber die Verfügbarkeit leidet: Im Notfall kommt niemand an die Akte. Schutzziele können in Konflikt stehen; hier ist die Maßnahme zu einseitig.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Entwickelt</b> einen Vorschlag, der beide Schutzziele besser berücksichtigt. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Zugang für mehrere berechtigte Personen (z. B. Notfallzugang mit Protokollierung), Schlüssel sicher hinterlegt.</span></div>
+    </section>
+
+  </main>
+</section>
+
+</body>
+</html>

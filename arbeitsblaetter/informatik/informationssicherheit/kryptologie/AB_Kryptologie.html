@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kryptologie – Grundbegriffe – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Informationssicherheit" data-thema="Kryptologie – Grundbegriffe" data-url="https://tinfo.space/students/informatik/informationssicherheit/kryptologie">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Kryptologie: Teilgebiete und Fachbegriffe</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die Teilgebiete der Kryptologie unterscheiden, die Fachbegriffe im Verschlüsselungsmodell anwenden, Substitution und Transposition unterscheiden und Verfahren mit Kerckhoffs' Prinzip beurteilen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="112" viewBox="0 0 250 112" aria-label="Zwei Alphabetstreifen, der untere ist um drei Stellen verschoben">
+          <defs>
+            <marker id="kl-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#5B6272"/></marker>
+          </defs>
+          <text x="4" y="25" font-size="10.5" fill="#5B6272">Klar</text>
+          <text x="2" y="95" font-size="10.5" fill="#5B6272">Geheim</text>
+          <g font-size="13" font-weight="600" text-anchor="middle" class="mono">
+            <g fill="#1F63C6">
+              <rect x="50" y="8" width="196" height="24" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3"/>
+              <text x="62" y="25">A</text><text x="87" y="25">B</text><text x="112" y="25">C</text><text x="137" y="25">D</text><text x="162" y="25">E</text><text x="187" y="25">F</text><text x="212" y="25">G</text><text x="237" y="25">H</text>
+            </g>
+            <g fill="#C77A0A">
+              <rect x="50" y="78" width="196" height="24" rx="4" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.3" stroke-dasharray="5 3"/>
+              <text x="62" y="95">D</text><text x="87" y="95">E</text><text x="112" y="95">F</text><text x="137" y="95">G</text><text x="162" y="95">H</text><text x="187" y="95">I</text><text x="212" y="95">J</text><text x="237" y="95">K</text>
+            </g>
+          </g>
+          <g stroke="#5B6272" stroke-width="1.3" marker-end="url(#kl-pf)">
+            <line x1="62" y1="36" x2="62" y2="72"/><line x1="87" y1="36" x2="87" y2="72"/><line x1="112" y1="36" x2="112" y2="72"/><line x1="137" y1="36" x2="137" y2="72"/>
+            <line x1="162" y1="36" x2="162" y2="72"/><line x1="187" y1="36" x2="187" y2="72"/><line x1="212" y1="36" x2="212" y2="72"/><line x1="237" y1="36" x2="237" y2="72"/>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Eine abgefangene Nachricht <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Ein Bote wird abgefangen. Er trägt die Nachricht <span class="mono">WUHIIHQ XP PLWWDJ</span>. Jeder Buchstabe wurde wie in der Grafik verschoben.</p>
+        <p><b class="op">Entschlüssle</b> die Nachricht.</p>
+        <div class="linien" style="--z:1"><span class="loes">TREFFEN UM MITTAG</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Teilgebiete der Kryptologie</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <svg width="660" height="132" viewBox="0 0 660 132" aria-label="Baumdiagramm: Kryptologie mit zwei leeren Kästen für die Teilgebiete und der verwandten Steganografie" style="margin-left:19px">
+        <rect x="190" y="4" width="150" height="30" rx="6" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+        <text x="265" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2433">Kryptologie</text>
+        <text x="182" y="17" font-size="10.5" fill="#5B6272" text-anchor="end">kryptós = verborgen</text>
+        <text x="182" y="30" font-size="10.5" fill="#5B6272" text-anchor="end">lógos = Lehre</text>
+        <path d="M265 34 V48 M110 48 H400 M110 48 V60 M400 48 V60" fill="none" stroke="#1F2433" stroke-width="1.4"/>
+        <rect x="20" y="60" width="180" height="30" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+        <rect x="310" y="60" width="180" height="30" rx="6" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <g font-size="11" fill="#5B6272" text-anchor="middle">
+          <text x="110" y="108">Verfahren entwickeln:</text><text x="110" y="122">Daten verschlüsseln</text>
+          <text x="400" y="108">Verfahren brechen:</text><text x="400" y="122">ohne Schlüssel entziffern</text>
+        </g>
+        <path d="M340 19 C 560 19 575 30 575 58" fill="none" stroke="#A3A9B5" stroke-width="1.3" stroke-dasharray="1.5 3"/>
+        <text x="585" y="44" font-size="10.5" fill="#5B6272">verwandt</text>
+        <rect x="515" y="60" width="130" height="30" rx="6" fill="#fff" stroke="#A3A9B5" stroke-width="1.3" stroke-dasharray="1.5 3"/>
+        <text x="580" y="80" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2433">Steganografie</text>
+        <g class="loes" font-size="13" font-weight="600" text-anchor="middle">
+          <text x="110" y="80">Kryptographie</text>
+          <text x="400" y="80">Kryptoanalyse</text>
+        </g>
+      </svg>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die beiden leeren Kästen mit den Teilgebieten der Kryptologie. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b> den Unterschied zwischen Kryptographie und Steganografie. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Kryptographie macht die Nachricht unlesbar, man sieht aber, dass es sie gibt. Steganografie versteckt, dass es überhaupt eine Nachricht gibt.</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Das Verschlüsselungsmodell</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <svg width="660" height="118" viewBox="0 0 660 118" aria-label="Modell: Klartext wird mit Schlüssel verschlüsselt, Geheimtext wird mit Schlüssel entschlüsselt; Beschriftungslinien leer" style="margin-left:19px">
+        <defs>
+          <marker id="kl-pf2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          <g id="kl-key"><circle cx="0" cy="0" r="6" fill="#fff" stroke="#1E8449" stroke-width="1.6"/><path d="M6 0 H22 M16 0 V5 M20 0 V5" fill="none" stroke="#1E8449" stroke-width="1.6"/></g>
+        </defs>
+        <rect x="4" y="42" width="104" height="30" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+        <text x="56" y="62" text-anchor="middle" font-size="12" class="mono" fill="#1F2433">HALLO BOB</text>
+        <rect x="150" y="40" width="70" height="34" rx="17" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+        <text x="185" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2433">E</text>
+        <rect x="262" y="42" width="110" height="30" rx="5" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <text x="317" y="62" text-anchor="middle" font-size="12" class="mono" fill="#1F2433">KDOOR ERE</text>
+        <rect x="414" y="40" width="70" height="34" rx="17" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+        <text x="449" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2433">D</text>
+        <rect x="526" y="42" width="104" height="30" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+        <text x="578" y="62" text-anchor="middle" font-size="12" class="mono" fill="#1F2433">HALLO BOB</text>
+        <g stroke="#1F2433" stroke-width="2" marker-end="url(#kl-pf2)">
+          <line x1="110" y1="57" x2="144" y2="57"/><line x1="222" y1="57" x2="256" y2="57"/>
+          <line x1="374" y1="57" x2="408" y2="57"/><line x1="486" y1="57" x2="520" y2="57"/>
+        </g>
+        <use href="#kl-key" transform="translate(174 14)"/><use href="#kl-key" transform="translate(438 14)"/>
+        <text x="206" y="18" font-size="12" font-weight="700" fill="#1E8449">K</text>
+        <text x="470" y="18" font-size="12" font-weight="700" fill="#1E8449">K</text>
+        <line x1="185" y1="22" x2="185" y2="38" stroke="#1E8449" stroke-width="1.4"/>
+        <line x1="449" y1="22" x2="449" y2="38" stroke="#1E8449" stroke-width="1.4"/>
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="6" y1="104" x2="106" y2="104"/><line x1="130" y1="104" x2="240" y2="104"/>
+          <line x1="267" y1="104" x2="367" y2="104"/><line x1="394" y1="104" x2="504" y2="104"/>
+          <line x1="528" y1="104" x2="628" y2="104"/>
+        </g>
+        <g class="loes" font-size="11.5" text-anchor="middle">
+          <text x="56" y="100">Klartext M</text><text x="185" y="100">Verschlüsselung</text>
+          <text x="317" y="100">Geheimtext C</text><text x="449" y="100">Entschlüsselung</text>
+          <text x="578" y="100">Klartext M</text>
+        </g>
+      </svg>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die fünf Linien mit den Fachbegriffen und, wo möglich, mit dem Symbol. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Bestimme</b> den Schlüssel K, der im Beispiel verwendet wurde. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Caesar-Verschiebung um 3 Stellen (H → K, A → D, L → O)</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Fachbegriffe <span class="klein" style="font-weight:400">(Bedeutung bzw. Formel ergänzen)</span></div>
+      <table class="raster">
+        <tr><th style="width:10%">Symbol</th><th style="width:30%">Begriff</th><th>Bedeutung</th></tr>
+        <tr><td class="k mitte">M</td><td>Klartext (<i>message</i>)</td><td><span class="loes">lesbare Nachricht</span></td></tr>
+        <tr><td class="k mitte">C</td><td>Geheimtext (<i>ciphertext</i>)</td><td><span class="loes">verschlüsselte Nachricht</span></td></tr>
+        <tr><td class="k mitte">K</td><td>Schlüssel (<i>key</i>)</td><td><span class="loes">Geheimnis für die Umwandlung</span></td></tr>
+        <tr><td class="k mitte"></td><td>Schlüsselraum</td><td><span class="loes">Menge aller möglichen Schlüssel</span></td></tr>
+        <tr><td class="k mitte">E</td><td>Verschlüsselung (<i>encryption</i>)</td><td class="mono"><span class="loes">E(M, K) = C</span></td></tr>
+        <tr><td class="k mitte">D</td><td>Entschlüsselung (<i>decryption</i>)</td><td class="mono"><span class="loes">D(C, K) = M</span></td></tr>
+      </table>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Klassische Verfahren und Kerckhoffs' Prinzip</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Schlüsselraum und Anzahl der Schlüssel</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> die Größe des Schlüsselraums beim Caesar-Verfahren <b class="op">an</b> und <b class="op">begründe</b> sie kurz. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">26 Schlüssel: Verschiebungen um 0 bis 25 Stellen.</span></div>
+      <p class="teil"><span class="tb">b)</span><i>n</i> Personen brauchen für paarweise Geheimhaltung <i>n</i> · (<i>n</i> − 1) / 2 Schlüssel. <b class="op">Berechne</b> die Werte. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><td class="k" style="width:28%">Personen <i>n</i></td><td>3</td><td>5</td><td>10</td><td>30</td></tr>
+        <tr><td class="k">benötigte Schlüssel</td><td>3</td><td><span class="loes">10</span></td><td><span class="loes">45</span></td><td><span class="loes">435</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Erläutere</b>, warum ein Schlüsselraum mit 26 Elementen keinen Schutz bietet. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Ein Angreifer probiert einfach alle 26 Verschiebungen aus; das geht per Hand in wenigen Minuten. Ein sicherer Schlüsselraum muss riesig sein.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Substitution oder Transposition?</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="mb">Bei der <b>Skytale</b> wickelten die Spartaner einen Lederstreifen um einen Stab und schrieben längs darauf. Passen genau drei Buchstaben um den Stab, entsteht dieses Raster:</p>
+      <div class="spalten-40-60">
+        <div>
+          <table class="raster zentriert">
+            <tr><td><span class="loes">W</span></td><td><span class="loes">I</span></td><td><span class="loes">R</span></td><td><span class="loes">G</span></td><td><span class="loes">R</span></td><td><span class="loes">E</span></td></tr>
+            <tr><td><span class="loes">I</span></td><td><span class="loes">F</span></td><td><span class="loes">E</span></td><td><span class="loes">N</span></td><td><span class="loes">M</span></td><td><span class="loes">O</span></td></tr>
+            <tr><td><span class="loes">R</span></td><td><span class="loes">G</span></td><td><span class="loes">E</span></td><td><span class="loes">N</span></td><td><span class="loes">A</span></td><td><span class="loes">N</span></td></tr>
+          </table>
+          <p class="klein mt-s">Zeilenweise schreiben, spaltenweise lesen.</p>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Trage</b> den Klartext <span class="mono">WIRGREIFENMORGENAN</span> zeilenweise in das Raster <b class="op">ein</b>. <span class="afb">AFB I</span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Notiere</b> den Geheimtext, der spaltenweise entsteht. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes mono">WIR IFG REE GNN RMA EON</span></div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Ordnet</b> Caesar, Vigenère, Skytale und Gartenzaun <b class="op">ein</b> und <b class="op">ergänzt</b> die Tabelle. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:20%"></th><th>Substitution (Ersetzen)</th><th>Transposition (Umstellen)</th></tr>
+        <tr><td class="k">Grundidee</td><td><span class="loes">Zeichen werden durch andere ersetzt.</span></td><td><span class="loes">Reihenfolge der Zeichen ändert sich.</span></td></tr>
+        <tr><td class="k">Verfahren</td><td><span class="loes">Caesar, Vigenère</span></td><td><span class="loes">Skytale, Gartenzaun</span></td></tr>
+        <tr><td class="k">Schlüssel</td><td><span class="loes">bei Caesar: Verschiebung</span></td><td><span class="loes">bei der Skytale: Stabdurchmesser</span></td></tr>
+      </table>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Kerckhoffs' Prinzip (1883)</div>
+      <p class="lueckentext">Die Sicherheit eines Verschlüsselungsverfahrens darf <b>nicht</b> davon abhängen, dass das <span class="luecke" style="--b:24mm"><span class="loes">Verfahren</span></span> geheim bleibt. Sie darf nur auf der Geheimhaltung des <span class="luecke" style="--b:24mm"><span class="loes">Schlüssels</span></span> beruhen. Deshalb sind AES und RSA <span class="luecke" style="--b:30mm"><span class="loes">öffentlich bekannt</span></span> und werden weltweit geprüft.</p>
+    </div>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Kerckhoffs' Prinzip anwenden</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Eine Firma wirbt: „Unser Verfahren ist sicher, denn niemand kennt unseren Algorithmus.“ <b class="op">Beurteilt</b> diese Werbeaussage. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Nicht überzeugend: Widerspricht Kerckhoffs. Wird der Algorithmus bekannt (z. B. durch Analyse der Software), ist alles unsicher. Ungeprüfte Verfahren haben oft Schwächen.</span></div>
+      <p class="teil"><span class="tb">b)</span>Kerckhoffs forderte auch: unentzifferbar, Schlüssel leicht übermittelbar, einfach anwendbar. RSA ist öffentlich und beruht auf der schweren Primfaktorzerlegung großer Zahlen. <b class="op">Bewertet</b> RSA nach diesen Grundsätzen. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Unentzifferbar: ja bei großen Primzahlen. Schlüssel: öffentlicher Schlüssel darf frei verschickt werden. Anwendung: per Software einfach, per Hand aufwendig.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

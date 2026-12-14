@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Aufbau des Internets – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Netzwerke" data-thema="Aufbau des Internets" data-url="https://tinfo.space/students/informatik/netzwerke/aufbau-des-internets">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Aufbau des Internets: Der Weg einer Website</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die Stationen auf dem Weg einer Website benennen, die Aufgaben von Router, Provider, Webserver und DNS-Server erklären und Protokolle zuordnen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="120" viewBox="0 0 250 120" aria-label="Handy mit der Adresse tagesschau.de, ein Fragezeichen auf dem Weg, rechts ein Server">
+          <defs>
+            <marker id="adi-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Handy -->
+          <rect x="10" y="14" width="52" height="92" rx="8" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <rect x="16" y="24" width="40" height="12" rx="2" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1"/>
+          <g stroke="#A3A9B5" stroke-width="2"><line x1="18" y1="48" x2="54" y2="48"/><line x1="18" y1="58" x2="54" y2="58"/><line x1="18" y1="68" x2="46" y2="68"/></g>
+          <circle cx="36" cy="96" r="4" fill="none" stroke="#1F2433" stroke-width="1.2"/>
+          <!-- Weg mit Fragezeichen -->
+          <line x1="70" y1="60" x2="172" y2="60" stroke="#1F2433" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#adi-pf)"/>
+          <circle cx="120" cy="60" r="17" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+          <text x="120" y="66" text-anchor="middle" font-size="17" font-weight="700" fill="#C77A0A">?</text>
+          <!-- Server -->
+          <g fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4">
+            <rect x="182" y="22" width="58" height="24" rx="3"/><rect x="182" y="48" width="58" height="24" rx="3"/><rect x="182" y="74" width="58" height="24" rx="3"/>
+          </g>
+          <g fill="#1E8449"><circle cx="230" cy="34" r="2.5"/><circle cx="230" cy="60" r="2.5"/><circle cx="230" cy="86" r="2.5"/></g>
+          <text x="211" y="114" text-anchor="middle" font-size="11" fill="#5B6272">Server</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Wo liegt die Seite? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Du tippst <span class="mono">www.tagesschau.de</span> ein. Sekunden später steht die Seite auf deinem Bildschirm.</p>
+        <p><b class="op">Notiere</b> eine Vermutung, wo die Seite gespeichert ist und über welche Stationen sie zu dir kommt.</p>
+        <div class="linien" style="--z:2"><span class="loes">Auf einem Server (Webserver). Sie kommt über Router, Leitungen des Internetanbieters und das WLAN zu Hause.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Warum nicht alles mit Kabeln verbinden?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 232px 1fr">
+        <svg width="232" height="122" viewBox="0 0 232 122" aria-label="Vier Handys links sind direkt mit drei Servern rechts verbunden">
+          <g stroke="#A3A9B5" stroke-width="1.3">
+            <line x1="36" y1="16" x2="176" y2="24"/><line x1="36" y1="16" x2="176" y2="61"/><line x1="36" y1="16" x2="176" y2="98"/>
+            <line x1="36" y1="46" x2="176" y2="24"/><line x1="36" y1="46" x2="176" y2="61"/><line x1="36" y1="46" x2="176" y2="98"/>
+            <line x1="36" y1="76" x2="176" y2="24"/><line x1="36" y1="76" x2="176" y2="61"/><line x1="36" y1="76" x2="176" y2="98"/>
+            <line x1="36" y1="106" x2="176" y2="24"/><line x1="36" y1="106" x2="176" y2="61"/><line x1="36" y1="106" x2="176" y2="98"/>
+          </g>
+          <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4">
+            <rect x="22" y="4" width="14" height="24" rx="3"/><rect x="22" y="34" width="14" height="24" rx="3"/>
+            <rect x="22" y="64" width="14" height="24" rx="3"/><rect x="22" y="94" width="14" height="24" rx="3"/>
+          </g>
+          <g fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4">
+            <rect x="176" y="12" width="34" height="24" rx="3"/><rect x="176" y="49" width="34" height="24" rx="3"/><rect x="176" y="86" width="34" height="24" rx="3"/>
+          </g>
+          <text x="10" y="64" font-size="10.5" fill="#1F63C6" text-anchor="middle" transform="rotate(-90 10 64)">Handys</text>
+          <text x="218" y="61" font-size="10.5" fill="#1E8449" text-anchor="middle" transform="rotate(90 218 61)">Server</text>
+        </svg>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Bestimme</b>, wie viele Kabel man für 4 Handys und 3 Server braucht, wenn jedes Handy direkt mit jedem Server verbunden ist. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">4 · 3 = 12 Kabel</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum das im echten Internet unmöglich ist und was man stattdessen nutzt. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Bei Milliarden Geräten bräuchte man unendlich viele Kabel. Router verbinden Netze und reichen Pakete weiter.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Der Weg von deinem Handy zum Webserver</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>Client</span><span>Router</span><span>Provider A</span><span>Provider B</span><span>Webserver</span><span>DNS-Server</span><span>Drucker</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die sechs Linien mit Begriffen aus dem Wortspeicher. <span class="afb">AFB I</span></p>
+      <svg width="630" height="162" viewBox="0 0 660 170" aria-label="Weg vom Handy über WLAN, Router zu Hause, Provider A, zwei Router, Provider B zum Webserver; unter Provider A ein DNS-Server" style="margin-left:19px">
+        <!-- Verbindungen -->
+        <line x1="54" y1="70" x2="134" y2="70" stroke="#1F2433" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <text x="94" y="62" text-anchor="middle" font-size="10.5" fill="#5B6272">WLAN</text>
+        <g stroke="#1F2433" stroke-width="1.8">
+          <line x1="166" y1="70" x2="217" y2="70"/><line x1="313" y1="70" x2="345" y2="70"/><line x1="375" y1="70" x2="415" y2="70"/>
+          <line x1="445" y1="70" x2="472" y2="70"/><line x1="568" y1="70" x2="600" y2="70"/><line x1="265" y1="94" x2="265" y2="130"/>
+        </g>
+        <!-- Handy -->
+        <rect x="32" y="50" width="22" height="40" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+        <!-- Router zu Hause -->
+        <circle cx="150" cy="70" r="16" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+        <path d="M142 66 L158 66 M154 62 L158 66 L154 70 M158 75 L142 75 M146 71 L142 75 L146 79" fill="none" stroke="#1F2433" stroke-width="1.3"/>
+        <!-- Provider A / B -->
+        <ellipse cx="265" cy="70" rx="48" ry="24" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <ellipse cx="520" cy="70" rx="48" ry="24" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <!-- Router im Internet -->
+        <g fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"><circle cx="360" cy="70" r="15"/><circle cx="430" cy="70" r="15"/></g>
+        <g fill="none" stroke="#1F2433" stroke-width="1.3">
+          <path d="M352 66 L368 66 M364 62 L368 66 L364 70 M368 75 L352 75 M356 71 L352 75 L356 79"/>
+          <path d="M422 66 L438 66 M434 62 L438 66 L434 70 M438 75 L422 75 M426 71 L422 75 L426 79"/>
+        </g>
+        <g font-size="10.5" fill="#5B6272" text-anchor="middle"><text x="360" y="102">Router</text><text x="430" y="102">Router</text></g>
+        <!-- Webserver -->
+        <g fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4">
+          <rect x="600" y="46" width="44" height="15" rx="2"/><rect x="600" y="63" width="44" height="15" rx="2"/><rect x="600" y="80" width="44" height="15" rx="2"/>
+        </g>
+        <text x="658" y="110" text-anchor="end" font-size="10.5" fill="#5B6272">tagesschau.de</text>
+        <!-- DNS-Server -->
+        <rect x="241" y="130" width="48" height="30" rx="4" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+        <g stroke="#A3A9B5" stroke-width="1.5"><line x1="249" y1="140" x2="281" y2="140"/><line x1="249" y1="148" x2="281" y2="148"/></g>
+        <!-- Schreiblinien -->
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="0" y1="124" x2="96" y2="124"/>
+          <line x1="105" y1="30" x2="198" y2="30"/>
+          <line x1="215" y1="30" x2="315" y2="30"/>
+          <line x1="470" y1="124" x2="572" y2="124"/>
+          <line x1="560" y1="30" x2="660" y2="30"/>
+          <line x1="300" y1="156" x2="415" y2="156"/>
+        </g>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="48" y="120">Client</text>
+          <text x="151" y="26">Router</text>
+          <text x="265" y="26">Provider A</text>
+          <text x="521" y="120">Provider B</text>
+          <text x="610" y="26">Webserver</text>
+          <text x="357" y="152">DNS-Server</text>
+        </g>
+      </svg>
+      <p class="teil"><span class="tb">b)</span><b class="op">Nenne</b> in der richtigen Reihenfolge die Stationen, über die die Antwort zum Handy zurückläuft. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Webserver → Provider B → Router → Router → Provider A → Router zu Hause → WLAN → Handy</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Der Weg einer Website</div>
+      <p class="lueckentext">Du gibst einen <b>Namen</b> ein. Ein <span class="luecke" style="--b:30mm"><span class="loes">DNS-Server</span></span> liefert die passende <span class="luecke" style="--b:30mm"><span class="loes">IP-Adresse</span></span>. Dein Browser schickt eine <span class="luecke" style="--b:26mm"><span class="loes">Anfrage</span></span> an diese Adresse. Die Datenpakete laufen über viele <span class="luecke" style="--b:24mm"><span class="loes">Router</span></span> und die Netze verschiedener <span class="luecke" style="--b:26mm"><span class="loes">Provider</span></span>. Der <span class="luecke" style="--b:28mm"><span class="loes">Webserver</span></span> antwortet, und dein Browser setzt die Seite zusammen.</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Wer macht was? Begriffe und Protokolle im Internet</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Begriffe und ihre Aufgaben</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jedem Begriff seine Aufgabe <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px; grid-template-columns: 34% 1fr">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 1 Client</div>
+        <div class="eintrag"><b>A</b> übersetzt Namen in IP-Adressen</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 2 Router</div>
+        <div class="eintrag"><b>B</b> verkauft den Zugang, betreibt Leitungen und Router</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 3 Provider</div>
+        <div class="eintrag"><b>C</b> verbindet Netze, leitet Pakete Richtung Ziel weiter</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 4 Webserver</div>
+        <div class="eintrag"><b>D</b> stellt die Anfrage, z. B. dein Browser</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 5 DNS-Server</div>
+        <div class="eintrag"><b>E</b> speichert die Website, schickt sie auf Anfrage</div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Protokolle: gemeinsame Regeln</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Protokolle</span><span>TCP/IP</span><span>HTTPS</span><span>SMTP</span><span>IMAP</span><span>DNS</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jeder Situation das passende Protokoll <b class="op">zu</b>. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th>Situation</th><th style="width:22%">Protokoll</th></tr>
+        <tr><td>Lea schickt ihrer Oma eine E-Mail.</td><td><span class="loes">SMTP</span></td></tr>
+        <tr><td>Oma liest die E-Mail auf dem Tablet. Später findet sie sie auch noch auf dem PC.</td><td><span class="loes">IMAP</span></td></tr>
+        <tr><td>Ben ruft die Seite seiner Bank verschlüsselt auf.</td><td><span class="loes">HTTPS</span></td></tr>
+        <tr><td>Der Browser fragt, welche IP-Adresse zu <span class="mono">tagesschau.de</span> gehört.</td><td><span class="loes">DNS</span></td></tr>
+        <tr><td>Ein Video kommt vollständig und in der richtigen Reihenfolge an.</td><td><span class="loes">TCP/IP</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b>, warum sich alle Geräte im Internet an Protokolle halten müssen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Geräte verschiedener Hersteller müssen sich verstehen. Das geht nur mit gleichen Regeln.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe">
+      <header><span class="badge">A5</span><h2>Das Telefonbuch des Internets</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Erkläre</b>, warum man DNS-Server auch „Telefonbücher des Internets“ nennt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Im Telefonbuch sucht man zu einem Namen die Nummer. Der DNS-Server liefert zu einem Namen wie tagesschau.de die IP-Adresse.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Erklärungen und <b class="op">ergänzt</b>, was bei euch fehlt. <span class="afb">AFB II</span></p>
+    </section>
+
+    <!-- A6 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A6</span><h2>Wenn der DNS-Server ausfällt</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Mia behauptet: „Wenn der DNS-Server ausfällt, funktioniert das ganze Internet nicht mehr.“ <b class="op">Beurteile</b> ihre Aussage. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Nur teilweise richtig: Namen wie tagesschau.de werden nicht mehr übersetzt, Seiten sind so nicht erreichbar. Router, Provider und Webserver arbeiten aber weiter; mit der IP-Adresse kommt man noch ans Ziel.</span></div>
+      <div class="tipp mt-s"><b>Tipp:</b> Überlege, welche Aufgabe der DNS-Server hat und welche Aufgaben die Router und Webserver haben.</div>
+      <p class="teil mt"><span class="tb">b)</span>Frage zu Hause nach, welchen Provider ihr für euren Internetzugang bezahlt. <b class="op">Notiere</b> den Namen und, was dieser Provider für euch erledigt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">individuell, z. B. ein Telefon- oder Kabelanbieter; er betreibt Leitungen und Router und bringt eure Pakete ins Internet.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

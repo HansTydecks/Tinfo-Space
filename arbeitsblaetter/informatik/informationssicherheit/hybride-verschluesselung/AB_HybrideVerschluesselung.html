@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Hybride Verschlüsselung – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Informationssicherheit" data-thema="Hybride Verschlüsselung" data-url="https://tinfo.space/students/informatik/informationssicherheit/hybride-verschluesselung">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Hybride Verschlüsselung: schnell und sicher</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann symmetrische, asymmetrische und hybride Verfahren vergleichen, den Ablauf der hybriden Verschlüsselung ordnen und darstellen und ihren Einsatz bei HTTPS beurteilen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="120" viewBox="0 0 250 120" aria-label="Vergleich: symmetrisch schnell, aber Schlüsseltausch nötig; asymmetrisch ohne geheimen Austausch, aber langsam">
+          <rect x="4" y="8" width="242" height="48" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <text x="14" y="27" font-size="12" font-weight="700" fill="#1F63C6">symmetrisch (AES)</text>
+          <text x="14" y="45" font-size="11" fill="#1F2433">+ sehr schnell   − Schlüsseltausch?</text>
+          <rect x="4" y="66" width="242" height="48" rx="6" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <text x="14" y="85" font-size="12" font-weight="700" fill="#C77A0A">asymmetrisch (RSA)</text>
+          <text x="14" y="103" font-size="11" fill="#1F2433">+ kein geheimer Austausch   − langsam</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein großes Video verschicken <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Alice will Bob ein 2-GB-Video verschlüsselt schicken. Beide haben sich noch nie getroffen.</p>
+        <p><b class="op">Stelle</b> eine Vermutung <b class="op">auf</b>, wie Alice beide Verfahren kombinieren könnte.</p>
+        <div class="linien" style="--z:2"><span class="loes">Mit RSA nur einen kurzen geheimen Schlüssel übertragen, das Video dann schnell mit AES verschlüsseln.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Drei Verfahren im Vergleich</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> die Tabelle. <span class="afb">AFB I</span></p>
+      <table class="raster hoch" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:17%">Verfahren</th><th style="width:29%">Grundidee</th><th style="width:27%">Vorteile</th><th>Nachteile</th></tr>
+        <tr><td class="k">symmetrisch (z. B. AES)</td><td>ein gemeinsamer geheimer Schlüssel</td><td><span class="loes">sehr schnell, gut für große Datenmengen</span></td><td><span class="loes">Schlüsseltausch schwierig, viele Schlüssel</span></td></tr>
+        <tr><td class="k">asymmetrisch (z. B. RSA)</td><td><span class="loes">Schlüsselpaar: öffentlicher und privater Schlüssel</span></td><td>kein geheimer Austausch nötig, Grundlage für Signaturen</td><td><span class="loes">langsam, rechenintensiv</span></td></tr>
+        <tr><td class="k">hybrid</td><td><span class="loes">Sitzungsschlüssel asymmetrisch, Daten symmetrisch</span></td><td><span class="loes">sicherer Schlüsseltausch und hohe Geschwindigkeit</span></td><td>komplexer, beide Verfahren müssen korrekt zusammenspielen</td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Nenne</b> das Schutzziel, das alle drei Verfahren sichern, und die Ergänzung, mit der ein hybrides Verfahren auch Authentizität erreicht. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Vertraulichkeit; mit Zertifikaten zusätzlich Integrität und Authentizität.</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Den Ablauf ordnen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> die acht Schritte, indem du sie von 1 bis 8 nummerierst. Sieh dabei nicht auf der Website nach. <span class="afb">AFB II</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">5</span></span> Alice verschlüsselt den Sitzungsschlüssel mit Bobs öffentlichem Schlüssel.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">1</span></span> Bob erzeugt ein Schlüsselpaar (öffentlich/privat).</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">8</span></span> Bob entschlüsselt mit dem Sitzungsschlüssel die Nachricht.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">3</span></span> Alice erzeugt einen zufälligen symmetrischen Sitzungsschlüssel.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">2</span></span> Bob veröffentlicht seinen öffentlichen Schlüssel.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">6</span></span> Alice sendet verschlüsselte Nachricht und verschlüsselten Sitzungsschlüssel.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">4</span></span> Alice verschlüsselt ihre Nachricht mit dem Sitzungsschlüssel.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">7</span></span> Bob entschlüsselt den Sitzungsschlüssel mit seinem privaten Schlüssel.</div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Hybride Verschlüsselung</div>
+      <p class="lueckentext">Alice verschlüsselt die <b>Nachricht</b> mit einem zufälligen <span class="luecke" style="--b:34mm"><span class="loes">Sitzungsschlüssel</span></span>, und zwar <span class="luecke" style="--b:28mm"><span class="loes">symmetrisch</span></span> (schnell, z. B. AES). Den Sitzungsschlüssel verschlüsselt sie <span class="luecke" style="--b:28mm"><span class="loes">asymmetrisch</span></span> mit Bobs <span class="luecke" style="--b:40mm"><span class="loes">öffentlichem Schlüssel</span></span>. Bob entschlüsselt zuerst den Sitzungsschlüssel mit seinem <span class="luecke" style="--b:34mm"><span class="loes">privaten Schlüssel</span></span> und damit dann die Nachricht. Der Sitzungsschlüssel gilt nur für <span class="luecke" style="--b:26mm"><span class="loes">eine Sitzung</span></span>.</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Hybride Verschlüsselung darstellen und anwenden</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Den Ablauf als Diagramm</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <svg width="660" height="232" viewBox="0 0 660 232" aria-label="Ablaufdiagramm der hybriden Verschlüsselung mit vier leeren Verfahrensfeldern und zwei leeren Schlüsselbeschriftungen" style="margin-left:19px">
+        <defs>
+          <marker id="hyb-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          <g id="hyb-key"><circle cx="0" cy="0" r="6" fill="#fff" stroke="#1F2433" stroke-width="1.5"/><path d="M6 0 H22 M16 0 V5 M20 0 V5" fill="none" stroke="#1F2433" stroke-width="1.5"/></g>
+        </defs>
+        <text x="10" y="16" font-size="13" font-weight="700" fill="#1E8449">Alice</text>
+        <text x="650" y="16" font-size="13" font-weight="700" fill="#1F63C6" text-anchor="end">Bob</text>
+        <line x1="395" y1="4" x2="395" y2="228" stroke="#A3A9B5" stroke-width="1" stroke-dasharray="5 3"/>
+        <text x="400" y="16" font-size="10.5" fill="#5B6272">Übertragung</text>
+        <!-- Zeile 1: Nachricht -->
+        <rect x="4" y="40" width="96" height="34" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+        <text x="52" y="61" text-anchor="middle" font-size="12" fill="#1F2433">Nachricht</text>
+        <ellipse cx="170" cy="57" rx="40" ry="19" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+        <rect x="240" y="40" width="104" height="34" rx="5" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <text x="292" y="61" text-anchor="middle" font-size="12" fill="#1F2433">Geheimtext</text>
+        <ellipse cx="490" cy="57" rx="40" ry="19" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+        <rect x="556" y="40" width="96" height="34" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+        <text x="604" y="61" text-anchor="middle" font-size="12" fill="#1F2433">Nachricht</text>
+        <!-- Zeile 2: Sitzungsschlüssel -->
+        <rect x="4" y="124" width="96" height="40" rx="5" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4"/>
+        <text x="52" y="140" text-anchor="middle" font-size="11.5" fill="#1F2433">Sitzungs-</text>
+        <text x="52" y="155" text-anchor="middle" font-size="11.5" fill="#1F2433">schlüssel</text>
+        <ellipse cx="170" cy="144" rx="40" ry="19" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+        <rect x="236" y="124" width="112" height="40" rx="5" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <text x="292" y="140" text-anchor="middle" font-size="11" fill="#1F2433">verschlüsselter</text>
+        <text x="292" y="155" text-anchor="middle" font-size="11" fill="#1F2433">Sitzungsschlüssel</text>
+        <ellipse cx="490" cy="144" rx="40" ry="19" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+        <!-- Pfeile -->
+        <g stroke="#1F2433" stroke-width="2" fill="none" marker-end="url(#hyb-pf)">
+          <line x1="102" y1="57" x2="124" y2="57"/><line x1="212" y1="57" x2="234" y2="57"/>
+          <line x1="346" y1="57" x2="444" y2="57"/><line x1="532" y1="57" x2="550" y2="57"/>
+          <line x1="102" y1="144" x2="124" y2="144"/><line x1="212" y1="144" x2="230" y2="144"/>
+          <line x1="350" y1="144" x2="444" y2="144"/>
+          <line x1="490" y1="123" x2="490" y2="82"/>
+        </g>
+        <path d="M52 122 V100 H170 V82" fill="none" stroke="#1E8449" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#hyb-pf)"/>
+        <text x="500" y="106" font-size="10.5" fill="#5B6272">Sitzungsschlüssel</text>
+        <!-- Schlüssel-Beschriftung -->
+        <use href="#hyb-key" transform="translate(40 204)"/><use href="#hyb-key" transform="translate(412 204)"/>
+        <line x1="170" y1="165" x2="170" y2="186" stroke="#1F2433" stroke-width="1.2"/>
+        <line x1="490" y1="165" x2="490" y2="186" stroke="#1F2433" stroke-width="1.2"/>
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="70" y1="212" x2="320" y2="212"/><line x1="442" y1="212" x2="652" y2="212"/>
+        </g>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="170" y="61" font-weight="700">AES</text><text x="490" y="61" font-weight="700">AES</text>
+          <text x="170" y="148" font-weight="700">RSA</text><text x="490" y="148" font-weight="700">RSA</text>
+          <text x="195" y="207">Bobs öffentlicher Schlüssel</text>
+          <text x="547" y="207">Bobs privater Schlüssel</text>
+        </g>
+      </svg>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die vier Ovale mit dem passenden Verfahren (AES oder RSA) und die beiden Linien mit dem verwendeten Schlüssel. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Begründe</b>, warum Alice nicht das ganze Video mit RSA verschlüsselt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">RSA ist langsam und rechenintensiv. Für 2 GB würde das sehr lange dauern; AES ist für große Datenmengen viel schneller.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Hybride Verschlüsselung bei HTTPS</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <div class="info mb">Beim Öffnen einer Website über <b>HTTPS</b> handeln Browser und Server per asymmetrischer Kryptographie einen Sitzungsschlüssel aus. Der eigentliche Datenverkehr läuft dann symmetrisch verschlüsselt (<b>TLS</b>). Auch ein <b>VPN</b> verschlüsselt den Transportweg auf ähnliche Weise.</div>
+      <p class="teil"><span class="tb">a)</span>Mallory fängt im WLAN die verschlüsselte Nachricht und den verschlüsselten Sitzungsschlüssel ab. <b class="op">Erklärt</b>, warum er die Nachricht trotzdem nicht lesen kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Den Sitzungsschlüssel kann nur entschlüsseln, wer den privaten Schlüssel des Servers (Bob) hat. Ohne Sitzungsschlüssel bleibt die AES-Nachricht unlesbar.</span></div>
+      <p class="teil"><span class="tb">b)</span>Tim sagt: „Hybride Verschlüsselung garantiert, dass ich wirklich mit meiner Bank verbunden bin.“ <b class="op">Beurteilt</b> diese Aussage. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Falsch: Sie sichert nur die Vertraulichkeit. Gibt Mallory seinen eigenen öffentlichen Schlüssel als den der Bank aus, verschlüsselt Tim für Mallory. Erst Zertifikate belegen, wem der Schlüssel gehört (Authentizität).</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… Vor- und Nachteile symmetrischer, asymmetrischer und hybrider Verfahren nennen.</td><td></td><td></td><td></td></tr>
+        <tr><td>… den Ablauf der hybriden Verschlüsselung mit den drei Schlüsseln erklären.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Notiere</b> den Schritt im Ablauf, den du dir am schwersten merken kannst.</p>
+      <div class="linien" style="--z:1"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

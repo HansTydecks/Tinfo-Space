@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Dezimal ↔ Binär – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Dezimal ↔ Binär" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/profis/dezimal-binaer">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Dezimal ↔ Binär: Zahlen im Zweiersystem darstellen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Zahlen zwischen Dezimal- und Binärsystem umrechnen und Python-Funktionen dazu verfolgen und erweitern.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="310" height="132" viewBox="0 0 310 132" aria-label="Stellenwerttafel: 4827 im Zehnersystem, 1011 im Zweiersystem mit leeren Stellenwerten">
+          <g font-size="11" fill="#5B6272">
+            <text x="0" y="46">Zehner-</text><text x="0" y="59">system</text>
+            <text x="0" y="110">Zweier-</text><text x="0" y="123">system</text>
+          </g>
+          <!-- Zeile 1: Stellenwerte vorgegeben -->
+          <g font-size="11" fill="#1F63C6" text-anchor="middle" class="mono">
+            <text x="79" y="20">1000</text><text x="124" y="20">100</text><text x="169" y="20">10</text><text x="214" y="20">1</text>
+          </g>
+          <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4">
+            <rect x="60" y="27" width="38" height="34" rx="5"/><rect x="105" y="27" width="38" height="34" rx="5"/>
+            <rect x="150" y="27" width="38" height="34" rx="5"/><rect x="195" y="27" width="38" height="34" rx="5"/>
+          </g>
+          <g font-size="17" font-weight="700" fill="#1F2433" text-anchor="middle" class="mono">
+            <text x="79" y="50">4</text><text x="124" y="50">8</text><text x="169" y="50">2</text><text x="214" y="50">7</text>
+          </g>
+          <text x="242" y="50" font-size="13" font-weight="600" fill="#1F2433">= 4827</text>
+          <!-- Zeile 2: Stellenwerte zum Eintragen -->
+          <g stroke="#1F2433" stroke-width="1.1">
+            <line x1="62" y1="84" x2="96" y2="84"/><line x1="107" y1="84" x2="141" y2="84"/>
+            <line x1="152" y1="84" x2="186" y2="84"/><line x1="197" y1="84" x2="231" y2="84"/>
+            <line x1="258" y1="114" x2="306" y2="114"/>
+          </g>
+          <g class="loes mono" font-size="12" text-anchor="middle">
+            <text x="79" y="80">8</text><text x="124" y="80">4</text><text x="169" y="80">2</text><text x="214" y="80">1</text>
+            <text x="282" y="110" font-size="13">11</text>
+          </g>
+          <g fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4" stroke-dasharray="5 3">
+            <rect x="60" y="91" width="38" height="34" rx="5"/><rect x="105" y="91" width="38" height="34" rx="5"/>
+            <rect x="150" y="91" width="38" height="34" rx="5"/><rect x="195" y="91" width="38" height="34" rx="5"/>
+          </g>
+          <g font-size="17" font-weight="700" fill="#1F2433" text-anchor="middle" class="mono">
+            <text x="79" y="114">1</text><text x="124" y="114">0</text><text x="169" y="114">1</text><text x="214" y="114">1</text>
+          </g>
+          <text x="242" y="114" font-size="13" font-weight="600" fill="#1F2433">=</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Zwei statt zehn <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Im Zehnersystem gilt 4827 = 4 · 1000 + 8 · 100 + 2 · 10 + 7 · 1. Im Zweiersystem gibt es nur die Ziffern 0 und 1.</p>
+        <p><b class="op">Trage</b> die Stellenwerte des Zweiersystems über den Kästchen <b class="op">ein</b>. <b class="op">Berechne</b> damit den Wert von <code>1011</code>.</p>
+        <div class="linien" style="--z:1"><span class="loes">1 · 8 + 0 · 4 + 1 · 2 + 1 · 1 = 11</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Binär → Dezimal</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Stellenwerttafel für 8 Bit: Rechne die Binärzahlen in Dezimalzahlen um und umgekehrt. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert mono" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th class="mitte">128</th><th class="mitte">64</th><th class="mitte">32</th><th class="mitte">16</th><th class="mitte">8</th><th class="mitte">4</th><th class="mitte">2</th><th class="mitte">1</th><th class="mitte" style="width:22%">Dezimal</th></tr>
+        <tr><td class="mitte">0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td><span class="loes">45</span></td></tr>
+        <tr><td class="mitte">1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td><span class="loes">255</span></td></tr>
+        <tr><td class="mitte"><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td>100</td></tr>
+        <tr><td class="mitte"><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td>19</td></tr>
+      </table>
+      <div class="spalten mt" style="grid-template-columns: 290px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">bin_zu_dez</span>(bits):
+    wert = <span class="z">0</span>
+    <span class="k">for</span> ziffer <span class="k">in</span> bits:   <span class="c"># "1011"</span>
+        wert = wert * <span class="z">2</span> + int(ziffer)
+    <span class="k">return</span> wert</pre>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Verfolge</b> den Aufruf <code>bin_zu_dez("1101")</code> und <b class="op">trage</b> den Wert von <code>wert</code> nach jedem Durchlauf <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert mono" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k">ziffer</td><td>–</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+            <tr><td class="k">wert</td><td>0</td><td><span class="loes">1</span></td><td><span class="loes">3</span></td><td><span class="loes">6</span></td><td><span class="loes">13</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Stellenwertsystem zur Basis 2</div>
+      <p class="lueckentext">Im Zweiersystem gibt es nur die Ziffern <span class="luecke" style="--b:20mm"><span class="loes">0 und 1</span></span>. Die Stellenwerte sind <span class="luecke" style="--b:34mm"><span class="loes">Zweierpotenzen</span></span>: 1, 2, 4, 8, 16, … <b>Binär → Dezimal:</b> Jede Ziffer wird mit ihrem <span class="luecke" style="--b:28mm"><span class="loes">Stellenwert</span></span> multipliziert, die Produkte werden addiert. Im Code: <span class="luecke mono" style="--b:52mm"><span class="loes">wert = wert * 2 + int(ziffer)</span></span>. <b>Dezimal → Binär</b> (<span class="luecke" style="--b:46mm"><span class="loes">Divisionsrest-Verfahren</span></span>): Die Zahl wird wiederholt durch <span class="luecke" style="--b:10mm"><span class="loes">2</span></span> geteilt. Die <span class="luecke" style="--b:18mm"><span class="loes">Reste</span></span> ergeben, von <span class="luecke" style="--b:36mm"><span class="loes">unten nach oben</span></span> gelesen, die Binärzahl.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Das Divisionsrest-Verfahren</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Wandle</b> 37 mit dem Divisionsrest-Verfahren in eine Binärzahl <b class="op">um</b>. <span class="afb">AFB I</span></p>
+          <table class="raster zentriert mono" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th class="mitte">Rechnung</th><th class="mitte">Ergebnis</th><th class="mitte">Rest</th></tr>
+            <tr><td class="mitte">37 : 2</td><td>18</td><td>1</td></tr>
+            <tr><td class="mitte"><span class="loes">18 : 2</span></td><td><span class="loes">9</span></td><td><span class="loes">0</span></td></tr>
+            <tr><td class="mitte"><span class="loes">9 : 2</span></td><td><span class="loes">4</span></td><td><span class="loes">1</span></td></tr>
+            <tr><td class="mitte"><span class="loes">4 : 2</span></td><td><span class="loes">2</span></td><td><span class="loes">0</span></td></tr>
+            <tr><td class="mitte"><span class="loes">2 : 2</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td></tr>
+            <tr><td class="mitte"><span class="loes">1 : 2</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td></tr>
+          </table>
+          <p class="mt-s" style="margin-left:19px">Ergebnis: 37 = <span class="luecke mono" style="--b:30mm"><span class="loes">100101</span></span> (binär)</p>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Begründe</b>, warum man die Reste von unten nach oben lesen muss. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:4"><span class="loes">Der erste Rest ist die Einerstelle (2⁰). Jede weitere Division rückt eine Stelle nach links, der letzte Rest ist also die höchste Stelle.</span></div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Überprüfe</b> dein Ergebnis aus a) mit der Stellenwerttafel. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">32 + 4 + 1 = 37 ✓</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Umrechnen mit Python: verfolgen, testen, erweitern</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Code verfolgen: <code>dez_zu_bin</code></h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">dez_zu_bin</span>(zahl):
+    <span class="k">if</span> zahl == <span class="z">0</span>:
+        <span class="k">return</span> <span class="s">"0"</span>
+    bits = <span class="s">""</span>
+    <span class="k">while</span> zahl &gt; <span class="z">0</span>:
+        bits = str(zahl % <span class="z">2</span>) + bits
+        zahl = zahl // <span class="z">2</span>
+    <span class="k">return</span> bits</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> den Aufruf <code>dez_zu_bin(13)</code> in der Tracetabelle. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert mono" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th>Durchlauf</th><th class="mitte">zahl % 2</th><th class="mitte">bits</th><th class="mitte">zahl danach</th></tr>
+            <tr><td class="k">Start</td><td>–</td><td>""</td><td>13</td></tr>
+            <tr><td class="k">1</td><td><span class="loes">1</span></td><td><span class="loes">"1"</span></td><td><span class="loes">6</span></td></tr>
+            <tr><td class="k">2</td><td><span class="loes">0</span></td><td><span class="loes">"01"</span></td><td><span class="loes">3</span></td></tr>
+            <tr><td class="k">3</td><td><span class="loes">1</span></td><td><span class="loes">"101"</span></td><td><span class="loes">1</span></td></tr>
+            <tr><td class="k">4</td><td><span class="loes">1</span></td><td><span class="loes">"1101"</span></td><td><span class="loes">0</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum in der Zeile <code>bits = str(zahl % 2) + bits</code> der neue Rest <em>vorne</em> angefügt wird. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Reste entstehen von der niedrigsten zur höchsten Stelle; der neueste Rest gehört nach links.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Begründe</b>, warum die Funktion den Sonderfall <code>zahl == 0</code> braucht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Bei 0 läuft die while-Schleife nie, die Funktion gäbe den leeren String "" statt "0" zurück.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Feste Bitbreite</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">dez_zu_bin</span>(zahl, breite):
+    bits = <span class="s">""</span>
+    <span class="k">for</span> _ <span class="k">in</span> range(breite):
+        bits = str(zahl % <span class="z">2</span>) + bits
+        zahl = zahl // <span class="z">2</span>
+    <span class="k">return</span> bits</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> die Rückgabewerte von <code>dez_zu_bin(11, 8)</code> und <code>dez_zu_bin(200, 8)</code> <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt mono" style="--z:1"><span class="loes">"00001011" und "11001000"</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Ermittle</b> den Rückgabewert von <code>dez_zu_bin(300, 8)</code>. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">"00101100" (= 44 statt 300)</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Beurteile</b> das Verhalten der Funktion bei zu großen Zahlen und <b class="op">schlage</b> eine Verbesserung <b class="op">vor</b>. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Nach 8 Durchläufen ist zahl noch nicht 0; das höchste Bit (256) geht ohne Warnung verloren, das Ergebnis ist falsch. Besser: vorher prüfen, ob zahl &lt; 2 ** breite ist, sonst Fehlermeldung.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Funktionen entwickeln und testen</h2><span class="zusatz">zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> <code>bits_noetig(zahl)</code>: die kleinste Bitbreite, in die <code>zahl</code> passt (200 → 8, 300 → 9). <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"><span class="k">def</span> bits_noetig(zahl):
+    anzahl = 1
+    grenze = 2</div>
+            <div class="zeilen" style="--z:4"><span class="loes">    while zahl &gt;= grenze:
+        anzahl = anzahl + 1
+        grenze = grenze * 2
+    return anzahl</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Passe</b> das Divisionsrest-Verfahren auf Basis 16 <b class="op">an</b> (Reste 10 bis 15 → A bis F; <em>zahl</em> &gt; 0). <span class="afb">AFB III</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile">ziffern = "0123456789ABCDEF"
+<span class="k">def</span> dez_zu_hex(zahl):</div>
+            <div class="zeilen" style="--z:5"><span class="loes">    hexzahl = ""
+    while zahl &gt; 0:
+        hexzahl = ziffern[zahl % 16] + hexzahl
+        zahl = zahl // 16
+    return hexzahl</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Tauscht</b> eure Codefelder <b class="op">aus</b>. <b class="op">Testet</b> die Funktionen des anderen von Hand mit 200 und 300 bzw. 255 und 4096 und notiert die Ergebnisse. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">bits_noetig: 200 → 8, 300 → 9; dez_zu_hex: 255 → "FF", 4096 → "1000"</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

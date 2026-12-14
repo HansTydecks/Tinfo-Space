@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Switch &amp; DHCP – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Netzwerke" data-thema="Switch &amp; DHCP" data-url="https://tinfo.space/students/informatik/netzwerke/switch-und-dhcp">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Rechnernetz und Switch: Pakete gezielt zustellen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann ein Rechnernetz definieren, die Arbeitsweise eines Switches erklären, den Ablauf von DHCP beschreiben und APIPA-Adressen deuten.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="120" viewBox="0 0 236 120" aria-label="Sechs Laptops mit Fragezeichen statt IP-Adresse, daneben eine Liste zum Eintragen von Hand">
+          <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3">
+            <rect x="8" y="10" width="40" height="26" rx="2"/><rect x="62" y="10" width="40" height="26" rx="2"/><rect x="116" y="10" width="40" height="26" rx="2"/>
+            <rect x="8" y="62" width="40" height="26" rx="2"/><rect x="62" y="62" width="40" height="26" rx="2"/><rect x="116" y="62" width="40" height="26" rx="2"/>
+          </g>
+          <g fill="#3F8CF0">
+            <rect x="3" y="36" width="50" height="4" rx="1"/><rect x="57" y="36" width="50" height="4" rx="1"/><rect x="111" y="36" width="50" height="4" rx="1"/>
+            <rect x="3" y="88" width="50" height="4" rx="1"/><rect x="57" y="88" width="50" height="4" rx="1"/><rect x="111" y="88" width="50" height="4" rx="1"/>
+          </g>
+          <g font-size="14" font-weight="700" fill="#C77A0A" text-anchor="middle">
+            <text x="28" y="28">?</text><text x="82" y="28">?</text><text x="136" y="28">?</text>
+            <text x="28" y="80">?</text><text x="82" y="80">?</text><text x="136" y="80">?</text>
+          </g>
+          <!-- Liste -->
+          <rect x="172" y="8" width="58" height="96" rx="3" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <g stroke="#A3A9B5" stroke-width="1.2">
+            <line x1="180" y1="26" x2="222" y2="26"/><line x1="180" y1="40" x2="222" y2="40"/><line x1="180" y1="54" x2="222" y2="54"/>
+            <line x1="180" y1="68" x2="222" y2="68"/><line x1="180" y1="82" x2="222" y2="82"/><line x1="180" y1="96" x2="222" y2="96"/>
+          </g>
+          <text x="118" y="114" text-anchor="middle" font-size="10.5" fill="#5B6272">IP-Adressen von Hand eintragen?</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> 30 Laptops, 30 Adressen <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Im Computerraum sollen 30 neue Laptops ins Netz. Jedes Gerät braucht eine eindeutige IP-Adresse.</p>
+        <p><b class="op">Nenne</b> zwei Probleme, wenn man alle Adressen von Hand einträgt.</p>
+        <div class="linien" style="--z:2"><span class="loes">Es ist mühsam und dauert lange. Es passieren Fehler, z. B. doppelt vergebene Adressen.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke Rechnernetz -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Rechnernetz</div>
+      <p class="lueckentext">Ein <b>Rechnernetz</b> ist eine physische und logische Verbindung von mindestens <span class="luecke" style="--b:18mm"><span class="loes">zwei</span></span> Informatiksystemen über ein <span class="luecke" style="--b:44mm"><span class="loes">Übertragungsmedium</span></span>, damit sie <span class="luecke" style="--b:30mm"><span class="loes">Ressourcen</span></span> gemeinsam nutzen können. Beispiele: Client ↔ Server, Rechner ↔ <span class="luecke" style="--b:24mm"><span class="loes">Drucker</span></span>, Rechner ↔ Router mit Internetzugang.</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Wie arbeitet ein Switch?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Ein <b>Switch</b> verbindet mehrere Geräte im selben Netzwerk. Er merkt sich, an welchem Anschluss (Port) welche MAC-Adresse hängt, und leitet Pakete <b>gezielt</b> nur dorthin weiter.</p>
+      <div class="spalten" style="grid-template-columns: 340px 1fr">
+        <svg width="340" height="196" viewBox="0 0 340 196" aria-label="Switch mit drei Ports; an Port 1 Rechner A, an Port 2 Rechner B, an Port 3 Rechner C, jeweils mit IP- und MAC-Adresse">
+          <!-- Leitungen -->
+          <g stroke="#1F2433" stroke-width="1.8">
+            <line x1="170" y1="62" x2="170" y2="96"/><line x1="70" y1="114" x2="120" y2="114"/><line x1="220" y1="114" x2="270" y2="114"/>
+          </g>
+          <!-- Switch -->
+          <rect x="120" y="96" width="100" height="36" rx="5" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.6"/>
+          <text x="170" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">Switch</text>
+          <g font-size="10.5" fill="#5B6272" text-anchor="middle"><text x="196" y="88">Port 1</text><text x="96" y="108">Port 2</text><text x="245" y="108">Port 3</text></g>
+          <!-- Rechner A -->
+          <rect x="140" y="20" width="60" height="40" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <text x="170" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#1F63C6">A</text>
+          <text x="210" y="32" font-size="10.5" fill="#1F2433" class="mono">192.168.0.10</text>
+          <text x="210" y="46" font-size="10.5" fill="#1F2433" class="mono">MAC …:0A</text>
+          <!-- Rechner B -->
+          <rect x="10" y="94" width="60" height="40" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <text x="40" y="119" text-anchor="middle" font-size="13" font-weight="700" fill="#1F63C6">B</text>
+          <text x="10" y="152" font-size="10.5" fill="#1F2433" class="mono">192.168.0.11</text>
+          <text x="10" y="166" font-size="10.5" fill="#1F2433" class="mono">MAC …:0B</text>
+          <!-- Rechner C -->
+          <rect x="270" y="94" width="60" height="40" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <text x="300" y="119" text-anchor="middle" font-size="13" font-weight="700" fill="#1F63C6">C</text>
+          <text x="250" y="152" font-size="10.5" fill="#1F2433" class="mono">192.168.0.12</text>
+          <text x="250" y="166" font-size="10.5" fill="#1F2433" class="mono">MAC …:0C</text>
+          <text x="170" y="190" text-anchor="middle" font-size="10.5" fill="#5B6272">Adressen: Beispielwerte</text>
+        </svg>
+        <div>
+          <p class="teil"><span class="tb">a)</span>Alle drei Rechner haben schon ein Paket gesendet. <b class="op">Ergänze</b> die Tabelle, die sich der Switch gemerkt hat. <span class="afb">AFB I</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th>Port</th><th>MAC-Adresse</th></tr>
+            <tr><td class="k">1</td><td><span class="loes">…:0A (Rechner A)</span></td></tr>
+            <tr><td class="k">2</td><td><span class="loes">…:0B (Rechner B)</span></td></tr>
+            <tr><td class="k">3</td><td><span class="loes">…:0C (Rechner C)</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span>A schickt ein Paket an C. <b class="op">Erkläre</b>, wie der Switch es weiterleitet und warum B es nicht erhält. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Der Switch liest die Ziel-MAC …:0C, findet sie in seiner Tabelle an Port 3 und leitet das Paket nur dorthin. An Port 2 (B) schickt er nichts.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Begründe</b>, warum ein Switch mit MAC-Adressen statt mit IP-Adressen arbeitet. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Er verbindet Geräte im selben lokalen Netz. Dort findet man ein Gerät über die MAC-Adresse; die IP-Adresse dient dem Weg zum Zielnetz (Router).</span></div>
+    </section>
+
+    <!-- Merke DHCP -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> DHCP</div>
+      <p class="lueckentext">Das <b>Dynamic Host Configuration Protocol</b> läuft als <span class="luecke" style="--b:34mm"><span class="loes">Server-Programm</span></span>, in der Regel eines pro Netzwerk. Meldet sich ein neues Gerät, bekommt es automatisch eine freie <span class="luecke" style="--b:28mm"><span class="loes">IP-Adresse</span></span> aus einem festgelegten Bereich, die <span class="luecke" style="--b:32mm"><span class="loes">Subnetzmaske</span></span>, das <span class="luecke" style="--b:24mm"><span class="loes">Gateway</span></span> (Router ins nächste Netz) und den <span class="luecke" style="--b:28mm"><span class="loes">DNS-Server</span></span>. So werden <span class="luecke" style="--b:28mm"><span class="loes">doppelte</span></span> oder falsche Adressen vermieden.</p>
+    </div>
+
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>DHCP und APIPA: Adressen automatisch vergeben</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Der Ablauf von DHCP</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <svg width="640" height="132" viewBox="0 0 640 132" aria-label="Ablaufdiagramm: neues Gerät ohne Adresse links, DHCP-Server rechts, zwei Nachrichten mit Schreiblinien" style="margin-left:19px">
+        <defs>
+          <marker id="dhcp-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+        </defs>
+        <rect x="4" y="4" width="150" height="40" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+        <text x="79" y="21" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2433">Neues Gerät</text>
+        <text x="79" y="36" text-anchor="middle" font-size="10.5" fill="#1F2433" class="mono">Adresse 0.0.0.0</text>
+        <rect x="486" y="4" width="150" height="40" rx="5" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.5"/>
+        <text x="561" y="29" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2433">DHCP-Server</text>
+        <g stroke="#A3A9B5" stroke-width="1.2" stroke-dasharray="4 3"><line x1="79" y1="44" x2="79" y2="128"/><line x1="561" y1="44" x2="561" y2="128"/></g>
+        <line x1="84" y1="74" x2="552" y2="74" stroke="#1F2433" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#dhcp-pf)"/>
+        <line x1="556" y1="116" x2="88" y2="116" stroke="#1F2433" stroke-width="2" marker-end="url(#dhcp-pf)"/>
+        <text x="100" y="88" font-size="10.5" fill="#5B6272">① Rundruf an alle (gestrichelt)</text>
+        <text x="100" y="130" font-size="10.5" fill="#5B6272">② Antwort an das neue Gerät</text>
+        <g stroke="#1F2433" stroke-width="1.1"><line x1="140" y1="66" x2="500" y2="66"/><line x1="200" y1="108" x2="440" y2="108"/></g>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="320" y="62">„Gibt es hier einen DHCP-Server?“</text>
+          <text x="320" y="104">Adressangebot</text>
+        </g>
+      </svg>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Beschrifte</b> die beiden Nachrichten im Diagramm. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span>Der DHCP-Server vergibt Adressen von <span class="mono">192.168.0.11</span> bis <span class="mono">192.168.0.50</span>. Die Adressen .11 bis .22 sind schon vergeben. <b class="op">Gib</b> eine passende Adresse für das neue Gerät <b class="op">an</b>. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">z. B. 192.168.0.23 (jede freie Adresse von .23 bis .50)</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erkläre</b>, warum ein Netz in der Regel nur einen DHCP-Server hat. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Zwei Server wissen nicht voneinander. Sie könnten dieselbe Adresse doppelt vergeben oder widersprüchliche Angaben (Gateway, DNS) machen.</span></div>
+    </section>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Fehlersuche: Was ist hier los?</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="info mb">Fällt der DHCP-Server aus, geben sich viele Betriebssysteme selbst eine Adresse aus dem Bereich <span class="mono">169.254.0.0/16</span>. Das nennt man <b>APIPA</b> (<i>Automatic Private IP Addressing</i>). Ist APIPA nicht aktiv, erhält das Gerät gar keine Adresse.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Deutet</b> die Ausgaben von <span class="mono">ipconfig</span> und <b class="op">beschreibt</b> die Folgen für das Gerät. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:30%">Ausgabe (Beispielwerte)</th><th style="width:30%">Was ist passiert?</th><th>Folge</th></tr>
+        <tr><td class="mono">IP 192.168.0.23<br>Gateway 192.168.0.1</td><td><span class="loes">DHCP hat funktioniert</span></td><td><span class="loes">Netz und Internet erreichbar</span></td></tr>
+        <tr><td class="mono">IP 169.254.13.7<br>Gateway –</td><td><span class="loes">keine DHCP-Antwort, APIPA-Adresse</span></td><td><span class="loes">nur APIPA-Geräte im selben Segment, kein Internet</span></td></tr>
+        <tr><td class="mono">IP 0.0.0.0<br>Gateway –</td><td><span class="loes">keine DHCP-Antwort, APIPA nicht aktiv</span></td><td><span class="loes">keine Adresse, keine Verbindung</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Begründet</b>, warum ein Gerät mit APIPA-Adresse nicht ins Internet kommt, und <b class="op">nennt</b> zwei Dinge, die man prüfen sollte. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Ohne DHCP kennt es kein Gateway, also keinen Router ins nächste Netz. Prüfen: Kabel bzw. WLAN und Router/DHCP-Server.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Von Hand oder automatisch?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Ein Kollege schlägt vor, im Computerraum alle Adressen von Hand zu vergeben, „damit DHCP nicht ausfallen kann“. <b class="op">Beurteile</b> den Vorschlag. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Pro: unabhängig vom DHCP-Server. Contra: mühsam, fehleranfällig (doppelte Adressen), Gateway und DNS müssen überall von Hand stimmen, neue Geräte brauchen Handarbeit. Urteil: DHCP ist besser; Ausfall per APIPA schnell erkennbar.</span></div>
+      <div class="tipp mt-s"><b>Tipp:</b> In Filius kannst du beides ausprobieren: Adressen von Hand vergeben, mit <span class="mono">ping</span> testen und dann einen Rechner als DHCP-Server einrichten.</div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

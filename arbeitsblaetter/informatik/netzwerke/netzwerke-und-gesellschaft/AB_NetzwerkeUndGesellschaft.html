@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Netzwerke &amp; Gesellschaft – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Netzwerke" data-thema="Netzwerke &amp; Gesellschaft" data-url="https://tinfo.space/students/informatik/netzwerke/netzwerke-und-gesellschaft">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Soziale Netzwerke: Wer bestimmt deinen Feed?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann erklären, wie ein Empfehlungsalgorithmus eine Filterblase erzeugt, Filterblase und Echokammer unterscheiden und Posts mit einer Checkliste prüfen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="132" viewBox="0 0 236 132" aria-label="Handy mit dem Feed der Plattform Zwitscher: drei Posts gegen Schokolade und für Zahnarztbesuche">
+          <rect x="60" y="4" width="116" height="124" rx="10" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <text x="118" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2433">Zwitscher</text>
+          <g fill="#FBEAEA" stroke="#D64545" stroke-width="1.2">
+            <rect x="68" y="28" width="100" height="28" rx="4"/><rect x="68" y="62" width="100" height="28" rx="4"/><rect x="68" y="96" width="100" height="26" rx="4"/>
+          </g>
+          <g font-size="10.5" fill="#1F2433" text-anchor="middle">
+            <text x="118" y="46">Schoko verbieten!</text>
+            <text x="118" y="80">4× Zahnarzt!</text>
+            <text x="118" y="113">Zucker = Gift!</text>
+          </g>
+          <!-- Daumen/Herzen links und rechts -->
+          <g font-size="16" fill="#C77A0A" text-anchor="middle" font-weight="700">
+            <text x="30" y="48">♥</text><text x="206" y="82">♥</text><text x="30" y="114">♥</text>
+          </g>
+          <text x="30" y="64" text-anchor="middle" font-size="10.5" fill="#5B6272">Like</text>
+          <text x="206" y="98" text-anchor="middle" font-size="10.5" fill="#5B6272">Like</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Was ist mit Alex los? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Alex ist seit Wochen ständig auf der neuen Plattform <i>Zwitscher</i>. Jetzt ist er überzeugt: Schokolade sollte verboten werden, und jeder muss viermal im Jahr zum Zahnarzt.</p>
+        <p><b class="op">Stelle</b> eine Vermutung <b class="op">auf</b>, wie das passieren konnte.</p>
+        <div class="linien" style="--z:2"><span class="loes">Die Plattform zeigt ihm immer mehr Posts zu diesem Thema, weil er sie liked. Andere Meinungen sieht er kaum.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Der Kreislauf des Empfehlungsalgorithmus</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>interagiert</span><span>Daten</span><span>mehr vom Gleichen</span><span>Empfehlungsalgorithmus</span><span>Werbung</span></div>
+      <svg width="640" height="150" viewBox="0 0 640 150" aria-label="Kreislauf aus vier Stationen mit Lücken: Alex reagiert auf Posts, die Plattform speichert Daten, der Feed zeigt Ähnliches, ein Algorithmus berechnet" style="margin-left:19px">
+        <defs>
+          <marker id="nug-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+        </defs>
+        <rect x="4" y="4" width="270" height="52" rx="8" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+        <rect x="366" y="4" width="270" height="52" rx="8" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.5"/>
+        <rect x="366" y="94" width="270" height="52" rx="8" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <rect x="4" y="94" width="270" height="52" rx="8" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.5" stroke-dasharray="1.5 3"/>
+        <g font-size="11.5" fill="#1F2433">
+          <text x="16" y="24">① Alex</text><text x="206" y="46">mit Posts.</text>
+          <text x="378" y="24">② Die Plattform speichert diese</text><text x="566" y="46">.</text>
+          <text x="378" y="114">③ Was Alex gefällt, berechnet ein</text><text x="618" y="136">.</text>
+          <text x="16" y="114">④ Der Feed zeigt Alex</text><text x="266" y="136">.</text>
+        </g>
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="16" y1="48" x2="200" y2="48"/>
+          <line x1="378" y1="48" x2="560" y2="48"/>
+          <line x1="378" y1="138" x2="614" y2="138"/>
+          <line x1="16" y1="138" x2="262" y2="138"/>
+        </g>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="108" y="44">interagiert</text>
+          <text x="469" y="44">Daten</text>
+          <text x="496" y="134">Empfehlungsalgorithmus</text>
+          <text x="139" y="134">mehr vom Gleichen</text>
+        </g>
+        <g fill="none" stroke="#1F2433" stroke-width="2">
+          <line x1="280" y1="30" x2="358" y2="30" marker-end="url(#nug-pf)"/>
+          <line x1="501" y1="60" x2="501" y2="88" marker-end="url(#nug-pf)"/>
+          <line x1="360" y1="120" x2="282" y2="120" marker-end="url(#nug-pf)"/>
+          <line x1="139" y1="90" x2="139" y2="62" marker-end="url(#nug-pf)"/>
+        </g>
+      </svg>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> den Kreislauf mit Begriffen aus dem Wortspeicher. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Nenne</b> drei Arten, wie man mit einem Post interagiert. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">liken, kommentieren, lange ansehen</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erkläre</b> mit dem Kreislauf, warum Alex nach einigen Wochen fast nur noch Posts gegen Schokolade sieht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Jedes Like zeigt der Plattform sein Interesse. Der Algorithmus zeigt ihm deshalb mehr davon. Alex reagiert wieder darauf, der Kreislauf verstärkt sich. Andere Sichtweisen verschwinden.</span></div>
+      <p class="teil"><span class="tb">d)</span><b class="op">Beschreibe</b>, an welcher Station im Kreislauf Alex selbst etwas ändern kann und wie. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Bei ①: Er folgt bewusst Accounts, die anders denken, und reagiert auch auf andere Posts. Dann ändern sich die Daten und sein Feed.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Filterblase und Echokammer</div>
+      <p class="lueckentext">Plattformen zeigen dir bevorzugt Inhalte, mit denen du wahrscheinlich <span class="luecke" style="--b:30mm"><span class="loes">interagierst</span></span>. Das berechnet ein <span class="luecke" style="--b:50mm"><span class="loes">Empfehlungsalgorithmus</span></span> aus deinen Daten. So entsteht eine <span class="luecke" style="--b:30mm"><span class="loes">Filterblase</span></span>: Du siehst immer mehr vom Gleichen und immer weniger andere <span class="luecke" style="--b:30mm"><span class="loes">Sichtweisen</span></span>. In einer <span class="luecke" style="--b:30mm"><span class="loes">Echokammer</span></span> bestätigen sich Gleichgesinnte gegenseitig. Eine Meinung wirkt dadurch viel <span class="luecke" style="--b:30mm"><span class="loes">verbreiteter</span></span>, als sie ist.</p>
+      <p class="lueckentext mt-s">Beim Lesen von Posts fragst du: <b>Wer</b> schreibt das? Gibt es <span class="luecke" style="--b:24mm"><span class="loes">Belege</span></span>, die ich prüfen kann? Soll mich der Beitrag vor allem wütend oder <span class="luecke" style="--b:26mm"><span class="loes">ängstlich</span></span> machen? Was sagen <span class="luecke" style="--b:34mm"><span class="loes">seriöse Quellen</span></span> mit einer anderen Sicht?</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Folgen erkennen und Posts kritisch prüfen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Filterblase oder Echokammer?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> für jede Situation <b class="op">an</b>, ob vor allem eine Filterblase oder eine Echokammer beschrieben wird. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th>Situation</th><th class="kreuz">Filter&shy;blase</th><th class="kreuz">Echo&shy;kammer</th></tr>
+        <tr><td>Mila schaut viele Katzenvideos. Ihr Feed zeigt bald fast nur noch Katzen.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>In einer Gruppe schreiben alle: „Das sehen doch alle so!“ Niemand widerspricht.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>Tom sieht zu einem Streitthema nur noch Beiträge, die seiner Meinung sind.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>Unter einem Post liken sich Gleichgesinnte gegenseitig hoch. Die Meinung wirkt riesig.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Folgen für die Gesellschaft</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Erläutert</b> jede Folge mit einem Beispiel, z. B. aus Alex’ Geschichte. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:36%">Folge</th><th>Beispiel</th></tr>
+        <tr style="height:36px"><td>Meinungen werden extremer.</td><td><span class="loes">Alex will Schokolade gleich ganz verbieten.</span></td></tr>
+        <tr style="height:36px"><td>Gruppen verstehen sich schlechter.</td><td><span class="loes">Alex versteht Schokofans nicht mehr, sie ihn auch nicht.</span></td></tr>
+        <tr style="height:36px"><td>Falschinformationen verbreiten sich schneller.</td><td><span class="loes">„Zucker = Gift“ wird oft geteilt, ohne Beleg.</span></td></tr>
+        <tr style="height:36px"><td>Diskussionen werden härter geführt.</td><td><span class="loes">Kommentare werden beleidigend statt sachlich.</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Checkliste: Einen Post prüfen</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="info mb"><b>@wahrheit_jetzt_123</b> auf Zwitscher (erfundenes Beispiel): „ACHTUNG!!! Schokolade macht süchtig wie eine Droge! Ärzte verschweigen das! Teilt das, bevor es gelöscht wird!!!“</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Prüft</b> den Post mit der Checkliste und <b class="op">notiert</b> eure Ergebnisse. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:30%">Frage der Checkliste</th><th>Ergebnis für diesen Post</th></tr>
+        <tr><td><b>Wer</b> schreibt das?</td><td><span class="loes">unbekannter Account, Person nicht erkennbar</span></td></tr>
+        <tr><td><b>Belege?</b></td><td><span class="loes">keine Quelle, nichts überprüfbar</span></td></tr>
+        <tr><td><b>Gefühl statt Fakten?</b></td><td><span class="loes">ja: Großbuchstaben, „!!!“, soll Angst machen</span></td></tr>
+        <tr><td><b>Andere Sicht?</b></td><td><span class="loes">seriöse Quellen (z. B. Gesundheitsseiten) prüfen</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Beurteilt</b>, ob ihr den Post teilen würdet. <b class="op">Begründet</b> mit der Checkliste. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Nein: Absender unbekannt, keine Belege, der Post spielt mit Angst. Teilen würde eine mögliche Falschinformation verbreiten.</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Mein eigener Feed</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <p><b class="op">Beschreibe</b>, ob du eine Filterblase aus deinem eigenen Leben kennst. <b class="op">Nenne</b> einen Schritt, mit dem du deinen Feed vielfältiger machst. <span class="satzanfang">In meinem Feed sehe ich vor allem …</span></p>
+      <div class="linien" style="--z:3"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>IP- und MAC-Adressen – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Netzwerke" data-thema="IP- und MAC-Adressen" data-url="https://tinfo.space/students/informatik/netzwerke/ip-und-mac">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>IPv4-Adressen: Die Anschrift im Netz</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann den Aufbau von IPv4-, IPv6- und MAC-Adressen beschreiben, IP-Adressen ins Binärsystem umwandeln und IP- und MAC-Adresse vergleichen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="120" viewBox="0 0 236 120" aria-label="Briefumschlag mit Anschrift: Name, Straße mit Hausnummer, Postleitzahl und Ort">
+          <rect x="8" y="10" width="220" height="102" rx="6" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <path d="M8 16 L118 64 L228 16" fill="none" stroke="#A3A9B5" stroke-width="1.3"/>
+          <rect x="186" y="18" width="30" height="34" rx="2" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.3"/>
+          <g font-size="11.5" fill="#1F2433">
+            <text x="88" y="78">Lea Beispiel</text>
+            <text x="88" y="92">Hauptstraße 5</text>
+            <text x="88" y="106">01234 Musterstadt</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ohne Anschrift kein Brief <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Ein Brief kommt nur an, wenn die Anschrift eindeutig ist. Auch im Netz müssen Datenpakete ihr Ziel finden.</p>
+        <p><b class="op">Beschreibe</b>, was jedes Gerät im Netz deshalb braucht.</p>
+        <div class="linien" style="--z:2"><span class="loes">Eine eindeutige Netzwerkadresse, so wie ein Haus eine Postanschrift hat.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke IPv4 -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> IPv4-Adresse</div>
+      <p class="lueckentext">Eine <b>IPv4-Adresse</b> besteht aus <span class="luecke" style="--b:16mm"><span class="loes">vier</span></span> Zahlen von 0 bis <span class="luecke" style="--b:16mm"><span class="loes">255</span></span>, getrennt durch <span class="luecke" style="--b:22mm"><span class="loes">Punkte</span></span>, z. B. <span class="mono">192.168.0.15</span>. Jede der Zahlen entspricht <span class="luecke" style="--b:16mm"><span class="loes">8</span></span> Bit, die ganze Adresse also <span class="luecke" style="--b:16mm"><span class="loes">32</span></span> Bit. Ein Teil der Adresse beschreibt das <span class="luecke" style="--b:26mm"><span class="loes">Netzwerk</span></span>, der andere Teil das <span class="luecke" style="--b:22mm"><span class="loes">Gerät</span></span> darin.</p>
+<pre class="code mt-s">  192    .   168    .    0     .    15
+11000000 . 10101000 . 00000000 . 00001111</pre>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Gültig oder nicht?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> alle gültigen IPv4-Adressen <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <div class="ankreuzen nebeneinander mono">
+        <span class="richtig">10.0.0.1</span>
+        <span>192.168.1.300</span>
+        <span>172.16.5</span>
+        <span class="richtig">8.8.8.8</span>
+        <span>192.168.0.1.7</span>
+        <span class="richtig">255.255.255.0</span>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Begründe</b> für jede ungültige Adresse, was nicht stimmt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">192.168.1.300: 300 ist größer als 255. 172.16.5: nur drei Zahlen. 192.168.0.1.7: fünf Zahlen statt vier.</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>IP-Adressen binär</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Wandle</b> die IP-Adresse <span class="mono">10.0.12.200</span> in Binärzahlen <b class="op">um</b>. Trage jedes Bit in die Tabelle ein. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert mono" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:16%">Zahl</th><th>128</th><th>64</th><th>32</th><th>16</th><th>8</th><th>4</th><th>2</th><th>1</th></tr>
+        <tr><td class="k">10</td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td></tr>
+        <tr><td class="k">0</td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td></tr>
+        <tr><td class="k">12</td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td></tr>
+        <tr><td class="k">200</td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td></tr>
+      </table>
+      <div class="tipp mt-s"><b>Tipp:</b> Prüfe von links nach rechts, ob der Stellenwert in den Rest passt. Beispiel: 5 = 4 + 1 → <span class="mono">00000101</span></div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Berechne</b>, wie viele IPv4-Adressen es mit 32 Bit gibt, und <b class="op">erkläre</b>, warum sie nicht reichen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">2³² ≈ 4,3 Milliarden Adressen. Das reicht nicht für alle Smartphones, Laptops, Smart-TVs und vernetzten Geräte der Welt.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erkläre</b> mit dem Binärsystem, warum keine der vier Zahlen größer als 255 sein kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Jede Zahl hat 8 Bit. Die größte 8-Bit-Zahl ist 11111111 = 255.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Private, öffentliche und MAC-Adressen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Private und öffentliche IP-Adressen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <svg width="640" height="112" viewBox="0 0 640 112" aria-label="Heimnetz mit Laptop und Handy mit privaten Adressen, Router mit privater Adresse innen und öffentlicher Adresse außen, rechts das Internet" style="margin-left:19px">
+        <rect x="4" y="4" width="356" height="104" rx="8" fill="#F3F4F7" stroke="#A3A9B5" stroke-width="1.3" stroke-dasharray="5 3"/>
+        <text x="14" y="20" font-size="10.5" fill="#5B6272">Heimnetz (lokales Netz)</text>
+        <!-- Laptop -->
+        <rect x="24" y="34" width="56" height="34" rx="3" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+        <rect x="16" y="68" width="72" height="6" rx="2" fill="#3F8CF0"/>
+        <text x="52" y="92" text-anchor="middle" font-size="10.5" fill="#1F2433" class="mono">192.168.0.12</text>
+        <!-- Handy -->
+        <rect x="140" y="32" width="24" height="42" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+        <text x="152" y="92" text-anchor="middle" font-size="10.5" fill="#1F2433" class="mono">192.168.0.15</text>
+        <!-- Leitungen -->
+        <g stroke="#1F2433" stroke-width="1.4" stroke-dasharray="4 3"><line x1="90" y1="52" x2="138" y2="52"/><line x1="166" y1="52" x2="320" y2="52"/></g>
+        <!-- Router -->
+        <rect x="320" y="34" width="90" height="36" rx="6" fill="#fff" stroke="#1F2433" stroke-width="1.6"/>
+        <text x="365" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">Router</text>
+        <text x="350" y="92" text-anchor="end" font-size="10.5" fill="#1F2433" class="mono">innen: 192.168.0.1</text>
+        <!-- nach außen -->
+        <line x1="410" y1="52" x2="512" y2="52" stroke="#1F2433" stroke-width="2"/>
+        <text x="462" y="24" text-anchor="middle" font-size="10.5" fill="#1F2433" class="mono">außen: 203.0.113.7</text>
+        <ellipse cx="574" cy="52" rx="60" ry="30" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+        <text x="574" y="56" text-anchor="middle" font-size="12" font-weight="600" fill="#C77A0A">Internet</text>
+        <text x="636" y="102" text-anchor="end" font-size="10.5" fill="#5B6272">alle Adressen: Beispielwerte</text>
+      </svg>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:24%"></th><th>Private IP-Adresse</th><th>Öffentliche IP-Adresse</th></tr>
+        <tr><td class="k">gültig …</td><td><span class="loes">nur im lokalen Netz (zu Hause, Schule)</span></td><td><span class="loes">weltweit eindeutig, im Internet sichtbar</span></td></tr>
+        <tr><td class="k">vergeben von …</td><td><span class="loes">dem lokalen Netz (Router)</span></td><td><span class="loes">dem Internetanbieter</span></td></tr>
+        <tr><td class="k">Beispiel aus der Grafik</td><td><span class="loes">192.168.0.12</span></td><td><span class="loes">203.0.113.7</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b> die Rolle des Routers zwischen Heimnetz und Internet. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Er verbindet beide Welten: Innen haben die Geräte private Adressen, nach außen nutzt der Router eine öffentliche Adresse für alle.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>IPv6 und MAC: Adressen erkennen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:44%">Adresse</th><th style="width:10%">Art</th><th style="width:8%">Bit</th><th>Aufbau</th></tr>
+        <tr><td class="mono">2001:0db8:85a3:0000:0000:8a2e:0370:7334</td><td><span class="loes">IPv6</span></td><td><span class="loes">128</span></td><td><span class="loes">8 Hex-Blöcke, Doppelpunkte</span></td></tr>
+        <tr><td class="mono">00:1A:2B:3C:4D:5E</td><td><span class="loes">MAC</span></td><td><span class="loes">48</span></td><td><span class="loes">6 Paare Hex-Ziffern</span></td></tr>
+        <tr><td class="mono">192.168.0.15</td><td><span class="loes">IPv4</span></td><td><span class="loes">32</span></td><td><span class="loes">4 Zahlen 0–255, Punkte</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Bestimme</b> wie bei IPv4, wie viele MAC-Adressen es geben kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">48 Bit → 2⁴⁸ ≈ 281 Billionen MAC-Adressen</span></div>
+    </section>
+
+    <!-- Merke MAC -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> MAC-Adresse</div>
+      <p class="lueckentext">Die <b>MAC-Adresse</b> (<i>Media Access Control</i>) gehört fest zur <span class="luecke" style="--b:32mm"><span class="loes">Netzwerkkarte</span></span> eines Geräts und wird vom <span class="luecke" style="--b:26mm"><span class="loes">Hersteller</span></span> vergeben. Die ersten drei Paare verraten den <span class="luecke" style="--b:26mm"><span class="loes">Hersteller</span></span>.</p>
+    </div>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>IP oder MAC?</h2><span class="zusatz">a) zu zweit, b) allein</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vergleicht</b> IP- und MAC-Adresse in der Tabelle. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:20%"></th><th>IP-Adresse</th><th>MAC-Adresse</th></tr>
+        <tr><td class="k">Wofür?</td><td><span class="loes">Weg zum Zielnetzwerk finden (Router)</span></td><td><span class="loes">Gerät im lokalen Netz finden (Switch)</span></td></tr>
+        <tr><td class="k">Änderbar?</td><td><span class="loes">ja, je nach Netz</span></td><td><span class="loes">bleibt meist gleich</span></td></tr>
+        <tr><td class="k">Vergleich Post</td><td><span class="loes">Straße und Hausnummer</span></td><td><span class="loes">Name der Person im Haus</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span>Lea prüft mit <span class="mono">ipconfig</span>: Ihr Laptop hat heute eine andere IP-Adresse im Heimnetz als letzte Woche. <b class="op">Stelle</b> eine Hypothese <b class="op">auf</b>, woran das liegt. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Der Router vergibt die privaten Adressen und hat ihrem Laptop beim neuen Verbinden eine andere gegeben. Die MAC-Adresse bleibt gleich.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

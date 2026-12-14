@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PyTurtle Block 5 – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="PyTurtle Block 5: Bibliotheken und Funktionen" data-url="https://tinfo.space/students/informatik/algorithmen/pyturtle/block5">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Bibliotheken: fertige Funktionen nutzen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Bibliotheken nutzen und eigene Funktionen mit Parametern und Rückgabewerten schreiben.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="300" height="126" viewBox="0 0 300 126" aria-label="Drei Werkzeugkästen: turtle, random und math mit je drei Funktionen">
+          <g stroke-width="1.5">
+            <rect x="4" y="22" width="90" height="96" rx="6" fill="#EAF2FD" stroke="#3F8CF0"/>
+            <rect x="104" y="22" width="90" height="96" rx="6" fill="#FDF2E0" stroke="#F2A12E" stroke-dasharray="5 3"/>
+            <rect x="204" y="22" width="92" height="96" rx="6" fill="#E6F4EC" stroke="#1E8449" stroke-dasharray="2 3"/>
+          </g>
+          <g stroke="#1F2433" stroke-width="1.4" fill="none">
+            <path d="M34 22 L34 12 L64 12 L64 22"/><path d="M134 22 L134 12 L164 12 L164 22"/><path d="M235 22 L235 12 L265 12 L265 22"/>
+          </g>
+          <g font-size="12" font-weight="700" fill="#1F2433" text-anchor="middle" class="mono">
+            <text x="49" y="42">turtle</text><text x="149" y="42">random</text><text x="250" y="42">math</text>
+          </g>
+          <line x1="12" y1="50" x2="86" y2="50" stroke="#A3A9B5"/><line x1="112" y1="50" x2="186" y2="50" stroke="#A3A9B5"/><line x1="212" y1="50" x2="288" y2="50" stroke="#A3A9B5"/>
+          <g font-size="10.5" fill="#1F2433" class="mono">
+            <text x="12" y="68">forward()</text><text x="12" y="86">left()</text><text x="12" y="104">circle()</text>
+            <text x="112" y="68">randint()</text><text x="112" y="86">choice()</text><text x="112" y="104">random()</text>
+            <text x="212" y="68">pi</text><text x="212" y="86">sqrt()</text><text x="212" y="104">pow()</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Werkzeugkästen <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Eine <b>Bibliothek</b> ist eine Sammlung von Funktionen, die andere Programmierer geschrieben haben.</p>
+        <p><b class="op">Nenne</b> die Bibliothek, die du jeweils brauchst: einen Würfel simulieren, eine Kreisfläche berechnen, eine Linie zeichnen.</p>
+        <div class="linien" style="--z:1"><span class="loes">Würfel: random · Kreisfläche: math · Linie: turtle</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Funktionen aus random und math</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschreibe</b> kurz, was jeder Aufruf liefert. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:32%">Aufruf</th><th>Ergebnis</th></tr>
+        <tr><td class="mono">random.randint(1, 6)</td><td>zufällige ganze Zahl von 1 bis 6</td></tr>
+        <tr><td class="mono">random.choice(farben)</td><td><span class="loes">zufälliges Element aus der Liste farben</span></td></tr>
+        <tr><td class="mono">random.random()</td><td><span class="loes">zufällige Kommazahl zwischen 0 und 1</span></td></tr>
+        <tr><td class="mono">math.sqrt(16)</td><td><span class="loes">Quadratwurzel von 16, also 4.0</span></td></tr>
+        <tr><td class="mono">math.pow(2, 3)</td><td><span class="loes">2 hoch 3, also 8.0</span></td></tr>
+      </table>
+      <div class="spalten mt" style="grid-template-columns: 290px 1fr">
+<pre class="code"><span class="k">import</span> math
+radius = <span class="z">50</span>
+umfang = <span class="z">2</span> * math.pi * radius
+flaeche = math.pi * radius * radius</pre>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Berechne</b> die Werte von <code>umfang</code> und <code>flaeche</code> (eine Nachkommastelle). <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">umfang ≈ 314.2, flaeche ≈ 7854.0</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Bibliotheken</div>
+      <p class="lueckentext">Eine <b>Bibliothek</b> ist eine <span class="luecke" style="--b:44mm"><span class="loes">Sammlung von Funktionen</span></span>, die andere Programmierer geschrieben haben. Man bindet sie am Programmanfang mit <span class="luecke mono" style="--b:36mm"><span class="loes">import random</span></span> ein. Danach ruft man ihre Funktionen in der Form <span class="luecke mono" style="--b:52mm"><span class="loes">bibliothek.funktion()</span></span> auf, z. B. <code>math.sqrt(9)</code>. Fehlt der Import, meldet Python einen <span class="luecke" style="--b:20mm"><span class="loes">Fehler</span></span>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Ein zufälliges Kunstwerk</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Lücken: 10 Kreise mit zufälliger Größe (10 bis 50), zufälliger Farbe und zufälliger Position. <span class="afb">AFB II</span></p>
+<pre class="code" style="margin-left:19px"><span class="k">import</span> turtle
+<span class="k">import</span> <span class="luecke" style="--b:22mm"><span class="loes">random</span></span>
+t = turtle.Turtle()
+farben = [<span class="s">"red"</span>, <span class="s">"blue"</span>, <span class="s">"green"</span>, <span class="s">"yellow"</span>, <span class="s">"purple"</span>]
+<span class="k">for</span> i <span class="k">in</span> range(<span class="luecke" style="--b:10mm"><span class="loes">10</span></span>):
+    t.penup()
+    t.goto(random.randint(<span class="z">-200</span>, <span class="z">200</span>), random.randint(<span class="z">-200</span>, <span class="z">200</span>))
+    t.pendown()
+    t.color(<span class="luecke" style="--b:56mm"><span class="loes">random.choice(farben)</span></span>)
+    t.circle(<span class="luecke" style="--b:56mm"><span class="loes">random.randint(10, 50)</span></span>)</pre>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum das Bild bei jedem Programmstart anders aussieht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">randint und choice liefern bei jedem Aufruf neue Zufallswerte für Position, Farbe und Größe.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Eigene Funktionen: def, Parameter und return</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Aufbau einer Funktion</h2><span class="zusatz"><b class="op">Beschrifte</b> die Teile 1 bis 5 mit dem Wortspeicher.</span>
+        <div class="rechts"><span class="afb">AFB I</span><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>Funktionsname</span><span>Parameter</span><span>Funktionsrumpf</span><span>Aufruf mit Wert 30</span><span>Schlüsselwort</span></div>
+      <svg width="660" height="170" viewBox="0 0 660 170" aria-label="Code der Funktion quadrat_zeichnen mit fünf nummerierten Markierungen und Schreiblinien">
+        <rect x="0" y="26" width="300" height="140" rx="6" fill="#F3F4F7"/>
+        <rect x="0" y="26" width="4" height="140" fill="#3F8CF0"/>
+        <g font-size="12" class="mono" fill="#1F2433">
+          <text x="16" y="48"><tspan fill="#8A3FD1" font-weight="700">def</tspan> quadrat_zeichnen(groesse):</text>
+          <text x="45" y="70"><tspan fill="#8A3FD1" font-weight="700">for</tspan> i <tspan fill="#8A3FD1" font-weight="700">in</tspan> range(4):</text>
+          <text x="74" y="92">t.forward(groesse)</text>
+          <text x="74" y="114">t.left(90)</text>
+          <text x="16" y="158">quadrat_zeichnen(30)</text>
+        </g>
+        <!-- Markierungen -->
+        <g stroke="#1F2433" stroke-width="1.2" fill="#fff">
+          <circle cx="27" cy="13" r="9"/><circle cx="102" cy="13" r="9"/><circle cx="192" cy="13" r="9"/>
+          <circle cx="262" cy="82" r="9"/><circle cx="190" cy="154" r="9"/>
+        </g>
+        <g font-size="11" font-weight="700" fill="#1F2433" text-anchor="middle">
+          <text x="27" y="17">1</text><text x="102" y="17">2</text><text x="192" y="17">3</text><text x="262" y="86">4</text><text x="190" y="158">5</text>
+        </g>
+        <g stroke="#5B6272" stroke-width="1" stroke-dasharray="3 2" fill="none">
+          <line x1="27" y1="22" x2="27" y2="34"/><line x1="102" y1="22" x2="102" y2="34"/><line x1="192" y1="22" x2="192" y2="34"/>
+        </g>
+        <path d="M238 56 L246 56 L246 118 L238 118" fill="none" stroke="#1F2433" stroke-width="1.4"/>
+        <line x1="246" y1="82" x2="253" y2="82" stroke="#1F2433" stroke-width="1.4"/>
+        <!-- Schreiblinien -->
+        <g font-size="12" font-weight="700" fill="#1F2433">
+          <text x="350" y="36">1</text><text x="350" y="66">2</text><text x="350" y="96">3</text><text x="350" y="126">4</text><text x="350" y="156">5</text>
+        </g>
+        <g stroke="#1F2433" stroke-width="1">
+          <line x1="368" y1="38" x2="650" y2="38"/><line x1="368" y1="68" x2="650" y2="68"/><line x1="368" y1="98" x2="650" y2="98"/>
+          <line x1="368" y1="128" x2="650" y2="128"/><line x1="368" y1="158" x2="650" y2="158"/>
+        </g>
+        <g class="loes" font-size="12">
+          <text x="374" y="34">Schlüsselwort (def)</text>
+          <text x="374" y="64">Funktionsname</text>
+          <text x="374" y="94">Parameter</text>
+          <text x="374" y="124">Funktionsrumpf (eingerückt)</text>
+          <text x="374" y="154">Aufruf mit Wert 30</text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Eigene Funktionen</div>
+      <p class="lueckentext">Mit <span class="luecke mono" style="--b:14mm"><span class="loes">def</span></span> definiert man eine Funktion. Ihr eingerückter Code läuft erst, wenn die Funktion <span class="luecke" style="--b:28mm"><span class="loes">aufgerufen</span></span> wird, und kann so beliebig oft <span class="luecke" style="--b:34mm"><span class="loes">wiederverwendet</span></span> werden. <span class="luecke" style="--b:24mm"><span class="loes">Parameter</span></span> sind Platzhalter für Werte, die man beim Aufruf übergibt. Mit <span class="luecke mono" style="--b:18mm"><span class="loes">return</span></span> gibt die Funktion ein Ergebnis an die aufrufende Stelle zurück.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Funktionen mit Rückgabewert</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">quadrat_umfang</span>(seitenlaenge):
+    umfang = seitenlaenge * <span class="z">4</span>
+    <span class="k">return</span> umfang
+
+seite = <span class="z">25</span>
+ergebnis = quadrat_umfang(seite)
+t.write(ergebnis)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib an</b>, welchen Wert <code>seitenlaenge</code> beim Aufruf hat und was Tobi schreibt. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">seitenlaenge = 25; Tobi schreibt 100.</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, was passiert, wenn man <code>return umfang</code> weglässt. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">Nichts wird zurückgegeben: ergebnis ist None.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Funktionen schreiben</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> eine Funktion, die einen 5-zackigen Stern zeichnet. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"><span class="k">def</span> stern_zeichnen(groesse):</div>
+            <div class="zeilen" style="--z:3"><span class="loes">    for i in range(5):
+        t.forward(groesse)
+        t.right(144)</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Entwickle</b> eine Funktion für ein beliebiges regelmäßiges Vieleck. <span class="afb">AFB III</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"><span class="k">def</span> polygon_zeichnen(seiten, groesse):</div>
+            <div class="zeilen" style="--z:3"><span class="loes">    for i in range(seiten):
+        t.forward(groesse)
+        t.left(360 / seiten)</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Implementiere</b> zwei Rechen-Funktionen mit Rückgabewert (<code>import math</code> steht schon oben). <span class="afb">AFB II</span></p>
+      <div class="spalten" style="margin-left:19px">
+        <div class="codefeld">
+          <div class="kopfzeile"><span class="k">def</span> kreis_flaeche(radius):</div>
+          <div class="zeilen" style="--z:1"><span class="loes">    return math.pi * radius * radius</span></div>
+        </div>
+        <div class="codefeld">
+          <div class="kopfzeile"><span class="k">def</span> rechteck_umfang(breite, hoehe):</div>
+          <div class="zeilen" style="--z:1"><span class="loes">    return 2 * (breite + hoehe)</span></div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">d)</span><b class="op">Tauscht</b> eure Funktionen <b class="op">aus</b>. <b class="op">Prüft</b> sie mit je einem Aufruf und notiert ihn samt erwartetem Ergebnis. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">z. B. polygon_zeichnen(6, 50) → Sechseck; rechteck_umfang(3, 4) → 14; kreis_flaeche(1) → 3.14…</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>
