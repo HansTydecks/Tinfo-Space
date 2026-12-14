@@ -63,6 +63,11 @@ die Regeln aus deinen Treffern und Fehlern. Richtige Antworten bringen einen Pun
 einen; mit **8 Punkten** ist ein Level geschafft. Die Zahlen sind jedes Mal neu – Auswendiglernen
 hilft also nicht, Verstehen schon.
 
+## Problemlösen
+
+Wie kommst du von einer Aufgabe zum Python-Programm? Auf der Seite **[Problemlösen](./problemloesen)**
+entwickelst du Schritt für Schritt einen Algorithmus für die längste Siegesserie in einem Computerspiel.
+
 ## Die drei Kapitel
 
 ### 1 · [Für Einsteiger](./einsteiger/)
