@@ -2,7 +2,7 @@
   {
     "fach": "Informatik",
     "gruppe": "Daten & Informationen",
-    "stufe": "Klasse 7/8",
+    "stufe": "Klasse 7",
     "titel": "Informationen und Daten",
     "seite": "/students/informatik/daten-und-informationen/informationen-und-daten",
     "quelle": "docs/students/informatik/daten-und-informationen/informationen-und-daten.md",
@@ -13,7 +13,7 @@
   {
     "fach": "Informatik",
     "gruppe": "Daten & Informationen",
-    "stufe": "Klasse 7/8",
+    "stufe": "Klasse 7",
     "titel": "Codierung",
     "seite": "/students/informatik/daten-und-informationen/codierung",
     "quelle": "docs/students/informatik/daten-und-informationen/codierung.md",
@@ -24,7 +24,7 @@
   {
     "fach": "Informatik",
     "gruppe": "Daten & Informationen",
-    "stufe": "Klasse 7/8",
+    "stufe": "Klasse 7",
     "titel": "Digitale Medien",
     "seite": "/students/informatik/daten-und-informationen/digitale-medien",
     "quelle": "docs/students/informatik/daten-und-informationen/digitale-medien.md",
@@ -255,7 +255,7 @@
   {
     "fach": "Informatik",
     "gruppe": "Technische Informatik",
-    "stufe": "Klasse 7/8",
+    "stufe": "Klasse 7",
     "titel": "Rechnen mit Binärzahlen",
     "seite": "/students/informatik/technische-informatik/binaer-rechnen",
     "quelle": "docs/students/informatik/technische-informatik/binaer-rechnen.md",
@@ -266,7 +266,7 @@
   {
     "fach": "Informatik",
     "gruppe": "Technische Informatik",
-    "stufe": "Klasse 7/8",
+    "stufe": "Klasse 7",
     "titel": "Speichergrößen",
     "seite": "/students/informatik/technische-informatik/speichergroessen",
     "quelle": "docs/students/informatik/technische-informatik/speichergroessen.md",
@@ -354,7 +354,7 @@
   {
     "fach": "Informatik",
     "gruppe": "Technische Informatik",
-    "stufe": "Oberstufe",
+    "stufe": "Leistungskurs",
     "titel": "Betriebssysteme",
     "seite": "/students/informatik/technische-informatik/betriebssysteme",
     "quelle": "docs/students/informatik/technische-informatik/betriebssysteme.md",
@@ -409,7 +409,7 @@
   {
     "fach": "Informatik",
     "gruppe": "Algorithmen verstehen",
-    "stufe": "Klasse 7/8",
+    "stufe": "Klasse 8",
     "titel": "Kontrollstrukturen",
     "seite": "/students/informatik/algorithmen/kontrollstrukturen",
     "quelle": "docs/students/informatik/algorithmen/kontrollstrukturen.md",
@@ -981,7 +981,7 @@
   {
     "fach": "Informatik",
     "gruppe": "Softwareentwicklung",
-    "stufe": "Klasse 10/Oberstufe",
+    "stufe": "Oberstufe",
     "titel": "Agile Softwareentwicklung",
     "seite": "/students/informatik/algorithmen/softwareentwicklung/agile-entwicklung",
     "quelle": "docs/students/informatik/algorithmen/softwareentwicklung/agile-entwicklung.md",
@@ -992,7 +992,7 @@
   {
     "fach": "Informatik",
     "gruppe": "Softwareentwicklung",
-    "stufe": "Klasse 10/Oberstufe",
+    "stufe": "Oberstufe",
     "titel": "Projektmanagement",
     "seite": "/students/informatik/algorithmen/softwareentwicklung/projektmanagement",
     "quelle": "docs/students/informatik/algorithmen/softwareentwicklung/projektmanagement.md",

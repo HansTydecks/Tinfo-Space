@@ -95,7 +95,7 @@ outline: [2, 3]
 
 # Arbeitsblätter
 
-Zu jeder fertigen Seite dieser Website gibt es ein **Arbeitsblatt**: zwei Seiten A4 mit einer Zusammenfassung zum Ausfüllen
+Zu jeder fertigen Seite dieser Website gibt es ein **Arbeitsblatt**: meist zwei Seiten A4 mit einer Zusammenfassung zum Ausfüllen
 und Übungen vom Wiederholen bis zum Weiterdenken. Die Blätter sind für den **Farbdruck** gestaltet, bleiben aber auch in Schwarz-Weiß lesbar.
 Zu jedem Blatt gibt es eine **Musterlösung** im gleichen Layout.
 
