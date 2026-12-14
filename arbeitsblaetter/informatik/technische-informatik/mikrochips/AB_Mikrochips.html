@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Mikrochips – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Technische Informatik" data-thema="Mikrochips" data-url="https://tinfo.space/students/informatik/technische-informatik/mikrochips">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Mikrochips: Wie wird aus Sand ein Prozessor?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die Herstellungsschritte eines Mikrochips beschreiben, die Bedeutung des Reinraums mit den Strukturgrößen begründen und den Ressourcenbedarf der Chipfertigung beurteilen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="130" viewBox="0 0 250 130" aria-label="Ein Prozessor auf einer Briefmarke, ein Pfeil zeigt auf den Chip mit dem Hinweis Milliarden Transistoren">
+          <defs>
+            <marker id="mc-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Briefmarke -->
+          <rect x="10" y="10" width="112" height="104" fill="#fff" stroke="#1F2433" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+          <rect x="18" y="18" width="96" height="88" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.2"/>
+          <!-- Chip -->
+          <g stroke="#1F2433" stroke-width="1.4">
+            <path d="M48 38 V31 M58 38 V31 M68 38 V31 M78 38 V31 M88 38 V31 M48 86 V93 M58 86 V93 M68 86 V93 M78 86 V93 M88 86 V93 M42 44 H35 M42 54 H35 M42 64 H35 M42 74 H35 M94 44 H101 M94 54 H101 M94 64 H101 M94 74 H101"/>
+          </g>
+          <rect x="42" y="38" width="52" height="48" rx="3" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.6"/>
+          <text x="68" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#1F63C6">CPU</text>
+          <text x="66" y="126" text-anchor="middle" font-size="11" fill="#5B6272">Briefmarke</text>
+          <!-- Hinweis -->
+          <line x1="178" y1="62" x2="104" y2="62" stroke="#1F2433" stroke-width="2" marker-end="url(#mc-pf)"/>
+          <text x="188" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2433">Milliarden</text>
+          <text x="188" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2433">Transistoren</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein Rechner auf einer Briefmarke <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Ein moderner Prozessor ist kleiner als eine Briefmarke und enthält <b>Milliarden Transistoren</b>. Niemand könnte sie einzeln einsetzen.</p>
+        <p><b class="op">Notiere</b> eine Vermutung, wie man so viele winzige Bauteile trotzdem herstellen kann.</p>
+        <div class="linien" style="--z:2"><span class="loes">Alle Bauteile entstehen gleichzeitig, indem man ihre Strukturen mit Licht auf das Material überträgt, Schicht für Schicht.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Vom Sand zum Chip</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>Wafer</span><span>Fotolithografie</span><span>Lötzinn</span><span>Einkristall</span><span>Zerteilen und Testen</span><span>Platine</span><span>Silizium aus Quarzsand</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die fünf Stationen der Chipherstellung mit Begriffen aus dem Wortspeicher. <span class="afb">AFB I</span></p>
+      <svg width="660" height="196" viewBox="0 0 660 196" aria-label="Fünf nummerierte Stationen der Chipherstellung: Sandhaufen, Kristallzylinder, runde Scheibe, Belichtung durch eine Maske, einzelne Chips mit Gehäuse" style="margin-left:0">
+        <defs>
+          <marker id="mc-pf2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+        </defs>
+        <!-- Nummern -->
+        <g font-size="11" font-weight="700" text-anchor="middle" fill="#fff">
+          <circle cx="20" cy="52" r="9" fill="#1F2433"/><text x="20" y="56">1</text>
+          <circle cx="152" cy="52" r="9" fill="#1F2433"/><text x="152" y="56">2</text>
+          <circle cx="284" cy="52" r="9" fill="#1F2433"/><text x="284" y="56">3</text>
+          <circle cx="416" cy="52" r="9" fill="#1F2433"/><text x="416" y="56">4</text>
+          <circle cx="548" cy="52" r="9" fill="#1F2433"/><text x="548" y="56">5</text>
+        </g>
+        <!-- 1 Sand -->
+        <path d="M24 136 C40 96 92 96 110 136 Z" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+        <g fill="#C77A0A"><circle cx="52" cy="124" r="1.6"/><circle cx="64" cy="114" r="1.6"/><circle cx="76" cy="126" r="1.6"/><circle cx="86" cy="118" r="1.6"/><circle cx="60" cy="130" r="1.6"/><circle cx="94" cy="130" r="1.6"/><circle cx="44" cy="132" r="1.6"/></g>
+        <!-- Pfeil -->
+        <line x1="116" y1="112" x2="138" y2="112" stroke="#1F2433" stroke-width="2" marker-end="url(#mc-pf2)"/>
+        <!-- 2 Einkristall -->
+        <rect x="178" y="68" width="40" height="72" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+        <ellipse cx="198" cy="68" rx="20" ry="6" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+        <path d="M178 140 Q198 152 218 140" fill="none" stroke="#1F2433" stroke-width="1.4"/>
+        <line x1="198" y1="62" x2="198" y2="48" stroke="#1F2433" stroke-width="1.4"/>
+        <!-- Pfeil -->
+        <line x1="236" y1="112" x2="266" y2="112" stroke="#1F2433" stroke-width="2" marker-end="url(#mc-pf2)"/>
+        <!-- 3 Wafer -->
+        <ellipse cx="330" cy="114" rx="44" ry="18" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+        <path d="M286 114 V120 A44 18 0 0 0 374 120 V114" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+        <ellipse cx="330" cy="114" rx="44" ry="18" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+        <!-- Pfeil -->
+        <line x1="382" y1="112" x2="404" y2="112" stroke="#1F2433" stroke-width="2" marker-end="url(#mc-pf2)"/>
+        <!-- 4 Belichtung -->
+        <circle cx="466" cy="54" r="9" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+        <g stroke="#1F2433" stroke-width="1.6" stroke-dasharray="1.5 3" stroke-linecap="round">
+          <line x1="456" y1="66" x2="448" y2="98"/><line x1="466" y1="66" x2="466" y2="98"/><line x1="476" y1="66" x2="484" y2="98"/>
+          <line x1="448" y1="106" x2="446" y2="122"/><line x1="484" y1="106" x2="486" y2="122"/>
+        </g>
+        <rect x="430" y="98" width="72" height="8" fill="#1F2433"/>
+        <rect x="443" y="98" width="10" height="8" fill="#fff"/><rect x="479" y="98" width="10" height="8" fill="#fff"/>
+        <rect x="428" y="124" width="76" height="12" rx="2" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+        <rect x="440" y="124" width="12" height="5" fill="#F2A12E"/><rect x="480" y="124" width="12" height="5" fill="#F2A12E"/>
+        <text x="510" y="105" font-size="10.5" fill="#5B6272">Maske</text>
+        <!-- Pfeil -->
+        <line x1="514" y1="130" x2="536" y2="130" stroke="#1F2433" stroke-width="2" marker-end="url(#mc-pf2)"/>
+        <!-- 5 Chips -->
+        <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.2">
+          <rect x="560" y="74" width="18" height="18"/><rect x="580" y="74" width="18" height="18"/><rect x="600" y="74" width="18" height="18"/>
+          <rect x="560" y="94" width="18" height="18"/><rect x="580" y="94" width="18" height="18"/>
+        </g>
+        <g stroke="#1E8449" stroke-width="2" fill="none"><path d="M564 83 l4 4 l7 -8"/><path d="M584 83 l4 4 l7 -8"/><path d="M564 103 l4 4 l7 -8"/><path d="M584 103 l4 4 l7 -8"/></g>
+        <path d="M603 77 l12 12 M615 77 l-12 12" stroke="#D64545" stroke-width="2"/>
+        <rect x="604" y="114" width="40" height="26" rx="3" fill="#1F2433"/>
+        <g stroke="#1F2433" stroke-width="1.4"><path d="M610 140 v6 M618 140 v6 M626 140 v6 M634 140 v6 M610 114 v-6 M618 114 v-6 M626 114 v-6 M634 114 v-6"/></g>
+        <!-- Schreiblinien: 1, 3, 5 unten; 2, 4 oben -->
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="2" y1="180" x2="170" y2="180"/>
+          <line x1="250" y1="180" x2="410" y2="180"/>
+          <line x1="470" y1="180" x2="658" y2="180"/>
+          <line x1="118" y1="26" x2="278" y2="26"/>
+          <line x1="372" y1="26" x2="560" y2="26"/>
+        </g>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="86" y="175">Silizium aus Quarzsand</text>
+          <text x="330" y="175">Wafer</text>
+          <text x="564" y="175">Zerteilen und Testen</text>
+          <text x="198" y="21">Einkristall</text>
+          <text x="466" y="21">Fotolithografie</text>
+        </g>
+      </svg>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b>, warum Station 4 für einen Chip sehr oft hintereinander durchlaufen wird. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Ein Chip besteht aus vielen übereinanderliegenden Schichten. Jede Schicht wird einzeln belichtet, geätzt und dotiert.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Begründe</b>, warum man Chips auf großen Wafern statt einzeln fertigt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Jeder Belichtungs- und Ätzschritt bearbeitet alle Chips des Wafers gleichzeitig. Das spart Zeit und Kosten pro Chip.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Vom Sand zum Chip</div>
+      <p class="lueckentext">Chips bestehen vor allem aus <span class="luecke" style="--b:26mm"><span class="loes">Silizium</span></span>, das aus Quarzsand gewonnen und extrem rein aufbereitet wird. Aus der Schmelze zieht man einen perfekten Kristallzylinder, den <span class="luecke" style="--b:28mm"><span class="loes">Einkristall</span></span>. Er wird in hauchdünne Scheiben gesägt und poliert, die <span class="luecke" style="--b:22mm"><span class="loes">Wafer</span></span>. Bei der <span class="luecke" style="--b:34mm"><span class="loes">Fotolithografie</span></span> werden die Strukturen Schicht für Schicht mit <span class="luecke" style="--b:20mm"><span class="loes">Licht</span></span> übertragen, dann geätzt und mit <span class="luecke" style="--b:30mm"><span class="loes">Fremdatomen</span></span> dotiert. Zuletzt wird der Wafer in einzelne <span class="luecke" style="--b:28mm"><span class="loes">Chips (Dies)</span></span> zerteilt, die getestet und in ein Gehäuse eingesetzt werden.</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Reinraum, Ausbeute und Ressourcen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Staub auf dem Wafer</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 230px 1fr">
+        <figure>
+          <svg width="230" height="232" viewBox="0 0 230 232" aria-label="Wafer mit 32 vollständigen Chipfeldern, vier Felder sind von je einem Staubteilchen getroffen">
+            <circle cx="110" cy="110" r="100" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.5"/>
+            <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1"><rect x="32" y="58" width="26" height="26"/><rect x="32" y="84" width="26" height="26"/><rect x="32" y="110" width="26" height="26"/><rect x="32" y="136" width="26" height="26"/><rect x="58" y="32" width="26" height="26"/><rect x="58" y="58" width="26" height="26"/><rect x="58" y="84" width="26" height="26"/><rect x="58" y="110" width="26" height="26"/><rect x="58" y="136" width="26" height="26"/><rect x="58" y="162" width="26" height="26"/><rect x="84" y="32" width="26" height="26"/><rect x="84" y="58" width="26" height="26"/><rect x="84" y="84" width="26" height="26"/><rect x="84" y="110" width="26" height="26"/><rect x="84" y="136" width="26" height="26"/><rect x="84" y="162" width="26" height="26"/><rect x="110" y="32" width="26" height="26"/><rect x="110" y="58" width="26" height="26"/><rect x="110" y="84" width="26" height="26"/><rect x="110" y="110" width="26" height="26"/><rect x="110" y="136" width="26" height="26"/><rect x="110" y="162" width="26" height="26"/><rect x="136" y="32" width="26" height="26"/><rect x="136" y="58" width="26" height="26"/><rect x="136" y="84" width="26" height="26"/><rect x="136" y="110" width="26" height="26"/><rect x="136" y="136" width="26" height="26"/><rect x="136" y="162" width="26" height="26"/><rect x="162" y="58" width="26" height="26"/><rect x="162" y="84" width="26" height="26"/><rect x="162" y="110" width="26" height="26"/><rect x="162" y="136" width="26" height="26"/></g>
+            <!-- Staubteilchen -->
+            <g fill="#1F2433">
+              <path d="M66 95 l4 -3 l3 2 l1 4 l-3 3 l-4 -1 Z"/>
+              <path d="M120 66 l5 -2 l2 4 l-2 4 l-5 -1 Z"/>
+              <path d="M145 146 l4 -3 l4 3 l-1 4 l-5 1 Z"/>
+              <path d="M93 172 l5 -1 l2 4 l-3 3 l-4 -2 Z"/>
+            </g>
+            <text x="110" y="226" text-anchor="middle" font-size="11" fill="#5B6272">schwarz: Staubteilchen</text>
+          </svg>
+        </figure>
+        <div>
+          <p class="klein mb">Der Wafer (Beispielwerte) trägt nur vollständige Chipfelder. Vier Staubteilchen sind während der Belichtung auf ihm gelandet.</p>
+          <p class="teil"><span class="tb">a)</span><b class="op">Bestimme</b> die Ausbeute (Anteil funktionsfähiger Chips) in Prozent. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">28 von 32 Chips funktionieren: 87,5 %.</span></div>
+          <p class="teil"><span class="tb">b)</span>Grafikprozessoren sind oft viel größer als andere Chips. <b class="op">Erkläre</b>, warum ihre Ausbeute bei gleich viel Staub geringer ist. <span class="afb">AFB III</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">Auf einen Wafer passen weniger große Chips. Jedes Staubteilchen zerstört trotzdem einen ganzen Chip, also geht ein größerer Anteil verloren (z. B. 4 von 8 statt 4 von 32).</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Warum ein Reinraum?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:40%">Objekt (Beispielwerte)</th><th style="width:30%">Größe</th><th>in Nanometern</th></tr>
+        <tr><td class="k">menschliches Haar (Dicke)</td><td>70 µm</td><td><span class="loes">70 000 nm</span></td></tr>
+        <tr><td class="k">Staubkorn</td><td>10 µm</td><td><span class="loes">10 000 nm</span></td></tr>
+        <tr><td class="k">Struktur auf einem Chip</td><td>wenige Nanometer, z. B. 5 nm</td><td>5 nm</td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle (1 µm = 1000 nm) und <b class="op">berechne</b>, wie viele Strukturen nebeneinander auf ein Staubkorn passen. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">10 000 nm : 5 nm = 2000 Strukturen passen nebeneinander auf ein Staubkorn.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erläutere</b>, warum Menschen in Chipfabriken Schutzanzüge tragen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Menschen verlieren ständig Hautschuppen, Haare und Fasern. Schon ein Teilchen überdeckt Tausende Strukturen und macht einen Chip unbrauchbar.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Ressourcen der Chipfertigung</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> allein die mittlere Spalte. <b class="op">Vergleicht</b> dann zu zweit und <b class="op">ergänzt</b> die Folgen. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:16%">Ressource</th><th style="width:46%">Wofür braucht man sie bei der Herstellung?</th><th>Mögliche Folge für Umwelt oder Region</th></tr>
+        <tr><td class="k">Wasser</td><td><span class="loes">Wafer mit Reinstwasser spülen</span></td><td><span class="loes">Wasser fehlt in Trockenzeiten</span></td></tr>
+        <tr><td class="k">Energie</td><td><span class="loes">Silizium schmelzen, Reinraum belüften</span></td><td><span class="loes">CO₂-Ausstoß bei fossilem Strom</span></td></tr>
+        <tr><td class="k">Chemikalien</td><td><span class="loes">Ätzen, Dotieren, Reinigen der Wafer</span></td><td><span class="loes">giftige Abfälle, aufwendige Entsorgung</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Silicon Saxony</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil">Rund um Dresden liegt eines der größten Mikroelektronik-Zentren Europas, oft „Silicon Saxony“ genannt. <b class="op">Beurteilt</b>, ob neue Chipfabriken in Sachsen sinnvoll sind. <b class="op">Nutzt</b> Argumente aus A4 und mindestens ein wirtschaftliches Argument. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Pro: Arbeitsplätze, Unabhängigkeit von Lieferungen aus Asien, kurze Wege zu Kunden. Contra: hoher Wasser- und Energiebedarf in der Region, Chemikalien. Urteil begründet, z. B. sinnvoll, wenn Ökostrom und Wasserrecycling genutzt werden.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

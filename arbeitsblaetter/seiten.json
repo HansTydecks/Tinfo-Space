@@ -123,7 +123,7 @@
   {
     "fach": "Informatik",
     "gruppe": "Daten & Informationen",
-    "stufe": "Klasse 9",
+    "stufe": "Oberstufe",
     "titel": "② Relationenmodell & Normalisierung",
     "seite": "/students/informatik/daten-und-informationen/datenbanken/relationenmodell",
     "quelle": "docs/students/informatik/daten-und-informationen/datenbanken/relationenmodell.md",
@@ -167,7 +167,7 @@
   {
     "fach": "Informatik",
     "gruppe": "Daten & Informationen",
-    "stufe": "Klasse 9",
+    "stufe": "Oberstufe",
     "titel": "③ Daten austauschen",
     "seite": "/students/informatik/daten-und-informationen/datenbanken/daten-austauschen",
     "quelle": "docs/students/informatik/daten-und-informationen/datenbanken/daten-austauschen.md",
@@ -277,7 +277,7 @@
   {
     "fach": "Informatik",
     "gruppe": "Technische Informatik",
-    "stufe": "Klasse 9/10",
+    "stufe": "Oberstufe",
     "titel": "Hexadezimalsystem & Zeichencodes",
     "seite": "/students/informatik/technische-informatik/hexadezimal-und-zeichencodes",
     "quelle": "docs/students/informatik/technische-informatik/hexadezimal-und-zeichencodes.md",
@@ -387,7 +387,7 @@
   {
     "fach": "Informatik",
     "gruppe": "Algorithmen verstehen",
-    "stufe": "Klasse 7/8",
+    "stufe": "Klasse 8",
     "titel": "Eigenschaften von Algorithmen",
     "seite": "/students/informatik/algorithmen/eigenschaften",
     "quelle": "docs/students/informatik/algorithmen/eigenschaften.md",
@@ -420,7 +420,7 @@
   {
     "fach": "Informatik",
     "gruppe": "Algorithmen verstehen",
-    "stufe": "Klasse 7/8",
+    "stufe": "Klasse 8/10",
     "titel": "Algorithmen im Alltag",
     "seite": "/students/informatik/algorithmen/algorithmen-im-alltag",
     "quelle": "docs/students/informatik/algorithmen/algorithmen-im-alltag.md",
@@ -1102,7 +1102,7 @@
   {
     "fach": "Informatik",
     "gruppe": "Netzwerke",
-    "stufe": "Klasse 9",
+    "stufe": "Klasse 8/9",
     "titel": "IP- und MAC-Adressen",
     "seite": "/students/informatik/netzwerke/ip-und-mac",
     "quelle": "docs/students/informatik/netzwerke/ip-und-mac.md",
@@ -1201,7 +1201,7 @@
   {
     "fach": "Informatik",
     "gruppe": "Informationssicherheit",
-    "stufe": "Klasse 8",
+    "stufe": "Klasse 8/9",
     "titel": "Persönliche Daten",
     "seite": "/students/informatik/informationssicherheit/persoenliche-daten",
     "quelle": "docs/students/informatik/informationssicherheit/persoenliche-daten.md",
@@ -1234,7 +1234,7 @@
   {
     "fach": "Informatik",
     "gruppe": "Informationssicherheit",
-    "stufe": "Klasse 9",
+    "stufe": "Klasse 8/9",
     "titel": "Verschlüsselung",
     "seite": "/students/informatik/informationssicherheit/verschluesselung",
     "quelle": "docs/students/informatik/informationssicherheit/verschluesselung.md",
@@ -1718,7 +1718,7 @@
   {
     "fach": "Englisch",
     "gruppe": "Tense & aspect",
-    "stufe": "Klasse 7–8",
+    "stufe": "Klasse 7–10",
     "titel": "Past perfect (simple and progressive)",
     "seite": "/students/english/grammar/tenses/past-perfect",
     "quelle": "docs/students/english/grammar/tenses/past-perfect.md",
@@ -1740,7 +1740,7 @@
   {
     "fach": "Englisch",
     "gruppe": "Tense & aspect",
-    "stufe": "Klasse 6–10",
+    "stufe": "Klasse 6–12",
     "titel": "Talking about the future",
     "seite": "/students/english/grammar/tenses/future",
     "quelle": "docs/students/english/grammar/tenses/future.md",
@@ -1762,7 +1762,7 @@
   {
     "fach": "Englisch",
     "gruppe": "Word order",
-    "stufe": "Klasse 5–6",
+    "stufe": "Klasse 5",
     "titel": "Subject – verb – object",
     "seite": "/students/english/grammar/word-order/basics",
     "quelle": "docs/students/english/grammar/word-order/basics.md",
@@ -1773,7 +1773,7 @@
   {
     "fach": "Englisch",
     "gruppe": "Word order",
-    "stufe": "Klasse 6–7",
+    "stufe": "Klasse 5–6",
     "titel": "Manner, place, time",
     "seite": "/students/english/grammar/word-order/place-time",
     "quelle": "docs/students/english/grammar/word-order/place-time.md",
@@ -1784,7 +1784,7 @@
   {
     "fach": "Englisch",
     "gruppe": "Word order",
-    "stufe": "Klasse 6–7",
+    "stufe": "Klasse 5–6",
     "titel": "Frequency adverbs & the middle position",
     "seite": "/students/english/grammar/word-order/adverbs",
     "quelle": "docs/students/english/grammar/word-order/adverbs.md",
@@ -1806,7 +1806,7 @@
   {
     "fach": "Englisch",
     "gruppe": "Word order",
-    "stufe": "Klasse 7–8",
+    "stufe": "Klasse 6–7",
     "titel": "Two objects & phrasal verbs",
     "seite": "/students/english/grammar/word-order/objects",
     "quelle": "docs/students/english/grammar/word-order/objects.md",
@@ -1817,7 +1817,7 @@
   {
     "fach": "Englisch",
     "gruppe": "Word order",
-    "stufe": "Klasse 8–9",
+    "stufe": "Klasse 7–8",
     "titel": "Subordinate clauses & indirect questions",
     "seite": "/students/english/grammar/word-order/clauses",
     "quelle": "docs/students/english/grammar/word-order/clauses.md",
@@ -1828,7 +1828,7 @@
   {
     "fach": "Englisch",
     "gruppe": "Word order",
-    "stufe": "Klasse 9–10",
+    "stufe": "Klasse 9–11",
     "titel": "Special word order: inversion & emphasis",
     "seite": "/students/english/grammar/word-order/special",
     "quelle": "docs/students/english/grammar/word-order/special.md",
