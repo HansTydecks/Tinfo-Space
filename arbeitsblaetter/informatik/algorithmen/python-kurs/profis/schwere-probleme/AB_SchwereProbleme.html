@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Schwere Probleme – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Schwere Probleme" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/profis/schwere-probleme">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Schwere Probleme: Prüfen leicht, Finden schwer</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann erklären, was ein Problem schwer macht, exponentielles Wachstum berechnen, Heuristiken anwenden und mit Brute-Force vergleichen sowie leichte von schweren Problemen unterscheiden.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="220" height="118" viewBox="0 0 220 118" aria-label="Ein ausgefülltes 4-mal-4-Sudoku und ein leeres Sudoku">
+          <!-- ausgefuellt -->
+          <g transform="translate(6 10)">
+            <rect x="0" y="0" width="88" height="88" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.6"/>
+            <g stroke="#1E8449" stroke-width="0.8"><line x1="22" y1="0" x2="22" y2="88"/><line x1="66" y1="0" x2="66" y2="88"/><line x1="0" y1="22" x2="88" y2="22"/><line x1="0" y1="66" x2="88" y2="66"/></g>
+            <g stroke="#1E8449" stroke-width="1.8"><line x1="44" y1="0" x2="44" y2="88"/><line x1="0" y1="44" x2="88" y2="44"/></g>
+            <g font-size="12" font-weight="600" text-anchor="middle" fill="#1F2433">
+              <text x="11" y="15">1</text><text x="33" y="15">2</text><text x="55" y="15">3</text><text x="77" y="15">4</text>
+              <text x="11" y="37">3</text><text x="33" y="37">4</text><text x="55" y="37">1</text><text x="77" y="37">2</text>
+              <text x="11" y="59">2</text><text x="33" y="59">1</text><text x="55" y="59">4</text><text x="77" y="59">3</text>
+              <text x="11" y="81">4</text><text x="33" y="81">3</text><text x="55" y="81">2</text><text x="77" y="81">1</text>
+            </g>
+            <text x="44" y="106" text-anchor="middle" font-size="11" fill="#1E8449">prüfen</text>
+          </g>
+          <!-- leer -->
+          <g transform="translate(124 10)">
+            <rect x="0" y="0" width="88" height="88" fill="#fff" stroke="#1F2433" stroke-width="1.6" stroke-dasharray="5 3"/>
+            <g stroke="#A3A9B5" stroke-width="0.8"><line x1="22" y1="0" x2="22" y2="88"/><line x1="66" y1="0" x2="66" y2="88"/><line x1="0" y1="22" x2="88" y2="22"/><line x1="0" y1="66" x2="88" y2="66"/></g>
+            <g stroke="#1F2433" stroke-width="1.8"><line x1="44" y1="0" x2="44" y2="88"/><line x1="0" y1="44" x2="88" y2="44"/></g>
+            <g font-size="12" font-weight="600" text-anchor="middle" fill="#1F2433">
+              <text x="11" y="15">1</text><text x="77" y="59">3</text><text x="55" y="81">2</text>
+            </g>
+            <text x="44" y="106" text-anchor="middle" font-size="11" fill="#5B6272">finden</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Sudoku prüfen oder lösen? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Ob das linke Sudoku stimmt, siehst du in wenigen Sekunden. Das rechte musst du erst lösen.</p>
+        <p><b class="op">Beschreibe</b>, wie du eine fertige Lösung prüfst und warum das Finden länger dauert.</p>
+        <div class="linien" style="--z:1"><span class="loes">Zeilen, Spalten, Kästchen durchgehen; Finden: viel ausprobieren.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Exponentielles Wachstum</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> die Tabelle. Bei <em>n</em> Städten gibt es (<em>n</em> − 1)! / 2 verschiedene Rundreisen. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th class="k" style="width:12%"><em>n</em></th><th><em>n</em>²</th><th>2ⁿ</th><th><em>n</em>!</th><th>Rundreisen (<em>n</em> − 1)! / 2</th></tr>
+        <tr><td class="k">5</td><td>25</td><td>32</td><td>120</td><td><span class="loes">12</span></td></tr>
+        <tr><td class="k">10</td><td><span class="loes">100</span></td><td><span class="loes">1024</span></td><td>3 628 800</td><td><span class="loes">181 440</span></td></tr>
+        <tr><td class="k">15</td><td><span class="loes">225</span></td><td><span class="loes">32 768</span></td><td>≈ 1,3 · 10¹²</td><td><span class="loes">≈ 4,4 · 10¹⁰</span></td></tr>
+        <tr><td class="k">20</td><td><span class="loes">400</span></td><td><span class="loes">≈ 10⁶</span></td><td>≈ 2,4 · 10¹⁸</td><td><span class="loes">≈ 6,1 · 10¹⁶</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span>Bei 25 Städten gibt es etwa 3 · 10²³ Rundreisen. Ein Computer prüft 10⁹ Routen pro Sekunde. <b class="op">Berechne</b> die Dauer in Jahren (1 Jahr ≈ 3,2 · 10⁷ s). <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">3 · 10²³ : 10⁹ = 3 · 10¹⁴ s; 3 · 10¹⁴ : 3,2 · 10⁷ ≈ 10⁷ Jahre, also rund zehn Millionen Jahre.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Schwere Probleme, P und NP</div>
+      <p class="lueckentext">Bei schweren Problemen kann man eine Lösung schnell <span class="luecke" style="--b:22mm"><span class="loes">prüfen</span></span>, die beste aber (soweit man weiß) nur durch Ausprobieren sehr vieler Möglichkeiten <span class="luecke" style="--b:22mm"><span class="loes">finden</span></span>. Deren Zahl wächst <span class="luecke" style="--b:28mm"><span class="loes">exponentiell</span></span>. Schnell lösbare Probleme bilden die Klasse <span class="luecke" style="--b:12mm"><span class="loes">P</span></span>, Probleme mit schnell prüfbaren Lösungen die Klasse <span class="luecke" style="--b:12mm"><span class="loes">NP</span></span>. Ob beide gleich sind, ist offen. Eine <span class="luecke" style="--b:26mm"><span class="loes">Heuristik</span></span> liefert schnell eine <span class="luecke" style="--b:16mm"><span class="loes">gute</span></span>, nicht unbedingt die beste Lösung.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Handlungsreisender: Heuristik „nächster Nachbar“</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Entfernungen in km (Luftlinie, gerundet): B Berlin, HH Hamburg, M München, K Köln, F Frankfurt, L Leipzig.</p>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+        <div>
+          <table class="raster zentriert" style="font-size:12.5px">
+            <tr><th class="k">km</th><th>B</th><th>HH</th><th>M</th><th>K</th><th>F</th><th>L</th></tr>
+            <tr><td class="k">B</td><td>–</td><td>255</td><td>505</td><td>475</td><td>425</td><td>150</td></tr>
+            <tr><td class="k">HH</td><td>255</td><td>–</td><td>610</td><td>355</td><td>395</td><td>295</td></tr>
+            <tr><td class="k">M</td><td>505</td><td>610</td><td>–</td><td>455</td><td>305</td><td>360</td></tr>
+            <tr><td class="k">K</td><td>475</td><td>355</td><td>455</td><td>–</td><td>150</td><td>380</td></tr>
+            <tr><td class="k">F</td><td>425</td><td>395</td><td>305</td><td>150</td><td>–</td><td>295</td></tr>
+            <tr><td class="k">L</td><td>150</td><td>295</td><td>360</td><td>380</td><td>295</td><td>–</td></tr>
+          </table>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Wende</b> die Heuristik ab Berlin <b class="op">an</b>: immer zur nächsten unbesuchten Stadt (bei Gleichstand die obere). <span class="afb">AFB II</span></p>
+          <p class="mt-s mono" style="margin-left:19px; font-size:13px">B → <span class="luecke" style="--b:9mm"><span class="loes">L</span></span> → <span class="luecke" style="--b:9mm"><span class="loes">HH</span></span> → <span class="luecke" style="--b:9mm"><span class="loes">K</span></span> → <span class="luecke" style="--b:9mm"><span class="loes">F</span></span> → <span class="luecke" style="--b:9mm"><span class="loes">M</span></span> → B</p>
+          <p class="mt-s" style="margin-left:19px">Länge: <span class="luecke" style="--b:60mm"><span class="loes">150 + 295 + 355 + 150 + 305 + 505 = 1760</span></span> km</p>
+          <p class="teil"><span class="tb">b)</span>Die kürzeste Rundreise ist 1575 km lang. <b class="op">Berechne</b> die Abweichung in Prozent. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">(1760 − 1575) : 1575 ≈ 0,12, also etwa 12 % länger</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Beurteile</b>, ob man bei 1000 Städten Brute-Force oder die Heuristik (≈ <em>n</em>² Schritte) nutzen sollte. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Heuristik: ≈ 10⁶ Schritte, sofort fertig; Brute-Force: 999!/2 Routen, unmöglich. Heuristik nehmen.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Rucksack, Brücken, Primfaktoren</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Rucksackproblem: Greedy reinlegen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Der Rucksack trägt höchstens 10 kg. Der Greedy-Ansatz sortiert nach „Wert pro kg“ und packt ein, solange es passt.</p>
+      <div class="spalten" style="grid-template-columns: 1fr 1.3fr">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Berechne</b> den Wert pro kg. <span class="afb">AFB I</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th></th><th>Gewicht</th><th>Wert</th><th>€/kg</th></tr>
+            <tr><td>A</td><td>6 kg</td><td>60 €</td><td><span class="loes">10 €</span></td></tr>
+            <tr><td>B</td><td>5 kg</td><td>45 €</td><td><span class="loes">9 €</span></td></tr>
+            <tr><td>C</td><td>5 kg</td><td>45 €</td><td><span class="loes">9 €</span></td></tr>
+          </table>
+          <p class="teil"><span class="tb">b)</span><b class="op">Ermittle</b> die Greedy-Auswahl und die beste Auswahl. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Greedy: nur A (4 kg frei, B und C passen nicht) = 60 €. Optimal: B + C = 90 €.</span></div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Implementiere</b> <code>greedy</code>. Die Funktion gibt den erreichten Gesamtwert zurück. <span class="afb">AFB II</span></p>
+          <div class="codefeld mt-s">
+            <div class="kopfzeile"><span class="k">def</span> greedy(gegenstaende, kapazitaet):</div>
+            <div class="zeilen" style="--z:6"><span class="loes">    gewicht, wert = 0, 0
+    for name, g, w in sorted(gegenstaende,
+        key=lambda t: t[2]/t[1], reverse=True):
+        if gewicht + g &lt;= kapazitaet:
+            gewicht, wert = gewicht + g, wert + w
+    return wert</span></div>
+          </div>
+          <div class="tipp mt-s"><b>Tipp:</b> Einträge sind Tupel <code>("A", 6, 60)</code>. Nach € pro kg absteigend: <code>sorted(liste, key=lambda t: t[2] / t[1], reverse=True)</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Die Königsberger Brücken – leicht!</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 250px 1fr">
+        <figure>
+          <svg width="250" height="170" viewBox="0 0 250 170" aria-label="Graph der Königsberger Brücken: Landstücke A, B, C, D als Punkte, sieben Brücken als Linien">
+            <g fill="none" stroke="#3F8CF0" stroke-width="2">
+              <path d="M120 22 Q 62 30 52 82"/>
+              <path d="M120 22 Q 92 62 52 82"/>
+              <path d="M120 148 Q 62 140 52 88"/>
+              <path d="M120 148 Q 92 108 52 88"/>
+              <line x1="120" y1="22" x2="206" y2="85"/>
+              <line x1="120" y1="148" x2="206" y2="85"/>
+              <line x1="52" y1="85" x2="206" y2="85"/>
+            </g>
+            <g fill="#fff" stroke="#1F2433" stroke-width="1.6">
+              <circle cx="120" cy="22" r="13"/><circle cx="120" cy="148" r="13"/>
+              <circle cx="52" cy="85" r="13"/><circle cx="206" cy="85" r="13"/>
+            </g>
+            <g font-size="12.5" font-weight="700" text-anchor="middle" fill="#1F2433">
+              <text x="120" y="26.5">A</text><text x="120" y="152.5">B</text><text x="52" y="89.5">C</text><text x="206" y="89.5">D</text>
+            </g>
+            <g font-size="10.5" fill="#5B6272">
+              <text x="138" y="14">Nordufer</text><text x="138" y="166">Südufer</text>
+              <text x="4" y="114">Insel</text><text x="212" y="117" text-anchor="middle">Ostinsel</text>
+            </g>
+          </svg>
+        </figure>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Bestimme</b> den Grad (Zahl der Brücken) jedes Landstücks. <span class="afb">AFB I</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k">Landstück</td><td>A</td><td>B</td><td>C</td><td>D</td></tr>
+            <tr><td class="k">Grad</td><td><span class="loes">3</span></td><td><span class="loes">3</span></td><td><span class="loes">5</span></td><td><span class="loes">3</span></td></tr>
+          </table>
+          <p class="teil"><span class="tb">b)</span><b class="op">Entscheide</b> mit Eulers Regel, ob es einen Weg über jede Brücke genau einmal gibt. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">Nein: vier Landstücke mit ungeradem Grad (erlaubt: 0 oder 2).</span></div>
+          <p class="teil"><span class="tb">c)</span>Später kam eine Brücke zwischen B und D hinzu. <b class="op">Prüfe</b>, ob es jetzt einen Weg gibt, und <b class="op">gib</b> Start und Ziel <b class="op">an</b>. <span class="afb">AFB III</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">B und D haben Grad 4, A Grad 3, C Grad 5: genau zwei ungerade → es gibt einen Weg von A nach C (oder umgekehrt).</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Überblick: Welche Probleme sind schwer?</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänzt</b> die Tabelle gemeinsam. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:24%">Problem</th><th style="width:24%">Brute-Force</th><th style="width:20%">schnell exakt?</th><th>Ausweg</th></tr>
+        <tr><td>Handlungsreisender</td><td><span class="loes">(n − 1)! / 2 Routen</span></td><td><span class="loes">nein</span></td><td><span class="loes">Heuristik nächster Nachbar</span></td></tr>
+        <tr><td>Rucksack</td><td><span class="loes">2ⁿ Teilmengen</span></td><td><span class="loes">nein</span></td><td><span class="loes">Greedy (nicht immer optimal)</span></td></tr>
+        <tr><td>Färben mit 3 Farben</td><td>3ⁿ Färbungen</td><td><span class="loes">nein</span></td><td><span class="loes">Backtracking, Heuristiken</span></td></tr>
+        <tr><td>Euler-Weg (Brücken)</td><td>–</td><td><span class="loes">ja, Grade zählen</span></td><td>–</td></tr>
+        <tr><td>Primfaktorzerlegung</td><td><span class="loes">≈ √n Probedivisionen</span></td><td><span class="loes">nein</span></td><td><span class="loes">Schwere wird für RSA genutzt</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erläutert</b>, warum die Schwere der Primfaktorzerlegung bei RSA erwünscht ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Zwei große Primzahlen zu multiplizieren ist leicht, das Produkt zu zerlegen praktisch unmöglich. So darf jeder das Produkt kennen, ohne den Schlüssel zu knacken.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

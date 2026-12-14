@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>for-Schleife – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="for-Schleife" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/einsteiger/for-schleife">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Die for-Schleife: Jedes Element der Reihe nach</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann mit <code>for</code> über Listen und Strings gehen, <code>range()</code> in seinen drei Varianten nutzen und begründen, wann ich <code>for</code> oder <code>while</code> verwende.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="222" height="124" viewBox="0 0 222 124" aria-label="Liste tiere mit Hund, Katze und Maus; die Laufvariable tier zeigt im 1., 2. und 3. Durchlauf auf je ein Element">
+          <defs>
+            <marker id="for-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#3F8CF0"/></marker>
+          </defs>
+          <text x="6" y="14" font-size="11" fill="#5B6272">Liste <tspan class="mono" fill="#1F2433">tiere</tspan></text>
+          <g fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4">
+            <rect x="6" y="22" width="64" height="30" rx="6"/><rect x="78" y="22" width="64" height="30" rx="6"/><rect x="150" y="22" width="64" height="30" rx="6"/>
+          </g>
+          <g class="mono" font-size="12.5" text-anchor="middle" fill="#1F2433">
+            <text x="38" y="42">"Hund"</text><text x="110" y="42">"Katze"</text><text x="182" y="42">"Maus"</text>
+          </g>
+          <g stroke="#3F8CF0" stroke-width="2.2" marker-end="url(#for-pf)">
+            <line x1="38" y1="84" x2="38" y2="60"/><line x1="110" y1="84" x2="110" y2="60"/><line x1="182" y1="84" x2="182" y2="60"/>
+          </g>
+          <g font-size="11" text-anchor="middle">
+            <text x="38" y="98" class="mono" fill="#1F63C6">tier</text><text x="110" y="98" class="mono" fill="#1F63C6">tier</text><text x="182" y="98" class="mono" fill="#1F63C6">tier</text>
+            <text x="38" y="114" fill="#5B6272">1. Durchlauf</text><text x="110" y="114" fill="#5B6272">2. Durchlauf</text><text x="182" y="114" fill="#5B6272">3. Durchlauf</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Eine Liste abarbeiten <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+<pre class="code mb">tiere = [<span class="s">"Hund"</span>, <span class="s">"Katze"</span>, <span class="s">"Maus"</span>]
+<span class="k">for</span> tier <span class="k">in</span> tiere:
+    print(tier, <span class="s">"hat"</span>, len(tier), <span class="s">"Buchstaben"</span>)</pre>
+        <p><b class="op">Gib</b> die Ausgabe des Programms <b class="op">an</b>.</p>
+        <div class="linien" style="--z:3"><span class="loes">Hund hat 4 Buchstaben<br>Katze hat 5 Buchstaben<br>Maus hat 4 Buchstaben</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Zahlenfolgen mit range()</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle. Die erste Zeile ist ein Beispiel. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:38%">Aufruf</th><th>erzeugt die Zahlen</th></tr>
+        <tr><td class="mono">range(5)</td><td class="mono">0, 1, 2, 3, 4</td></tr>
+        <tr><td class="mono">range(2, 8)</td><td class="mono"><span class="loes">2, 3, 4, 5, 6, 7</span></td></tr>
+        <tr><td class="mono">range(0, 10, 2)</td><td class="mono"><span class="loes">0, 2, 4, 6, 8</span></td></tr>
+        <tr><td class="mono">range(1, 11, 3)</td><td class="mono"><span class="loes">1, 4, 7, 10</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Gib</b> den passenden Aufruf von <code>range()</code> <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:38%">gewünschte Zahlen</th><th>Aufruf</th></tr>
+        <tr><td class="mono">1, 2, 3, 4, 5, 6</td><td class="mono"><span class="loes">range(1, 7)</span></td></tr>
+        <tr><td class="mono">5, 10, 15, 20</td><td class="mono"><span class="loes">range(5, 21, 5)</span></td></tr>
+      </table>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Die for-Schleife</div>
+      <p class="lueckentext"><code>range(start, stop, schritt)</code> erzeugt Zahlen ab <code>start</code> bis <span class="luecke" style="--b:20mm"><span class="loes">vor</span></span> <code>stop</code>. Fehlt <code>start</code>, beginnt die Folge bei <span class="luecke" style="--b:10mm"><span class="loes">0</span></span>. Die <code>for</code>-Schleife nimmt sich nacheinander <span class="luecke" style="--b:36mm"><span class="loes">jedes Element</span></span> einer Folge. Die Laufvariable muss man <span class="luecke" style="--b:14mm"><span class="loes">nicht</span></span> selbst hochzählen. Auch ein <span class="luecke" style="--b:22mm"><span class="loes">String</span></span> ist eine Folge aus einzelnen Zeichen. Ist die Anzahl der Durchläufe bekannt, nimmt man <span class="luecke" style="--b:18mm"><span class="loes">for</span></span>; wartet man auf eine Bedingung, nimmt man <span class="luecke" style="--b:18mm"><span class="loes">while</span></span>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>for oder while?</h2>
+        <div class="rechts"><span class="afb">AFB II</span><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="mb"><b class="op">Entscheidet</b> zu zweit, welche Schleife besser passt, und <b class="op">begründet</b> kurz.</p>
+      <table class="raster">
+        <tr><th>Situation</th><th class="kreuz" style="width:52px">for</th><th class="kreuz" style="width:52px">while</th><th style="width:36%">Begründung</th></tr>
+        <tr><td>Alle Namen einer Klassenliste begrüßen</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td><span class="loes">Liste durchgehen</span></td></tr>
+        <tr><td>Würfeln, bis eine 6 kommt</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">Anzahl unbekannt</span></td></tr>
+        <tr><td>Zehnmal „Hallo“ ausgeben</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td><span class="loes">Anzahl bekannt</span></td></tr>
+        <tr><td>Passwort abfragen, bis es stimmt</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">wartet auf Bedingung</span></td></tr>
+        <tr><td>Jeden Buchstaben eines Wortes ausgeben</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td><span class="loes">String ist eine Folge</span></td></tr>
+      </table>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Schleifen verschachteln und anwenden</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Verschachtelte Schleifen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 270px 1fr">
+<pre class="code"><span class="k">for</span> a <span class="k">in</span> range(<span class="z">1</span>, <span class="z">4</span>):
+    <span class="k">for</span> b <span class="k">in</span> range(<span class="z">1</span>, <span class="z">4</span>):
+        print(<span class="s">f"{a} * {b} = {a * b}"</span>)
+    print(<span class="s">"---"</span>)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> die ersten fünf Ausgabezeilen <b class="op">an</b>. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="zeilen" style="--z:5"><span class="loes">1 * 1 = 1
+1 * 2 = 2
+1 * 3 = 3
+---
+2 * 1 = 2</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Bestimme</b>, wie oft die Rechnung und wie oft <code>---</code> ausgegeben wird. <b class="op">Begründe</b>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Rechnung 9-mal (3 · 3): Die innere Schleife läuft bei jedem der 3 äußeren Durchläufe dreimal. „---“ 3-mal, einmal pro äußerem Durchlauf.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Notenschnitt</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> die Berechnung des Durchschnitts mit einer <code>for</code>-Schleife. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile">noten = [2, 1, 3, 2, 4, 1]
+summe = 0</div>
+        <div class="zeilen" style="--z:3"><span class="loes">for note in noten:
+    summe += note
+print(summe / len(noten))          # 13 / 6 ≈ 2.17</span></div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum <code>summe = 0</code> vor der Schleife steht und die Division erst nach der Schleife. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Vorher, damit die Summe bei 0 beginnt und nicht bei jedem Durchlauf zurückgesetzt wird. Teilen erst, wenn alle Noten addiert sind.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Treppe und Fakultät</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> die Sterne-Treppe rechts mit einer <code>for</code>-Schleife. <span class="afb">AFB II</span></p>
+          <div class="spalten mt-s" style="grid-template-columns: 1fr 60px; margin-left:19px">
+            <div class="codefeld">
+              <div class="zeilen" style="--z:2"><span class="loes">for i in range(1, 5):
+    print("*" * i)</span></div>
+            </div>
+<pre class="code neutral" style="padding:6px 10px">*
+**
+***
+****</pre>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Implementiere</b> die Fakultät <code>n!</code> mit <code>for</code> und <code>range()</code>. <span class="afb">AFB II</span></p>
+          <div class="codefeld mt-s" style="margin-left:19px">
+            <div class="kopfzeile">n = 6
+ergebnis = 1</div>
+            <div class="zeilen" style="--z:2"><span class="loes">for i in range(2, n + 1):
+    ergebnis *= i       # 720</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span>Auf dem Blatt zur <code>while</code>-Schleife wurde die Fakultät mit <code>while</code> berechnet. <b class="op">Beurteile</b>, welche Schleife hier besser passt. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">for passt besser: Die Anzahl der Durchläufe ist bekannt, range zählt selbst hoch, eine Endlosschleife durch vergessenes i += 1 ist unmöglich.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

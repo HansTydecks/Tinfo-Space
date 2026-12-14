@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Listen – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Listen" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/einsteiger/listen">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Listen: Viele Werte in einer Variablen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Listen anlegen, Elemente über ihren Index ansprechen, Elemente ändern, hinzufügen und entfernen und eine Liste mit einer Schleife auswerten.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="252" height="120" viewBox="0 0 252 120" aria-label="Links fünf einzelne Variablen note1 bis note5, rechts eine Liste noten mit fünf Fächern">
+          <defs>
+            <marker id="lis-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <g fill="#F3F4F7" stroke="#5B6272" stroke-width="1.2" stroke-dasharray="4 2">
+            <rect x="4" y="6" width="78" height="19" rx="4"/><rect x="4" y="29" width="78" height="19" rx="4"/><rect x="4" y="52" width="78" height="19" rx="4"/><rect x="4" y="75" width="78" height="19" rx="4"/><rect x="4" y="98" width="78" height="19" rx="4"/>
+          </g>
+          <g class="mono" font-size="12" fill="#1F2433">
+            <text x="10" y="20">note1 = 2</text><text x="10" y="43">note2 = 1</text><text x="10" y="66">note3 = 3</text><text x="10" y="89">note4 = 2</text><text x="10" y="112">note5 = 4</text>
+          </g>
+          <line x1="90" y1="62" x2="112" y2="62" stroke="#1F2433" stroke-width="2" marker-end="url(#lis-pf)"/>
+          <text x="120" y="44" class="mono" font-size="13" font-weight="700" fill="#1F63C6">noten</text>
+          <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4">
+            <rect x="120" y="50" width="26" height="26"/><rect x="146" y="50" width="26" height="26"/><rect x="172" y="50" width="26" height="26"/><rect x="198" y="50" width="26" height="26"/><rect x="224" y="50" width="26" height="26"/>
+          </g>
+          <g class="mono" font-size="13" text-anchor="middle" fill="#1F2433">
+            <text x="133" y="68">2</text><text x="159" y="68">1</text><text x="185" y="68">3</text><text x="211" y="68">2</text><text x="237" y="68">4</text>
+          </g>
+          <text x="185" y="96" text-anchor="middle" font-size="11" fill="#5B6272">eine Variable</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Fünf Noten speichern <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Links stehen fünf einzelne Variablen, rechts steht dieselbe Information in <b>einer Liste</b>: <code>noten = [2, 1, 3, 2, 4]</code>.</p>
+        <p><b class="op">Nenne</b> zwei Vorteile der Liste gegenüber fünf Variablen.</p>
+        <div class="linien" style="--z:2"><span class="loes">Nur eine Variable statt fünf; alle Werte lassen sich mit einer Schleife auf einmal bearbeiten (auch bei 30 Noten).</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Elemente über den Index ansprechen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> jedes Fach oben mit seinem Index und unten mit dem Index von hinten. <span class="afb">AFB I</span></p>
+      <svg width="640" height="92" viewBox="0 0 640 92" aria-label="Liste noten mit fünf Fächern, darüber und darunter Schreiblinien für den Index" style="margin-left:19px">
+        <g font-size="11" fill="#5B6272">
+          <text x="0" y="22">Index</text><text x="0" y="86">von hinten</text>
+        </g>
+        <text x="0" y="54" class="mono" font-size="13" font-weight="700" fill="#1F63C6">noten</text>
+        <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4">
+          <rect x="100" y="32" width="100" height="32"/><rect x="200" y="32" width="100" height="32"/><rect x="300" y="32" width="100" height="32"/><rect x="400" y="32" width="100" height="32"/><rect x="500" y="32" width="100" height="32"/>
+        </g>
+        <g class="mono" font-size="14" text-anchor="middle" fill="#1F2433">
+          <text x="150" y="53">2</text><text x="250" y="53">1</text><text x="350" y="53">3</text><text x="450" y="53">2</text><text x="550" y="53">4</text>
+        </g>
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="125" y1="24" x2="175" y2="24"/><line x1="225" y1="24" x2="275" y2="24"/><line x1="325" y1="24" x2="375" y2="24"/><line x1="425" y1="24" x2="475" y2="24"/><line x1="525" y1="24" x2="575" y2="24"/>
+          <line x1="125" y1="88" x2="175" y2="88"/><line x1="225" y1="88" x2="275" y2="88"/><line x1="325" y1="88" x2="375" y2="88"/><line x1="425" y1="88" x2="475" y2="88"/><line x1="525" y1="88" x2="575" y2="88"/>
+        </g>
+        <g class="loes mono" font-size="13" text-anchor="middle">
+          <text x="150" y="20">0</text><text x="250" y="20">1</text><text x="350" y="20">2</text><text x="450" y="20">3</text><text x="550" y="20">4</text>
+          <text x="150" y="84">−5</text><text x="250" y="84">−4</text><text x="350" y="84">−3</text><text x="450" y="84">−2</text><text x="550" y="84">−1</text>
+        </g>
+      </svg>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Gib</b> den Wert jedes Ausdrucks <b class="op">an</b>. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><td class="k">Ausdruck</td><td class="mono">noten[0]</td><td class="mono">noten[-1]</td><td class="mono">noten[2]</td><td class="mono">len(noten)</td><td class="mono">noten[1:3]</td></tr>
+        <tr><td class="k">Wert</td><td class="mono"><span class="loes">2</span></td><td class="mono"><span class="loes">4</span></td><td class="mono"><span class="loes">3</span></td><td class="mono"><span class="loes">5</span></td><td class="mono"><span class="loes">[1, 3]</span></td></tr>
+      </table>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Listen</div>
+      <p class="lueckentext">Eine Liste steht in <span class="luecke" style="--b:34mm"><span class="loes">eckigen Klammern [ ]</span></span>, die Elemente sind durch Kommas getrennt. Die Zählung beginnt bei <span class="luecke" style="--b:10mm"><span class="loes">0</span></span>, also ist <code>liste[1]</code> das <span class="luecke" style="--b:22mm"><span class="loes">zweite</span></span> Element und <code>liste[-1]</code> das <span class="luecke" style="--b:22mm"><span class="loes">letzte</span></span>. <code>len(liste)</code> liefert die <span class="luecke" style="--b:22mm"><span class="loes">Anzahl</span></span> der Elemente. <code>.append(x)</code> hängt <code>x</code> <span class="luecke" style="--b:20mm"><span class="loes">hinten</span></span> an, <code>.remove(x)</code> löscht das erste <code>x</code>, <code>.pop(i)</code> löscht nach <span class="luecke" style="--b:18mm"><span class="loes">Index</span></span>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Eine Liste verändern</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> das Programm. <b class="op">Notiere</b> nach jeder Zeile den Inhalt von <code>einkauf</code>. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:47%">Code</th><th>einkauf danach</th></tr>
+        <tr><td class="mono">einkauf = ["Milch", "Brot", "Eier"]</td><td class="mono">["Milch", "Brot", "Eier"]</td></tr>
+        <tr><td class="mono">einkauf[1] = "Brötchen"</td><td class="mono"><span class="loes">["Milch", "Brötchen", "Eier"]</span></td></tr>
+        <tr><td class="mono">einkauf.append("Butter")</td><td class="mono"><span class="loes">["Milch", "Brötchen", "Eier", "Butter"]</span></td></tr>
+        <tr><td class="mono">einkauf.remove("Eier")</td><td class="mono"><span class="loes">["Milch", "Brötchen", "Butter"]</span></td></tr>
+        <tr><td class="mono">einkauf.pop(0)</td><td class="mono"><span class="loes">["Brötchen", "Butter"]</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Vergleiche</b> <code>.remove()</code> und <code>.pop()</code>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">.remove(x) löscht nach dem Wert (das erste x). .pop(i) löscht nach dem Index und gibt den gelöschten Wert zurück.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Listen durchlaufen, zerschneiden und auswerten</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Listen durchlaufen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+<pre class="code">preise = [<span class="z">1.20</span>, <span class="z">3.50</span>, <span class="z">0.99</span>, <span class="z">2.40</span>]
+summe = <span class="z">0</span>
+<span class="k">for</span> p <span class="k">in</span> preise:
+    summe += p
+print(<span class="s">f"Gesamt: {summe:.2f} Euro"</span>)</pre>
+          <p class="teil mt-s"><span class="tb">a)</span><b class="op">Gib</b> die Ausgabe <b class="op">an</b>. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes mono">Gesamt: 8.09 Euro</span></div>
+        </div>
+        <div>
+<pre class="code">namen = [<span class="s">"Ada"</span>, <span class="s">"Alan"</span>, <span class="s">"Grace"</span>]
+<span class="k">for</span> i <span class="k">in</span> range(len(namen)):
+    print(<span class="s">f"Platz {i + 1}: {namen[i]}"</span>)</pre>
+          <p class="teil mt-s"><span class="tb">b)</span><b class="op">Gib</b> die Ausgabe <b class="op">an</b>. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="zeilen" style="--z:3"><span class="loes">Platz 1: Ada
+Platz 2: Alan
+Platz 3: Grace</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Erkläre</b>, warum im zweiten Programm <code>range(len(namen))</code> statt <code>for name in namen</code> verwendet wird. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Man braucht zusätzlich den Index i, um die Platznummer i + 1 auszugeben. range(len(namen)) liefert die Indizes 0, 1, 2.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Teillisten (Slicing)</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Es gilt <code>zahlen = [10, 20, 30, 40, 50, 60]</code>. <b class="op">Ergänze</b> die Tabelle. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><td class="k">Ausdruck</td><td class="mono">zahlen[1:4]</td><td class="mono">zahlen[:3]</td><td class="mono">zahlen[-2:]</td><td class="mono"><span class="loes">zahlen[2:5]</span></td></tr>
+        <tr><td class="k">Ergebnis</td><td class="mono"><span class="loes">[20, 30, 40]</span></td><td class="mono"><span class="loes">[10, 20, 30]</span></td><td class="mono"><span class="loes">[50, 60]</span></td><td class="mono">[30, 40, 50]</td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b>, warum <code>zahlen[1:4]</code> nur drei Elemente liefert, obwohl von 1 bis 4 die Rede ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Der Endindex gehört nicht dazu: [1:4] nimmt die Indizes 1, 2 und 3 – wie bei range(1, 4).</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Listen auswerten</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> die Suche nach dem größten Wert ohne <code>max()</code>. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="kopfzeile">zahlen = [3, 17, 9, 42, 8, 25]
+groesstes = zahlen[0]</div>
+            <div class="zeilen" style="--z:3"><span class="loes">for z in zahlen:
+    if z &gt; groesstes:
+        groesstes = z      # 42</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Implementiere</b> eine neue Liste <code>gerade</code> mit allen geraden Zahlen. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="kopfzeile">zahlen = [4, 7, 10, 13, 16, 21, 24]
+gerade = []</div>
+            <div class="zeilen" style="--z:3"><span class="loes">for z in zahlen:
+    if z % 2 == 0:
+        gerade.append(z)</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Entwickelt</b> zu zweit Code, der die Wörter in umgekehrter Reihenfolge ausgibt (ohne <code>.reverse()</code>). <b class="op">Vergleicht</b> eure Lösung mit einer anderen Gruppe. <span class="afb">AFB III</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile">woerter = ["eins", "zwei", "drei", "vier"]</div>
+        <div class="zeilen" style="--z:2"><span class="loes">for i in range(len(woerter) - 1, -1, -1):
+    print(woerter[i])                 # vier, drei, zwei, eins</span></div>
+      </div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

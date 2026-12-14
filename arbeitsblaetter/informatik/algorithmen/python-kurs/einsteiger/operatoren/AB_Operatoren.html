@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Operatoren – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Operatoren" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/einsteiger/operatoren">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Operatoren: Wie rechnet Python?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die Rechenoperatoren von Python, besonders <code>//</code> und <code>%</code>, anwenden, Vergleiche als <code>True</code> oder <code>False</code> auswerten und Bedingungen mit <code>and</code>, <code>or</code> und <code>not</code> verknüpfen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="262" height="112" viewBox="0 0 262 112" aria-label="17 Kekse: drei Tüten mit je 5 Keksen und 2 einzelne Kekse">
+          <text x="4" y="12" font-size="11" fill="#5B6272">17 Kekse, je 5 Kekse pro Tüte</text>
+          <g stroke-width="1.4">
+            <rect x="4" y="22" width="64" height="58" rx="8" fill="#EAF2FD" stroke="#3F8CF0"/>
+            <rect x="76" y="22" width="64" height="58" rx="8" fill="#EAF2FD" stroke="#3F8CF0"/>
+            <rect x="148" y="22" width="64" height="58" rx="8" fill="#EAF2FD" stroke="#3F8CF0"/>
+          </g>
+          <defs>
+            <g id="op-keks"><circle r="7.5" fill="#fff" stroke="#1F2433" stroke-width="1.3"/><circle cx="-2" cy="-2" r="1.3" fill="#1F2433"/><circle cx="2.5" cy="1.5" r="1.3" fill="#1F2433"/></g>
+          </defs>
+          <g>
+            <use href="#op-keks" x="18" y="40"/><use href="#op-keks" x="36" y="40"/><use href="#op-keks" x="54" y="40"/><use href="#op-keks" x="27" y="62"/><use href="#op-keks" x="45" y="62"/>
+            <use href="#op-keks" x="90" y="40"/><use href="#op-keks" x="108" y="40"/><use href="#op-keks" x="126" y="40"/><use href="#op-keks" x="99" y="62"/><use href="#op-keks" x="117" y="62"/>
+            <use href="#op-keks" x="162" y="40"/><use href="#op-keks" x="180" y="40"/><use href="#op-keks" x="198" y="40"/><use href="#op-keks" x="171" y="62"/><use href="#op-keks" x="189" y="62"/>
+          </g>
+          <rect x="220" y="30" width="38" height="42" rx="8" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <use href="#op-keks" x="239" y="42"/><use href="#op-keks" x="239" y="60"/>
+          <g font-size="11" fill="#5B6272" text-anchor="middle">
+            <text x="36" y="96">Tüte</text><text x="108" y="96">Tüte</text><text x="180" y="96">Tüte</text>
+            <text x="239" y="96" fill="#C77A0A">übrig</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Kekse verpacken <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>17 Kekse werden in Tüten zu je 5 Stück verpackt.</p>
+        <p><b class="op">Gib</b> die Zahl der vollen Tüten und der übrigen Kekse <b class="op">an</b>.</p>
+        <div class="linien" style="--z:1"><span class="loes">3 volle Tüten, 2 Kekse bleiben übrig.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Rechenoperatoren</h2>
+        <div class="rechts"><span class="afb">AFB I</span><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb"><b class="op">Ergänze</b> die Tabelle. Die erste Zeile ist ein Beispiel.</p>
+      <table class="raster">
+        <tr><th style="width:16%">Operator</th><th style="width:44%">Bedeutung</th><th style="width:20%">Beispiel</th><th>Ergebnis</th></tr>
+        <tr><td class="mono">+  -  *</td><td>plus, minus, mal</td><td class="mono">17 * 5</td><td class="mono">85</td></tr>
+        <tr><td class="mono">/</td><td><span class="loes">Division, Ergebnis ist immer ein float</span></td><td class="mono">17 / 5</td><td class="mono"><span class="loes">3.4</span></td></tr>
+        <tr><td class="mono">//</td><td><span class="loes">Ganzzahldivision (rundet ab)</span></td><td class="mono">17 // 5</td><td class="mono"><span class="loes">3</span></td></tr>
+        <tr><td class="mono">%</td><td><span class="loes">Rest der Division (Modulo)</span></td><td class="mono">17 % 5</td><td class="mono"><span class="loes">2</span></td></tr>
+        <tr><td class="mono">**</td><td><span class="loes">Potenz</span></td><td class="mono">2 ** 10</td><td class="mono"><span class="loes">1024</span></td></tr>
+      </table>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> // und % gehören zusammen</div>
+      <p class="lueckentext">Beispiel: <code>17 = </code><span class="luecke" style="--b:10mm"><span class="loes">3</span></span><code> * 5 + </code><span class="luecke" style="--b:10mm"><span class="loes">2</span></span>. Dabei liefert <code>//</code> das <span class="luecke" style="--b:32mm"><span class="loes">ganzzahlige</span></span> Ergebnis der Division und <code>%</code> den <span class="luecke" style="--b:20mm"><span class="loes">Rest</span></span>. Eine Zahl ist gerade, wenn <code>zahl % 2 == </code><span class="luecke" style="--b:10mm"><span class="loes">0</span></span> gilt. Der Operator <code>/</code> liefert immer eine Kommazahl, also einen <span class="luecke" style="--b:18mm"><span class="loes">float</span></span>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Mit // und % programmieren</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> eine Zeile, die <code>True</code> ausgibt, wenn <code>zahl</code> gerade ist, sonst <code>False</code>. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile">zahl = 123456</div>
+        <div class="zeilen" style="--z:1"><span class="loes">print(zahl % 2 == 0)</span></div>
+      </div>
+      <p class="teil"><span class="tb">b)</span>Wechselgeld: <b class="op">Berechne</b> mit <code>//</code> und <code>%</code>, wie viele ganze Euro und wie viele Restcent 287 Cent sind. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile">cent = 287</div>
+        <div class="zeilen" style="--z:2"><span class="loes">euro = cent // 100        # 2
+rest = cent % 100         # 87</span></div>
+      </div>
+      <p class="teil"><span class="tb">c)</span>Eine Stoppuhr zeigt <code>sekunden = 200</code>. <b class="op">Entwickle</b> Code, der <code>3 Minuten und 20 Sekunden</code> ausgibt. <span class="afb">AFB III</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile">sekunden = 200</div>
+        <div class="zeilen" style="--z:3"><span class="loes">minuten = sekunden // 60
+rest = sekunden % 60
+print(minuten, "Minuten und", rest, "Sekunden")</span></div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Vergleichen und logisch verknüpfen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Vergleiche auswerten</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> für jeden Vergleich das Ergebnis <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th>Vergleich</th><th class="kreuz" style="width:52px">True</th><th class="kreuz" style="width:52px">False</th></tr>
+            <tr><td class="mono">3 &lt; 5</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+            <tr><td class="mono">3 == 3.0</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+            <tr><td class="mono">"Anna" == "anna"</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+            <tr><td class="mono">"Apfel" &lt; "Banane"</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+            <tr><td class="mono">7 != 7</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+            <tr><td class="mono">10 &gt;= 10</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+          </table>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Begründe</b> dein Ergebnis für <code>"Anna" == "anna"</code> und für <code>"Apfel" &lt; "Banane"</code>. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">Python unterscheidet Groß- und Kleinschreibung, also sind die Strings verschieden. Strings werden alphabetisch verglichen: A kommt vor B.</span></div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Erkläre</b> den Unterschied zwischen den Operatoren <code>=</code> und <code>==</code>. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">x = 5 weist x den Wert 5 zu. x == 5 vergleicht und ergibt True oder False.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Vergleiche und logische Operatoren</div>
+      <p class="lueckentext">Ein Vergleich mit <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code> oder <code>!=</code> ergibt immer <span class="luecke" style="--b:18mm"><span class="loes">True</span></span> oder <span class="luecke" style="--b:18mm"><span class="loes">False</span></span>. Ein Ausdruck mit <code>and</code> ist wahr, wenn <span class="luecke" style="--b:22mm"><span class="loes">beide</span></span> Bedingungen wahr sind. Mit <code>or</code> ist er wahr, wenn <span class="luecke" style="--b:36mm"><span class="loes">mindestens eine</span></span> Bedingung wahr ist. <code>not</code> <span class="luecke" style="--b:30mm"><span class="loes">kehrt</span></span> eine Bedingung <span class="luecke" style="--b:14mm"><span class="loes">um</span></span>.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Logische Ausdrücke</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Es gilt <code>alter = 16</code>. <b class="op">Gib</b> das Ergebnis jedes Ausdrucks <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:48%">Ausdruck</th><th style="width:18%">Ergebnis</th><th>Bedeutung im Alltag</th></tr>
+        <tr><td class="mono">alter &gt;= 6 and alter &lt;= 17</td><td class="mono"><span class="loes">True</span></td><td>schulpflichtig?</td></tr>
+        <tr><td class="mono">alter &lt; 7 or alter &gt; 65</td><td class="mono"><span class="loes">False</span></td><td><span class="loes">jünger als 7 oder älter als 65?</span></td></tr>
+        <tr><td class="mono">not (alter == 18)</td><td class="mono"><span class="loes">True</span></td><td><span class="loes">nicht genau 18 Jahre alt?</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span>Der Eintritt ist frei für Kinder unter 6 und für Personen ab 65. <b class="op">Ergänze</b> den logischen Ausdruck. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile">alter = 70</div>
+        <div class="zeilen" style="--z:1"><span class="loes">frei = alter &lt; 6 or alter &gt;= 65</span></div>
+      </div>
+      <p class="teil"><span class="tb">c)</span>Mia schreibt <code>frei = alter &lt; 6 and alter &gt;= 65</code>. <b class="op">Prüft</b> den Ausdruck zu zweit mit drei Beispielwerten und <b class="op">beurteilt</b> ihn. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">alter = 3, 30, 70 ergeben immer False: Niemand ist gleichzeitig unter 6 und ab 65. Mia braucht or statt and.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Kombinierte Zuweisungen verfolgen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 190px 1fr">
+<pre class="code">punkte = <span class="z">0</span>
+punkte += <span class="z">10</span>
+punkte += <span class="z">5</span>
+punkte *= <span class="z">2</span>
+punkte //= <span class="z">4</span>
+punkte %= <span class="z">4</span></pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Trage</b> nach jeder Zeile den Wert von <code>punkte</code> <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k">Zeile</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+            <tr><td class="k">punkte</td><td class="mono">0</td><td class="mono"><span class="loes">10</span></td><td class="mono"><span class="loes">15</span></td><td class="mono"><span class="loes">30</span></td><td class="mono"><span class="loes">7</span></td><td class="mono"><span class="loes">3</span></td></tr>
+          </table>
+          <p class="teil"><span class="tb">b)</span><b class="op">Schreibe</b> Zeile 4 ohne Kurzform. <span class="afb">AFB I</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="zeilen" style="--z:1"><span class="loes">punkte = punkte * 2</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

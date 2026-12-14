@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Projekt: Minesweeper – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Projekt: Minesweeper" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/profis/minesweeper">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Projekt Minesweeper: das Spielfeld als 2D-Liste</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann ein Spielfeld als 2D-Liste aufbauen, Nachbarfelder systematisch durchgehen, leere Felder rekursiv aufdecken (Flood-Fill) und Kurskonzepte in einem Projekt verbinden.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="150" height="120" viewBox="0 0 150 120" aria-label="Minesweeper-Ausschnitt: ein verdecktes Feld in der Mitte, ringsum Felder mit der Zahl 1">
+          <g stroke="#1F2433" stroke-width="1.2">
+            <rect x="10" y="6" width="32" height="32" fill="#fff"/><rect x="42" y="6" width="32" height="32" fill="#fff"/><rect x="74" y="6" width="32" height="32" fill="#fff"/><rect x="106" y="6" width="32" height="32" fill="#fff"/>
+            <rect x="10" y="38" width="32" height="32" fill="#fff"/><rect x="42" y="38" width="32" height="32" fill="#A3A9B5"/><rect x="74" y="38" width="32" height="32" fill="#fff"/><rect x="106" y="38" width="32" height="32" fill="#fff"/>
+            <rect x="10" y="70" width="32" height="32" fill="#fff"/><rect x="42" y="70" width="32" height="32" fill="#fff"/><rect x="74" y="70" width="32" height="32" fill="#fff"/><rect x="106" y="70" width="32" height="32" fill="#fff"/>
+          </g>
+          <g font-size="14" font-weight="700" text-anchor="middle" fill="#1F63C6">
+            <text x="26" y="27">1</text><text x="58" y="27">1</text><text x="90" y="27">1</text>
+            <text x="26" y="59">1</text><text x="90" y="59">1</text>
+            <text x="26" y="91">1</text><text x="58" y="91">1</text><text x="90" y="91">1</text>
+          </g>
+          <text x="58" y="59" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2433">?</text>
+          <text x="74" y="116" text-anchor="middle" font-size="10.5" fill="#5B6272">grau: verdeckt · leer: 0</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Was verraten die Zahlen? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Beim Minesweeper zeigt jedes aufgedeckte Feld eine Zahl. Ein Feld ist noch verdeckt.</p>
+        <p><b class="op">Erkläre</b>, was die Zahlen bedeuten und woraus du schließt, wo die Mine liegt.</p>
+        <div class="linien" style="--z:2"><span class="loes">Zahl = Anzahl der Minen in den 8 Nachbarfeldern. Alle Einsen grenzen nur an das verdeckte Feld, also liegt dort die Mine.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Etappe 1: Das Spielfeld</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 1.2fr 1fr">
+        <div>
+<pre class="code">ZEILEN, SPALTEN = <span class="z">5</span>, <span class="z">6</span>
+minen = [[False] * SPALTEN
+         <span class="k">for</span> _ <span class="k">in</span> range(ZEILEN)]
+minen[<span class="z">1</span>][<span class="z">2</span>] = True</pre>
+<pre class="code fehler mt-s">falsch = [[False] * SPALTEN] * ZEILEN
+falsch[<span class="z">1</span>][<span class="z">2</span>] = True</pre>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib an</b>, wie viele Zeilen und Spalten <code>minen</code> hat und welches Feld <code>minen[1][2]</code> ist. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">5 Zeilen mit je 6 Feldern; Zeile 1, Spalte 2 (zählen ab 0).</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, was im roten Code nach <code>falsch[1][2] = True</code> passiert und warum. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Alle 5 Zeilen haben in Spalte 2 True: * ZEILEN erzeugt fünf Verweise auf dieselbe Zeile.</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Etappe 3: Nachbarminen zählen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 1.25fr 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">zaehle_nachbarn</span>(minen, z, s):
+    anzahl = <span class="z">0</span>
+    <span class="k">for</span> dz <span class="k">in</span> (-<span class="z">1</span>, <span class="z">0</span>, <span class="z">1</span>):
+        <span class="k">for</span> ds <span class="k">in</span> (-<span class="z">1</span>, <span class="z">0</span>, <span class="z">1</span>):
+            <span class="k">if</span> dz == <span class="z">0</span> <span class="k">and</span> ds == <span class="z">0</span>:
+                <span class="k">continue</span>
+            nz, ns = z + dz, s + ds
+            <span class="k">if</span> (<span class="z">0</span> &lt;= nz &lt; ZEILEN <span class="k">and</span>
+                <span class="z">0</span> &lt;= ns &lt; SPALTEN <span class="k">and</span>
+                minen[nz][ns]):
+                anzahl += <span class="z">1</span>
+    <span class="k">return</span> anzahl</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Trage</b> für jedes Feld ohne Mine (✱) die Zahl der Nachbarminen <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert mono" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th class="k"></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+            <tr><td class="k">0</td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td></tr>
+            <tr><td class="k">1</td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td>✱</td><td><span class="loes">2</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td></tr>
+            <tr><td class="k">2</td><td><span class="loes">0</span></td><td><span class="loes">2</span></td><td><span class="loes">3</span></td><td>✱</td><td><span class="loes">1</span></td><td><span class="loes">0</span></td></tr>
+            <tr><td class="k">3</td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td>✱</td><td><span class="loes">2</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td></tr>
+            <tr><td class="k">4</td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erläutere</b> die Aufgabe von <code>continue</code> und von <code>0 &lt;= nz &lt; ZEILEN</code> am Feld (0, 0). <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">continue überspringt (0, 0) = das Feld selbst. Bei (0, 0) wären nz = −1 bzw. ns = −1 außerhalb: Die Bedingung verhindert den Zugriff über den Rand (−1 wäre in Python sogar das letzte Element).</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> 2D-Listen und Nachbarn</div>
+      <p class="lueckentext">Ein Spielfeld ist eine <span class="luecke" style="--b:30mm"><span class="loes">Liste von Listen</span></span>; <code>feld[z][s]</code> ist das Feld in Zeile <code>z</code> und Spalte <code>s</code>. Jedes Feld hat bis zu <span class="luecke" style="--b:10mm"><span class="loes">8</span></span> Nachbarn. Man erreicht sie mit den Deltas <code>dz</code>, <code>ds</code> aus <span class="luecke" style="--b:22mm"><span class="loes">−1, 0, 1</span></span>, überspringt <code>(0, 0)</code> und prüft, ob der Nachbar auf dem <span class="luecke" style="--b:24mm"><span class="loes">Spielfeld</span></span> liegt.</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Rekursiv aufdecken und erweitern</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Etappe 4: Aufdecken mit Rekursion (Flood-Fill)</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 1.25fr 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">aufdecken</span>(z, s):
+    <span class="k">if</span> <span class="k">not</span> (<span class="z">0</span> &lt;= z &lt; ZEILEN <span class="k">and</span> <span class="z">0</span> &lt;= s &lt; SPALTEN):
+        <span class="k">return</span>
+    <span class="k">if</span> sichtbar[z][s] <span class="k">or</span> minen[z][s]:
+        <span class="k">return</span>
+    sichtbar[z][s] = True
+    <span class="k">if</span> zaehle_nachbarn(z, s) == <span class="z">0</span>:
+        <span class="k">for</span> dz <span class="k">in</span> (-<span class="z">1</span>, <span class="z">0</span>, <span class="z">1</span>):
+            <span class="k">for</span> ds <span class="k">in</span> (-<span class="z">1</span>, <span class="z">0</span>, <span class="z">1</span>):
+                aufdecken(z + dz, s + ds)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span>Die Minen (✱) liegen bei (0, 3), (2, 2) und (4, 4). <b class="op">Ermittle</b>, welche Felder <code>aufdecken(0, 0)</code> sichtbar macht. <b class="op">Trage</b> dort die Zahl <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert mono" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th class="k"></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+            <tr><td class="k">0</td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td>✱</td><td></td><td></td></tr>
+            <tr><td class="k">1</td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">2</span></td><td></td><td></td><td></td></tr>
+            <tr><td class="k">2</td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td>✱</td><td></td><td></td><td></td></tr>
+            <tr><td class="k">3</td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td><span class="loes">2</span></td><td></td><td></td></tr>
+            <tr><td class="k">4</td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td>✱</td><td></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Begründe</b>, warum die Rekursion sicher abbricht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Drei Stopp-Bedingungen: außerhalb des Felds, schon sichtbar, Mine. Jedes Feld wird nur einmal sichtbar, also kann sich die Rekursion nicht im Kreis drehen.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Nachbarn als Liste</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 1fr 1.3fr">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> <code>nachbar_positionen(z, s)</code>. Sie gibt eine Liste aller gültigen Nachbar-Koordinaten <code>(nz, ns)</code> zurück. <span class="afb">AFB II</span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Gib</b> die Länge der Liste für das 5 × 6-Feld <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <p class="mt-s" style="margin-left:19px"><code>(0, 0)</code>: <span class="luecke" style="--b:10mm"><span class="loes">3</span></span> <code>(0, 3)</code>: <span class="luecke" style="--b:10mm"><span class="loes">5</span></span> <code>(2, 3)</code>: <span class="luecke" style="--b:10mm"><span class="loes">8</span></span></p>
+        </div>
+        <div class="codefeld">
+          <div class="kopfzeile"><span class="k">def</span> nachbar_positionen(z, s):</div>
+          <div class="zeilen" style="--z:8"><span class="loes">    positionen = []
+    for dz in (-1, 0, 1):
+        for ds in (-1, 0, 1):
+            if dz or ds:
+                nz, ns = z + dz, s + ds
+                if 0 &lt;= nz &lt; ZEILEN and 0 &lt;= ns &lt; SPALTEN:
+                    positionen.append((nz, ns))
+    return positionen</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Erweiterung: Erster Zug immer sicher</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="mb">Im fertigen Spiel werden die Minen vor der ersten Eingabe zufällig gesetzt. Man kann also schon beim ersten Zug verlieren.</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Entwirf</b> in Pseudocode eine Änderung, damit das erste aufgedeckte Feld nie eine Mine ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">erste Eingabe (z0, s0) lesen; dann Minen zufällig setzen, dabei Position (z0, s0) überspringen (wenn z == z0 und s == s0: neu würfeln); danach aufdecken(z0, s0) und normal weiterspielen.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Entwürfe und <b class="op">beurteilt</b>, ob man zusätzlich die Nachbarn des ersten Felds aussparen sollte. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Sinnvoll: Dann hat das erste Feld die Zahl 0 und der Flood-Fill deckt gleich eine Fläche auf. Nachteil: weniger Platz für Minen, bei kleinen Feldern evtl. nicht möglich.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

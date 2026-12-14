@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Klassische KI – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Künstliche Intelligenz" data-thema="Klassische KI" data-url="https://tinfo.space/students/informatik/kuenstliche-intelligenz/klassische-ki">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Klassische KI: Wissen in Regeln fassen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann erklären, wie klassische KI mit Fakten und Regeln arbeitet, ein kleines Expertensystem anwenden und erweitern und die Grenzen dieses Ansatzes beurteilen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="118" viewBox="0 0 250 118" aria-label="Ein unbekanntes Tier und drei Hinweiskarten: hat Federn, kann nicht fliegen, lebt in der Antarktis">
+          <rect x="6" y="14" width="80" height="90" rx="8" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text x="46" y="74" text-anchor="middle" font-size="44" font-weight="700" fill="#A3A9B5">?</text>
+          <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4">
+            <rect x="104" y="14" width="140" height="26" rx="5"/>
+            <rect x="104" y="46" width="140" height="26" rx="5"/>
+            <rect x="104" y="78" width="140" height="26" rx="5"/>
+          </g>
+          <g font-size="12" fill="#1F2433">
+            <text x="114" y="31">hat Federn</text>
+            <text x="114" y="63">kann nicht fliegen</text>
+            <text x="114" y="95">lebt in der Antarktis</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Tiere raten <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Lange bevor Computer aus Millionen Bildern lernten, versuchte man, ihnen <b>menschliches Wissen direkt beizubringen</b>.</p>
+        <p><b class="op">Notiere</b>, um welches Tier es geht und wie du darauf geschlossen hast.</p>
+        <div class="linien" style="--z:2"><span class="loes">Pinguin. Federn → Vogel; ein Vogel, der nicht fliegt und in der Antarktis lebt → Pinguin.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Klassische (symbolische) KI</div>
+      <p class="lueckentext">Bei der <b>klassischen KI</b> schreiben Menschen ihr Wissen als <span class="luecke" style="--b:22mm"><span class="loes">Fakten</span></span> und <span class="luecke" style="--b:22mm"><span class="loes">Regeln</span></span> auf. Der Computer zieht daraus mit festen Verfahren <span class="luecke" style="--b:44mm"><span class="loes">Schlussfolgerungen</span></span>. Bei der <b>Wissensrepräsentation</b> wird Wissen gesammelt und so formuliert, dass der Computer es verarbeiten kann (<span class="luecke" style="--b:32mm"><span class="loes">Wissensbasis</span></span>). Bei der <b>Wissensverarbeitung</b> wenden <span class="luecke" style="--b:32mm"><span class="loes">Algorithmen</span></span> die Regeln an und leiten neue Aussagen ab, z. B. durch <span class="luecke" style="--b:40mm"><span class="loes">logisches Schließen</span></span>.</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A1</span><h2>Ein kleines Expertensystem</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+<pre class="code neutral" style="margin-left:19px">Fakten:   Tier hat Federn.   Tier kann nicht fliegen.   Tier lebt in der Antarktis.
+Regel 1:  <span class="k">WENN</span> Tier hat Federn  <span class="k">DANN</span> Tier ist ein Vogel.
+Regel 2:  <span class="k">WENN</span> Vogel <span class="k">UND</span> kann nicht fliegen <span class="k">UND</span> lebt in der Antarktis
+          <span class="k">DANN</span> Tier ist ein Pinguin.</pre>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Beschrifte</b> die beiden Schritte der klassischen KI im Schema. <span class="afb">AFB I</span></p>
+      <svg width="660" height="150" viewBox="0 0 660 150" aria-label="Schema: Mensch schreibt Wissen in die Wissensbasis aus Fakten und Regeln, ein Algorithmus zieht daraus den Schluss Pinguin; darunter zwei Schreiblinien" style="margin-left:19px">
+        <defs>
+          <marker id="kki-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+        </defs>
+        <!-- Mensch -->
+        <circle cx="28" cy="34" r="10" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+        <path d="M28 44 L28 74 M14 56 L42 56 M28 74 L18 94 M28 74 L38 94" fill="none" stroke="#1F2433" stroke-width="1.5"/>
+        <text x="28" y="110" text-anchor="middle" font-size="11" fill="#5B6272">Mensch</text>
+        <line x1="50" y1="60" x2="84" y2="60" stroke="#1F2433" stroke-width="2" marker-end="url(#kki-pf)"/>
+        <!-- Wissensbasis -->
+        <rect x="92" y="8" width="206" height="106" rx="8" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+        <text x="195" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#1F63C6">Wissensbasis</text>
+        <rect x="104" y="36" width="84" height="66" rx="5" fill="#fff" stroke="#1F2433" stroke-width="1.2"/>
+        <text x="146" y="54" text-anchor="middle" font-size="11" font-weight="600" fill="#1F2433">Fakten</text>
+        <g stroke="#A3A9B5" stroke-width="1.2"><line x1="114" y1="66" x2="178" y2="66"/><line x1="114" y1="78" x2="178" y2="78"/><line x1="114" y1="90" x2="160" y2="90"/></g>
+        <rect x="202" y="36" width="84" height="66" rx="5" fill="#fff" stroke="#1F2433" stroke-width="1.2" stroke-dasharray="5 3"/>
+        <text x="244" y="54" text-anchor="middle" font-size="11" font-weight="600" fill="#1F2433">Regeln</text>
+        <g class="mono" font-size="10.5" fill="#5B6272"><text x="212" y="72">WENN …</text><text x="212" y="90">DANN …</text></g>
+        <line x1="304" y1="60" x2="364" y2="60" stroke="#1F2433" stroke-width="2" marker-end="url(#kki-pf)"/>
+        <!-- Verarbeitung -->
+        <rect x="372" y="24" width="120" height="72" rx="8" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.5"/>
+        <circle cx="432" cy="52" r="12" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+        <circle cx="432" cy="52" r="4" fill="#1F2433"/>
+        <g stroke="#1F2433" stroke-width="3"><line x1="432" y1="36" x2="432" y2="40"/><line x1="432" y1="64" x2="432" y2="68"/><line x1="416" y1="52" x2="420" y2="52"/><line x1="444" y1="52" x2="448" y2="52"/></g>
+        <text x="432" y="86" text-anchor="middle" font-size="11" fill="#1F2433">Algorithmus</text>
+        <line x1="498" y1="60" x2="530" y2="60" stroke="#1F2433" stroke-width="2" marker-end="url(#kki-pf)"/>
+        <!-- Schluss -->
+        <rect x="538" y="34" width="116" height="52" rx="8" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+        <text x="596" y="56" text-anchor="middle" font-size="11" fill="#1F2433">Schluss:</text>
+        <text x="596" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">Pinguin</text>
+        <!-- Schreiblinien -->
+        <g stroke="#1F2433" stroke-width="1.1"><line x1="70" y1="144" x2="320" y2="144"/><line x1="350" y1="144" x2="600" y2="144"/></g>
+        <g font-size="12" font-weight="700" fill="#1F2433"><text x="52" y="141">1</text><text x="332" y="141">2</text></g>
+        <g class="loes" font-size="12" text-anchor="middle"><text x="195" y="140">Wissensrepräsentation</text><text x="475" y="140">Wissensverarbeitung</text></g>
+      </svg>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Verfolge</b>, wie das System zum Schluss kommt. <b class="op">Trage</b> die Schritte in die Tabelle <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:12%">Schritt</th><th style="width:40%">Diese Fakten passen zur Bedingung …</th><th style="width:16%">Regel</th><th>neue Aussage</th></tr>
+        <tr><td class="k">1</td><td><span class="loes">Tier hat Federn</span></td><td><span class="loes">Regel 1</span></td><td><span class="loes">Tier ist ein Vogel.</span></td></tr>
+        <tr><td class="k">2</td><td><span class="loes">Vogel, kann nicht fliegen, Antarktis</span></td><td><span class="loes">Regel 2</span></td><td><span class="loes">Tier ist ein Pinguin.</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">c)</span>Solche <b>Expertensysteme</b> wurden z. B. in der Medizin eingesetzt. <b class="op">Erkläre</b>, warum ein Arzt nachvollziehen kann, wie das System zu einer Diagnose kommt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Jede Schlussfolgerung beruht auf einer aufgeschriebenen Regel. Man sieht, welche Regel mit welchen Fakten zum Ergebnis geführt hat.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Expertensysteme erweitern und an Grenzen stoßen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Das Expertensystem erweitern</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Ein Tier hat Federn, fliegt nicht und lebt in Afrika. <b class="op">Erläutere</b>, was das System aus A1 schließt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Nur „Tier ist ein Vogel“ (Regel 1). Regel 2 passt nicht, weil das Tier nicht in der Antarktis lebt. Weitere Regeln gibt es nicht.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Ergänze</b> eine Regel, mit der das System einen Strauß erkennt. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile">Regel 3:</div>
+        <div class="zeilen" style="--z:2"><span class="loes">WENN Vogel UND kann nicht fliegen UND lebt in Afrika
+DANN Tier ist ein Strauß.</span></div>
+      </div>
+
+    </section>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Vorteile und Grenzen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><b class="op">Kreuze</b> für jede Aussage <b class="op">an</b>, ob sie einen Vorteil (V) oder eine Grenze (G) der klassischen KI beschreibt. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th>Aussage</th><th class="kreuz">V</th><th class="kreuz">G</th></tr>
+        <tr><td>Man sieht, welche Regel zum Ergebnis geführt hat.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>Jede Situation muss vorher als Regel formuliert werden.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>Das System braucht keine riesigen Datenmengen.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>Bei Tausenden Regeln widersprechen sich leicht einige.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>Viel Wissen lässt sich nicht in Regeln fassen.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Denkaufgabe: Katze oder Hund?</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Formuliert</b> zwei Regeln, mit denen ein Computer auf Fotos Katzen von Hunden unterscheiden soll. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile">Regeln:</div>
+        <div class="zeilen" style="--z:2"><span class="loes">WENN Ohren spitz UND Schnurrhaare DANN Katze.
+WENN Tier größer als 50 cm DANN Hund.</span></div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Beurteilt</b> eure Regeln mit Gegenbeispielen. <b class="op">Begründet</b>, warum dieser Ansatz schnell scheitert. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Auch Hunde haben spitze Ohren und Schnurrhaare, kleine Hunde sind kleiner als große Katzen. Pose, Licht, Rasse ändern alles. Wie wir Tiere erkennen, lässt sich kaum in Regeln fassen; man bräuchte unendlich viele.</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… mit Fakten und Regeln Schlussfolgerungen ziehen und Regeln ergänzen.</td><td></td><td></td><td></td></tr>
+        <tr><td>… Vorteile und Grenzen der klassischen KI erklären.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Notiere</b>, wofür klassische KI heute noch sinnvoll sein könnte. <span class="satzanfang">Klassische KI eignet sich, wenn …</span></p>
+      <div class="linien" style="--z:1"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>
