@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Daten auswerten – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Daten &amp; Informationen" data-thema="Daten auswerten" data-url="https://tinfo.space/students/informatik/daten-und-informationen/datenbanken/daten-auswerten">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Daten auswerten: Was sagen die Zahlen wirklich?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Kennzahlen wie Mittelwert und Median bestimmen, ein passendes Diagramm wählen, irreführende Diagramme erkennen und Korrelation von Kausalität unterscheiden.</p>
+
+    <!-- Einstieg: irreführendes Diagramm -->
+    <div class="einstieg">
+      <figure>
+        <svg width="230" height="140" viewBox="0 0 230 140" aria-label="Säulendiagramm Ausleihen pro Jahr, y-Achse beginnt bei 400: 2023 mit 412, 2024 mit 431">
+          <g stroke="#E3E6EC" stroke-width="1"><line x1="44" y1="15" x2="220" y2="15"/><line x1="44" y1="60" x2="220" y2="60"/></g>
+          <line x1="44" y1="105" x2="220" y2="105" stroke="#A3A9B5" stroke-width="1.2"/>
+          <line x1="44" y1="105" x2="44" y2="8" stroke="#A3A9B5" stroke-width="1.2"/>
+          <g font-size="10.5" fill="#5B6272" text-anchor="end"><text x="38" y="109">400</text><text x="38" y="64">420</text><text x="38" y="19">440</text></g>
+          <rect x="74" y="78" width="40" height="27" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <rect x="150" y="35" width="40" height="70" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <g font-size="11" font-weight="700" fill="#1F2433" text-anchor="middle"><text x="94" y="73">412</text><text x="170" y="30">431</text></g>
+          <g font-size="11" fill="#5B6272" text-anchor="middle"><text x="94" y="120">2023</text><text x="170" y="120">2024</text></g>
+          <text x="132" y="136" text-anchor="middle" font-size="10.5" fill="#5B6272">Ausleihen pro Jahr (Beispielwerte)</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> „Ausleihen explodieren!“ <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Mit dieser Überschrift und dem Diagramm links berichtet die Schülerzeitung über die Schulbibliothek.</p>
+        <p><b class="op">Notiere</b>, ob die Überschrift zu den Zahlen passt.</p>
+        <div class="linien" style="--z:2"><span class="loes">Nein: nur 19 Ausleihen mehr (knapp 5 %). Die y-Achse beginnt bei 400 und übertreibt den Unterschied.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Kennzahlen und ihre SQL-Funktionen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> die Tabelle. Die erste Zeile ist ein Beispiel. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:24%">Kennzahl</th><th style="width:44%">Bedeutung</th><th>SQL</th></tr>
+        <tr><td class="k">Anzahl</td><td>Wie viele?</td><td class="mono">COUNT(*)</td></tr>
+        <tr><td class="k">Summe</td><td><span class="loes">Wie viel insgesamt?</span></td><td class="mono">SUM(seiten)</td></tr>
+        <tr><td class="k">Mittelwert</td><td>Durchschnitt</td><td class="mono"><span class="loes">AVG(seiten)</span></td></tr>
+        <tr><td class="k">Minimum / Maximum</td><td><span class="loes">kleinster / größter Wert</span></td><td class="mono"><span class="loes">MIN(jahr), MAX(jahr)</span></td></tr>
+        <tr><td class="k">Median</td><td><span class="loes">der mittlere Wert, wenn man alle sortiert</span></td><td>in Tabellenkalkulation: <span class="mono">MEDIAN</span></td></tr>
+      </table>
+      <div class="tipp mt-s"><b>Tipp:</b> Die SQL-Funktionen sind englische Abkürzungen: <i>average</i> = Durchschnitt, <i>minimum</i>, <i>maximum</i>.</div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Mittelwert oder Median?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">Sieben Jugendliche geben an, wie viele Bücher sie im letzten Jahr gelesen haben (Beispielwerte): <b>2, 3, 3, 4, 5, 6, 40</b></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Berechne</b> den Mittelwert und <b class="op">bestimme</b> den Median. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Mittelwert: (2 + 3 + 3 + 4 + 5 + 6 + 40) : 7 = 63 : 7 = 9 Bücher<br>Median: 4 Bücher (der 4. von 7 sortierten Werten)</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, welche Kennzahl die Gruppe besser beschreibt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Der Median: Der Ausreißer 40 zieht den Mittelwert stark nach oben. Sechs von sieben lesen weniger als 9 Bücher.</span></div>
+      <p class="teil"><span class="tb">c)</span>In den letzten Jahren wurden im September besonders viele Bücher ausgeliehen. <b class="op">Erläutere</b>, wie die Bibliothek diese Daten für eine Vorhersage nutzen kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Sie erwartet auch dieses Jahr im September viele Ausleihen und bestellt deshalb schon im August neue Bücher nach.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Kennzahlen</div>
+      <p class="lueckentext">Der <b>Median</b> ist der <span class="luecke" style="--b:24mm"><span class="loes">mittlere</span></span> Wert, wenn man alle Werte <span class="luecke" style="--b:24mm"><span class="loes">sortiert</span></span>. Ein einzelner <span class="luecke" style="--b:26mm"><span class="loes">Ausreißer</span></span> verzerrt den Mittelwert stark, den Median kaum. <b>Gruppieren</b> heißt, Kennzahlen pro <span class="luecke" style="--b:22mm"><span class="loes">Gruppe</span></span> zu berechnen, z. B. Ausleihen pro Klasse. In SQL geschieht das mit <span class="luecke" style="--b:28mm"><span class="loes mono">GROUP BY</span></span>.</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Diagramme wählen, prüfen und richtig deuten</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Welches Diagramm passt?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <svg width="660" height="96" viewBox="0 0 660 96" aria-label="Vier Diagrammtypen: A Balkendiagramm, B Liniendiagramm, C Kreisdiagramm, D Streudiagramm" style="margin-left:0">
+        <g stroke="#A3A9B5" stroke-width="1.1" fill="none">
+          <path d="M20 6 V70 H140"/><path d="M190 6 V70 H310"/><path d="M530 6 V70 H650"/>
+        </g>
+        <!-- A Balken -->
+        <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3">
+          <rect x="32" y="30" width="20" height="40"/><rect x="62" y="16" width="20" height="54"/><rect x="92" y="44" width="20" height="26"/><rect x="122" y="36" width="14" height="34"/>
+        </g>
+        <!-- B Linie -->
+        <polyline points="200,58 222,50 244,54 266,32 288,26 304,14" fill="none" stroke="#1F2433" stroke-width="2"/>
+        <g fill="#1F2433"><circle cx="200" cy="58" r="2.6"/><circle cx="222" cy="50" r="2.6"/><circle cx="244" cy="54" r="2.6"/><circle cx="266" cy="32" r="2.6"/><circle cx="288" cy="26" r="2.6"/><circle cx="304" cy="14" r="2.6"/></g>
+        <!-- C Kreis -->
+        <circle cx="420" cy="38" r="32" fill="#EAF2FD" stroke="#1F2433" stroke-width="1.3"/>
+        <path d="M420 38 L420 6 A32 32 0 0 1 451 46 Z" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.3"/>
+        <path d="M420 38 L451 46 A32 32 0 0 1 400 63 Z" fill="#E6F4EC" stroke="#1F2433" stroke-width="1.3"/>
+        <!-- D Streu -->
+        <g fill="#fff" stroke="#1F2433" stroke-width="1.3">
+          <circle cx="544" cy="60" r="3"/><circle cx="556" cy="52" r="3"/><circle cx="566" cy="56" r="3"/><circle cx="578" cy="44" r="3"/><circle cx="590" cy="40" r="3"/><circle cx="600" cy="46" r="3"/><circle cx="612" cy="30" r="3"/><circle cx="624" cy="26" r="3"/><circle cx="636" cy="18" r="3"/>
+        </g>
+        <g font-size="12" fill="#1F2433" text-anchor="middle">
+          <text x="80" y="90"><tspan font-weight="700">A</tspan> Balkendiagramm</text>
+          <text x="250" y="90"><tspan font-weight="700">B</tspan> Liniendiagramm</text>
+          <text x="420" y="90"><tspan font-weight="700">C</tspan> Kreisdiagramm</text>
+          <text x="590" y="90"><tspan font-weight="700">D</tspan> Streudiagramm</text>
+        </g>
+      </svg>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Ordne</b> jeder Auswertung das passende Diagramm <b class="op">zu</b> (Buchstabe ins Kästchen). <span class="afb">AFB II</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> Temperatur im Schulhof über einen Tag</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> Anteile der Verkehrsmittel auf dem Schulweg</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> Trainingszeit pro Woche ↔ Zeit im 100-m-Lauf</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> Ausleihen der Klassen 9a, 9b, 9c im Vergleich</div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Begründe</b>, warum ein Kreisdiagramm für die Anteile von 15 verschiedenen Buchgenres ungeeignet ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Bei so vielen Kategorien werden die Stücke winzig und lassen sich kaum vergleichen.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Diagramme können täuschen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 1fr 300px">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Erkläre</b>, warum das Diagramm aus dem Einstieg einen falschen Eindruck erweckt. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">Die y-Achse beginnt bei 400 statt bei 0. Dadurch wirkt die Säule 2024 fast dreimal so hoch, obwohl es nur knapp 5 % mehr sind.</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Zeichne</b> die beiden Säulen rechts mit einer y-Achse ab 0 neu. <span class="afb">AFB I</span></p>
+          <p class="klein" style="margin-left:19px">Werte: 2023 → 412, 2024 → 431</p>
+        </div>
+        <svg width="300" height="150" viewBox="0 0 300 150" aria-label="Leeres Achsenkreuz von 0 bis 500 Ausleihen für die Jahre 2023 und 2024">
+          <g stroke="#E3E6EC" stroke-width="1">
+            <line x1="50" y1="10" x2="290" y2="10"/><line x1="50" y1="34" x2="290" y2="34"/><line x1="50" y1="58" x2="290" y2="58"/><line x1="50" y1="82" x2="290" y2="82"/><line x1="50" y1="106" x2="290" y2="106"/>
+          </g>
+          <line x1="50" y1="130" x2="290" y2="130" stroke="#A3A9B5" stroke-width="1.2"/>
+          <line x1="50" y1="130" x2="50" y2="4" stroke="#A3A9B5" stroke-width="1.2"/>
+          <g font-size="10.5" fill="#5B6272" text-anchor="end">
+            <text x="44" y="134">0</text><text x="44" y="110">100</text><text x="44" y="86">200</text><text x="44" y="62">300</text><text x="44" y="38">400</text><text x="44" y="14">500</text>
+          </g>
+          <g font-size="11" fill="#5B6272" text-anchor="middle"><text x="120" y="146">2023</text><text x="220" y="146">2024</text></g>
+          <g class="loes">
+            <rect x="100" y="31" width="40" height="99" fill="#FBEAEA" stroke="#C0262D" stroke-width="1.3"/>
+            <rect x="200" y="27" width="40" height="103" fill="#FBEAEA" stroke="#C0262D" stroke-width="1.3"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Korrelation ist nicht Kausalität</div>
+      <p class="lueckentext">Daten zeigen, dass zwei Dinge <span class="luecke" style="--b:28mm"><span class="loes">gemeinsam</span></span> auftreten (<b>Korrelation</b>). Ob das eine das andere <span class="luecke" style="--b:30mm"><span class="loes">verursacht</span></span> (<b>Kausalität</b>), lässt sich daraus allein <span class="luecke" style="--b:20mm"><span class="loes">nicht</span></span> ablesen. Prüfe bei jedem Diagramm Achsen, Einheiten und <span class="luecke" style="--b:22mm"><span class="loes">Quelle</span></span>.</p>
+    </div>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Zusammenhänge und Datenquellen beurteilen</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="info mb">Die Bibliothek stellt fest: Klassen mit mehr Ausleihen haben bessere Deutschnoten. Sie folgert: „Bücher machen bessere Noten.“</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Nennt</b> eine andere mögliche Erklärung für diesen Zusammenhang. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Eine Lehrkraft fördert das Lesen und unterrichtet zugleich gut.</span></div>
+      <p class="teil"><span class="tb">b)</span>Um zu erfahren, wie viel an der Schule gelesen wird, befragt die Bibliothek nur ihre Besucher. <b class="op">Beurteilt</b> diese Datenquelle. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Nicht repräsentativ: Wer in die Bibliothek kommt, liest meist ohnehin viel; Nichtleser fehlen. Selbstauskünfte können geschönt sein. Das Ergebnis überschätzt das Lesen an der Schule.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Grammatik und Automat – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Sprachen &amp; Automaten" data-thema="Grammatik ↔ Automat" data-url="https://tinfo.space/students/informatik/sprachen-und-automaten/grammatik-und-automat">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Grammatik und Automat: eine Sprache, zwei Sichten</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann reguläre Grammatiken und endliche Automaten ineinander umwandeln und mit regulären Ausdrücken verbinden.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="262" height="100" viewBox="0 0 262 100" aria-label="Eine Grammatik erzeugt das Wort aab, ein Automat prüft es">
+          <defs>
+            <marker id="ga-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Grammatik -->
+          <rect x="4" y="22" width="84" height="62" rx="7" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <text x="46" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="#1F63C6">Grammatik</text>
+          <text x="46" y="66" text-anchor="middle" class="mono" font-size="11" fill="#1F2433">S → aS | b</text>
+          <!-- Wort -->
+          <rect x="108" y="38" width="46" height="30" rx="5" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="131" y="58" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#1F2433">aab</text>
+          <!-- Automat -->
+          <rect x="174" y="22" width="84" height="62" rx="7" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <text x="216" y="42" text-anchor="middle" font-size="11" font-weight="600" fill="#C77A0A">Automat</text>
+          <circle cx="196" cy="64" r="9" fill="#fff" stroke="#1F2433" stroke-width="1.2"/>
+          <circle cx="236" cy="64" r="9" fill="#fff" stroke="#1F2433" stroke-width="1.2"/><circle cx="236" cy="64" r="6" fill="none" stroke="#1F2433" stroke-width="1"/>
+          <line x1="206" y1="64" x2="224" y2="64" stroke="#1F2433" stroke-width="1.2" marker-end="url(#ga-pf)"/>
+          <!-- Pfeile -->
+          <line x1="90" y1="53" x2="104" y2="53" stroke="#1F2433" stroke-width="2" marker-end="url(#ga-pf)"/>
+          <line x1="172" y1="53" x2="158" y2="53" stroke="#1F2433" stroke-width="2" marker-end="url(#ga-pf)"/>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Erzeugen oder prüfen? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Grammatik und Automat haben beide mit dem Wort <span class="mono">aab</span> zu tun, aber mit verschiedenen Aufgaben.</p>
+        <p><b class="op">Beschreibe</b>, welche Aufgabe die Grammatik und welche der Automat übernimmt.</p>
+        <div class="linien" style="--z:2"><span class="loes">Die Grammatik erzeugt Wörter durch Ersetzen. Der Automat prüft Zeichen für Zeichen, ob ein Wort dazugehört.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Reguläre Grammatik ↔ endlicher Automat</div>
+      <p class="lueckentext">Reguläre Grammatiken und endliche Automaten beschreiben <span class="luecke" style="--b:40mm"><span class="loes">genau dieselben</span></span> Sprachen. Umwandlung:</p>
+      <table class="raster mt-s">
+        <tr><th style="width:42%">Grammatik (regulär)</th><th>Automat</th></tr>
+        <tr><td>Nichtterminal X</td><td><span class="luecke" style="--b:26mm"><span class="loes">Zustand</span></span> X</td></tr>
+        <tr><td>Startsymbol S</td><td><span class="luecke" style="--b:30mm"><span class="loes">Startzustand</span></span> S</td></tr>
+        <tr><td>Regel <span class="mono">X → aY</span></td><td>Übergang <span class="luecke mono" style="--b:36mm"><span class="loes">X ──a──► Y</span></span></td></tr>
+        <tr><td>Regel <span class="mono">X → ε</span></td><td>X ist ein <span class="luecke" style="--b:30mm"><span class="loes">Endzustand</span></span></td></tr>
+        <tr><td>Regel <span class="mono">X → a</span></td><td><span class="mono">X ──a──► E</span> mit neuem <span class="luecke" style="--b:30mm"><span class="loes">Endzustand</span></span> E</td></tr>
+      </table>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Vom Automaten zur Grammatik</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Der Automat akzeptiert alle Wörter über {a, b}, die auf <span class="mono">ab</span> enden.</p>
+      <div class="spalten-60-40">
+        <svg width="380" height="136" viewBox="0 0 520 186" aria-label="Automat mit den Zuständen S, A und B für Wörter, die auf ab enden">
+          <defs>
+            <marker id="ga-pf2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <g fill="none" stroke="#1F2433" stroke-width="2">
+            <line x1="14" y1="80" x2="54" y2="80" marker-end="url(#ga-pf2)"/>
+            <line x1="104" y1="80" x2="234" y2="80" marker-end="url(#ga-pf2)"/>
+            <line x1="284" y1="80" x2="414" y2="80" marker-end="url(#ga-pf2)"/>
+            <path d="M70,58 C52,12 108,12 90,58" marker-end="url(#ga-pf2)"/>
+            <path d="M250,58 C232,12 288,12 270,58" marker-end="url(#ga-pf2)"/>
+            <path d="M424,98 Q350,138 276,98" marker-end="url(#ga-pf2)"/>
+            <path d="M446,103 C446,178 74,178 74,104" marker-end="url(#ga-pf2)"/>
+          </g>
+          <circle cx="80" cy="80" r="24" fill="#F3F4F7" stroke="#1F2433" stroke-width="2"/>
+          <circle cx="260" cy="80" r="24" fill="#F3F4F7" stroke="#1F2433" stroke-width="2"/>
+          <circle cx="440" cy="80" r="24" fill="#E6F4EC" stroke="#1E8449" stroke-width="2"/>
+          <circle cx="440" cy="80" r="19" fill="none" stroke="#1E8449" stroke-width="2"/>
+          <g font-size="16" font-weight="700" text-anchor="middle" fill="#1F2433"><text x="80" y="86">S</text><text x="260" y="86">A</text><text x="440" y="86">B</text></g>
+          <g font-size="16" text-anchor="middle" fill="#1F2433" class="mono">
+            <text x="170" y="72">a</text><text x="350" y="72">b</text>
+            <text x="80" y="20">b</text><text x="260" y="20">a</text><text x="350" y="134">a</text><text x="260" y="183">b</text>
+          </g>
+        </svg>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Stelle</b> die Grammatik <b class="op">auf</b>. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="zeilen" style="--z:3"><span class="loes">S → aA | bS
+A → aA | bB
+B → aA | bS | ε</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Leite</b> mit deiner Grammatik das Wort <span class="mono">bab</span> <b class="op">ab</b>. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt mono" style="--z:1"><span class="loes">S ⇒ bS ⇒ baA ⇒ babB ⇒ bab</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Begründe</b> mit der Grammatik, warum <span class="mono">aba</span> nicht zur Sprache gehört. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">S ⇒ aA ⇒ abB ⇒ abaA. A hat keine ε-Regel, also kann A nicht verschwinden; im Automaten ist A kein Endzustand.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Verbindung zu regulären Ausdrücken</h2>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Die Grammatik <span class="mono">S → 0 | 1A</span>, <span class="mono">A → 0A | 1A | ε</span> entspricht dem regulären Ausdruck <span class="mono">0|1[01]*</span>. <b class="op">Erläutert</b> zu zweit die Teile des Ausdrucks an der Grammatik. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">0 entspricht S → 0; | heißt „oder“; 1 entspricht S → 1A; [01]* sind beliebig viele Nullen und Einsen wie A → 0A | 1A | ε.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Umwandeln üben: Grammatik → Automat</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Binärzahlen ohne führende Nullen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Grammatik: <span class="mono">S → 0 | 1A</span> und <span class="mono">A → 0A | 1A | ε</span></p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b>, was aus jeder Regel im Automaten wird. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:30%">Regel</th><th>wird zu</th></tr>
+        <tr><td class="mono">S → 0</td><td><span class="loes">Übergang S ──0──► E, E ist Endzustand</span></td></tr>
+        <tr><td class="mono">S → 1A</td><td><span class="loes">Übergang S ──1──► A</span></td></tr>
+        <tr><td class="mono">A → 0A, A → 1A</td><td><span class="loes">Schleifen an A für 0 und 1</span></td></tr>
+        <tr><td class="mono">A → ε</td><td><span class="loes">A ist Endzustand</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b>, warum man für einen vollständigen DEA noch einen Fehlerzustand ergänzt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Aus E führen keine Pfeile für 0 und 1 heraus. Im vollständigen DEA braucht jeder Zustand für jedes Zeichen genau einen Pfeil; sie führen in die Falle.</span></div>
+    </section>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Von der Grammatik zum Automaten</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Grammatik: <span class="mono">S → aS | bT</span> und <span class="mono">T → bT | ε</span></p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Zeichne</b> den zugehörigen Automaten. <span class="afb">AFB II</span></p>
+      <div class="feld kariert" style="--h:27mm; margin-left:19px">
+        <svg class="loes" width="380" height="80" viewBox="0 0 380 80" aria-label="Lösung: Automat mit Start S und Endzustand T">
+          <defs>
+            <marker id="ga-pfr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#C0262D"/></marker>
+          </defs>
+          <g fill="none" stroke="#C0262D" stroke-width="1.8">
+            <line x1="10" y1="56" x2="50" y2="56" marker-end="url(#ga-pfr)"/>
+            <line x1="92" y1="56" x2="226" y2="56" marker-end="url(#ga-pfr)"/>
+            <path d="M62,38 C48,2 92,2 78,38" marker-end="url(#ga-pfr)"/>
+            <path d="M240,38 C226,2 270,2 256,38" marker-end="url(#ga-pfr)"/>
+            <circle cx="70" cy="56" r="20"/>
+            <circle cx="248" cy="56" r="20"/><circle cx="248" cy="56" r="15"/>
+          </g>
+          <g font-size="13" text-anchor="middle">
+            <text x="70" y="61">S</text><text x="248" y="61">T</text>
+            <text x="98" y="14" class="mono">a</text><text x="160" y="50" class="mono">b</text><text x="276" y="14" class="mono">b</text>
+          </g>
+        </svg>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Beschreibe</b> die Sprache in Worten und <b class="op">gib</b> einen passenden regulären Ausdruck <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Beliebig viele a (auch keins), danach mindestens ein b, z. B. b, aab, abbb. Regulärer Ausdruck: a*b+</span></div>
+      <div class="tipp mt-s" style="margin-left:19px"><b>Tipp:</b> In regulären Ausdrücken heißt <span class="mono">*</span> „beliebig oft, auch keinmal“ und <span class="mono">+</span> „mindestens einmal“.</div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Leite</b> das Wort <span class="mono">aabb</span> mit der Grammatik <b class="op">ab</b>. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt mono" style="--z:1"><span class="loes">S ⇒ aS ⇒ aaS ⇒ aabT ⇒ aabbT ⇒ aabb</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Befehle für einen Roboter</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="mb">Ein Roboter versteht Befehlsfolgen aus <span class="mono">v</span> (vor), <span class="mono">l</span> (links) und <span class="mono">r</span> (rechts). Sie müssen mit <span class="mono">v</span> beginnen und mit <span class="mono">v</span> enden.</p>
+      <div class="spalten-40-60">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Entwerft</b> eine Grammatik. <span class="afb">AFB III</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="zeilen" style="--z:3"><span class="loes">S → vA
+A → vA | lB | rB | ε
+B → vA | lB | rB</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Zeichnet</b> den passenden Automaten. <span class="afb">AFB III</span></p>
+          <div class="feld kariert" style="--h:32mm; margin-left:19px">
+            <svg class="loes" width="360" height="100" viewBox="0 -14 370 100" aria-label="Lösung: Automat mit Start S, Endzustand A und Zustand B">
+              <g fill="none" stroke="#C0262D" stroke-width="1.8">
+                <line x1="4" y1="50" x2="32" y2="50" marker-end="url(#ga-pfr)"/>
+                <line x1="72" y1="50" x2="150" y2="50" marker-end="url(#ga-pfr)"/>
+                <path d="M190,42 Q230,24 270,42" marker-end="url(#ga-pfr)"/>
+                <path d="M270,60 Q230,78 192,60" marker-end="url(#ga-pfr)"/>
+                <path d="M162,32 C148,-2 192,-2 178,32" marker-end="url(#ga-pfr)"/>
+                <path d="M300,40 C336,26 336,74 300,60" marker-end="url(#ga-pfr)"/>
+                <circle cx="52" cy="50" r="18"/>
+                <circle cx="170" cy="50" r="18"/><circle cx="170" cy="50" r="13"/>
+                <circle cx="288" cy="50" r="18"/>
+              </g>
+              <g font-size="12" text-anchor="middle">
+                <text x="52" y="55">S</text><text x="170" y="55">A</text><text x="288" y="55">B</text>
+                <text x="110" y="44" class="mono">v</text><text x="198" y="10" class="mono">v</text>
+                <text x="230" y="24" class="mono">l, r</text><text x="230" y="80" class="mono">v</text><text x="344" y="54" class="mono">l, r</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Prüft</b> euren Automaten mit <span class="mono">vlv</span> und <span class="mono">vrl</span> und <b class="op">notiert</b> das Ergebnis. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">vlv: S → A → B → A, akzeptiert. vrl: S → A → B → B, abgelehnt.</span></div>
+    </section>
+
+  </main>
+</section>
+
+</body>
+</html>

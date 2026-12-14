@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Binäre Suche – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Binäre Suche" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/fortgeschritten/binaere-suche">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Binäre Suche: den Suchbereich halbieren</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann das Prinzip der binären Suche erklären, ihren Ablauf mit <code>links</code>, <code>mitte</code> und <code>rechts</code> verfolgen, sie rekursiv implementieren und begründen, warum sie nur O(log n) Schritte braucht.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="112" viewBox="0 0 250 112" aria-label="Aufgeschlagenes Wörterbuch mit den Kopfwörtern Laterne und Leiter">
+          <path d="M125 22 C100 12 50 10 10 16 L10 100 C50 94 100 96 125 106 Z" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+          <path d="M125 22 C150 12 200 10 240 16 L240 100 C200 94 150 96 125 106 Z" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+          <line x1="125" y1="22" x2="125" y2="106" stroke="#1F2433" stroke-width="1.4"/>
+          <text x="66" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2433">Laterne</text>
+          <text x="184" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2433">Leiter</text>
+          <g stroke="#A3A9B5" stroke-width="1.2">
+            <line x1="26" y1="48" x2="110" y2="48"/><line x1="26" y1="58" x2="104" y2="58"/><line x1="26" y1="68" x2="110" y2="68"/><line x1="26" y1="78" x2="98" y2="78"/>
+            <line x1="140" y1="48" x2="224" y2="48"/><line x1="140" y1="58" x2="218" y2="58"/><line x1="140" y1="68" x2="224" y2="68"/><line x1="140" y1="78" x2="210" y2="78"/>
+          </g>
+          <rect x="70" y="0" width="110" height="14" rx="3" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1"/>
+          <text x="125" y="11" text-anchor="middle" font-size="10.5" fill="#1F2433">gesucht: „Python“</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Suchen im Wörterbuch <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Das Wörterbuch ist etwa in der Mitte aufgeschlagen.</p>
+        <p><b class="op">Beschreibe</b>, wie du von hier aus weitersuchst.</p>
+        <div class="linien" style="--z:2"><span class="loes">P steht hinter L: Die ganze vordere Hälfte fällt weg. Im Rest wieder in der Mitte aufschlagen, vergleichen, halbieren …</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Die binäre Suche verfolgen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <table class="raster zentriert mb">
+        <tr><th class="k" style="width:16%">Index</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+        <tr><td class="k">Wert</td><td>1</td><td>4</td><td>7</td><td>9</td><td>13</td><td>18</td><td>25</td><td>31</td><td>42</td><td>56</td></tr>
+      </table>
+      <div class="spalten" style="grid-template-columns: 262px 1fr">
+<pre class="code">zahlen = [<span class="z">1</span>, <span class="z">4</span>, <span class="z">7</span>, <span class="z">9</span>, <span class="z">13</span>,
+          <span class="z">18</span>, <span class="z">25</span>, <span class="z">31</span>, <span class="z">42</span>, <span class="z">56</span>]
+gesucht = <span class="z">25</span>
+links = <span class="z">0</span>
+rechts = len(zahlen) - <span class="z">1</span>
+position = -<span class="z">1</span>
+<span class="k">while</span> links &lt;= rechts:
+    mitte = (links + rechts) // <span class="z">2</span>
+    <span class="k">if</span> zahlen[mitte] == gesucht:
+        position = mitte
+        <span class="k">break</span>
+    <span class="k">elif</span> zahlen[mitte] &lt; gesucht:
+        links = mitte + <span class="z">1</span>
+    <span class="k">else</span>:
+        rechts = mitte - <span class="z">1</span>
+print(<span class="s">"Position:"</span>, position)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> die Suche nach 25 in der Tracetabelle. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert">
+            <tr><th style="width:15%">Schritt</th><th>links</th><th>rechts</th><th>mitte</th><th style="width:34%">zahlen[mitte]</th></tr>
+            <tr><td class="k">1</td><td>0</td><td>9</td><td><span class="loes">4</span></td><td><span class="loes">13</span></td></tr>
+            <tr><td class="k">2</td><td><span class="loes">5</span></td><td><span class="loes">9</span></td><td><span class="loes">7</span></td><td><span class="loes">31</span></td></tr>
+            <tr><td class="k">3</td><td><span class="loes">5</span></td><td><span class="loes">6</span></td><td><span class="loes">5</span></td><td><span class="loes">18</span></td></tr>
+            <tr><td class="k">4</td><td><span class="loes">6</span></td><td><span class="loes">6</span></td><td><span class="loes">6</span></td><td><span class="loes">25 → gefunden</span></td></tr>
+          </table>
+          <p class="teil mt"><span class="tb">b)</span><b class="op">Vergleiche</b> die Anzahl der Schritte mit der linearen Suche nach 25. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Binär: 4 Vergleiche; linear: 7 Vergleiche (Index 0 bis 6).</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Binäre Suche</div>
+      <p class="lueckentext">Die binäre Suche funktioniert nur bei <span class="luecke" style="--b:24mm"><span class="loes">sortierten</span></span> Listen. Sie vergleicht mit dem Element in der <span class="luecke" style="--b:18mm"><span class="loes">Mitte</span></span>. Ist es kleiner als der gesuchte Wert, sucht sie in der <span class="luecke" style="--b:24mm"><span class="loes">hinteren</span></span> Hälfte weiter, sonst in der vorderen. Jeder Schritt <span class="luecke" style="--b:22mm"><span class="loes">halbiert</span></span> den Suchbereich, daher braucht sie nur <span class="luecke" style="--b:22mm"><span class="loes">O(log n)</span></span> Schritte.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Wenn der Wert fehlt</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 1fr 1fr">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> die Suche nach 10 in <code>[1, 4, 7, 9, 13, 18, 25]</code>. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th>links</th><th>rechts</th><th>mitte</th><th>zahlen[mitte]</th></tr>
+            <tr><td>0</td><td>6</td><td><span class="loes">3</span></td><td><span class="loes">9</span></td></tr>
+            <tr><td><span class="loes">4</span></td><td><span class="loes">6</span></td><td><span class="loes">5</span></td><td><span class="loes">18</span></td></tr>
+            <tr><td><span class="loes">4</span></td><td><span class="loes">4</span></td><td><span class="loes">4</span></td><td><span class="loes">13</span></td></tr>
+            <tr><td><span class="loes">4</span></td><td><span class="loes">3</span></td><td><span class="loes">–</span></td><td><span class="loes">Ende</span></td></tr>
+          </table>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum die Schleife auch ohne Treffer sicher endet. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:4"><span class="loes">In jedem Schritt wird links größer oder rechts kleiner, der Bereich schrumpft also. Sobald links &gt; rechts ist (hier 4 &gt; 3), ist der Suchbereich leer: Die Bedingung ist falsch, position bleibt −1.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Warum O(log n)? Voraussetzung und Rekursion</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Halbieren statt Durchzählen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b>, wie oft man halbieren muss, bis nur noch ein Element übrig ist, und wie viele Vergleiche die lineare Suche im Worst Case braucht. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:30%">Anzahl Elemente n</th><th>16</th><th>1024 = 2¹⁰</th><th>ca. 1 000 000</th><th>ca. 1 000 000 000</th></tr>
+        <tr><td class="k">Halbierungen (binär)</td><td><span class="loes">4</span></td><td><span class="loes">10</span></td><td><span class="loes">ca. 20</span></td><td><span class="loes">ca. 30</span></td></tr>
+        <tr><td class="k">Vergleiche (linear)</td><td><span class="loes">16</span></td><td><span class="loes">1024</span></td><td><span class="loes">1 000 000</span></td><td><span class="loes">1 000 000 000</span></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Erkläre</b>, warum eine doppelt so lange Liste bei der binären Suche nur einen Schritt mehr kostet. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Der erste Vergleich halbiert die doppelte Liste auf die alte Länge. Danach läuft alles wie vorher: genau ein zusätzlicher Schritt (log₂(2n) = log₂ n + 1).</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Fehleranalyse: unsortierte Liste</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">Die binäre Suche aus A1 wird auf die Liste <code>[7, 3, 9, 42, 1, 18]</code> mit <code>gesucht = 3</code> angewendet. Sie prüft nacheinander <code>mitte = 2</code> (Wert 9) und <code>mitte = 0</code> (Wert 7) und gibt dann <code>Position: -1</code> aus.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Erkläre</b>, warum die 3 nicht gefunden wird, obwohl sie in der Liste steht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">9 &gt; 3, also wird nur noch links von Index 2 gesucht; dann 7 &gt; 3, also nur noch links von Index 0 – leer. Die 3 an Index 1 wird übersprungen, weil die Liste nicht sortiert ist.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Beurteile</b> den Vorschlag, eine unsortierte Liste vor jeder einzelnen Suche erst zu sortieren. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Für eine einzelne Suche lohnt es nicht: Sortieren kostet mehr als eine lineare Suche (O(n)). Es lohnt sich, wenn einmal sortiert und danach sehr oft gesucht wird.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Schritte zählen und rekursiv suchen</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ermittle</b> für die Liste aus A1, nach wie vielen Schritten die Werte gefunden werden. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:30%">gesucht</th><th>13</th><th>1</th><th>42</th><th>56</th></tr>
+        <tr><td class="k">Schritte</td><td><span class="loes">1</span></td><td><span class="loes">3</span></td><td><span class="loes">3</span></td><td><span class="loes">4</span></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Entwickle</b> die binäre Suche als rekursive Funktion. Sie gibt die Position oder −1 zurück. <span class="afb">AFB III</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile"><span class="k">def</span> bsuche(liste, gesucht, links, rechts):</div>
+        <div class="zeilen" style="--z:8"><span class="loes">    if links &gt; rechts:
+        return -1
+    mitte = (links + rechts) // 2
+    if liste[mitte] == gesucht:
+        return mitte
+    elif liste[mitte] &lt; gesucht:
+        return bsuche(liste, gesucht, mitte + 1, rechts)
+    return bsuche(liste, gesucht, links, mitte - 1)</span></div>
+      </div>
+      <p class="teil mt"><span class="tb">c)</span><b class="op">Vergleicht</b> eure Funktionen. <b class="op">Ordnet</b> den Teilen der iterativen Lösung ihre rekursiven Gegenstücke <b class="op">zu</b>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Schleife → Selbstaufruf; links &lt;= rechts → Basisfall links &gt; rechts; neue Grenzen → neue Argumente</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

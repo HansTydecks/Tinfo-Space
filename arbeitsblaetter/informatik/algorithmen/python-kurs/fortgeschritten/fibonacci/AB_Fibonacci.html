@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Fibonacci – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Fibonacci" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/fortgeschritten/fibonacci">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Fibonacci: eine Folge, zwei Algorithmen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die Fibonacci-Folge rekursiv definieren, iterativ und rekursiv implementieren, rekursive Aufrufe als Aufrufbaum darstellen und den Laufzeitunterschied begründen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="280" height="100" viewBox="0 0 280 100" aria-label="Die ersten Fibonacci-Zahlen in Kästchen, zwei Kästchen sind leer">
+          <defs>
+            <marker id="fib-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#C77A0A"/></marker>
+          </defs>
+          <path d="M154 47 Q182 10 206 44" fill="none" stroke="#C77A0A" stroke-width="1.6" marker-end="url(#fib-pf)"/>
+          <path d="M182 47 Q196 30 208 44" fill="none" stroke="#C77A0A" stroke-width="1.6" marker-end="url(#fib-pf)"/>
+          <text x="150" y="14" font-size="11.5" font-weight="600" fill="#C77A0A">5 + 8 = 13</text>
+          <rect x="2" y="50" width="24" height="28" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3"/>
+          <rect x="30" y="50" width="24" height="28" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3"/>
+          <rect x="58" y="50" width="24" height="28" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3"/>
+          <rect x="86" y="50" width="24" height="28" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3"/>
+          <rect x="114" y="50" width="24" height="28" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3"/>
+          <rect x="142" y="50" width="24" height="28" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3"/>
+          <rect x="170" y="50" width="24" height="28" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3"/>
+          <rect x="198" y="50" width="24" height="28" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3"/>
+          <rect x="226" y="50" width="24" height="28" rx="4" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.3" stroke-dasharray="4 2"/>
+          <rect x="254" y="50" width="24" height="28" rx="4" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.3" stroke-dasharray="4 2"/>
+          <g font-size="12" font-weight="700" fill="#1F2433" text-anchor="middle">
+            <text x="14" y="69">0</text><text x="42" y="69">1</text><text x="70" y="69">1</text><text x="98" y="69">2</text>
+            <text x="126" y="69">3</text><text x="154" y="69">5</text><text x="182" y="69">8</text><text x="210" y="69">13</text>
+            <text x="238" y="69" class="loes">21</text><text x="266" y="69" class="loes">34</text>
+          </g>
+          <g font-size="10.5" fill="#5B6272" text-anchor="middle">
+            <text x="14" y="93">n=0</text><text x="42" y="93">1</text><text x="70" y="93">2</text><text x="98" y="93">3</text><text x="126" y="93">4</text>
+            <text x="154" y="93">5</text><text x="182" y="93">6</text><text x="210" y="93">7</text><text x="238" y="93">8</text><text x="266" y="93">9</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Eine besondere Zahlenfolge <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Die <b>Fibonacci-Folge</b> beginnt mit 0 und 1. Jede weitere Zahl entsteht nach einer festen Regel.</p>
+        <p><b class="op">Ergänze</b> die beiden leeren Kästchen und <b class="op">beschreibe</b> die Bildungsregel in einem Satz.</p>
+        <div class="linien" style="--z:1"><span class="loes">Jede Zahl ist die Summe der beiden vorherigen Zahlen.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Von der Definition zum Programm</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Stelle</b> die rekursive Definition der Folge <b class="op">auf</b>. <span class="afb">AFB I</span></p>
+      <div class="fall" style="margin-left:19px; max-width:440px">
+        <span class="lhs">fib(n) =</span><span class="klammer"></span>
+        <div class="zeilen">
+          <div class="zeile"><span class="feld-l"><span class="loes">0</span></span><span class="bed">für n = 0</span></div>
+          <div class="zeile"><span class="feld-l"><span class="loes">1</span></span><span class="bed">für n = 1</span></div>
+          <div class="zeile"><span class="feld-l"><span class="loes">fib(n − 1) + fib(n − 2)</span></span><span class="bed">für n ≥ 2</span></div>
+        </div>
+      </div>
+      <div class="spalten mt">
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Implementiere</b> die Definition als rekursive Funktion. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"><span class="k">def</span> fib_rekursiv(n):</div>
+            <div class="zeilen" style="--z:4"><span class="loes">    if n &lt; 2:
+        return n
+    return (fib_rekursiv(n - 1)
+            + fib_rekursiv(n - 2))</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Implementiere</b> iterativ eine Liste der ersten <em>n</em> Fibonacci-Zahlen (n ≥ 2). <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"><span class="k">def</span> fib_liste(n):
+    folge = [0, 1]</div>
+            <div class="zeilen" style="--z:3"><span class="loes">    while len(folge) &lt; n:
+        folge.append(folge[-1] + folge[-2])
+    return folge</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Iterativ: nur die letzten zwei Werte merken</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 232px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">fib_iterativ</span>(n):
+    a, b = <span class="z">0</span>, <span class="z">1</span>
+    <span class="k">for</span> _ <span class="k">in</span> range(n):
+        a, b = b, a + b
+    <span class="k">return</span> a</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> den Aufruf <code>fib_iterativ(6)</code> in der Tracetabelle. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert">
+            <tr><th style="width:22%">Durchlauf</th><th>Start</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+            <tr><td class="k">a</td><td>0</td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td><span class="loes">2</span></td><td><span class="loes">3</span></td><td><span class="loes">5</span></td><td><span class="loes">8</span></td></tr>
+            <tr><td class="k">b</td><td>1</td><td><span class="loes">1</span></td><td><span class="loes">2</span></td><td><span class="loes">3</span></td><td><span class="loes">5</span></td><td><span class="loes">8</span></td><td><span class="loes">13</span></td></tr>
+          </table>
+          <p class="mt-s">Rückgabewert: <span class="luecke" style="--b:16mm"><span class="loes">8</span></span></p>
+        </div>
+      </div>
+      <p class="teil mt"><span class="tb">b)</span>Jemand ersetzt <code>a, b = b, a + b</code> durch die zwei Zeilen <code>a = b</code> und <code>b = a + b</code>. <b class="op">Erkläre</b>, warum das Ergebnis dann falsch ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Nach a = b ist der alte Wert von a verloren. b = a + b rechnet dann b + b = 2·b statt der Summe der letzten beiden Zahlen. Die Mehrfachzuweisung wertet die rechte Seite zuerst komplett aus.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Berechne</b> nach den Durchläufen 3 bis 6 jeweils den Quotienten b : a und <b class="op">beschreibe</b>, welchem Wert sich die Quotienten nähern. <span class="afb">AFB II</span></p>
+      <div class="spalten" style="margin-left:19px; grid-template-columns: 1.1fr 1fr">
+        <table class="raster zentriert">
+          <tr><th style="width:28%">Durchlauf</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+          <tr><td class="k">b : a</td><td><span class="loes">1,5</span></td><td><span class="loes">1,667</span></td><td><span class="loes">1,6</span></td><td><span class="loes">1,625</span></td></tr>
+        </table>
+        <div class="linien" style="--z:2"><span class="loes">Die Quotienten pendeln sich beim goldenen Schnitt ≈ 1,618 ein.</span></div>
+      </div>
+    </section>
+
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Warum die rekursive Lösung eine Falle ist</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Den Aufrufbaum von fib(5) analysieren</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> den Aufrufbaum von <code>fib_rekursiv(5)</code>. Jeder Kasten ist ein Aufruf. <span class="afb">AFB I</span></p>
+      <svg width="640" height="214" viewBox="0 0 640 214" aria-label="Aufrufbaum von fib(5) mit leeren Kästen" style="margin-left:19px">
+        <g stroke="#A3A9B5" stroke-width="1.3">
+          <line x1="79" y1="164" x2="40" y2="186"/><line x1="79" y1="164" x2="118" y2="186"/>
+          <line x1="138" y1="118" x2="79" y2="140"/><line x1="138" y1="118" x2="196" y2="140"/>
+          <line x1="313" y1="118" x2="274" y2="140"/><line x1="313" y1="118" x2="352" y2="140"/>
+          <line x1="225" y1="72" x2="138" y2="94"/><line x1="225" y1="72" x2="313" y2="94"/>
+          <line x1="469" y1="118" x2="430" y2="140"/><line x1="469" y1="118" x2="508" y2="140"/>
+          <line x1="528" y1="72" x2="469" y2="94"/><line x1="528" y1="72" x2="586" y2="94"/>
+          <line x1="376" y1="26" x2="225" y2="48"/><line x1="376" y1="26" x2="528" y2="48"/>
+        </g>
+        <g fill="#fff" stroke="#1F2433" stroke-width="1.2">
+          <rect x="11" y="186" width="58" height="24" rx="5"/><rect x="89" y="186" width="58" height="24" rx="5"/>
+          <rect x="50" y="140" width="58" height="24" rx="5"/><rect x="167" y="140" width="58" height="24" rx="5"/>
+          <rect x="108" y="94" width="58" height="24" rx="5"/><rect x="245" y="140" width="58" height="24" rx="5"/>
+          <rect x="323" y="140" width="58" height="24" rx="5"/><rect x="284" y="94" width="58" height="24" rx="5"/>
+          <rect x="401" y="140" width="58" height="24" rx="5"/><rect x="479" y="140" width="58" height="24" rx="5"/>
+          <rect x="440" y="94" width="58" height="24" rx="5"/><rect x="557" y="94" width="58" height="24" rx="5"/>
+        </g>
+        <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4">
+          <rect x="196" y="48" width="58" height="24" rx="5"/><rect x="498" y="48" width="58" height="24" rx="5"/>
+          <rect x="347" y="2" width="58" height="24" rx="5"/>
+        </g>
+        <g class="mono" font-size="12" font-weight="700" fill="#1F2433" text-anchor="middle">
+          <text x="225" y="64">fib(4)</text><text x="528" y="64">fib(3)</text><text x="376" y="18">fib(5)</text>
+        </g>
+        <g class="loes mono" font-size="12" text-anchor="middle">
+          <text x="40" y="202">fib(1)</text><text x="118" y="202">fib(0)</text><text x="79" y="156">fib(2)</text>
+          <text x="196" y="156">fib(1)</text><text x="138" y="110">fib(3)</text><text x="274" y="156">fib(1)</text>
+          <text x="352" y="156">fib(0)</text><text x="313" y="110">fib(2)</text><text x="430" y="156">fib(1)</text>
+          <text x="508" y="156">fib(0)</text><text x="469" y="110">fib(2)</text><text x="586" y="110">fib(1)</text>
+        </g>
+        <g class="loes">
+          <rect x="46" y="136" width="66" height="32" rx="8" fill="none" stroke="#C0262D" stroke-width="1.6" stroke-dasharray="4 2"/>
+          <rect x="280" y="90" width="66" height="32" rx="8" fill="none" stroke="#C0262D" stroke-width="1.6" stroke-dasharray="4 2"/>
+          <rect x="436" y="90" width="66" height="32" rx="8" fill="none" stroke="#C0262D" stroke-width="1.6" stroke-dasharray="4 2"/>
+        </g>
+      </svg>
+      <p class="teil"><span class="tb">b)</span><b class="op">Markiere</b> im Baum alle Aufrufe von <code>fib(2)</code>. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">c)</span><b class="op">Ermittle</b>, wie oft jeder Aufruf vorkommt. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:22%">Aufruf</th><th>fib(5)</th><th>fib(4)</th><th>fib(3)</th><th>fib(2)</th><th>fib(1)</th><th>fib(0)</th><th>gesamt</th></tr>
+        <tr><td class="k">Anzahl</td><td>1</td><td><span class="loes">1</span></td><td><span class="loes">2</span></td><td><span class="loes">3</span></td><td><span class="loes">5</span></td><td><span class="loes">3</span></td><td><span class="loes">15</span></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">d)</span><b class="op">Erkläre</b> mithilfe des Baums, warum der Aufwand exponentiell wächst. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Jeder Aufruf (außer n &lt; 2) startet zwei neue Aufrufe. Gleiche Teilbäume wie fib(3) und fib(2) werden immer wieder neu berechnet; mit jedem n wächst der Baum um ein Vielfaches.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Fibonacci iterativ und rekursiv</div>
+      <p class="lueckentext">Die <b>iterative</b> Lösung merkt sich nur die letzten <span class="luecke" style="--b:22mm"><span class="loes">zwei Werte</span></span> und braucht <span class="luecke" style="--b:10mm"><span class="loes">n</span></span> Schleifendurchläufe. Die <b>rekursive</b> Lösung setzt die Definition fast <span class="luecke" style="--b:22mm"><span class="loes">wörtlich</span></span> um, berechnet aber viele Werte <span class="luecke" style="--b:24mm"><span class="loes">mehrfach</span></span>. Ihr Aufwand wächst <span class="luecke" style="--b:28mm"><span class="loes">exponentiell</span></span>, grob <span class="luecke" style="--b:18mm"><span class="loes">O(2ⁿ)</span></span>. Schon ab etwa n = 35 dauert sie spürbar lange, die iterative Lösung bleibt <span class="luecke" style="--b:22mm"><span class="loes">sofort</span></span> fertig.</p>
+    </div>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Aufrufe zählen und beurteilen</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="mb">Mit einem globalen Zähler <code>aufrufe += 1</code> in <code>fib_rekursiv</code> wurde gezählt, wie oft die Funktion aufgerufen wird:</p>
+      <table class="raster zentriert">
+        <tr><th style="width:30%">n</th><th>10</th><th>15</th><th>20</th><th>25</th><th>30</th></tr>
+        <tr><td class="k">Aufrufe rekursiv</td><td>177</td><td>1 973</td><td>21 891</td><td>242 785</td><td>2 692 537</td></tr>
+        <tr><td class="k">Durchläufe iterativ</td><td><span class="loes">10</span></td><td><span class="loes">15</span></td><td><span class="loes">20</span></td><td><span class="loes">25</span></td><td><span class="loes">30</span></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">a)</span><b class="op">Ergänze</b> die letzte Zeile und <b class="op">bestimme</b>, um welchen Faktor die Aufrufzahl wächst, wenn n um 5 steigt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">jeweils etwa Faktor 11 (z. B. 21 891 : 1 973 ≈ 11,1)</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Schätze</b> mit dem Faktor die Aufrufzahl für n = 35 <b class="op">ab</b>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">2 692 537 · 11 ≈ 30 Millionen Aufrufe (genau: 29 860 703)</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Vergleicht</b> eure Ergebnisse zu zweit und <b class="op">beurteilt</b>, wann die rekursive Variante trotzdem sinnvoll ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Für große n nur iterativ (linearer statt exponentieller Aufwand). Rekursiv ist kurz und bildet die Definition direkt ab – sinnvoll für kleine n oder zum Verstehen.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

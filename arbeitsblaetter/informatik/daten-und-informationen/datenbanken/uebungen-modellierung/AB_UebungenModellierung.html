@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Übungen zur Datenmodellierung – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Daten & Informationen" data-thema="Übungen zur Datenmodellierung" data-url="https://tinfo.space/students/informatik/daten-und-informationen/datenbanken/uebungen-modellierung">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Modellieren in vier Schritten: der Fahrradverleih</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann zu einem Text ein ER-Modell mit Schlüsseln und Kardinalitäten entwickeln und abfragen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="220" height="112" viewBox="0 0 220 112" aria-label="Fahrrad an der Elbe">
+          <line x1="4" y1="96" x2="216" y2="96" stroke="#A3A9B5" stroke-width="1"/>
+          <path d="M4 104 C40 98 70 110 110 104 C150 98 180 110 216 104" fill="none" stroke="#3F8CF0" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <g fill="none" stroke="#1F2433" stroke-width="2">
+            <circle cx="62" cy="68" r="26"/><circle cx="158" cy="68" r="26"/>
+            <path d="M62 68 L92 68 L128 34 L84 34 Z"/><path d="M92 68 L80 24 M72 24 L90 24"/><path d="M128 34 L158 68 M128 34 L124 20 L136 18"/>
+          </g>
+          <circle cx="92" cy="68" r="4" fill="#F2A12E" stroke="#1F2433" stroke-width="1.2"/>
+          <text x="110" y="12" text-anchor="middle" font-size="10.5" fill="#5B6272">Elberadweg</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Der Fahrradverleih <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Ein Verleih will Räder, Kund:innen und Ausleihen digital verwalten.</p>
+        <p><b class="op">Nenne</b> die zwei Entitäten und das Verb, das sie verbindet.</p>
+        <div class="linien" style="--z:1"><span class="loes">Kund:in und Fahrrad, verbunden durch „leiht aus“</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Vorgehen bei jedem Szenario</div>
+      <p class="lueckentext"><b>(1)</b> Erstelle das <span class="luecke" style="--b:26mm"><span class="loes">ER-Modell</span></span> mit den richtigen Symbolen. <b>(2)</b> Ergänze Primär- und <span class="luecke" style="--b:32mm"><span class="loes">Fremdschlüssel</span></span> sowie <span class="luecke" style="--b:34mm"><span class="loes">Kardinalitäten</span></span>. <b>(3)</b> Füge ein sinnvolles <span class="luecke" style="--b:24mm"><span class="loes">Attribut</span></span> hinzu. <b>(4)</b> Formuliere <span class="luecke" style="--b:22mm"><span class="loes">SQL</span></span>-Abfragen.</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Das ER-Modell des Fahrradverleihs</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">Jedes <b>Fahrrad</b> hat eine Rahmennummer, eine Marke und eine Farbe. <b>Kund:innen</b> werden mit Kundennummer, Name und Telefonnummer gespeichert. Eine Kundin kann mehrere Fahrräder ausleihen; zu jeder Ausleihe werden Datum und Mietdauer in Stunden festgehalten.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die leeren Ellipsen und <b class="op">unterstreiche</b> die Primärschlüssel. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Trage</b> die Kardinalitäten in die Kästchen <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+      <svg width="660" height="195" viewBox="0 0 660 195" aria-label="ER-Diagramm Kund:in leiht aus Fahrrad mit zwei leeren Attributen und zwei leeren Kardinalitätsfeldern">
+        <g stroke="#1F2433" stroke-width="1.2">
+          <line x1="170" y1="105" x2="270" y2="105"/><line x1="390" y1="105" x2="490" y2="105"/>
+          <line x1="60" y1="44" x2="95" y2="88"/><line x1="150" y1="44" x2="135" y2="88"/><line x1="115" y1="122" x2="115" y2="166"/>
+          <line x1="500" y1="44" x2="530" y2="88"/><line x1="594" y1="44" x2="570" y2="88"/><line x1="545" y1="122" x2="545" y2="166"/>
+          <line x1="318" y1="131" x2="290" y2="166"/><line x1="342" y1="131" x2="380" y2="166"/>
+        </g>
+        <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.6"><rect x="60" y="88" width="110" height="34"/><rect x="490" y="88" width="110" height="34"/></g>
+        <polygon points="270,105 330,77 390,105 330,133" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.6"/>
+        <g fill="#fff" stroke="#1F2433" stroke-width="1.2">
+          <ellipse cx="60" cy="30" rx="54" ry="14"/><ellipse cx="150" cy="30" rx="30" ry="14"/><ellipse cx="115" cy="180" rx="58" ry="14"/>
+          <ellipse cx="500" cy="30" rx="56" ry="14"/><ellipse cx="596" cy="30" rx="34" ry="14"/><ellipse cx="545" cy="180" rx="34" ry="14"/>
+          <ellipse cx="280" cy="180" rx="54" ry="14"/><ellipse cx="390" cy="180" rx="54" ry="14"/>
+        </g>
+        <g font-size="12" text-anchor="middle" fill="#1F2433">
+          <text x="115" y="109" font-weight="700">Kund:in</text><text x="545" y="109" font-weight="700">Fahrrad</text><text x="330" y="109">leiht aus</text>
+          <text x="60" y="34" font-size="11">Kundennummer</text><text x="150" y="34" font-size="11">Name</text><text x="115" y="184" font-size="11">Telefonnummer</text>
+          <text x="500" y="34" font-size="11">Rahmennummer</text><text x="596" y="34" font-size="11">Marke</text><text x="545" y="184" font-size="11">Farbe</text>
+        </g>
+        <!-- Schreibfelder -->
+        <g fill="#fff" stroke="#1F2433" stroke-width="1"><rect x="180" y="76" width="22" height="22" rx="3"/><rect x="458" y="76" width="22" height="22" rx="3"/></g>
+        <g stroke="#1F2433" stroke-width="1" stroke-dasharray="2 2"><line x1="236" y1="187" x2="324" y2="187"/><line x1="346" y1="187" x2="434" y2="187"/></g>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="191" y="92">n</text><text x="469" y="92">m</text>
+          <text x="280" y="184">Datum</text><text x="390" y="184">Mietdauer</text>
+          <line x1="24" y1="37" x2="96" y2="37" stroke="#C0262D" stroke-width="1.4"/>
+          <line x1="462" y1="37" x2="538" y2="37" stroke="#C0262D" stroke-width="1.4"/>
+        </g>
+      </svg>
+      <p class="teil"><span class="tb">c)</span><b class="op">Ergänze</b> ein weiteres sinnvolles Attribut und <b class="op">begründe</b>, wo es hingehört. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">z. B. Rahmenhöhe bei Fahrrad: Sie hängt nur vom Fahrrad ab (oder Preis bei der Ausleihe).</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>SQL-Abfragen zum Fahrradverleih</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb klein">Tabellen: <code>fahrrad(rahmennr, marke, farbe)</code>, <code>kunde(kundennr, name, telefon)</code>, <code>ausleihe(kundennr, rahmennr, datum, mietdauer)</code></p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Formuliere</b> die Abfragen: alle roten Fahrräder, eine neue Kundin (Beispielwerte), Anzahl aller Ausleihen. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:3"><span class="loes">SELECT * FROM fahrrad WHERE farbe = 'rot';
+INSERT INTO kunde VALUES (107, 'Mia Kraus', '0351 445566');
+SELECT COUNT(*) FROM ausleihe;</span></div>
+      </div>
+      <div class="tipp mt-s"><b>Tipp:</b> <code>SELECT … FROM … WHERE …;</code> · <code>INSERT INTO … VALUES (…);</code> · Zählen mit <code>COUNT(*)</code></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Weitere Szenarien: Zeitung, Tierheim, Turnier</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Die Schülerzeitung</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">Die Schülerzeitung erscheint in <b>Ausgaben</b> mit Nummer und Erscheinungsdatum. Jede Ausgabe enthält mehrere <b>Artikel</b> mit Überschrift und Rubrik (Sport, Schule, Kultur …). Ein Artikel kann von mehreren <b>Redakteur:innen</b> geschrieben werden, die mit Name und Klasse gespeichert werden.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Bestimme</b> die Kardinalitäten und <b class="op">begründe</b> sie mit der Zwei-Richtungen-Methode. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:25%">Beziehung</th><th style="width:10%">Typ</th><th>Begründung</th></tr>
+        <tr><td class="k">Ausgabe – Artikel</td><td class="mitte"><span class="loes">1 : n</span></td><td><span class="loes">Eine Ausgabe enthält viele Artikel, ein Artikel steht in einer Ausgabe.</span></td></tr>
+        <tr><td class="k">Artikel – Redakteur:in</td><td class="mitte"><span class="loes">n : m</span></td><td><span class="loes">Mehrere Autor:innen pro Artikel, eine Redakteurin schreibt viele Artikel.</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Notiere</b> das Relationenschema. Wo der Text keinen eindeutigen Wert nennt, <b class="op">ergänze</b> einen künstlichen Schlüssel. <span class="afb">AFB III</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:4"><span class="loes">ausgabe   (_nummer_, erscheinungsdatum)
+artikel   (_artikel_id_, ueberschrift, rubrik, ↑nummer)
+redakteur (_redakteur_id_, name, klasse)
+schreibt  (_↑artikel_id_, _↑redakteur_id_)</span></div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Das Tierheim</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="info mb"><b>Tiere</b> (Name, Art, Geburtsjahr, Aufnahmedatum) wohnen in genau einem <b>Gehege</b>; ein Gehege kann mehrere Tiere beherbergen. <b>Pfleger:innen</b> betreuen mehrere Gehege, manche Gehege werden von mehreren Pfleger:innen betreut. Wird ein Tier vermittelt, speichert man die <b>neue Besitzerin</b> oder den neuen Besitzer und das Vermittlungsdatum.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Bestimmt</b> die Kardinalitäten: Gehege – Tier <span class="luecke" style="--b:16mm"><span class="loes">1 : n</span></span>, Pfleger:in – Gehege <span class="luecke" style="--b:16mm"><span class="loes">n : m</span></span>, Besitzer:in – Tier <span class="luecke" style="--b:16mm"><span class="loes">1 : n</span></span>. <span class="afb">AFB II</span></p>
+      <p class="teil"><span class="tb">b)</span>Das Tierheim eröffnet eine zweite Außenstelle. <b class="op">Entwickelt</b> eine Anpassung eures Modells. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Neue Entität Standort (standort_id, adresse). Standort – Gehege ist 1 : n, also bekommt gehege den Fremdschlüssel standort_id.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Knobelaufgabe: das E-Sport-Turnier</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <div class="info mb"><b>Teams</b> haben einen Namen und bestehen aus mehreren <b>Spieler:innen</b> (Gamertag, Klasse). In jedem <b>Match</b> spielen genau zwei Teams gegeneinander; gespeichert werden Datum, Spiel und Ergebnis.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Diskutiert</b>, wie ihr modelliert, dass an einem Match <b>genau zwei</b> Teams beteiligt sind. <b class="op">Notiert</b> eure Lösung. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Die Tabelle match bekommt zwei Fremdschlüssel auf team: match(_match_id_, datum, spiel, ergebnis, ↑team1_id, ↑team2_id). So sind es immer genau zwei Teams. Eine Verbindungstabelle erlaubt dagegen beliebig viele.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Methoden – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Methoden" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/einsteiger/methoden">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Methoden: Werkzeuge, die zu einem Wert gehören</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Funktionen und Methoden unterscheiden, wichtige String- und Listen-Methoden anwenden und mit dem Modul <code>random</code> Zufallswerte erzeugen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="270" height="132" viewBox="0 0 270 132" aria-label="Der Wert kurs mit dem Text Python wird einmal mit len und einmal mit der Methode upper bearbeitet">
+          <defs>
+            <marker id="met-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Wert -->
+          <text x="48" y="54" text-anchor="middle" font-size="11" fill="#5B6272">kurs</text>
+          <rect x="6" y="60" width="84" height="34" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <text x="48" y="82" text-anchor="middle" font-size="12" class="mono" fill="#1F2433">"Python"</text>
+          <!-- oberer Weg: Funktion -->
+          <path d="M92 70 L128 34" fill="none" stroke="#1F2433" stroke-width="2" marker-end="url(#met-pf)"/>
+          <text x="112" y="24" text-anchor="middle" font-size="11.5" class="mono" fill="#1F2433">len(kurs)</text>
+          <rect x="146" y="14" width="118" height="32" rx="6" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text x="205" y="35" text-anchor="middle" font-size="12" class="mono" fill="#1F2433">6</text>
+          <!-- unterer Weg: Methode -->
+          <path d="M92 86 L128 112" fill="none" stroke="#1F2433" stroke-width="2" marker-end="url(#met-pf)"/>
+          <text x="96" y="124" text-anchor="end" font-size="11.5" class="mono" fill="#1F2433">kurs.upper()</text>
+          <rect x="146" y="92" width="118" height="32" rx="6" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text x="205" y="113" text-anchor="middle" font-size="12" class="mono" fill="#1F2433">"PYTHON"</text>
+          <text x="205" y="70" text-anchor="middle" font-size="11" fill="#5B6272">Ergebnisse</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Zwei Aufrufe, ein Wert <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Beide Aufrufe arbeiten mit demselben Text <code>kurs</code>. Sie sehen aber verschieden aus.</p>
+        <p><b class="op">Beschreibe</b>, worin sich die Schreibweise von <code>len(kurs)</code> und <code>kurs.upper()</code> unterscheidet.</p>
+        <div class="linien" style="--z:2"><span class="loes">Bei len steht der Wert in der Klammer. Bei upper steht der Wert vorne, dann ein Punkt und der Methodenname.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Funktion oder Methode?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> für jeden Aufruf <b class="op">an</b>, ob er eine Funktion oder eine Methode ist. <span class="afb">AFB I</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th>Aufruf</th><th class="kreuz">Funktion</th><th class="kreuz">Methode</th></tr>
+            <tr><td class="mono">print("Hi")</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+            <tr><td class="mono">satz.strip()</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+            <tr><td class="mono">len(farben)</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+            <tr><td class="mono">zahlen.append(6)</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+          </table>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span>Tim schreibt <code>[4, 1, 8].upper()</code> und erhält eine Fehlermeldung. <b class="op">Erkläre</b> den Fehler. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">Welche Methoden es gibt, hängt vom Datentyp ab. upper() ist eine String-Methode. Eine Liste hat keine Methode upper().</span></div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Nenne</b> eine Methode, die es für Strings und für Listen gibt. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">count() (auch index())</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Funktion und Methode</div>
+      <p class="lueckentext">Eine <b>Funktion</b> rufst du <span class="luecke" style="--b:22mm"><span class="loes">direkt</span></span> auf, z. B. <code>len(farben)</code>. Eine <b>Methode</b> gehört zu einem bestimmten <span class="luecke" style="--b:22mm"><span class="loes">Wert</span></span> und wird mit einem <span class="luecke" style="--b:22mm"><span class="loes">Punkt</span></span> aufgerufen: <code>objekt.methode(...)</code>. Welche Methoden es gibt, hängt vom <span class="luecke" style="--b:26mm"><span class="loes">Datentyp</span></span> ab. Die Methode <code>.sort()</code> verändert die Liste <span class="luecke" style="--b:22mm"><span class="loes">direkt</span></span> und gibt <span class="luecke" style="--b:22mm"><span class="loes">None</span></span> (nichts) zurück.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>String-Methoden: Ergebnisse vorhersagen</h2>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="spalten" style="grid-template-columns: 250px 1fr">
+        <div>
+<pre class="code">kurs = <span class="s">"Python-Grundlagen"</span>
+satz = <span class="s">"  Der schnelle Fuchs  "</span>
+sauber = satz.strip()</pre>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> allein, was jeder Ausdruck liefert. <span class="afb">AFB II</span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Vergleicht</b> zu zweit und <b class="op">korrigiert</b> abweichende Zeilen. <span class="afb">AFB II</span></p>
+          <div class="tipp mt"><b>Tipp:</b> Die Zählung der Positionen (Index) beginnt bei 0. Leerzeichen und Bindestriche zählen mit.</div>
+        </div>
+      </div>
+      <table class="raster mt" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:46%">Ausdruck</th><th>Ergebnis</th></tr>
+        <tr><td class="mono">kurs.upper()</td><td class="mono"><span class="loes">"PYTHON-GRUNDLAGEN"</span></td></tr>
+        <tr><td class="mono">kurs.replace("Grundlagen", "Kurs")</td><td class="mono"><span class="loes">"Python-Kurs"</span></td></tr>
+        <tr><td class="mono">kurs.split("-")</td><td class="mono"><span class="loes">['Python', 'Grundlagen']</span></td></tr>
+        <tr><td class="mono">kurs.find("G")</td><td class="mono"><span class="loes">7</span></td></tr>
+        <tr><td class="mono">sauber</td><td class="mono"><span class="loes">"Der schnelle Fuchs"</span></td></tr>
+        <tr><td class="mono">sauber.count("e")</td><td class="mono"><span class="loes">3</span></td></tr>
+        <tr><td class="mono">sauber.split(" ")</td><td class="mono"><span class="loes">['Der', 'schnelle', 'Fuchs']</span></td></tr>
+      </table>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Listen verändern und Zufall nutzen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Listen-Methoden verfolgen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> das Programm Zeile für Zeile. <b class="op">Trage</b> den Inhalt von <code>zahlen</code> und jede Ausgabe in die Tabelle <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+      <div class="spalten" style="grid-template-columns: 285px 1fr; margin-left:19px">
+<pre class="code"><span class="z">1</span>  zahlen = [<span class="z">4</span>, <span class="z">1</span>, <span class="z">8</span>, <span class="z">1</span>]
+<span class="z">2</span>  zahlen.append(<span class="z">6</span>)
+<span class="z">3</span>  zahlen.sort()
+<span class="z">4</span>  print(zahlen)
+<span class="z">5</span>  print(zahlen.count(<span class="z">1</span>))
+<span class="z">6</span>  print(zahlen.pop(<span class="z">0</span>), zahlen)</pre>
+        <table class="raster zentriert">
+          <tr><th style="width:14%">Zeile</th><th style="width:38%">zahlen danach</th><th>Ausgabe</th></tr>
+          <tr><td class="k">2</td><td class="mono"><span class="loes">[4, 1, 8, 1, 6]</span></td><td class="mono">–</td></tr>
+          <tr><td class="k">3</td><td class="mono"><span class="loes">[1, 1, 4, 6, 8]</span></td><td class="mono">–</td></tr>
+          <tr><td class="k">4</td><td class="mono"><span class="loes">unverändert</span></td><td class="mono"><span class="loes">[1, 1, 4, 6, 8]</span></td></tr>
+          <tr><td class="k">5</td><td class="mono"><span class="loes">unverändert</span></td><td class="mono"><span class="loes">2</span></td></tr>
+          <tr><td class="k">6</td><td class="mono"><span class="loes">[1, 4, 6, 8]</span></td><td class="mono"><span class="loes">1 [1, 4, 6, 8]</span></td></tr>
+        </table>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span>Lisa schreibt <code>print(zahlen.sort())</code> und sieht <code>None</code>. <b class="op">Erkläre</b> die Ausgabe und <b class="op">gib</b> eine richtige Lösung <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">sort() ändert die Liste direkt und gibt None zurück. Richtig: zahlen.sort(), dann print(zahlen).</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Ergänze</b> die passende Listen-Methode. <span class="afb">AFB I</span></p>
+      <p class="lueckentext eingerueckt" style="margin-left:19px"><code>x</code> an Position <code>i</code> einfügen: <span class="luecke" style="--b:30mm"><span class="loes mono">.insert(i, x)</span></span> · erstes Vorkommen von <code>x</code> löschen: <span class="luecke" style="--b:28mm"><span class="loes mono">.remove(x)</span></span> · Position von <code>x</code> finden: <span class="luecke" style="--b:26mm"><span class="loes mono">.index(x)</span></span></p>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Methoden im Code einsetzen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b>: Gib aus, wie oft <code>"r"</code> vorkommt und an welcher Stelle das erste <code>"m"</code> steht. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile">text = "Programmieren macht Spaß"</div>
+            <div class="zeilen" style="--z:2"><span class="loes">print(text.count("r"))   # 3
+print(text.find("m"))    # 6</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Implementiere</b>: Sortiere die Liste und gib die drei größten Werte aus. Tipp: <code>punkte[-3:]</code> liefert die letzten drei. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile">punkte = [42, 7, 99, 13, 60]</div>
+            <div class="zeilen" style="--z:2"><span class="loes">punkte.sort()
+print(punkte[-3:])   # [42, 60, 99]</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Zufall mit random</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Nach <code>import random</code> stehen diese Funktionen bereit. <b class="op">Ordne</b> jeder die passende Wirkung <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 1 <code>random.randint(1, 6)</code></div>
+        <div class="eintrag"><b>A</b> zufälliges Element aus einer Liste</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 2 <code>random.choice(["Kopf", "Zahl"])</code></div>
+        <div class="eintrag"><b>B</b> ganze Zahl von 1 bis 6 (beide eingeschlossen)</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 3 <code>random.random()</code></div>
+        <div class="eintrag"><b>C</b> Kommazahl x mit 0 ≤ x &lt; 1</div>
+      </div>
+      <div class="spalten mt">
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Implementiert</b> den Komplimente-Automaten: Er gibt „Du bist der/die <i>Adjektiv</i> <i>Nomen</i>“ aus. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"><span class="k">import</span> random
+adjektive = ["geniale", "beste", "coolste"]
+nomen = ["Mensch", "Person", "Legende"]</div>
+            <div class="zeilen" style="--z:3"><span class="loes">a = random.choice(adjektive)
+n = random.choice(nomen)
+print("Du bist der/die", a, n)</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Entwickelt</b> ein Programm: Es würfelt zweimal und meldet, ob ein Pasch (zwei gleiche Zahlen) gefallen ist. <span class="afb">AFB III</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"><span class="k">import</span> random</div>
+            <div class="zeilen" style="--z:5"><span class="loes">w1 = random.randint(1, 6)
+w2 = random.randint(1, 6)
+print(w1, w2)
+if w1 == w2:
+    print("Pasch!")</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

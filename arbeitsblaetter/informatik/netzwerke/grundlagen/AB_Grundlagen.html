@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Netzwerke – Grundlagen – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Netzwerke" data-thema="Netzwerke – Grundlagen" data-url="https://tinfo.space/students/informatik/netzwerke/grundlagen">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Netzwerke: Was verbindet unsere Geräte?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Netzwerke mit Knoten und Kanten beschreiben, PAN, LAN und WAN unterscheiden, Netzwerkkomponenten zuordnen und Client-Server mit Peer-to-Peer vergleichen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="262" height="166" viewBox="0 0 262 166" aria-label="Heimnetz: Laptop und Drucker per Kabel, Handy per Funk mit dem Router verbunden; der Router ist per Kabel mit dem Internet verbunden">
+          <!-- Kanten -->
+          <g stroke="#1F2433" stroke-width="2" fill="none">
+            <line x1="74" y1="26" x2="104" y2="62"/>
+            <line x1="74" y1="128" x2="104" y2="86"/>
+            <line x1="166" y1="86" x2="196" y2="116"/>
+          </g>
+          <line x1="190" y1="26" x2="160" y2="62" stroke="#1F2433" stroke-width="2" stroke-dasharray="5 4"/>
+          <!-- Knoten -->
+          <g stroke-width="1.4">
+            <rect x="4" y="10" width="70" height="30" rx="6" fill="#EAF2FD" stroke="#3F8CF0"/>
+            <rect x="4" y="112" width="70" height="30" rx="6" fill="#EAF2FD" stroke="#3F8CF0"/>
+            <rect x="188" y="10" width="70" height="30" rx="6" fill="#EAF2FD" stroke="#3F8CF0"/>
+            <rect x="98" y="58" width="70" height="32" rx="6" fill="#FDF2E0" stroke="#F2A12E"/>
+            <ellipse cx="222" cy="130" rx="38" ry="17" fill="#F3F4F7" stroke="#1F2433"/>
+          </g>
+          <g font-size="11.5" font-weight="600" text-anchor="middle" fill="#1F2433">
+            <text x="39" y="29">Laptop</text><text x="39" y="131">Drucker</text><text x="223" y="29">Handy</text>
+            <text x="133" y="78">Router</text><text x="222" y="134">Internet</text>
+          </g>
+          <!-- Legende -->
+          <g font-size="10.5" fill="#5B6272">
+            <line x1="4" y1="160" x2="28" y2="160" stroke="#1F2433" stroke-width="2"/><text x="32" y="164">Kabel</text>
+            <line x1="76" y1="160" x2="100" y2="160" stroke="#1F2433" stroke-width="2" stroke-dasharray="5 4"/><text x="104" y="164">Funk</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein Heimnetz <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>So oder so ähnlich sieht es in vielen Wohnungen aus: Mehrere Geräte sind miteinander und mit dem Internet verbunden.</p>
+        <p><b class="op">Notiere</b> zwei Dinge, die die Geräte über das Netzwerk gemeinsam nutzen.</p>
+        <div class="linien" style="--z:2"><span class="loes">den Drucker und den Internetzugang (auch: Dateien, Informationen)</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Netzwerk</div>
+      <p class="lueckentext">Ein <b>Netzwerk</b> besteht aus Elementen, den <span class="luecke" style="--b:24mm"><span class="loes">Knoten</span></span>, die über Verbindungen, die <span class="luecke" style="--b:24mm"><span class="loes">Kanten</span></span>, miteinander verbunden sind. Netzwerke nutzen wir, um <span class="luecke" style="--b:30mm"><span class="loes">Ressourcen</span></span> zu teilen, zum Beispiel Informationen, Drucker oder einen Internetzugang. Das Internet ist ein riesiges <span class="luecke" style="--b:34mm"><span class="loes">Netz aus Netzen</span></span>.</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Netzwerke nach Größe</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>Personal Area Network</span><span>Wide Area Network</span><span>Local Area Network</span><span>wenige Meter</span><span>Städte, Länder, weltweit</span><span>ein Gebäude/Grundstück</span><span>Internet</span><span>Handy ↔ Bluetooth-Kopfhörer</span><span>Schulnetz</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> die Tabelle mit dem Wortspeicher. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:9%">Kürzel</th><th style="width:30%">Name</th><th style="width:30%">Reichweite</th><th>Beispiel</th></tr>
+        <tr><td class="k">PAN</td><td><span class="loes">Personal Area Network</span></td><td><span class="loes">wenige Meter</span></td><td><span class="loes">Handy ↔ Bluetooth-Kopfhörer</span></td></tr>
+        <tr><td class="k">LAN</td><td><span class="loes">Local Area Network</span></td><td><span class="loes">ein Gebäude/Grundstück</span></td><td><span class="loes">Schulnetz</span></td></tr>
+        <tr><td class="k">WAN</td><td><span class="loes">Wide Area Network</span></td><td><span class="loes">Städte, Länder, weltweit</span></td><td><span class="loes">Internet</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Ordne</b> das Heimnetz aus dem Einstieg und die Verbindung Smartwatch ↔ Handy jeweils einer Größe <b class="op">zu</b>. <b class="op">Begründe</b> kurz. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Heimnetz: LAN, es reicht über eine Wohnung bzw. ein Gebäude. Smartwatch ↔ Handy: PAN, nur wenige Meter direkt am Körper.</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Kabel oder Funk?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle. <b class="op">Nutze</b> für die letzte Spalte das Bild im Einstieg. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:12%">Medium</th><th style="width:30%">Beispiele</th><th style="width:30%">Eigenschaften</th><th>Verbindungen im Einstieg</th></tr>
+        <tr><td class="k">Kabel</td><td><span class="loes">Kupferkabel, Glasfaser</span></td><td><span class="loes">stabil und schnell</span></td><td><span class="loes">Laptop, Drucker, Internet</span></td></tr>
+        <tr><td class="k">Funk</td><td><span class="loes">WLAN, Bluetooth, Mobilfunk</span></td><td><span class="loes">flexibel, aber störanfälliger</span></td><td><span class="loes">Handy</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Begründe</b>, warum der Drucker eher per Kabel und das Handy eher per Funk verbunden ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Der Drucker steht fest an einem Ort, das Kabel ist stabil und schnell. Das Handy wird herumgetragen, Funk ist dafür flexibel.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Netzwerkkomponenten und Netzwerkprinzipien</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Netzwerkkomponenten</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jedem Gerät seine Aufgabe <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px; grid-template-columns: 170px 1fr">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> <span>1 <b>Switch</b></span></div>
+        <div class="eintrag"><b>A</b> <span>bindet Geräte per Funk (WLAN) ins Netzwerk ein</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> <span>2 <b>Router</b></span></div>
+        <div class="eintrag"><b>B</b> <span>wandelt Signale der Leitung (DSL, Glasfaser, Kabel) in digitale Daten um</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> <span>3 <b>Access Point</b></span></div>
+        <div class="eintrag"><b>C</b> <span>verbindet Geräte innerhalb eines Netzwerks miteinander</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> <span>4 <b>Modem</b></span></div>
+        <div class="eintrag"><b>D</b> <span>verbindet verschiedene Netzwerke, z. B. Heimnetz ↔ Internet</span></div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span>Die „Box“ zu Hause (z. B. eine FRITZ!Box) ist meist alles in einem. <b class="op">Erkläre</b> an zwei Beispielen, welche Aufgaben sie im Heimnetz übernimmt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Als Modem wandelt sie das DSL-/Glasfasersignal um, als Router verbindet sie das Heimnetz mit dem Internet (auch: Access Point fürs WLAN, Switch für Kabelgeräte).</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Client-Server und Peer-to-Peer</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <svg width="600" height="112" viewBox="0 0 600 112" aria-label="Links Client-Server: ein Server in der Mitte, drei Clients sind nur mit ihm verbunden. Rechts Peer-to-Peer: vier gleichberechtigte Rechner sind untereinander verbunden." style="margin-left:19px">
+        <!-- Client-Server -->
+        <g stroke="#1F2433" stroke-width="1.6"><line x1="130" y1="48" x2="40" y2="20"/><line x1="130" y1="48" x2="40" y2="78"/><line x1="130" y1="48" x2="220" y2="48"/></g>
+        <rect x="104" y="32" width="52" height="32" rx="5" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+        <text x="130" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2433">Server</text>
+        <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"><rect x="10" y="8" width="48" height="24" rx="5"/><rect x="10" y="66" width="48" height="24" rx="5"/><rect x="214" y="36" width="48" height="24" rx="5"/></g>
+        <g font-size="10.5" text-anchor="middle" fill="#1F2433"><text x="34" y="24">Client</text><text x="34" y="82">Client</text><text x="238" y="52">Client</text></g>
+        <line x1="300" y1="4" x2="300" y2="108" stroke="#A3A9B5" stroke-dasharray="4 3"/>
+        <text x="136" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2433">Modell X</text>
+        <text x="460" y="108" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F2433">Modell Y</text>
+        <!-- P2P -->
+        <g stroke="#1F2433" stroke-width="1.6"><line x1="380" y1="20" x2="540" y2="20"/><line x1="380" y1="78" x2="540" y2="78"/><line x1="380" y1="20" x2="380" y2="78"/><line x1="540" y1="20" x2="540" y2="78"/><line x1="380" y1="20" x2="540" y2="78"/><line x1="380" y1="78" x2="540" y2="20"/></g>
+        <g fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4"><rect x="352" y="8" width="56" height="24" rx="5"/><rect x="352" y="66" width="56" height="24" rx="5"/><rect x="512" y="8" width="56" height="24" rx="5"/><rect x="512" y="66" width="56" height="24" rx="5"/></g>
+        <g font-size="10.5" text-anchor="middle" fill="#1F2433"><text x="380" y="24">Rechner</text><text x="380" y="82">Rechner</text><text x="540" y="24">Rechner</text><text x="540" y="82">Rechner</text></g>
+      </svg>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Vergleicht</b> die beiden Prinzipien. <b class="op">Ergänzt</b> die Tabelle. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:20%"></th><th style="width:40%">Client-Server (Modell <span class="luecke" style="--b:8mm"><span class="loes">X</span></span>)</th><th>Peer-to-Peer (Modell <span class="luecke" style="--b:8mm"><span class="loes">Y</span></span>)</th></tr>
+        <tr><td class="k">Aufbau</td><td><span class="loes">zentraler Server stellt Dienste bereit, viele Clients fragen an</span></td><td><span class="loes">alle gleichberechtigt: jedes Gerät fragt an und stellt bereit</span></td></tr>
+        <tr><td class="k">Beispiel</td><td><span class="loes">Website, Mailserver</span></td><td><span class="loes">Dateitausch zwischen Rechnern</span></td></tr>
+        <tr><td class="k">bei Ausfall</td><td><span class="loes">Server weg: nichts geht mehr</span></td><td><span class="loes">kein zentraler Ausfallpunkt</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span>Eine Schule will alle Hausaufgaben an einer Stelle sammeln und kontrollieren. <b class="op">Beurteilt</b>, welches Prinzip besser passt. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Client-Server: Ein zentraler Server sammelt alles und lässt sich gut kontrollieren. Nachteil: Fällt er aus, geht nichts mehr. P2P wäre schwer zu kontrollieren.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Mein Heimnetzwerk</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Skizziere</b> dein Heimnetzwerk wie im Einstieg: Kabel durchgezogen, Funk gestrichelt. <b class="op">Markiere</b> das Gerät, das die Verbindung zum Internet herstellt. <span class="afb">AFB II</span></p>
+      <div class="feld kariert" style="--h:30mm; margin-left:19px"><span class="loes">Geräte als Knoten (z. B. Laptop, Handy, Fernseher, Drucker), Verbindungen als Kanten mit Kabel/Funk unterschieden; die Box/der Router mit Verbindung zum Internet markiert.</span></div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Skizzen. <b class="op">Notiert</b> einen Unterschied und eine Gemeinsamkeit. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">z. B. Gemeinsamkeit: Bei beiden verbindet der Router das Heimnetz mit dem Internet. Unterschied: Bei mir sind mehr Geräte per WLAN verbunden.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

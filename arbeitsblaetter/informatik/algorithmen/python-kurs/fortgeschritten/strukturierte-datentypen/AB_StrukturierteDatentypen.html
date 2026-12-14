@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Strukturierte Datentypen – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Strukturierte Datentypen" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/fortgeschritten/strukturierte-datentypen">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Strukturierte Datentypen: Daten sinnvoll bündeln</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Listen, 2D-Listen, Tupel und Dictionaries anlegen und auslesen, ein Dictionary als Zähler nutzen und begründet den passenden Datentyp auswählen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="280" height="128" viewBox="0 0 280 128" aria-label="Eine Liste mit Indizes, ein Tupel mit Schloss und ein Dictionary mit Schlüssel-Wert-Paaren">
+          <defs>
+            <marker id="sdt-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <g font-size="11" fill="#5B6272">
+            <text x="4" y="28">Liste</text><text x="4" y="70">Tupel</text><text x="4" y="108">Dictionary</text>
+          </g>
+          <!-- Liste -->
+          <g stroke="#3F8CF0" stroke-width="1.4" fill="#EAF2FD">
+            <rect x="80" y="10" width="30" height="26"/><rect x="110" y="10" width="30" height="26"/><rect x="140" y="10" width="30" height="26"/><rect x="170" y="10" width="30" height="26"/>
+          </g>
+          <g font-size="12.5" class="mono" fill="#1F2433" text-anchor="middle">
+            <text x="95" y="28">2</text><text x="125" y="28">1</text><text x="155" y="28">3</text><text x="185" y="28">2</text>
+          </g>
+          <g font-size="10.5" class="mono" fill="#1F63C6" text-anchor="middle">
+            <text x="95" y="48">0</text><text x="125" y="48">1</text><text x="155" y="48">2</text><text x="185" y="48">3</text>
+          </g>
+          <!-- Tupel -->
+          <rect x="80" y="54" width="80" height="26" rx="13" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <text x="120" y="72" font-size="12.5" class="mono" fill="#1F2433" text-anchor="middle">(3, 4)</text>
+          <!-- Schloss -->
+          <rect x="172" y="62" width="16" height="13" rx="2" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <path d="M175 62 v-4 a5 5 0 0 1 10 0 v4" fill="none" stroke="#1F2433" stroke-width="1.3"/>
+          <!-- Dictionary -->
+          <g font-size="11.5" class="mono" fill="#1F2433">
+            <rect x="80" y="92" width="52" height="22" rx="4" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4"/>
+            <text x="106" y="107" text-anchor="middle">"Ada"</text>
+            <line x1="136" y1="103" x2="160" y2="103" stroke="#1F2433" stroke-width="1.6" marker-end="url(#sdt-pf)"/>
+            <rect x="166" y="92" width="96" height="22" rx="4" fill="#fff" stroke="#1F2433" stroke-width="1.2"/>
+            <text x="214" y="107" text-anchor="middle">"0151-111"</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Drei Behälter für Daten <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Diese Typen bündeln viele Werte in einer Variablen.</p>
+        <p><b class="op">Beschreibe</b>, wie man in den drei Behältern jeweils an einen einzelnen Wert kommt.</p>
+        <div class="linien" style="--z:2"><span class="loes">Liste und Tupel: über die Position (Index ab 0). Dictionary: über den Schlüssel, z. B. "Ada".</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Listen und 2D-Listen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 220px 1fr">
+<pre class="code">feld = [
+    [<span class="s">"X"</span>, <span class="s">"O"</span>, <span class="s">"X"</span>],
+    [<span class="s">" "</span>, <span class="s">"X"</span>, <span class="s">"O"</span>],
+    [<span class="s">"O"</span>, <span class="s">" "</span>, <span class="s">"X"</span>],
+]</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> den Wert jedes Ausdrucks <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k mono">feld[1][2]</td><td class="k mono">feld[0][0]</td><td class="k mono">feld[2][0]</td><td class="k mono">len(feld)</td></tr>
+            <tr><td class="mono"><span class="loes">"O"</span></td><td class="mono"><span class="loes">"X"</span></td><td class="mono"><span class="loes">"O"</span></td><td class="mono"><span class="loes">3</span></td></tr>
+          </table>
+          <p class="teil mt-s"><span class="tb">b)</span><b class="op">Notiere</b> den Befehl, der unten Mitte <code>"O"</code> setzt. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt mono" style="--z:1"><span class="loes">feld[2][1] = "O"</span></div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Implementiere</b>: Gib für jede Zeile die Summe aus, danach die Gesamtsumme. <b class="op">Notiere</b> die Ausgabe. <span class="afb">AFB II</span></p>
+      <div class="spalten" style="grid-template-columns: 1fr 200px; margin-left:19px; width:calc(100% - 19px)">
+        <div class="codefeld">
+          <div class="kopfzeile">tabelle = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+gesamt = 0</div>
+          <div class="zeilen" style="--z:4"><span class="loes">for zeile in tabelle:
+    print(sum(zeile))
+    gesamt += sum(zeile)
+print("Gesamt:", gesamt)</span></div>
+        </div>
+        <div class="linien mono" style="--z:4; margin-top:30px"><span class="loes">6<br>15<br>24<br>Gesamt: 45</span></div>
+      </div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Tupel: feste Datensätze</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 250px 1fr">
+<pre class="code">punkt = (<span class="z">3</span>, <span class="z">4</span>)
+x, y = punkt
+print(x + y)
+a, b = <span class="z">1</span>, <span class="z">2</span>
+a, b = b, a
+print(a, b)
+punkt[<span class="z">0</span>] = <span class="z">10</span></pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> die beiden Ausgaben <b class="op">an</b>. <b class="op">Erkläre</b>, was in der letzten Zeile passiert. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">7 und 2 1 (Werte getauscht). Letzte Zeile: TypeError, denn ein Tupel ist unveränderlich.</span></div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Implementiere</b> <code>statistik(werte)</code>: Sie gibt Minimum, Maximum und Durchschnitt als Tupel zurück. <b class="op">Gib</b> die Ausgabe <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile"><span class="k">def</span> statistik(werte):</div>
+        <div class="zeilen" style="--z:1"><span class="loes">    return min(werte), max(werte), sum(werte) / len(werte)</span></div>
+        <div class="kopfzeile">mini, maxi, schnitt = statistik([4, 8, 15, 16, 23, 42])
+print(mini, maxi, schnitt)</div>
+      </div>
+      <p class="lueckentext" style="margin-left:19px">Ausgabe: <span class="luecke" style="--b:40mm"><span class="loes mono">4 42 18.0</span></span></p>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Dictionaries, verschachtelte Daten und die Typwahl</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Dictionaries: nachschlagen und zählen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+<pre class="code">telefon = {
+    <span class="s">"Ada"</span>: <span class="s">"0151-111"</span>,
+    <span class="s">"Alan"</span>: <span class="s">"0160-222"</span>,
+}
+telefon[<span class="s">"Grace"</span>] = <span class="s">"0170-333"</span></pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> jeweils das Ergebnis <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k mono" style="width:64%">telefon["Alan"]</td><td class="mono"><span class="loes">"0160-222"</span></td></tr>
+            <tr><td class="k mono">telefon.get("Linus", "?")</td><td class="mono"><span class="loes">"?"</span></td></tr>
+            <tr><td class="k mono">telefon["Linus"]</td><td><span class="loes">KeyError</span></td></tr>
+            <tr><td class="k mono">len(telefon)</td><td class="mono"><span class="loes">3</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="spalten mt-s" style="grid-template-columns: 300px 1fr">
+<pre class="code">farben = [<span class="s">"rot"</span>, <span class="s">"blau"</span>, <span class="s">"rot"</span>, <span class="s">"grün"</span>]
+anzahl = {}
+<span class="k">for</span> f <span class="k">in</span> farben:
+    anzahl[f] = anzahl.get(f, <span class="z">0</span>) + <span class="z">1</span>
+print(anzahl)</pre>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Verfolge</b> die Schleife: <code>anzahl</code> nach jedem Durchlauf. <span class="afb">AFB II</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k mono" style="width:18%">rot</td><td class="mono"><span class="loes">{'rot': 1}</span></td></tr>
+            <tr><td class="k mono">blau</td><td class="mono"><span class="loes">{'rot': 1, 'blau': 1}</span></td></tr>
+            <tr><td class="k mono">rot</td><td class="mono"><span class="loes">{'rot': 2, 'blau': 1}</span></td></tr>
+            <tr><td class="k mono">grün</td><td class="mono"><span class="loes">{'rot': 2, 'blau': 1, 'grün': 1}</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Verschachtelte Daten: Bestnote finden</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 320px 1fr">
+<pre class="code">schueler = [
+  {<span class="s">"name"</span>: <span class="s">"Ada"</span>,   <span class="s">"noten"</span>: [<span class="z">1</span>, <span class="z">2</span>, <span class="z">1</span>]},
+  {<span class="s">"name"</span>: <span class="s">"Alan"</span>,  <span class="s">"noten"</span>: [<span class="z">3</span>, <span class="z">2</span>, <span class="z">2</span>]},
+  {<span class="s">"name"</span>: <span class="s">"Grace"</span>, <span class="s">"noten"</span>: [<span class="z">2</span>, <span class="z">1</span>, <span class="z">1</span>]},
+]</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> die Werte <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <p class="lueckentext" style="margin-left:19px"><code>schueler[1]["name"]</code> → <span class="luecke" style="--b:22mm"><span class="loes mono">"Alan"</span></span><br><code>schueler[2]["noten"][0]</code> → <span class="luecke" style="--b:16mm"><span class="loes mono">2</span></span></p>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Entwickle</b> ein Programm, das den Namen mit dem besten (kleinsten) Notendurchschnitt ausgibt. <span class="afb">AFB III</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile">beste, bester_schnitt = None, 7</div>
+        <div class="zeilen" style="--z:6"><span class="loes">for s in schueler:
+    schnitt = sum(s["noten"]) / len(s["noten"])
+    if schnitt &lt; bester_schnitt:
+        bester_schnitt = schnitt
+        beste = s["name"]
+print(beste)       # Ada (1,33; bei Gleichstand gewinnt mit &lt; der Erste)</span></div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Wann welcher Typ?</div>
+      <table class="raster" style="background:#fff">
+        <tr><th style="width:16%">Typ</th><th style="width:16%">Schreibweise</th><th style="width:14%">veränderbar</th><th style="width:16%">Zugriff über</th><th>typischer Einsatz</th></tr>
+        <tr><td><b>Liste</b></td><td class="mono">[1, 2, 3]</td><td><span class="loes">ja</span></td><td><span class="loes">Index</span></td><td><span class="loes">Folge, Reihenfolge wichtig</span></td></tr>
+        <tr><td><b>Tupel</b></td><td class="mono"><span class="loes">(3, 4)</span></td><td><span class="loes">nein</span></td><td><span class="loes">Index</span></td><td><span class="loes">fester Datensatz, Rückgabewerte</span></td></tr>
+        <tr><td><b>Dictionary</b></td><td class="mono"><span class="loes">{"a": 1}</span></td><td><span class="loes">ja</span></td><td><span class="loes">Schlüssel</span></td><td><span class="loes">Nachschlagen, Zählen</span></td></tr>
+      </table>
+    </div>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Den passenden Typ wählen</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Wählt</b> für jede Situation den passenden Typ: <b>L</b> (Liste), <b>T</b> (Tupel) oder <b>D</b> (Dictionary). <span class="afb">AFB II</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> Vokabeln Englisch → Deutsch</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">T</span></span> GPS-Position eines Fotos (Breite, Länge)</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">L</span></span> Messwerte eines Sensors im Minutentakt</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> Punktestand pro Spielername</div>
+      </div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

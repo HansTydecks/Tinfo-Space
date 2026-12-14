@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Relationenmodell und Normalisierung – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Daten & Informationen" data-thema="Relationenmodell & Normalisierung" data-url="https://tinfo.space/students/informatik/daten-und-informationen/datenbanken/relationenmodell">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Vom ER-Modell zum Relationenmodell</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann ER-Modelle in Relationen überführen, Entwürfe prüfen sowie Anomalien und Normalformen analysieren.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="110" viewBox="0 0 236 110" aria-label="Ein ER-Diagramm wird über einen Pfeil zu Tabellen">
+          <defs>
+            <marker id="rm-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Mini-ERM -->
+          <rect x="6" y="14" width="56" height="24" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <polygon points="34,48 50,60 34,72 18,60" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+          <rect x="6" y="82" width="56" height="24" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <line x1="34" y1="38" x2="34" y2="48" stroke="#1F2433" stroke-width="1.2"/><line x1="34" y1="72" x2="34" y2="82" stroke="#1F2433" stroke-width="1.2"/>
+          <g font-size="10.5" text-anchor="middle" fill="#1F2433"><text x="34" y="30">Autor:in</text><text x="34" y="98">Buch</text></g>
+          <text x="34" y="8" text-anchor="middle" font-size="10.5" fill="#5B6272">Bauplan</text>
+          <!-- Pfeil -->
+          <line x1="74" y1="60" x2="112" y2="60" stroke="#1F2433" stroke-width="2" marker-end="url(#rm-pf)"/>
+          <!-- Tabellen -->
+          <g fill="#fff" stroke="#1F2433" stroke-width="1.1">
+            <rect x="122" y="16" width="108" height="36"/><rect x="122" y="66" width="108" height="36"/>
+          </g>
+          <g fill="#F3F4F7" stroke="#1F2433" stroke-width="1.1"><rect x="122" y="16" width="108" height="12"/><rect x="122" y="66" width="108" height="12"/></g>
+          <g stroke="#A3A9B5" stroke-width="1">
+            <line x1="122" y1="40" x2="230" y2="40"/><line x1="158" y1="16" x2="158" y2="52"/><line x1="194" y1="16" x2="194" y2="52"/>
+            <line x1="122" y1="90" x2="230" y2="90"/><line x1="158" y1="66" x2="158" y2="102"/><line x1="194" y1="66" x2="194" y2="102"/>
+          </g>
+          <text x="176" y="10" text-anchor="middle" font-size="10.5" fill="#5B6272">Tabellen</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Vom Bauplan zum Bau <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Das ER-Modell ist ein Bauplan. Ein Datenbanksystem speichert aber nur <b>Tabellen</b> (<i>Relationen</i>).</p>
+        <p><b class="op">Notiere</b> Tabellen und Spalten für „Autor:in schreibt Buch“.</p>
+        <div class="linien" style="--z:1"><span class="loes">autor (autor_id, name, …), buch (buch_id, titel, …, autor_id)</span></div>
+      </div>
+    </div>
+
+    <!-- Merke Überführung -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Überführungsregeln</div>
+      <p class="lueckentext"><b>(1)</b> Jede Entität wird eine <span class="luecke" style="--b:22mm"><span class="loes">Tabelle</span></span>, die Attribute werden <span class="luecke" style="--b:22mm"><span class="loes">Spalten</span></span>, der Primärschlüssel wird unterstrichen. <b>(2)</b> 1 : n → Primärschlüssel der <span class="luecke" style="--b:18mm"><span class="loes">1</span></span>-Seite als <span class="luecke" style="--b:34mm"><span class="loes">Fremdschlüssel</span></span> in die n-Seite. <b>(3)</b> 1 : 1 → Fremdschlüssel in eine der beiden Tabellen. <b>(4)</b> n : m → eigene <span class="luecke" style="--b:38mm"><span class="loes">Verbindungstabelle</span></span> mit beiden Fremdschlüsseln plus den <span class="luecke" style="--b:28mm"><span class="loes">Attributen</span></span> der Beziehung.</p>
+      <p class="klein mt-s">Schreibweise: Primärschlüssel zwischen <code>_Unterstrichen_</code>, Fremdschlüssel mit <code>↑</code></p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Die Bibliothek als Relationenschema</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <svg width="660" height="44" viewBox="0 0 660 44" aria-label="ER-Diagramm: Autor:in schreibt Buch (1 zu n), Leser:in leiht Buch aus (n zu m)">
+        <g stroke="#1F2433" stroke-width="1.2">
+          <line x1="96" y1="22" x2="128" y2="22"/><line x1="208" y1="22" x2="270" y2="22"/>
+          <line x1="362" y1="22" x2="424" y2="22"/><line x1="504" y1="22" x2="560" y2="22"/>
+        </g>
+        <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.6"><rect x="4" y="6" width="92" height="32"/><rect x="270" y="6" width="92" height="32"/><rect x="560" y="6" width="96" height="32"/></g>
+        <g fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.6"><polygon points="128,22 168,2 208,22 168,42"/><polygon points="424,22 464,2 504,22 464,42"/></g>
+        <g font-size="11.5" text-anchor="middle" fill="#1F2433">
+          <text x="50" y="26" font-weight="700">Autor:in</text><text x="168" y="26">schreibt</text><text x="316" y="26" font-weight="700">Buch</text>
+          <text x="464" y="26">leiht aus</text><text x="608" y="26" font-weight="700">Leser:in</text>
+        </g>
+        <g font-size="11.5" font-style="italic" fill="#5B6272"><text x="104" y="16">1</text><text x="256" y="16">n</text><text x="368" y="16">m</text><text x="548" y="16">n</text></g>
+      </svg>
+      <p>Attribute: Buch (buch_id, titel, jahr, seiten), Leser:in (ausweis_nr, vorname, klasse), „leiht aus“ (ausleihdatum).</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> das Relationenschema. Die erste Zeile ist vorgegeben. <span class="afb">AFB II</span></p>
+      <div class="codefeld eingerueckt" style="margin-left:19px">
+        <div class="kopfzeile">autor    (_autor_id_, name, geburtsjahr)</div>
+        <div class="zeilen" style="--z:3"><span class="loes">buch     (_buch_id_, titel, jahr, seiten, ↑autor_id)
+leser    (_ausweis_nr_, vorname, klasse)
+ausleihe (_↑ausweis_nr_, _↑buch_id_, _ausleihdatum_)</span></div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Begründe</b>, warum <code>ausleihdatum</code> zum Schlüssel von <code>ausleihe</code> gehört. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Sonst könnte dieselbe Person dasselbe Buch nur ein einziges Mal ausleihen.</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Der Tabellen-Test</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb"><b>Tabellen-Test:</b> Schreibe drei Beispielzeilen hin, bevor du einem ER-Diagramm glaubst.</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jedem Symptom seine Bedeutung <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px; grid-template-columns: 1fr 1fr">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span><span>1 Eine Liste müsste in eine Zelle.</span></div>
+        <div class="eintrag"><span><b>A</b> Zwei unabhängige Dinge in einer Tabelle</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span><span>2 Ein Wert wiederholt sich in vielen Zeilen.</span></div>
+        <div class="eintrag"><span><b>B</b> n : m, die Verbindungstabelle fehlt</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span><span>3 Eintragen geht nur mit erfundenem Datensatz.</span></div>
+        <div class="eintrag"><span><b>C</b> Attribut sitzt in der falschen Tabelle</span></div>
+      </div>
+      <p class="teil"><span class="tb">b)</span>Ein Entwurf lautet <code>leser (_ausweis_nr_, vorname, klasse, buecher)</code>. <b class="op">Wende</b> den Tabellen-Test <b class="op">an</b> und <b class="op">erkläre</b> den Fehler. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Emma leiht Tschick und Momo: In <code>buecher</code> stünde die Liste „Tschick, Momo“ in einer Zelle. Leser – Buch ist n&nbsp;:&nbsp;m, die Verbindungstabelle ausleihe fehlt.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Warum nicht alles in eine Tabelle?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Redundanz und Anomalien</h2><span class="zusatz">frühere Ausleihliste der Bibliothek</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th class="mono">ausweis_nr</th><th class="mono">vorname</th><th class="mono">klasse</th><th class="mono">titel</th><th class="mono">autor</th><th class="mono">ausleihdatum</th></tr>
+        <tr><td>103</td><td>Emma</td><td>9b</td><td>Tschick</td><td>Wolfgang Herrndorf</td><td>2025-06-12</td></tr>
+        <tr><td>103</td><td>Emma</td><td>9b</td><td>Momo</td><td>Michael Ende</td><td>2025-09-04</td></tr>
+        <tr><td>102</td><td>Noah</td><td>9b</td><td>Tschick</td><td>Wolfgang Herrndorf</td><td>2025-09-03</td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Weist</b> an zwei Beispielen Redundanz in der Liste <b class="op">nach</b>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Emma ist in Klasse 9b (zweimal); Tschick ist von Wolfgang Herrndorf (zweimal).</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Ordnet</b> jedem Fall die passende Anomalie <b class="op">zu</b>. <span class="afb">AFB II</span></p>
+      <div class="zuordnen" style="margin-left:19px; grid-template-columns: 2fr 1fr">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span><span>1 Neue Bücher sind erst eintragbar, wenn sie jemand leiht.</span></div>
+        <div class="eintrag"><span><b>A</b> Änderungsanomalie</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span><span>2 Emma wechselt in die 10a, eine Zeile wird vergessen.</span></div>
+        <div class="eintrag"><span><b>B</b> Löschanomalie</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span><span>3 Mit der letzten Ausleihe verschwindet das Buch selbst.</span></div>
+        <div class="eintrag"><span><b>C</b> Einfügeanomalie</span></div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erläutert</b> an Fall 2, wie Redundanz die Konsistenz gefährdet. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Ihre Klasse steht redundant in zwei Zeilen; nur eine wurde geändert, die Daten widersprechen sich.</span></div>
+    </section>
+
+    <!-- Merke Qualitätsziele -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Qualitätsziele</div>
+      <p class="lueckentext"><b>Redundanzfreiheit</b>: jede Information ist nur <span class="luecke" style="--b:20mm"><span class="loes">einmal</span></span> gespeichert. <b>Konsistenz</b>: die Daten <span class="luecke" style="--b:36mm"><span class="loes">widersprechen sich</span></span> nicht. <b>Integrität</b>: die Daten sind korrekt und halten alle Regeln ein, z. B. zeigt jeder Fremdschlüssel auf einen vorhandenen Datensatz (<i>referentielle Integrität</i>). <b>Persistenz</b>: die Daten bleiben <span class="luecke" style="--b:24mm"><span class="loes">dauerhaft</span></span> gespeichert.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Transfer: die Musikschule</h2><span class="zusatz">a), b) allein, c) zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="info">Zu jeder <b>Lehrkraft</b> werden Personalnummer, Name und Instrument gespeichert, zu jedem <b>Kind</b> Schülernummer, Name und Geburtsdatum. Ein Kind kann bei mehreren Lehrkräften Unterricht haben, eine Lehrkraft unterrichtet viele Kinder; für jeden Unterricht werden <b>Wochentag und Uhrzeit</b> festgehalten. Jedes Kind gehört zu genau einer <b>Rechnungsadresse</b> (Adress-ID, Straße, Ort), zu der mehrere Kinder gehören können.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Bestimme</b> die Kardinalitäten: Lehrkraft – Kind <span class="luecke" style="--b:18mm"><span class="loes">n : m</span></span>, Adresse – Kind <span class="luecke" style="--b:18mm"><span class="loes">1 : n</span></span>. <span class="afb">AFB II</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Entwickle</b> das Relationenschema in der Schreibweise von oben. <span class="afb">AFB III</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:4"><span class="loes">lehrkraft  (_personalnr_, name, instrument)
+adresse    (_adress_id_, strasse, ort)
+kind       (_schuelernr_, name, geburtsdatum, ↑adress_id)
+unterricht (_↑personalnr_, _↑schuelernr_, wochentag, uhrzeit)</span></div>
+      </div>
+      <p class="teil"><span class="tb">c)</span>Ein Kind nimmt bei derselben Lehrkraft zweimal pro Woche Unterricht. <b class="op">Prüft</b> mit dem Tabellen-Test, ob euer Schlüssel für <code>unterricht</code> reicht. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Nein: Zwei Zeilen hätten dasselbe Paar (personalnr, schuelernr). Der Schlüssel ist dann doppelt, also muss wochentag mit in den Primärschlüssel.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 3 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Ausblick (Lk): Normalformen, Modelle, CAP</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- Merke NF -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Normalformen</div>
+      <p class="mb">Die <b>Normalisierung</b> zerlegt Tabellen schrittweise, bis Redundanzen verschwinden.</p>
+      <table class="raster">
+        <tr><th style="width:14%">Normalform</th><th>Regel</th></tr>
+        <tr><td class="k">1. NF</td><td>Jeder Attributwert ist <span class="luecke" style="--b:24mm"><span class="loes">atomar</span></span> (nur ein Wert pro Zelle).</td></tr>
+        <tr><td class="k">2. NF</td><td>1. NF und jedes Nicht-Schlüsselattribut hängt vom <span class="luecke" style="--b:22mm"><span class="loes">ganzen</span></span> Schlüssel ab.</td></tr>
+        <tr><td class="k">3. NF</td><td>2. NF und keine Abhängigkeit zwischen <span class="luecke" style="--b:52mm"><span class="loes">Nicht-Schlüsselattributen</span></span> (keine <span class="luecke" style="--b:26mm"><span class="loes">transitiven</span></span> Abhängigkeiten).</td></tr>
+      </table>
+    </div>
+
+    <!-- A5 -->
+    <section class="aufgabe">
+      <header><span class="badge">A5</span><h2>Normalformen an der Ausleihliste prüfen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Der Schlüssel der Ausleihliste aus A3 ist (<code>ausweis_nr</code>, <code>titel</code>, <code>ausleihdatum</code>).</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschreibe</b>, wie ein Eintrag die 1. NF verletzen würde. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Wenn in einer Zelle „Tschick, Momo“ stünde (mehrere Werte).</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum <code>vorname</code> die 2. NF verletzt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">vorname hängt nur von ausweis_nr ab, nicht vom ganzen Schlüssel.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erkläre</b>, warum <code>autor</code> die 3. NF verletzt, und <b class="op">nenne</b> das Ergebnis der Normalisierung. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">autor hängt von titel ab, nicht direkt vom Schlüssel (transitiv). Ergebnis: die vier Tabellen autor, buch, leser, ausleihe aus A1.</span></div>
+    </section>
+
+    <!-- A6 -->
+    <section class="aufgabe">
+      <header><span class="badge">A6</span><h2>Datenbankmodelle</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jedem Datenbankmodell Idee und Einsatz <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px; grid-template-columns: 1fr 2fr">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span><span>1 relational</span></div>
+        <div class="eintrag"><span><b>A</b> Knoten und Kanten; soziale Netzwerke, Empfehlungen</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span><span>2 hierarchisch</span></div>
+        <div class="eintrag"><span><b>B</b> Tabellen mit Schlüsseln, SQL; Verwaltung, Banken</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span><span>3 objektorientiert</span></div>
+        <div class="eintrag"><span><b>C</b> Objekte mit Attributen und Methoden; eng mit OOP verzahnt</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span><span>4 Graphdatenbank</span></div>
+        <div class="eintrag"><span><b>D</b> Baum, genau ein Elternknoten; Dateisysteme, XML</span></div>
+      </div>
+    </section>
+
+    <!-- Merke CAP -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> CAP-Theorem</div>
+      <p class="lueckentext">Ein <b>verteiltes</b> Datenbanksystem (auf vielen Servern) kann höchstens <span class="luecke" style="--b:18mm"><span class="loes">zwei</span></span> der drei Eigenschaften gleichzeitig garantieren: <b>C</b>onsistency (alle sehen zur selben Zeit <span class="luecke" style="--b:34mm"><span class="loes">dieselben Daten</span></span>), <b>A</b>vailability (jede Anfrage bekommt eine <span class="luecke" style="--b:22mm"><span class="loes">Antwort</span></span>) und <b>P</b>artition tolerance (das System arbeitet weiter, auch wenn die <span class="luecke" style="--b:28mm"><span class="loes">Verbindung</span></span> zwischen Servern ausfällt).</p>
+    </div>
+
+    <!-- A7 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A7</span><h2>Konsistenz oder Verfügbarkeit?</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Netzausfälle kommen vor, also muss man abwägen. <b class="op">Beurteilt</b>, welche Eigenschaft jeweils Vorrang hat. <span class="afb">AFB III</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:24%">System</th><th style="width:18%">Vorrang</th><th>Begründung</th></tr>
+        <tr><td class="k">Bank (Kontostand)</td><td><span class="loes">Konsistenz</span></td><td><span class="loes">Ein falscher Kontostand führt zu doppelten Abbuchungen; lieber kurz keine Antwort.</span></td></tr>
+        <tr><td class="k">Social-Media-Feed</td><td><span class="loes">Verfügbarkeit</span></td><td><span class="loes">Ein leicht veralteter Feed stört kaum; die App soll immer antworten.</span></td></tr>
+      </table>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Daten austauschen – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Daten &amp; Informationen" data-thema="Daten austauschen" data-url="https://tinfo.space/students/informatik/daten-und-informationen/datenbanken/daten-austauschen">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Daten austauschen: ein Datensatz, drei Formate</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Daten in CSV, JSON und XML lesen und übertragen, die Formate vergleichen und erklären, was ein SQL-Dump, eine API und Open Data sind.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="120" viewBox="0 0 250 120" aria-label="Schulbibliothek mit Programm A und Stadtbibliothek mit Programm B, dazwischen ein Doppelpfeil mit Fragezeichen">
+          <defs>
+            <marker id="dx-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Schulbibliothek -->
+          <rect x="4" y="22" width="82" height="64" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <g fill="#fff" stroke="#1F63C6" stroke-width="1"><rect x="16" y="34" width="10" height="30"/><rect x="28" y="38" width="10" height="26"/><rect x="40" y="32" width="10" height="32"/></g>
+          <text x="45" y="78" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1F2433">Programm A</text>
+          <text x="45" y="104" text-anchor="middle" font-size="10.5" fill="#5B6272">Schulbibliothek</text>
+          <!-- Stadtbibliothek -->
+          <rect x="164" y="22" width="82" height="64" rx="6" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <g fill="#fff" stroke="#C77A0A" stroke-width="1"><rect x="176" y="34" width="10" height="30"/><rect x="188" y="30" width="10" height="34"/><rect x="200" y="36" width="10" height="28"/><rect x="212" y="33" width="10" height="31"/></g>
+          <text x="205" y="78" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1F2433">Programm B</text>
+          <text x="205" y="104" text-anchor="middle" font-size="10.5" fill="#5B6272">Stadtbibliothek</text>
+          <!-- Doppelpfeil -->
+          <line x1="94" y1="54" x2="156" y2="54" stroke="#1F2433" stroke-width="2" marker-start="url(#dx-pf)" marker-end="url(#dx-pf)"/>
+          <circle cx="125" cy="34" r="11" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="125" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2433">?</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Zwei Programme <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Die Schulbibliothek möchte ihren Bestand mit der Stadtbibliothek teilen. Die Stadtbibliothek nutzt aber ein ganz anderes Programm.</p>
+        <p><b class="op">Notiere</b>, worauf sich beide einigen müssen, damit der Austausch klappt.</p>
+        <div class="linien" style="--z:2"><span class="loes">Auf ein gemeinsames, standardisiertes Datenformat: Beide müssen wissen, wie die Daten aufgebaut sind.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Formate lesen und übertragen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 236px 1fr">
+        <div>
+          <p class="klein"><b>Darstellung 1</b> · Format: <span class="luecke" style="--b:20mm"><span class="loes">CSV</span></span></p>
+<pre class="code neutral">buch_id;titel;jahr;seiten
+3;Tschick;2010;256
+4;Krabat;1971;336</pre>
+          <p class="klein mt"><b>Darstellung 3</b> · Format: <span class="luecke" style="--b:20mm"><span class="loes">XML</span></span></p>
+<pre class="code neutral">&lt;bestand&gt;
+  &lt;buch id="3"&gt;
+    &lt;titel&gt;Tschick&lt;/titel&gt;
+    &lt;jahr&gt;2010&lt;/jahr&gt;
+  &lt;/buch&gt;
+&lt;/bestand&gt;</pre>
+        </div>
+        <div>
+          <p class="klein"><b>Darstellung 2</b> · Format: <span class="luecke" style="--b:20mm"><span class="loes">JSON</span></span></p>
+<pre class="code neutral">[
+  { "buch_id": 3, "titel": "Tschick", "jahr": 2010,
+    "autor": { "name": "Wolfgang Herrndorf" } },
+  { "buch_id": 4, "titel": "Krabat", "jahr": 1971,
+    "autor": { "name": "Otfried Preußler" } }
+]</pre>
+          <p class="teil mt"><span class="tb">a)</span><b class="op">Benenne</b> das Format jeder Darstellung. <span class="afb">AFB I</span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Ergänze</b> in Darstellung 3 das Buch „Krabat“. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="kopfzeile">  &lt;buch id="4"&gt;</div>
+            <div class="zeilen" style="--z:3"><span class="loes">    &lt;titel&gt;Krabat&lt;/titel&gt;
+    &lt;jahr&gt;1971&lt;/jahr&gt;
+  &lt;/buch&gt;</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span>In Darstellung 2 ist der Autor ein verschachteltes Objekt. <b class="op">Erläutere</b>, wie man diese Information trotzdem verlustfrei als CSV austauschen könnte. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">CSV kennt keine Verschachtelung. Man legt eine zweite Datei autor(autor_id; name) an und ergänzt in der Buchdatei die Spalte autor_id als Fremdschlüssel (wie im Relationenmodell).</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Stärken und Schwächen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 1fr 230px">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jedem Format eine Stärke und eine Schwäche <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+          <div class="info klein" style="margin-left:19px"><b>A</b> sehr strukturiert, prüfbar gegen Regeln<br><b>B</b> keine Verschachtelung, Trennzeichen-Chaos (, oder ;)<br><b>C</b> kompakt, verschachtelbar, gut für Programme<br><b>D</b> viel „Drumherum“<br><b>E</b> winzig, öffnet sich in jeder Tabellenkalkulation<br><b>F</b> bei großen Daten weniger gut von Hand zu lesen</div>
+        </div>
+        <table class="raster zentriert">
+          <tr><th>Format</th><th>Stärke</th><th>Schwäche</th></tr>
+          <tr><td class="k">CSV</td><td><span class="loes">E</span></td><td><span class="loes">B</span></td></tr>
+          <tr><td class="k">JSON</td><td><span class="loes">C</span></td><td><span class="loes">F</span></td></tr>
+          <tr><td class="k">XML</td><td><span class="loes">A</span></td><td><span class="loes">D</span></td></tr>
+        </table>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Vergleiche</b> an den Darstellungen 1 und 3 den Platzbedarf von CSV und XML. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">XML: Start- und End-Tag um jeden Wert; CSV: Spaltennamen nur einmal in der Kopfzeile.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Das passende Format wählen, APIs und Open Data</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Welches Format passt?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beurteile</b>, ob CSV, JSON, XML oder ein SQL-Dump jeweils am besten geeignet ist. <b class="op">Begründe</b> fachlich. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:38%">Situation</th><th style="width:16%">Format</th><th>Begründung</th></tr>
+        <tr><td>Eine Lehrkraft will die Ausleihliste in ihrer Tabellenkalkulation öffnen.</td><td><span class="loes">CSV</span></td><td><span class="loes">einfache Tabelle, öffnet sich in jeder Tabellenkalkulation</span></td></tr>
+        <tr><td>Eine App lädt verschachtelte Buchdaten aus dem Internet.</td><td><span class="loes">JSON</span></td><td><span class="loes">verschachtelbar, kompakt, im Web verbreitet</span></td></tr>
+        <tr><td>Die gesamte Bibliotheksdatenbank zieht auf einen neuen Server um.</td><td><span class="loes">SQL-Dump</span></td><td><span class="loes">enthält alle CREATE-TABLE- und INSERT-Befehle der Datenbank</span></td></tr>
+        <tr><td>Zwei Behörden tauschen Daten aus, die vor der Übernahme automatisch auf Vollständigkeit geprüft werden sollen.</td><td><span class="loes">XML</span></td><td><span class="loes">streng strukturiert, lässt sich gegen festgelegte Regeln prüfen</span></td></tr>
+      </table>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> SQL-Dump, API und Open Data</div>
+      <p class="lueckentext">Ein <b>SQL-Dump</b> ist eine Textdatei mit allen <span class="mono">CREATE TABLE</span>- und <span class="mono">INSERT</span>-Befehlen, um eine komplette <span class="luecke" style="--b:28mm"><span class="loes">Datenbank</span></span> zu sichern oder umzuziehen. Eine <b>API</b> ist eine <span class="luecke" style="--b:30mm"><span class="loes">Schnittstelle</span></span>, über die Programme <span class="luecke" style="--b:28mm"><span class="loes">automatisch</span></span> Daten von einem anderen System abfragen, meist über das Internet und im <span class="luecke" style="--b:18mm"><span class="loes">JSON</span></span>-Format. <b>Open Data</b> sind Daten, die z. B. Behörden oder Städte <span class="luecke" style="--b:22mm"><span class="loes">frei</span></span> zur Nutzung veröffentlichen.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Eine Wetter-App fragt nach</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="spalten" style="grid-template-columns: 330px 1fr">
+        <svg width="330" height="130" viewBox="0 0 330 130" aria-label="Wetter-App schickt eine Anfrage an den Server eines Wetterdienstes und erhält eine Antwort im JSON-Format">
+          <defs>
+            <marker id="dx-pf2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Handy -->
+          <rect x="10" y="20" width="56" height="94" rx="9" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+          <rect x="16" y="32" width="44" height="68" rx="2" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/>
+          <circle cx="32" cy="58" r="8" fill="#fff" stroke="#1F2433" stroke-width="1.1"/>
+          <path d="M34 66 C30 60 44 54 50 62 C56 62 56 72 50 72 L34 72 C28 72 28 66 34 66 Z" fill="#fff" stroke="#1F2433" stroke-width="1.1"/>
+          <text x="38" y="126" text-anchor="middle" font-size="10.5" fill="#5B6272">Wetter-App</text>
+          <!-- Server -->
+          <g fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4">
+            <rect x="252" y="24" width="68" height="26" rx="3"/><rect x="252" y="54" width="68" height="26" rx="3"/><rect x="252" y="84" width="68" height="26" rx="3"/>
+          </g>
+          <g fill="#1F2433"><circle cx="264" cy="37" r="2.5"/><circle cx="264" cy="67" r="2.5"/><circle cx="264" cy="97" r="2.5"/></g>
+          <text x="286" y="126" text-anchor="middle" font-size="10.5" fill="#5B6272">Wetterdienst</text>
+          <!-- Anfrage -->
+          <line x1="74" y1="44" x2="242" y2="44" stroke="#1F2433" stroke-width="2" marker-end="url(#dx-pf2)"/>
+          <text x="158" y="36" text-anchor="middle" font-size="11" fill="#1F2433">Anfrage: Wetter für Dresden?</text>
+          <!-- Antwort -->
+          <line x1="242" y1="90" x2="74" y2="90" stroke="#1F2433" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#dx-pf2)"/>
+          <text x="158" y="82" text-anchor="middle" font-size="11" fill="#1F2433">Antwort im JSON-Format</text>
+          <text x="158" y="106" text-anchor="middle" font-size="10.5" fill="#5B6272">über die API des Wetterdienstes</text>
+        </svg>
+        <div>
+          <p class="klein">Antwort des Wetterdienstes (Beispielwerte):</p>
+<pre class="code neutral">{ "ort": "Dresden", "tag": "Montag",
+  "temperatur": 12, "regen": true }</pre>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Beschreibe</b> mithilfe der Grafik, wie die App an die Vorhersage kommt. <b class="op">Verwende</b> den Begriff API. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Die App schickt über die API automatisch eine Anfrage an den Wetterdienst. Der Server antwortet mit den Daten im JSON-Format.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erläutere</b>, warum die API ein standardisiertes Format wie JSON liefert und keine fertige Webseite. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Die App muss die Werte (z. B. "temperatur": 12) automatisch auslesen und selbst darstellen. Eine Webseite ist für Menschen gestaltet, JSON kann jedes Programm verarbeiten.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Open Data nutzen</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="mb">Offene Daten: z. B. Fahrpläne, Luftqualität, Bevölkerungszahlen, Wahlergebnisse (Portal: <span class="mono">govdata.de</span>).</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Entwickelt</b> zu einer dieser Datenarten eine Frage, die ihr mit dem Datensatz beantworten könntet. <b class="op">Nennt</b> ein passendes Format. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">z. B. Luftqualität: „An welchen Wochentagen ist die Feinstaubbelastung in unserer Stadt am höchsten?“ Format: CSV (Messwerte als Tabelle) oder JSON über eine API.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Reguläre Ausdrücke – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Sprachen &amp; Automaten" data-thema="Reguläre Ausdrücke" data-url="https://tinfo.space/students/informatik/sprachen-und-automaten/regulaere-ausdruecke">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Reguläre Ausdrücke: Wie retten wir den Datensatz?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann reguläre Ausdrücke lesen, eigene Muster entwickeln und erklären, warum sie nur die Form prüfen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="142" viewBox="0 0 236 142" aria-label="Ausschnitt aus der Textdatei mit gültigen und fehlerhaften Einträgen">
+          <path d="M8 6 H176 L196 26 V136 H8 Z" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+          <path d="M176 6 V26 H196" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.2"/>
+          <g class="mono" font-size="10.5" fill="#1F2433">
+            <text x="18" y="30">Greta Schneider</text>
+            <text x="18" y="48">0754-6841609</text>
+            <text x="18" y="66">philippschmitt@@lern…</text>
+            <text x="18" y="84">katharina Kaiser</text>
+            <text x="18" y="102">lina_wagner5@training.org</text>
+            <text x="18" y="120">0823-12A45B7</text>
+          </g>
+          <!-- Lupe -->
+          <circle cx="206" cy="104" r="17" fill="#EAF2FD" fill-opacity=".6" stroke="#3F8CF0" stroke-width="2.2"/>
+          <line x1="218" y1="116" x2="231" y2="129" stroke="#3F8CF0" stroke-width="4" stroke-linecap="round"/>
+          <text x="206" y="109" text-anchor="middle" font-size="13" font-weight="700" fill="#1F63C6">?</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Das Anmeldesystem ist abgestürzt <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Vom Anmeldesystem für die Sonntagsveranstaltung ist nur eine Textdatei mit 2&nbsp;500 Zeilen übrig, teils korrekt, teils fehlerhaft.</p>
+        <p><b class="op">Nenne</b> zwei Merkmale, an denen du sofort erkennst, dass ein Eintrag eine gültige E-Mail-Adresse ist.</p>
+        <div class="linien" style="--z:1"><span class="loes">Genau ein @, Zeichen davor und danach, Punkt vor der Endung.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Den Datensatz sichten</h2><span class="zusatz">echte Zeilen aus der Datei</span>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jeden Eintrag einer Datenart <b class="op">zu</b> (E = E-Mail, N = Name, T = Telefon) und <b class="op">kreuze</b> gültige Einträge <b class="op">an</b>. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Beschreibe</b> bei jedem ungültigen Eintrag kurz den Fehler. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:34%">Eintrag</th><th class="mitte" style="width:10%">Art</th><th class="kreuz" style="width:10%">gültig</th><th>Fehler</th></tr>
+        <tr><td class="mono">Laura Koch</td><td class="mitte"><span class="loes">N</span></td><td class="kreuz"><span class="loes">✗</span></td><td></td></tr>
+        <tr><td class="mono">philippschmitt@@lernnetz.schule</td><td class="mitte"><span class="loes">E</span></td><td class="kreuz"></td><td><span class="loes">zwei @ hintereinander</span></td></tr>
+        <tr><td class="mono">MARIE Vogel</td><td class="mitte"><span class="loes">N</span></td><td class="kreuz"></td><td><span class="loes">Vorname ganz in Großbuchstaben</span></td></tr>
+        <tr><td class="mono">0754-6841609</td><td class="mitte"><span class="loes">T</span></td><td class="kreuz"><span class="loes">✗</span></td><td></td></tr>
+                <tr><td class="mono">0823-12A45B7</td><td class="mitte"><span class="loes">T</span></td><td class="kreuz"></td><td><span class="loes">Buchstaben in der Nummer</span></td></tr>
+                        <tr><td class="mono">finnkruger@schuleinfo</td><td class="mitte"><span class="loes">E</span></td><td class="kreuz"></td><td><span class="loes">kein Punkt vor der Endung</span></td></tr>
+      </table>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Regulärer Ausdruck (Regex)</div>
+      <p class="lueckentext">Ein <b>regulärer Ausdruck</b> ist ein <span class="luecke" style="--b:24mm"><span class="loes">Muster</span></span>, das beschreibt, wie eine Zeichenkette aufgebaut sein muss. Der Computer prüft damit nur die <span class="luecke" style="--b:22mm"><span class="loes">Form</span></span>, nicht die <span class="luecke" style="--b:26mm"><span class="loes">Bedeutung</span></span>.</p>
+      <table class="raster mt-s">
+        <tr><th style="width:15%">Zeichen</th><th style="width:52%">Bedeutung</th><th>Beispiel</th></tr>
+        <tr><td class="mono">\d</td><td>genau eine <span class="luecke" style="--b:24mm"><span class="loes">Ziffer</span></span> (0 bis 9)</td><td class="mono">7</td></tr>
+        <tr><td class="mono">\w</td><td>ein Buchstabe, eine Ziffer oder ein Unterstrich _</td><td class="mono">a, 5, _</td></tr>
+        <tr><td class="mono">[A-Z]</td><td>genau ein <span class="luecke" style="--b:34mm"><span class="loes">Großbuchstabe</span></span></td><td class="mono">M</td></tr>
+        <tr><td class="mono">+</td><td>das Zeichen davor kommt <span class="luecke" style="--b:36mm"><span class="loes">mindestens einmal</span></span> vor</td><td class="mono">\d+ → 2025</td></tr>
+        <tr><td class="mono">{3}</td><td>das Zeichen davor kommt <span class="luecke" style="--b:30mm"><span class="loes">genau dreimal</span></span> vor</td><td class="mono">\d{3} → 128</td></tr>
+        <tr><td class="mono">\. \( \+</td><td>Sonderzeichen selbst; ohne \ steht <span class="mono">.</span> für ein beliebiges Zeichen</td><td class="mono">\. → .</td></tr>
+      </table>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Muster lesen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><b class="op">Ordne</b> jedem Muster den Eintrag <b class="op">zu</b>, der vollständig dazu passt. Nutze den Merkkasten. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span><span class="mono">1 &nbsp;\w+@\w+\.\w+</span></div>
+        <div class="eintrag"><b>A</b>&nbsp;<span class="mono">066-2180</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span><span class="mono">2 &nbsp;\d{4}-\d{7}</span></div>
+        <div class="eintrag"><b>B</b>&nbsp;<span class="mono">lina_wagner5@training.org</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span><span class="mono">3 &nbsp;\(\d{3}\)-\d{7}</span></div>
+        <div class="eintrag"><b>C</b>&nbsp;<span class="mono">09559228937</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span><span class="mono">4 &nbsp;\d{11}</span></div>
+        <div class="eintrag"><b>D</b>&nbsp;<span class="mono">0754-6841609</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span><span class="mono">5 &nbsp;\d{3}-\d{4}</span></div>
+        <div class="eintrag"><b>E</b>&nbsp;<span class="mono">(128)-8084060</span></div>
+      </div>
+    </section>
+
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Muster lesen, entwickeln und verbessern</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Eigene Muster entwickeln</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Entwickelt</b> für jede Zeile einen regulären Ausdruck, der das Beispiel vollständig findet. <span class="afb">AFB II</span></p>
+      <table class="raster hoch" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:30%">Gesucht</th><th style="width:26%">Beispiel</th><th>Regulärer Ausdruck</th></tr>
+        <tr><td>Name (Vorname Nachname)</td><td class="mono">Greta Schneider</td><td class="mono"><span class="loes">[A-Z][a-z]+ [A-Z][a-z]+</span></td></tr>
+        <tr><td>Telefon mit Ländervorwahl</td><td class="mono">+49515-829572</td><td class="mono"><span class="loes">\+\d{5}-\d{6}</span></td></tr>
+        <tr><td>Telefon mit fünfstelliger Vorwahl</td><td class="mono">00641-8794396</td><td class="mono"><span class="loes">\d{5}-\d{7}</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Kreuzt</b> alle Einträge <b class="op">an</b>, die euer Namensmuster als ganze Zeile findet. <span class="afb">AFB II</span></p>
+      <div class="ankreuzen nebeneinander mono">
+        <span class="richtig">Erik Albrecht</span>
+        <span>Mia&nbsp;&nbsp;Weber</span>
+        <span>jonas SCHULZ</span>
+        <span>Marlene-Albrecht</span>
+        <span class="richtig">Tim Kruger</span>
+        <span>Emma</span>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Fehlerjagd: falsche Treffer</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">Auf regex101.com findet das Namensmuster in der Zeile <span class="mono">Paul Sommer50</span> den Treffer <span class="mono">Paul Sommer</span>.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Erkläre</b>, warum das Muster diesen Treffer findet, obwohl der Eintrag ungültig ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Das Muster sucht irgendwo in der Zeile. Der Anfang „Paul Sommer“ passt; die Ziffern danach werden einfach nicht beachtet.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Verbessere</b> das Namensmuster so, dass nur noch ganze Zeilen passen. <span class="afb">AFB III</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:1"><span class="loes">^[A-Z][a-z]+ [A-Z][a-z]+$</span></div>
+      </div>
+      <div class="tipp mt-s" style="margin-left:19px"><b>Tipp:</b> <span class="mono">^</span> steht für den Anfang, <span class="mono">$</span> für das Ende einer Zeile.</div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe">
+      <header><span class="badge">A5</span><h2>Form oder Bedeutung?</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Der Eintrag <span class="mono">Zorf Blubbel</span> passt zum Namensmuster. <b class="op">Begründe</b>, ob der Computer die Bedeutung oder nur die Form prüft. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Nur die Form: Großbuchstabe, Kleinbuchstaben, Leerzeichen usw. Ob es den Namen wirklich gibt, weiß er nicht.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erläutert</b> zu zweit, warum man sagen kann, dass ein regulärer Ausdruck eine <b>Sprache</b> beschreibt und was das mit <b>Syntax</b> zu tun hat. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Das Muster legt fest, welche Zeichenketten erlaubt sind; alle passenden bilden eine Sprache. Diese Regeln über den Aufbau nennt man Syntax – wie die Grammatik einer Sprache.</span></div>
+    </section>
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… erklären, was \d, \w, [A-Z], + und {3} in einem Muster bedeuten.</td><td></td><td></td><td></td></tr>
+        <tr><td>… selbst ein Muster für Namen oder Telefonnummern entwickeln.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist.</p>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

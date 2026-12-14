@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Schaltnetze – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Technische Informatik" data-thema="Schaltnetze" data-url="https://tinfo.space/students/informatik/technische-informatik/schaltnetze">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Schaltnetze: vom Schalter zum Gatter</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann erklären, wie ein Transistor als Schalter arbeitet, AND, OR und NOT mit Schaltern umsetzen, Schaltnetze analysieren und den Halbaddierer aus Gattern aufbauen.</p>
+
+    <!-- Einstieg: Transistor -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="128" viewBox="0 0 236 128" aria-label="Schaltzeichen eines Transistors mit den Anschlüssen Basis, Kollektor und Emitter">
+          <defs>
+            <marker id="sn-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <circle cx="96" cy="64" r="34" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <line x1="20" y1="64" x2="82" y2="64" stroke="#1F2433" stroke-width="1.8"/>
+          <line x1="82" y1="44" x2="82" y2="84" stroke="#1F2433" stroke-width="4"/>
+          <polyline points="82,54 110,36 110,6" fill="none" stroke="#1F2433" stroke-width="1.8"/>
+          <polyline points="82,74 110,92 110,122" fill="none" stroke="#1F2433" stroke-width="1.8"/>
+          <line x1="90" y1="79" x2="104" y2="88" stroke="#1F2433" stroke-width="1.8" marker-end="url(#sn-pf)"/>
+          <g font-size="12" font-weight="600" fill="#1F2433">
+            <text x="20" y="56">Basis</text>
+            <text x="120" y="20">Kollektor</text>
+            <text x="120" y="116">Emitter</text>
+          </g>
+          <text x="6" y="104" font-size="10.5" fill="#5B6272">(Steuereingang)</text>
+          <!-- Stromweg gestrichelt -->
+          <path d="M150 34 L150 96" stroke="#C77A0A" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#sn-pf)" fill="none"/>
+          <text x="158" y="68" font-size="11" fill="#C77A0A">Strom?</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein Schalter ohne bewegliche Teile <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Moderne Prozessoren enthalten Milliarden <b>Transistoren</b>, die nur wenige Nanometer groß sind. <b class="op">Beschreibe</b>, wann ein Transistor Strom zwischen Kollektor und Emitter durchlässt.</p>
+        <div class="linien" style="--z:2"><span class="loes">Liegt an der Basis eine Spannung an, fließt Strom vom Kollektor zum Emitter. Ohne Spannung sperrt er.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Gatter aus Schaltern</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <svg width="640" height="132" viewBox="0 0 640 132" aria-label="Zwei Stromkreise mit Batterie und Lampe: links zwei Schalter hintereinander, rechts zwei Schalter nebeneinander" style="margin-left:10px">
+        <g stroke="#1F2433" stroke-width="1.6" fill="none">
+          <!-- Schaltung 1: Reihe -->
+          <polyline points="20,58 20,30 80,30"/><line x1="116" y1="30" x2="160" y2="30"/><polyline points="196,30 280,30 280,58"/>
+          <polyline points="280,82 280,110 20,110 20,82"/>
+          <line x1="80" y1="30" x2="112" y2="14"/><line x1="160" y1="30" x2="192" y2="14"/>
+          <!-- Schaltung 2: parallel -->
+          <polyline points="360,58 360,40 410,40"/><line x1="410" y1="18" x2="410" y2="62"/>
+          <line x1="410" y1="18" x2="460" y2="18"/><line x1="496" y1="18" x2="560" y2="18"/>
+          <line x1="410" y1="62" x2="460" y2="62"/><line x1="496" y1="62" x2="560" y2="62"/>
+          <line x1="560" y1="18" x2="560" y2="62"/><polyline points="560,40 620,40 620,66"/>
+          <polyline points="620,90 620,110 360,110 360,82"/>
+          <line x1="460" y1="18" x2="492" y2="4"/><line x1="460" y1="62" x2="492" y2="48"/>
+        </g>
+        <!-- Schalterkontakte -->
+        <g fill="#1F2433">
+          <circle cx="80" cy="30" r="3"/><circle cx="116" cy="30" r="3"/><circle cx="160" cy="30" r="3"/><circle cx="196" cy="30" r="3"/>
+          <circle cx="460" cy="18" r="3"/><circle cx="496" cy="18" r="3"/><circle cx="460" cy="62" r="3"/><circle cx="496" cy="62" r="3"/>
+        </g>
+        <!-- Batterien -->
+        <g stroke="#1F2433" stroke-width="2"><line x1="8" y1="64" x2="32" y2="64"/><line x1="14" y1="76" x2="26" y2="76"/>
+          <line x1="348" y1="64" x2="372" y2="64"/><line x1="354" y1="76" x2="366" y2="76"/></g>
+        <g stroke="#1F2433" stroke-width="1.6"><line x1="20" y1="64" x2="20" y2="58"/><line x1="20" y1="76" x2="20" y2="82"/><line x1="360" y1="64" x2="360" y2="58"/><line x1="360" y1="76" x2="360" y2="82"/></g>
+        <!-- Lampen -->
+        <g fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5">
+          <circle cx="280" cy="70" r="12"/><circle cx="620" cy="78" r="12"/>
+        </g>
+        <g stroke="#C77A0A" stroke-width="1.4"><line x1="272" y1="62" x2="288" y2="78"/><line x1="288" y1="62" x2="272" y2="78"/><line x1="612" y1="70" x2="628" y2="86"/><line x1="628" y1="70" x2="612" y2="86"/></g>
+        <!-- Beschriftung -->
+        <g font-size="11.5" fill="#1F2433" font-weight="600" text-anchor="middle">
+          <text x="98" y="48">S1</text><text x="178" y="48">S2</text>
+          <text x="478" y="34">S1</text><text x="478" y="78">S2</text>
+          <text x="150" y="127">Schaltung 1</text><text x="490" y="127">Schaltung 2</text>
+        </g>
+        <g font-size="10.5" fill="#5B6272"><text x="250" y="96" text-anchor="end">Lampe</text><text x="40" y="74">Batterie</text></g>
+      </svg>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Ordnet</b> beiden Schaltungen eine Operation (AND oder OR) <b class="op">zu</b> und <b class="op">begründet</b> mit den Wahrheitstabellen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Schaltung 1 = AND: Schalter in Reihe, die Lampe leuchtet nur, wenn beide geschlossen sind. Schaltung 2 = OR: parallel, ein geschlossener Schalter reicht.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Entwickelt</b> eine Schaltung mit einem Schalter S, die wie NOT arbeitet: Die Lampe leuchtet genau dann, wenn S offen ist. <b class="op">Skizziert</b> sie. <span class="afb">AFB III</span></p>
+      <div class="feld kariert" style="--h:40mm; margin-left:19px"><span class="loes">Batterie, Vorwiderstand und Lampe in Reihe; der Schalter S liegt parallel zur Lampe. Ist S geschlossen, fließt der Strom an der Lampe vorbei, sie geht aus.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Gatter und Schaltnetze</div>
+      <svg width="640" height="78" viewBox="0 0 640 78" aria-label="Schaltzeichen nach DIN EN 60617 für AND mit Ampersand, OR mit größer gleich 1, NOT mit 1 und Negationskreis, XOR mit gleich 1">
+        <g stroke="#1F2433" stroke-width="1.5" fill="none">
+          <line x1="20" y1="20" x2="50" y2="20"/><line x1="20" y1="44" x2="50" y2="44"/><line x1="94" y1="32" x2="124" y2="32"/>
+          <line x1="180" y1="20" x2="210" y2="20"/><line x1="180" y1="44" x2="210" y2="44"/><line x1="254" y1="32" x2="284" y2="32"/>
+          <line x1="340" y1="32" x2="370" y2="32"/><line x1="422" y1="32" x2="448" y2="32"/>
+          <line x1="500" y1="20" x2="530" y2="20"/><line x1="500" y1="44" x2="530" y2="44"/><line x1="574" y1="32" x2="604" y2="32"/>
+        </g>
+        <g fill="#fff" stroke="#1F2433" stroke-width="1.5">
+          <rect x="50" y="6" width="44" height="52" rx="2"/><rect x="210" y="6" width="44" height="52" rx="2"/>
+          <rect x="370" y="6" width="44" height="52" rx="2"/><circle cx="418" cy="32" r="4"/>
+          <rect x="530" y="6" width="44" height="52" rx="2"/>
+        </g>
+        <g font-size="14" font-weight="700" fill="#1F2433" text-anchor="middle">
+          <text x="72" y="37">&amp;</text><text x="232" y="37">≥1</text><text x="392" y="37">1</text><text x="552" y="37">=1</text>
+        </g>
+        <g font-size="11.5" fill="#5B6272" text-anchor="middle">
+          <text x="72" y="74">AND</text><text x="232" y="74">OR</text><text x="392" y="74">NOT (Kreis = Negation)</text><text x="552" y="74">XOR</text>
+        </g>
+      </svg>
+      <p class="lueckentext mt-s">Aus <b>Gattern</b> setzt man <b>Schaltnetze</b> zusammen. Bei einem Schaltnetz hängt die Ausgabe nur von den <span class="luecke" style="--b:36mm"><span class="loes">aktuellen Eingängen</span></span> ab. Bei der Schaltnetz-<span class="luecke" style="--b:24mm"><span class="loes">Analyse</span></span> ist die Schaltung gegeben, gesucht sind Wahrheitstabelle bzw. Term. Bei der <span class="luecke" style="--b:24mm"><span class="loes">Synthese</span></span> ist eine Wahrheitstabelle oder ein Term gegeben, gesucht ist die <span class="luecke" style="--b:24mm"><span class="loes">Schaltung</span></span>. Das Zeichen im Kasten nennt die Bedingung für eine 1 am Ausgang: &amp; alle Eingänge 1, ≥1 mindestens ein Eingang 1, =1 genau ein Eingang 1.</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Analyse, Synthese und Addierer</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 Analyse -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Schaltnetz-Analyse</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+        <svg width="300" height="140" viewBox="0 0 300 140" aria-label="Schaltnetz: A und B gehen in ein AND-Gatter, C in ein NOT-Gatter, beide Ausgänge in ein OR-Gatter mit Ausgang Y">
+          <g stroke="#1F2433" stroke-width="1.5" fill="none">
+            <line x1="22" y1="22" x2="80" y2="22"/><line x1="22" y1="46" x2="80" y2="46"/><line x1="22" y1="106" x2="80" y2="106"/>
+            <polyline points="124,34 160,34 160,58 200,58"/>
+            <polyline points="132,106 160,106 160,82 200,82"/>
+            <line x1="244" y1="70" x2="280" y2="70"/>
+          </g>
+          <g fill="#fff" stroke="#1F2433" stroke-width="1.5">
+            <rect x="80" y="8" width="44" height="52" rx="2"/>
+            <rect x="80" y="80" width="44" height="52" rx="2"/><circle cx="128" cy="106" r="4"/>
+            <rect x="200" y="44" width="44" height="52" rx="2"/>
+          </g>
+          <g font-size="14" font-weight="700" fill="#1F2433" text-anchor="middle">
+            <text x="102" y="39">&amp;</text><text x="102" y="111">1</text><text x="222" y="75">≥1</text>
+          </g>
+          <g font-size="13" font-weight="700" fill="#1F63C6">
+            <text x="6" y="27">A</text><text x="6" y="51">B</text><text x="6" y="111">C</text><text x="284" y="75">Y</text>
+          </g>
+        </svg>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Stelle</b> den booleschen Term für Y <b class="op">auf</b>. <span class="afb">AFB I</span></p>
+          <p style="margin-left:19px">Y = <span class="luecke" style="--b:52mm"><span class="loes">(A ∧ B) ∨ ¬C</span></span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Ergänze</b> die Wahrheitstabelle. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k">A</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+            <tr><td class="k">B</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+            <tr><td class="k">C</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+            <tr><td class="k">Y</td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- A3 Halbaddierer -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Synthese: der Halbaddierer</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Beim Addieren zweier Binärziffern entstehen eine <b>Summe S</b> und ein <b>Übertrag Ü</b> (Regeln wie beim schriftlichen Addieren).</p>
+      <div class="spalten" style="grid-template-columns: 1fr 300px">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle. <span class="afb">AFB I</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th class="mitte">A</th><th class="mitte">B</th><th class="mitte">Summe S</th><th class="mitte">Übertrag Ü</th></tr>
+            <tr><td class="mitte">0</td><td>0</td><td><span class="loes">0</span></td><td><span class="loes">0</span></td></tr>
+            <tr><td class="mitte">0</td><td>1</td><td><span class="loes">1</span></td><td><span class="loes">0</span></td></tr>
+            <tr><td class="mitte">1</td><td>0</td><td><span class="loes">1</span></td><td><span class="loes">0</span></td></tr>
+            <tr><td class="mitte">1</td><td>1</td><td><span class="loes">0</span></td><td><span class="loes">1</span></td></tr>
+          </table>
+          <p class="teil mt-s"><span class="tb">b)</span><b class="op">Vergleiche</b> mit den Wahrheitstabellen der Gatter und <b class="op">ergänze</b>: <span class="afb">AFB II</span></p>
+          <p style="margin-left:19px">S = A <span class="luecke" style="--b:18mm"><span class="loes">XOR</span></span> B &nbsp;&nbsp; Ü = A <span class="luecke" style="--b:18mm"><span class="loes">AND</span></span> B</p>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Beschrifte</b> die beiden Gatter des Halbaddierers. <span class="afb">AFB II</span></p>
+          <svg width="280" height="140" viewBox="0 0 280 140" aria-label="Halbaddierer: Eingänge A und B führen zu zwei leeren Gattern mit den Ausgängen S und Ü">
+            <g stroke="#1F2433" stroke-width="1.5" fill="none">
+              <line x1="22" y1="22" x2="130" y2="22"/><polyline points="60,22 60,92 130,92"/>
+              <line x1="22" y1="46" x2="130" y2="46"/><polyline points="90,46 90,116 130,116"/>
+              <line x1="174" y1="34" x2="236" y2="34"/><line x1="174" y1="104" x2="236" y2="104"/>
+            </g>
+            <g fill="#1F2433"><circle cx="60" cy="22" r="3"/><circle cx="90" cy="46" r="3"/></g>
+            <g fill="#fff" stroke="#1F2433" stroke-width="1.5">
+              <rect x="130" y="8" width="44" height="52" rx="2"/><rect x="130" y="78" width="44" height="52" rx="2"/>
+            </g>
+            <g class="loes" font-size="14" font-weight="700" text-anchor="middle"><text x="152" y="39">=1</text><text x="152" y="109">&amp;</text></g>
+            <g font-size="13" font-weight="700" fill="#1F63C6">
+              <text x="6" y="27">A</text><text x="6" y="51">B</text><text x="242" y="39">S</text><text x="242" y="109">Ü</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- A4 Volladdierer -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Der Volladdierer</h2><span class="zusatz">a) allein, b) zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="mb">Ab der zweiten Stelle muss zusätzlich der Übertrag der vorherigen Stelle C<sub>in</sub> addiert werden. Ein <b>Volladdierer</b> besteht aus zwei Halbaddierern (HA) und einem OR-Gatter.</p>
+      <svg width="560" height="150" viewBox="0 0 560 150" aria-label="Volladdierer aus zwei Halbaddierern und einem OR-Gatter; Eingänge A gleich 1, B gleich 1, C in gleich 1; leere Kästchen an den Leitungen" style="margin-left:19px">
+        <g stroke="#1F2433" stroke-width="1.5" fill="none">
+          <line x1="40" y1="25" x2="70" y2="25"/><line x1="40" y1="55" x2="70" y2="55"/>
+          <polyline points="160,25 210,25 210,65 250,65"/>
+          <line x1="40" y1="95" x2="250" y2="95"/>
+          <polyline points="160,55 185,55 185,138 400,138 400,125 420,125"/>
+          <polyline points="340,95 380,95 380,105 420,105"/>
+          <line x1="340" y1="65" x2="510" y2="65"/>
+          <line x1="464" y1="115" x2="510" y2="115"/>
+        </g>
+        <g fill="#F3F4F7" stroke="#1F2433" stroke-width="1.5">
+          <rect x="70" y="10" width="90" height="60" rx="4"/><rect x="250" y="50" width="90" height="60" rx="4"/>
+        </g>
+        <rect x="420" y="90" width="44" height="50" rx="2" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+        <g font-size="13" font-weight="700" fill="#1F2433" text-anchor="middle">
+          <text x="115" y="45">HA 1</text><text x="295" y="85">HA 2</text><text x="442" y="120">≥1</text>
+        </g>
+        <g font-size="12" fill="#1F63C6" font-weight="700">
+          <text x="2" y="29">A = 1</text><text x="2" y="59">B = 1</text><text x="2" y="99">C<tspan font-size="9" dy="3">in</tspan><tspan dy="-3"> = 1</tspan></text>
+          <text x="516" y="69">S</text><text x="516" y="119">C<tspan font-size="9" dy="3">out</tspan></text>
+        </g>
+        <g font-size="10.5" fill="#5B6272">
+          <text x="164" y="19">S1</text><text x="164" y="50">Ü1</text><text x="344" y="59">S</text><text x="344" y="89">Ü2</text>
+        </g>
+        <!-- leere Kästchen für Werte -->
+        <g fill="#fff" stroke="#1F2433" stroke-width="1.1">
+          <rect x="216" y="32" width="20" height="20" rx="2"/>
+          <rect x="190" y="108" width="20" height="20" rx="2"/>
+          <rect x="352" y="100" width="20" height="20" rx="2"/>
+          <rect x="470" y="40" width="20" height="20" rx="2"/>
+          <rect x="474" y="88" width="20" height="20" rx="2"/>
+        </g>
+        <g class="loes" font-size="13" font-weight="700" text-anchor="middle">
+          <text x="226" y="47">0</text><text x="200" y="123">1</text><text x="362" y="115">0</text><text x="480" y="55">1</text><text x="484" y="103">1</text>
+        </g>
+      </svg>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Trage</b> für A = 1, B = 1 und C<sub>in</sub> = 1 die Werte in die leeren Kästchen <b class="op">ein</b>. <b class="op">Prüfe</b> das Ergebnis mit einer schriftlichen Addition. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">1 + 1 + 1 = 3 = 11₂: Summe S = 1, Übertrag Cout = 1 ✓</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erläutert</b>, wie man aus Volladdierern ein Addierwerk für 4-Bit-Zahlen baut. <b class="op">Beurteilt</b>, ob für die niedrigste Stelle ein Halbaddierer genügt. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Vier Volladdierer hintereinander, je einer pro Stelle; Cout jeder Stelle wird Cin der nächsten (wie der Übertrag beim schriftlichen Addieren). Für die niedrigste Stelle genügt ein Halbaddierer, weil dort kein Übertrag von rechts kommt.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

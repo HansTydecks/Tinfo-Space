@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Rechnerinterne Zahlenformate – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Technische Informatik" data-thema="Rechnerinterne Zahlenformate" data-url="https://tinfo.space/students/informatik/technische-informatik/zahlenformate">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Negative Zahlen: das Zweierkomplement</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann negative Zahlen im Zweierkomplement darstellen und addieren, Kommazahlen als Festkomma- und Gleitkommazahlen beschreiben und die Grenzen dieser Formate beurteilen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="252" height="120" viewBox="0 0 252 120" aria-label="Ein 8-Bit-Speicher enthält die Zahl 5; darunter zwei Speicher mit Fragezeichen für minus 5 und 3,75">
+          <g font-size="12" class="mono" text-anchor="middle" fill="#1F2433">
+            <text x="36" y="28" text-anchor="end" font-weight="700" font-size="12">5</text>
+            <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.2"><rect x="44" y="10" width="22" height="26" rx="3"/><rect x="69" y="10" width="22" height="26" rx="3"/><rect x="94" y="10" width="22" height="26" rx="3"/><rect x="119" y="10" width="22" height="26" rx="3"/><rect x="150" y="10" width="22" height="26" rx="3"/><rect x="175" y="10" width="22" height="26" rx="3"/><rect x="200" y="10" width="22" height="26" rx="3"/><rect x="225" y="10" width="22" height="26" rx="3"/></g>
+            <text x="55" y="28">0</text><text x="80" y="28">0</text><text x="105" y="28">0</text><text x="130" y="28">0</text><text x="161" y="28">0</text><text x="186" y="28">1</text><text x="211" y="28">0</text><text x="236" y="28">1</text>
+            <text x="36" y="67" text-anchor="end" font-weight="700" font-size="12">−5</text>
+            <g fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.2" stroke-dasharray="4 2"><rect x="44" y="49" width="22" height="26" rx="3"/><rect x="69" y="49" width="22" height="26" rx="3"/><rect x="94" y="49" width="22" height="26" rx="3"/><rect x="119" y="49" width="22" height="26" rx="3"/><rect x="150" y="49" width="22" height="26" rx="3"/><rect x="175" y="49" width="22" height="26" rx="3"/><rect x="200" y="49" width="22" height="26" rx="3"/><rect x="225" y="49" width="22" height="26" rx="3"/></g>
+            <g fill="#C77A0A"><text x="55" y="67">?</text><text x="80" y="67">?</text><text x="105" y="67">?</text><text x="130" y="67">?</text><text x="161" y="67">?</text><text x="186" y="67">?</text><text x="211" y="67">?</text><text x="236" y="67">?</text></g>
+            <text x="36" y="106" text-anchor="end" font-weight="700" font-size="11">3,75</text>
+            <g fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.2" stroke-dasharray="4 2"><rect x="44" y="88" width="22" height="26" rx="3"/><rect x="69" y="88" width="22" height="26" rx="3"/><rect x="94" y="88" width="22" height="26" rx="3"/><rect x="119" y="88" width="22" height="26" rx="3"/><rect x="150" y="88" width="22" height="26" rx="3"/><rect x="175" y="88" width="22" height="26" rx="3"/><rect x="200" y="88" width="22" height="26" rx="3"/><rect x="225" y="88" width="22" height="26" rx="3"/></g>
+            <g fill="#C77A0A"><text x="55" y="106">?</text><text x="80" y="106">?</text><text x="105" y="106">?</text><text x="130" y="106">?</text><text x="161" y="106">?</text><text x="186" y="106">?</text><text x="211" y="106">?</text><text x="236" y="106">?</text></g>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Nur 0 und 1 <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Mit 8 Bit speichert man die Zahlen 0 bis 255. Ein Minuszeichen oder ein Komma gibt es im Speicher nicht. <b class="op">Entwickle</b> eine Idee, wie man trotzdem −5 speichern könnte.</p>
+        <div class="linien" style="--z:2"><span class="loes">z. B. das erste Bit als Vorzeichen nutzen (0 = positiv, 1 = negativ), die übrigen Bits für den Betrag.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Zweierkomplement</div>
+      <p class="lueckentext">So bildet man −<i>x</i> mit fester Bitanzahl: <b>1.</b> <i>x</i> binär aufschreiben, <b>2.</b> alle Bits <span class="luecke" style="--b:28mm"><span class="loes">umdrehen</span></span> (0 ↔ 1), <b>3.</b> <span class="luecke" style="--b:12mm"><span class="loes">1</span></span> addieren. Das <span class="luecke" style="--b:20mm"><span class="loes">erste</span></span> Bit zeigt das Vorzeichen: 0 = positiv, 1 = <span class="luecke" style="--b:24mm"><span class="loes">negativ</span></span>. Mit 8 Bit lassen sich die Zahlen <span class="luecke" style="--b:16mm"><span class="loes">−128</span></span> bis <span class="luecke" style="--b:14mm"><span class="loes">127</span></span> darstellen. <b>Vorteil:</b> Man kann ganz normal addieren, ein Übertrag über die 8 Bit hinaus <span class="luecke" style="--b:22mm"><span class="loes">fällt weg</span></span>.</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Zweierkomplement bilden</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Bilde</b> jeweils −<i>x</i> im 8-Bit-Zweierkomplement. Die erste Zeile ist ein Beispiel. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:12%"><i>x</i></th><th><i>x</i> binär</th><th>invertiert</th><th>+ 1 = −<i>x</i></th></tr>
+        <tr><td>5</td><td class="mono">0000 0101</td><td class="mono">1111 1010</td><td class="mono">1111 1011</td></tr>
+        <tr><td>12</td><td class="mono"><span class="loes">0000 1100</span></td><td class="mono"><span class="loes">1111 0011</span></td><td class="mono"><span class="loes">1111 0100</span></td></tr>
+        <tr><td>1</td><td class="mono"><span class="loes">0000 0001</span></td><td class="mono"><span class="loes">1111 1110</span></td><td class="mono"><span class="loes">1111 1111</span></td></tr>
+        <tr><td>100</td><td class="mono"><span class="loes">0110 0100</span></td><td class="mono"><span class="loes">1001 1011</span></td><td class="mono"><span class="loes">1001 1100</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Bestimme</b>, welche Zahl <span class="mono">1111 1000</span> im Zweierkomplement darstellt. <b class="op">Begründe</b> deinen Rechenweg. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Erstes Bit 1, also negativ. Bits umdrehen: 0000 0111, plus 1: 0000 1000 = 8. Also −8. (Der Weg hin und zurück ist derselbe.)</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Rechnen im Zweierkomplement</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Berechne</b> 12 + (−5) schriftlich. Nutze A1. <span class="afb">AFB II</span></p>
+          <div style="margin-left:19px"><table class="raster zentriert"><tr><td class="k"></td><td class="mono"></td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td><td class="mono">1</td><td class="mono">0</td><td class="mono">0</td></tr><tr><td class="k">+</td><td class="mono"></td><td class="mono">1</td><td class="mono">1</td><td class="mono">1</td><td class="mono">1</td><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td><td class="mono">1</td></tr><tr><td class="k">Ü</td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td></tr><tr><td class="k" style="border-top:2px solid #1F2433">=</td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">0</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">0</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">0</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">0</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">0</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td></tr></table></div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Deute</b> das Ergebnis. <b class="op">Erkläre</b>, warum man so keine eigene Subtraktion braucht. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:4"><span class="loes">Die 9. Stelle fällt weg, es bleibt 0000 0111 = 7 = 12 − 5. Eine Subtraktion a − b wird zur Addition a + (−b); das Addierwerk reicht.</span></div>
+        </div>
+      </div>
+      <p class="teil mt"><span class="tb">c)</span><b class="op">Untersuche</b>, was bei 127 + 1 mit 8 Bit passiert. <b class="op">Beurteile</b>, welches Problem dabei für Programme entsteht. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">0111 1111 + 0000 0001 = 1000 0000. Das erste Bit ist 1, das Ergebnis ist −128 statt 128. Der Zahlenbereich ist überschritten (Überlauf). Ein Programm rechnet dann unbemerkt falsch, daher muss man den Bereich prüfen oder mehr Bits nehmen.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Kommazahlen: Festkomma und Gleitkomma</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Festkommadarstellung</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Bei der <b>Festkommadarstellung</b> ist die Zahl der Bits vor und nach dem Komma fest.</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle. Die erste Zeile ist ein Beispiel. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th class="mitte">8</th><th class="mitte">4</th><th class="mitte">2</th><th class="mitte">1</th><th class="mitte">,</th><th class="mitte">0,5</th><th class="mitte">0,25</th><th class="mitte">0,125</th><th class="mitte">0,0625</th><th style="width:30%">Dezimalwert</th></tr>
+        <tr><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td><td>,</td><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td><td>4 + 1 + 0,5 + 0,125 = 5,625</td></tr>
+        <tr><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td><td class="mono">1</td><td>,</td><td class="mono">1</td><td class="mono">1</td><td class="mono">0</td><td class="mono">0</td><td><span class="loes">2 + 1 + 0,5 + 0,25 = 3,75</span></td></tr>
+        <tr><td class="mono">1</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td>,</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td><td><span class="loes">8 + 0,0625 = 8,0625</span></td></tr>
+        <tr><td class="mono"><span class="loes">0</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">0</span></td><td>,</td><td class="mono"><span class="loes">0</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">0</span></td><td>6,375</td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b>, warum sich 0,1 in diesem Format nicht exakt speichern lässt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Darstellbar sind nur Vielfache von 1/2ⁿ (hier 1/16 = 0,0625). 0,1 ist kein solches Vielfaches, binär ein unendlicher Bruch (0,000110011…). Es muss gerundet werden.</span></div>
+    </section>
+
+    <!-- Merke Gleitkomma -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Gleitkommazahl</div>
+      <p class="lueckentext">Wie in der wissenschaftlichen Schreibweise 6,022 · 10<sup>23</sup> „gleitet“ das Komma. Eine Gleitkommazahl besteht aus <span class="luecke" style="--b:28mm"><span class="loes">Vorzeichen</span></span>, <span class="luecke" style="--b:26mm"><span class="loes">Mantisse</span></span> (den Ziffern) und <span class="luecke" style="--b:26mm"><span class="loes">Exponent</span></span> (wohin das Komma rutscht): <b>Zahl = Vorzeichen · Mantisse · 2<sup>Exponent</sup></b>. Nach dem Standard <b>IEEE 754</b> hat eine 32-Bit-Zahl <span class="luecke" style="--b:10mm"><span class="loes">1</span></span> Vorzeichenbit, <span class="luecke" style="--b:10mm"><span class="loes">8</span></span> Exponentenbits und <span class="luecke" style="--b:12mm"><span class="loes">23</span></span> Mantissenbits.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Festkomma und Gleitkomma vergleichen</h2>
+        <div class="rechts"><span class="afb">AFB II</span><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="mb"><b class="op">Vergleicht</b> die beiden Formate anhand der Kriterien und <b class="op">ergänzt</b> die Tabelle in Stichworten.</p>
+      <table class="raster">
+        <tr><th style="width:24%">Kriterium</th><th>Festkomma</th><th>Gleitkomma</th></tr>
+        <tr><td class="k">Zahlenbereich</td><td><span class="loes">begrenzt durch die Vorkommabits</span></td><td><span class="loes">sehr große und sehr kleine Zahlen</span></td></tr>
+        <tr><td class="k">Ausnutzung der Bits</td><td><span class="loes">Vor- oder Nachkommabits bleiben oft ungenutzt</span></td><td><span class="loes">Komma passt sich an, Bits werden genutzt</span></td></tr>
+        <tr><td class="k">Genauigkeit</td><td><span class="loes">fest, nur Vielfache von 1/2ⁿ</span></td><td><span class="loes">begrenzt, Rundungsfehler (z. B. 0,1)</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Gleitkommazahlen in Python</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten-40-60">
+<pre class="code fehler"><span class="c"># Ausgabe: 0.30000000000000004</span>
+<span class="f">print</span>(<span class="z">0.1</span> + <span class="z">0.2</span>)
+a = <span class="z">0.1</span> + <span class="z">0.2</span>
+<span class="k">if</span> a == <span class="z">0.3</span>:
+    <span class="f">print</span>(<span class="s">"gleich"</span>)
+<span class="k">else</span>:
+    <span class="f">print</span>(<span class="s">"ungleich"</span>)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Erkläre</b> die Ausgabe in der ersten Zeile und <b class="op">gib</b> die Ausgabe des Vergleichs <b class="op">an</b>. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">0,1 und 0,2 sind binär nicht exakt speicherbar, die Rundungsfehler addieren sich. a ist nicht genau 0.3, ausgegeben wird „ungleich“.</span></div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Verbessere</b> die Bedingung so, dass Kommazahlen sinnvoll verglichen werden. <span class="afb">AFB III</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile">a = 0.1 + 0.2</div>
+        <div class="zeilen" style="--z:2"><span class="loes">if abs(a - 0.3) &lt; 0.000001:
+    print("gleich")</span></div>
+      </div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

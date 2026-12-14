@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Iterativ &amp; rekursiv – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Iterativ &amp; rekursiv" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/fortgeschritten/iterativ-rekursiv">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Iterativ und rekursiv: zwei Wege zum selben Ziel</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann iterative und rekursive Lösungen unterscheiden, Basis- und Rekursionsfall benennen und den Aufrufstapel beschreiben.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="296" height="122" viewBox="0 0 296 122" aria-label="Vier ineinander passende Puppen von groß nach klein; zwei leere Beschriftungslinien">
+          <line x1="4" y1="106" x2="190" y2="106" stroke="#A3A9B5" stroke-width="1"/>
+          <g fill="#fff" stroke="#1F2433" stroke-width="1.5">
+            <ellipse cx="34" cy="78" rx="22" ry="28"/><circle cx="34" cy="44" r="12"/>
+            <ellipse cx="88" cy="83.6" rx="17.6" ry="22.4"/><circle cx="88" cy="56.4" r="9.6"/>
+            <ellipse cx="132" cy="88.6" rx="13.6" ry="17.4"/><circle cx="132" cy="67.6" r="7.4"/>
+          </g>
+          <g fill="#E6F4EC" stroke="#1E8449" stroke-width="1.8">
+            <ellipse cx="168" cy="93.4" rx="9.9" ry="12.6"/><circle cx="168" cy="78.1" r="5.4"/>
+          </g>
+          <g font-size="12" font-weight="700" text-anchor="middle" fill="#1F2433">
+            <text x="34" y="83">4</text><text x="88" y="88">3</text><text x="132" y="93">2</text><text x="168" y="98" fill="#1E8449">1</text>
+          </g>
+          <!-- Beschriftungslinien -->
+          <g stroke="#1F2433" stroke-width="1.1"><line x1="14" y1="20" x2="150" y2="20"/><line x1="190" y1="84" x2="294" y2="84"/></g>
+          <g stroke="#A3A9B5" stroke-width="1" stroke-dasharray="2 2"><line x1="40" y1="23" x2="38" y2="31"/><line x1="90" y1="23" x2="89" y2="45"/><line x1="130" y1="23" x2="131" y2="59"/><line x1="188" y1="84" x2="179" y2="90"/></g>
+          <g class="loes" font-size="11.5" text-anchor="middle"><text x="82" y="16">Rekursionsfall</text><text x="242" y="80">Basisfall</text></g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Merkbild Matrjoschka <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>In jeder Puppe steckt <b>dieselbe Puppe, nur kleiner</b> – bis zur kleinsten, die sich nicht mehr öffnen lässt.</p>
+        <p><b class="op">Beschrifte</b> mit <b>Rekursionsfall</b> und <b>Basisfall</b>. <b class="op">Beschreibe</b>, wie man die Puppen wieder zusammensetzt.</p>
+        <div class="linien" style="--z:1"><span class="loes">Rückwärts: von der kleinsten Puppe bis zur größten.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Zwei Denkweisen unterscheiden</h2>
+        <div class="rechts"><span class="afb">AFB I</span><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p><b class="op">Kreuze</b> jeweils <b class="op">an</b>, ob die Aussage auf eine iterative oder eine rekursive Lösung zutrifft.</p>
+      <table class="raster">
+        <tr><th>Aussage</th><th class="kreuz" style="width:80px">iterativ</th><th class="kreuz" style="width:80px">rekursiv</th></tr>
+        <tr><td>Ein Codeblock wird mit einer Schleife wiederholt.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>Eine Funktion ruft sich selbst mit einem kleineren Teilproblem auf.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>Wartende Aufrufe liegen auf dem Aufrufstapel.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>Der Speicherbedarf bleibt konstant.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>Bei sehr großem <em>n</em> kann es zum Überlauf kommen.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>Bei baumartigen Strukturen ist es oft die natürliche Lösung.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Die Würfeltreppe</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten-40-60">
+        <div>
+          <svg width="230" height="118" viewBox="0 0 230 118" aria-label="Würfeltreppe aus 1, 2, 3 und 4 Würfeln; die oberen drei Reihen bilden die kleinere Treppe">
+            <g stroke="#1F2433" stroke-width="1">
+              <rect x="10" y="4" width="24" height="24" rx="2" fill="#E6F4EC"/>
+              <rect x="10" y="30" width="24" height="24" rx="2" fill="#EAF2FD"/><rect x="36" y="30" width="24" height="24" rx="2" fill="#EAF2FD"/>
+              <rect x="10" y="56" width="24" height="24" rx="2" fill="#EAF2FD"/><rect x="36" y="56" width="24" height="24" rx="2" fill="#EAF2FD"/><rect x="62" y="56" width="24" height="24" rx="2" fill="#EAF2FD"/>
+              <rect x="10" y="88" width="24" height="24" rx="2" fill="#FDF2E0"/><rect x="36" y="88" width="24" height="24" rx="2" fill="#FDF2E0"/><rect x="62" y="88" width="24" height="24" rx="2" fill="#FDF2E0"/><rect x="88" y="88" width="24" height="24" rx="2" fill="#FDF2E0"/>
+            </g>
+            <rect x="5" y="0" width="86" height="84" rx="5" fill="none" stroke="#3F8CF0" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <text x="100" y="46" font-size="11.5" class="mono" fill="#1F63C6">summe(3)</text>
+            <text x="120" y="105" font-size="12.5" font-weight="700" fill="#C77A0A">+ 4</text>
+            <text x="100" y="20" font-size="11" fill="#1E8449">← Basisfall: 1</text>
+          </svg>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Stelle</b> die Rekursionsgleichung für die Würfelzahl einer Treppe mit <em>n</em> Stufen <b class="op">auf</b>. <span class="afb">AFB II</span></p>
+          <div class="fall" style="margin-left:19px">
+            <span class="lhs">summe(n) =</span><span class="klammer"></span>
+            <div class="zeilen">
+              <div class="zeile"><span class="feld-l"><span class="loes">1</span></span><span class="bed">für n = 1</span></div>
+              <div class="zeile"><span class="feld-l"><span class="loes">summe(n − 1) + n</span></span><span class="bed">für n &gt; 1</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Löse</b> den Aufruf schrittweise <b class="op">auf</b>, bis der Basisfall erreicht ist. <span class="afb">AFB II</span></p>
+      <div class="mono" style="margin-left:19px; font-size:12px">summe_rekursiv(4) = summe_rekursiv(3) + 4</div>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes mono">= (summe_rekursiv(2) + 3) + 4<br>= ((summe_rekursiv(1) + 2) + 3) + 4 = ((1 + 2) + 3) + 4<br>= 10</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erkläre</b>, was ohne Basisfall passiert. <b class="op">Gib</b> einen Basisfall <b class="op">an</b>, der auch für <code>n = 0</code> funktioniert. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Endlose Selbstaufrufe, der Stapel läuft über (RecursionError). Basisfall: if n == 0: return 0</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Iterativ und rekursiv</div>
+      <p class="lueckentext"><b>Iterativ</b> heißt: Ein Codeblock wird mit einer <span class="luecke" style="--b:22mm"><span class="loes">Schleife</span></span> wiederholt. <b>Rekursiv</b> heißt: Eine Funktion <span class="luecke" style="--b:36mm"><span class="loes">ruft sich selbst auf</span></span>, und zwar mit einem kleineren Teilproblem, bis der einfachste Fall erreicht ist, der <span class="luecke" style="--b:22mm"><span class="loes">Basisfall</span></span>. Danach lösen sich die Aufrufe <span class="luecke" style="--b:22mm"><span class="loes">rückwärts</span></span> auf. Die wartenden Aufrufe liegen auf dem <span class="luecke" style="--b:30mm"><span class="loes">Aufrufstapel</span></span>; fehlt der Basisfall, läuft er über (<code>RecursionError</code>).</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Beide Varianten verfolgen, schreiben und beurteilen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Fakultät: iterativ und rekursiv verfolgen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 262px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">fak_iterativ</span>(n):
+    e = <span class="z">1</span>
+    <span class="k">for</span> i <span class="k">in</span> range(<span class="z">2</span>, n + <span class="z">1</span>):
+        e *= i
+    <span class="k">return</span> e
+
+<span class="k">def</span> <span class="f">fak_rekursiv</span>(n):
+    <span class="k">if</span> n &lt;= <span class="z">1</span>:
+        <span class="k">return</span> <span class="z">1</span>
+    <span class="k">return</span> n * fak_rekursiv(n - <span class="z">1</span>)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> <code>fak_iterativ(5)</code> in der Tracetabelle. <span class="afb">AFB I</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k">i</td><td class="mono">–</td><td><span class="loes">2</span></td><td><span class="loes">3</span></td><td><span class="loes">4</span></td><td><span class="loes">5</span></td></tr>
+            <tr><td class="k">e</td><td class="mono">1</td><td><span class="loes">2</span></td><td><span class="loes">6</span></td><td><span class="loes">24</span></td><td><span class="loes">120</span></td></tr>
+          </table>
+          <p class="teil"><span class="tb">b)</span><b class="op">Ergänze</b> für <code>fak_rekursiv(4)</code>, worauf jeder Aufruf wartet und was er zurückgibt. <span class="afb">AFB II</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th>Aufruf</th><th>wartet auf</th><th style="width:22%">Rückgabe</th></tr>
+            <tr><td class="mono">fak_rekursiv(4)</td><td class="mono"><span class="loes">fak_rekursiv(3)</span></td><td class="mono"><span class="loes">24</span></td></tr>
+            <tr><td class="mono">fak_rekursiv(3)</td><td class="mono"><span class="loes">fak_rekursiv(2)</span></td><td class="mono"><span class="loes">6</span></td></tr>
+            <tr><td class="mono">fak_rekursiv(2)</td><td class="mono"><span class="loes">fak_rekursiv(1)</span></td><td class="mono"><span class="loes">2</span></td></tr>
+            <tr><td class="mono">fak_rekursiv(1)</td><td class="mono"><span class="loes">– (Basisfall)</span></td><td class="mono"><span class="loes">1</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Gib an</b>, wie viele Aufrufe höchstens gleichzeitig auf dem Aufrufstapel liegen, und <b class="op">vergleiche</b> mit dem Speicherbedarf von <code>fak_iterativ</code>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Höchstens 4 (allgemein n), Speicher wächst; fak_iterativ braucht konstant viel (nur e und i).</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Rekursiv implementieren</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> <code>basis ** exponent</code> rekursiv ohne <code>**</code>. Basisfall: <code>exponent == 0</code>. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="kopfzeile"><span class="k">def</span> potenz(basis, exponent):</div>
+            <div class="zeilen" style="--z:3"><span class="loes">    if exponent == 0:
+        return 1
+    return basis * potenz(basis, exponent - 1)</span></div>
+          </div>
+        </div>
+        <div class="mt">
+          <p class="teil"><span class="tb">b)</span><b class="op">Entwickle</b> eine rekursive Funktion, die einen String ohne <code>[::-1]</code> umkehrt (Tipp: letztes Zeichen + umgekehrter Rest). <span class="afb">AFB III</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="kopfzeile"><span class="k">def</span> umkehren(text):</div>
+            <div class="zeilen" style="--z:3"><span class="loes">    if text == "":
+        return ""
+    return text[-1] + umkehren(text[:-1])</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Wann was?</h2><span class="zusatz">Think – Pair – Share</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="info mb">Python bricht standardmäßig bei rund 1000 verschachtelten Aufrufen ab (<code>RecursionError</code>). Iterativ geht auch <code>1_000_000</code>.</div>
+      <p class="teil"><span class="tb">a)</span>Lukas meint: „Rekursion ist immer besser, weil der Code kürzer ist.“ <b class="op">Beurteile</b> die Aussage zuerst allein. <b class="op">Diskutiert</b> sie dann zu zweit und <b class="op">notiert</b> euer gemeinsames Urteil. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Nicht immer: Rekursion braucht Speicher für jeden Aufruf und scheitert bei großen n (z. B. summe(5000)). Iterativ ist für einfache Zählvorgänge sicherer. Rekursion lohnt sich bei Baum- und Teilproblemen (z. B. Aufdecken im Minesweeper).</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

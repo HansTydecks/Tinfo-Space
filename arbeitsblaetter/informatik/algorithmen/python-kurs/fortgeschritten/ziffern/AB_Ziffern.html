@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ziffern &amp; Stellenwerte – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Ziffern &amp; Stellenwerte" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/fortgeschritten/ziffern">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Ziffern &amp; Stellenwerte: Zahlen zerlegen mit % und //</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann mit <code>% 10</code> die letzte Ziffer bestimmen, sie mit <code>// 10</code> entfernen und damit Quersumme, Umkehrzahl und Ziffernanzahl berechnen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="280" height="124" viewBox="0 0 280 124" aria-label="Die Zahl 4827 mit Stellenwerten; die letzte Ziffer 7 wird abgetrennt, 482 bleibt übrig">
+          <defs>
+            <marker id="zif-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <g font-size="10.5" fill="#5B6272" text-anchor="middle">
+            <text x="51" y="14">T</text><text x="85" y="14">H</text><text x="119" y="14">Z</text><text x="153" y="14">E</text>
+          </g>
+          <g stroke-width="1.5">
+            <rect x="34" y="20" width="34" height="38" fill="#EAF2FD" stroke="#3F8CF0"/>
+            <rect x="68" y="20" width="34" height="38" fill="#EAF2FD" stroke="#3F8CF0"/>
+            <rect x="102" y="20" width="34" height="38" fill="#EAF2FD" stroke="#3F8CF0"/>
+            <rect x="136" y="20" width="34" height="38" fill="#FDF2E0" stroke="#F2A12E" stroke-dasharray="5 3"/>
+          </g>
+          <g font-size="18" font-weight="700" fill="#1F2433" text-anchor="middle" class="mono">
+            <text x="51" y="46">4</text><text x="85" y="46">8</text><text x="119" y="46">2</text><text x="153" y="46">7</text>
+          </g>
+          <!-- Schnitt -->
+          <line x1="136" y1="12" x2="136" y2="66" stroke="#D64545" stroke-width="2" stroke-dasharray="4 3"/>
+          <!-- Ergebnisse -->
+          <path d="M85 62 L85 84" stroke="#1F2433" stroke-width="1.6" marker-end="url(#zif-pf)"/>
+          <path d="M153 62 L190 84" stroke="#1F2433" stroke-width="1.6" marker-end="url(#zif-pf)"/>
+          <rect x="44" y="90" width="82" height="28" rx="5" fill="#fff" stroke="#3F8CF0" stroke-width="1.4"/>
+          <text x="85" y="109" text-anchor="middle" font-size="12.5" class="mono" fill="#1F2433">482</text>
+          <rect x="166" y="90" width="82" height="28" rx="5" fill="#fff" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <text x="207" y="109" text-anchor="middle" font-size="12.5" class="mono" fill="#1F2433">7</text>
+          <text x="186" y="40" font-size="11" fill="#5B6272">letzte Ziffer</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Die letzte Ziffer abtrennen <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Von 4827 wird die Einerstelle abgeschnitten. Übrig bleiben 482 und die Ziffer 7.</p>
+        <p><b class="op">Beschreibe</b>, mit welcher Rechnung man 482 und 7 aus 4827 erhält.</p>
+        <div class="linien" style="--z:2"><span class="loes">4827 : 10 = 482 Rest 7. Das Ergebnis ohne Rest ist 482, der Rest ist die letzte Ziffer 7.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Das Grundprinzip</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Berechne</b> die fehlenden Werte. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><td class="k mono">zahl</td><td class="mono">4827</td><td class="mono">305</td><td class="mono">90</td><td class="mono">7</td><td class="mono">1000</td></tr>
+        <tr><td class="k mono">zahl % 10</td><td class="mono"><span class="loes">7</span></td><td class="mono"><span class="loes">5</span></td><td class="mono"><span class="loes">0</span></td><td class="mono"><span class="loes">7</span></td><td class="mono"><span class="loes">0</span></td></tr>
+        <tr><td class="k mono">zahl // 10</td><td class="mono"><span class="loes">482</span></td><td class="mono"><span class="loes">30</span></td><td class="mono"><span class="loes">9</span></td><td class="mono"><span class="loes">0</span></td><td class="mono"><span class="loes">100</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Begründe</b> mit dem Stellenwertsystem, warum <code>zahl % 10</code> immer die letzte Ziffer liefert. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">4827 = 482 · 10 + 7: Alle Stellen außer den Einern sind Vielfache von 10. Beim Teilen durch 10 bleibt nur die Einerziffer als Rest.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Ziffern herauslösen</div>
+      <p class="lueckentext">Für jede natürliche Zahl gilt: <code>zahl % 10</code> liefert die <span class="luecke" style="--b:28mm"><span class="loes">letzte Ziffer</span></span>, <code>zahl // 10</code> liefert die Zahl <span class="luecke" style="--b:36mm"><span class="loes">ohne letzte Ziffer</span></span>. Wiederholt man beides in einer <code>while</code>-Schleife, bis die Zahl <span class="luecke" style="--b:10mm"><span class="loes">0</span></span> ist, erhält man alle Ziffern von <span class="luecke" style="--b:22mm"><span class="loes">hinten</span></span> nach vorn. <code>zahl //= 10</code> ist die Kurzform von <span class="luecke" style="--b:36mm"><span class="loes mono">zahl = zahl // 10</span></span>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Quersumme nachvollziehen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 250px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">quersumme</span>(zahl):
+    summe = <span class="z">0</span>
+    <span class="k">while</span> zahl &gt; <span class="z">0</span>:
+        summe += zahl % <span class="z">10</span>
+        zahl //= <span class="z">10</span>
+    <span class="k">return</span> summe</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> den Aufruf <code>quersumme(4827)</code> in der Tabelle. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th>Durchlauf</th><th>zahl % 10</th><th>summe danach</th><th>zahl danach</th></tr>
+            <tr><td class="k">Start</td><td>–</td><td class="mono">0</td><td class="mono">4827</td></tr>
+            <tr><td class="k">1</td><td class="mono"><span class="loes">7</span></td><td class="mono"><span class="loes">7</span></td><td class="mono"><span class="loes">482</span></td></tr>
+            <tr><td class="k">2</td><td class="mono"><span class="loes">2</span></td><td class="mono"><span class="loes">9</span></td><td class="mono"><span class="loes">48</span></td></tr>
+            <tr><td class="k">3</td><td class="mono"><span class="loes">8</span></td><td class="mono"><span class="loes">17</span></td><td class="mono"><span class="loes">4</span></td></tr>
+            <tr><td class="k">4</td><td class="mono"><span class="loes">4</span></td><td class="mono"><span class="loes">21</span></td><td class="mono"><span class="loes">0</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Gib an</b>, was <code>quersumme(999999)</code> liefert. <b class="op">Erkläre</b>, warum die Schleife sicher endet. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">54. Jeder Durchlauf entfernt eine Ziffer, bis zahl 0 ist; dann endet die Schleife.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Übertrage</b> das Verfahren: <b class="op">Gib</b> die zwei Zeilen <b class="op">an</b>, die sich ändern, wenn die Funktion das Produkt der Ziffern berechnen soll. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">summe = 1 statt 0 (Startwert für ein Produkt) und summe *= zahl % 10 statt +=. Für 4827: 4 · 8 · 2 · 7 = 448</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Umkehrzahl, Ziffernanzahl und Palindrome</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Eine Zahl rückwärts</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 330px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">rueckwaerts</span>(zahl):
+    ergebnis = <span class="z">0</span>
+    <span class="k">while</span> zahl &gt; <span class="z">0</span>:
+        ergebnis = ergebnis * <span class="z">10</span> + zahl % <span class="z">10</span>
+        zahl //= <span class="z">10</span>
+    <span class="k">return</span> ergebnis</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> <code>rueckwaerts(1234)</code>. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k">ergebnis</td><td class="mono">0</td><td class="mono"><span class="loes">4</span></td><td class="mono"><span class="loes">43</span></td><td class="mono"><span class="loes">432</span></td><td class="mono"><span class="loes">4321</span></td></tr>
+            <tr><td class="k">zahl</td><td class="mono">1234</td><td class="mono"><span class="loes">123</span></td><td class="mono"><span class="loes">12</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">0</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b> die Aufgabe von <code>ergebnis * 10</code> in der Schleife. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Alle bisherigen Ziffern rücken eine Stelle nach links. Rechts wird die Einerstelle für die neue Ziffer frei.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Funktionen mit Ziffern implementieren</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> <code>ziffernanzahl(n)</code>, ohne die Zahl in einen String umzuwandeln. Beachte: 0 hat eine Ziffer. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"><span class="k">def</span> ziffernanzahl(n):</div>
+            <div class="zeilen" style="--z:7"><span class="loes">    if n == 0:
+        return 1
+    anzahl = 0
+    while n > 0:
+        anzahl += 1
+        n //= 10
+    return anzahl</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Implementiere</b> die iterierte Quersumme: So lange die Quersumme bilden, bis die Zahl einstellig ist. Nutze <code>quersumme</code> aus A2. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile">zahl = 9875</div>
+            <div class="zeilen" style="--z:3"><span class="loes">while zahl >= 10:
+    zahl = quersumme(zahl)
+print(zahl)</span></div>
+          </div>
+          <p class="teil mt-s"><span class="tb">c)</span><b class="op">Notiere</b> die Zwischenergebnisse für 9875. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">9875 → 29 → 11 → 2</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe">
+      <header><span class="badge">A5</span><h2>Transfer: Palindromzahlen und Binärzahlen</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Entwickelt</b> eine Funktion, die prüft, ob eine Zahl vorwärts wie rückwärts gleich ist (z. B. 12321). Nutzt <code>rueckwaerts</code>. <span class="afb">AFB III</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"><span class="k">def</span> ist_palindrom(zahl):</div>
+            <div class="zeilen" style="--z:1"><span class="loes">    return zahl == rueckwaerts(zahl)</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span>Für das Binärsystem nimmt man <code>% 2</code> und <code>// 2</code>. <b class="op">Wendet</b> es auf 13 <b class="op">an</b>. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k mono">zahl</td><td class="mono">13</td><td class="mono"><span class="loes">6</span></td><td class="mono"><span class="loes">3</span></td><td class="mono"><span class="loes">1</span></td></tr>
+            <tr><td class="k mono">zahl % 2</td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">0</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">1</span></td></tr>
+          </table>
+          <p class="lueckentext mt-s" style="margin-left:19px">Binärzahl (Reste von hinten gelesen): <span class="luecke" style="--b:22mm"><span class="loes mono">1101</span></span></p>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Prüft</b> eure Funktion aus a) mit 120. <b class="op">Beurteilt</b>, ob das Ergebnis stimmt. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">rueckwaerts(120) = 21 (die führende 0 fällt weg), 120 ≠ 21 → False. Das ist richtig, denn 120 rückwärts gelesen ist 021, also kein Palindrom.</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… Ziffern mit % 10 und // 10 herauslösen und verarbeiten.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist.</p>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

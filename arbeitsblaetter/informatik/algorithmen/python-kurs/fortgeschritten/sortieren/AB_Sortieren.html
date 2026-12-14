@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Sortieren: Bubblesort, Selectionsort &amp; Insertion Sort – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Bubble-, Selection- &amp; Insertion Sort" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/fortgeschritten/sortieren">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Sortieren: drei klassische Verfahren verfolgen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Bubblesort, Selectionsort und Insertion Sort an einer Beispielliste nachvollziehen, Bubblesort in Python verändern und die drei Verfahren nach Vergleichen, Vertauschungen und Stabilität vergleichen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="276" height="122" viewBox="0 0 276 122" aria-label="Spielkarten 2, 5, 9 sortiert, Karte 1 wird herausgenommen, dahinter 7 und 3">
+          <defs>
+            <marker id="so-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#C77A0A"/></marker>
+          </defs>
+          <g stroke-width="1.4">
+            <rect x="4" y="40" width="40" height="56" rx="5" fill="#E6F4EC" stroke="#1E8449"/>
+            <rect x="50" y="40" width="40" height="56" rx="5" fill="#E6F4EC" stroke="#1E8449"/>
+            <rect x="96" y="40" width="40" height="56" rx="5" fill="#E6F4EC" stroke="#1E8449"/>
+            <rect x="150" y="6" width="40" height="56" rx="5" fill="#FDF2E0" stroke="#F2A12E" stroke-dasharray="5 3"/>
+            <rect x="188" y="40" width="40" height="56" rx="5" fill="#fff" stroke="#1F2433"/>
+            <rect x="234" y="40" width="40" height="56" rx="5" fill="#fff" stroke="#1F2433"/>
+          </g>
+          <g font-size="17" font-weight="700" fill="#1F2433" text-anchor="middle">
+            <text x="24" y="74">2</text><text x="70" y="74">5</text><text x="116" y="74">9</text>
+            <text x="170" y="40">1</text><text x="208" y="74">7</text><text x="254" y="74">3</text>
+          </g>
+          <path d="M148 20 C90 4 30 6 14 34" fill="none" stroke="#C77A0A" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#so-pf)"/>
+          <path d="M4 104 L4 110 L136 110 L136 104" fill="none" stroke="#1E8449" stroke-width="1.3"/>
+          <text x="70" y="121" text-anchor="middle" font-size="11" fill="#1E8449" font-weight="600">schon sortiert</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Karten auf der Hand <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Die ersten drei Karten sind schon sortiert.</p>
+        <p><b class="op">Beschreibe</b>, wie du die Karte 1 einsortierst.</p>
+        <div class="linien" style="--z:2"><span class="loes">Ich nehme die 1 heraus. 9, 5 und 2 rücken je einen Platz nach rechts, die 1 kommt ganz nach vorn.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Bubblesort Runde für Runde</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">bubblesort</span>(liste):
+    n = len(liste)
+    <span class="k">for</span> runde <span class="k">in</span> range(n - <span class="z">1</span>):
+        <span class="k">for</span> i <span class="k">in</span> range(n - <span class="z">1</span> - runde):
+            <span class="k">if</span> liste[i] &gt; liste[i + <span class="z">1</span>]:
+                liste[i], liste[i + <span class="z">1</span>] = \
+                    liste[i + <span class="z">1</span>], liste[i]
+    <span class="k">return</span> liste</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> <code>bubblesort([5, 2, 9, 1, 7, 3])</code>. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert">
+            <tr><th style="width:18%">Runde</th><th>Liste nach der Runde</th><th style="width:28%">Vertauschungen</th></tr>
+            <tr><td class="k">1</td><td class="mono"><span class="loes">[2, 5, 1, 7, 3, 9]</span></td><td><span class="loes">4</span></td></tr>
+            <tr><td class="k">2</td><td class="mono"><span class="loes">[2, 1, 5, 3, 7, 9]</span></td><td><span class="loes">2</span></td></tr>
+            <tr><td class="k">3</td><td class="mono"><span class="loes">[1, 2, 3, 5, 7, 9]</span></td><td><span class="loes">2</span></td></tr>
+            <tr><td class="k">4</td><td class="mono"><span class="loes">[1, 2, 3, 5, 7, 9]</span></td><td><span class="loes">0</span></td></tr>
+            <tr><td class="k">5</td><td class="mono"><span class="loes">[1, 2, 3, 5, 7, 9]</span></td><td><span class="loes">0</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Erkläre</b>, warum die innere Schleife nur bis <code>n - 1 - runde</code> läuft. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Nach jeder Runde ist das größte noch unsortierte Element ganz nach rechts „geblubbert“ und steht fest. Den hinteren, schon sortierten Teil muss man nicht mehr vergleichen.</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Selectionsort und Insertion Sort im Vergleich</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Liste nach jedem Schritt der äußeren Schleife (Start: <code>[5, 2, 9, 1, 7, 3]</code>). <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:14%">Schritt</th><th>Selectionsort</th><th>Insertion Sort</th></tr>
+        <tr><td class="k">1</td><td class="mono"><span class="loes">[1, 2, 9, 5, 7, 3]</span></td><td class="mono"><span class="loes">[2, 5, 9, 1, 7, 3]</span></td></tr>
+        <tr><td class="k">2</td><td class="mono"><span class="loes">[1, 2, 9, 5, 7, 3]</span></td><td class="mono"><span class="loes">[2, 5, 9, 1, 7, 3]</span></td></tr>
+        <tr><td class="k">3</td><td class="mono"><span class="loes">[1, 2, 3, 5, 7, 9]</span></td><td class="mono"><span class="loes">[1, 2, 5, 9, 7, 3]</span></td></tr>
+        <tr><td class="k">4</td><td class="mono"><span class="loes">[1, 2, 3, 5, 7, 9]</span></td><td class="mono"><span class="loes">[1, 2, 5, 7, 9, 3]</span></td></tr>
+        <tr><td class="k">5</td><td class="mono"><span class="loes">[1, 2, 3, 5, 7, 9]</span></td><td class="mono"><span class="loes">[1, 2, 3, 5, 7, 9]</span></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Erläutere</b> am Beispiel den Unterschied zwischen dem vorderen, sortierten Teil bei Selectionsort und bei Insertion Sort. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Selectionsort: Vorne stehen schon die kleinsten Elemente an ihrem endgültigen Platz. Insertion Sort: Der vordere Teil ist nur unter sich sortiert; später kann noch ein kleineres Element davor kommen (die 1 in Schritt 3).</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Drei einfache Sortierverfahren</div>
+      <p class="lueckentext"><b>Bubblesort</b> vergleicht <span class="luecke" style="--b:28mm"><span class="loes">benachbarte</span></span> Elemente und vertauscht sie, wenn sie falsch herum stehen. <b>Selectionsort</b> sucht das <span class="luecke" style="--b:24mm"><span class="loes">kleinste</span></span> Element im unsortierten Teil und tauscht es an dessen Anfang. <b>Insertion Sort</b> schiebt das nächste Element nach <span class="luecke" style="--b:16mm"><span class="loes">links</span></span>, bis es richtig steht. Alle drei arbeiten <span class="luecke" style="--b:20mm"><span class="loes">in-place</span></span> und brauchen <span class="luecke" style="--b:18mm"><span class="loes">O(n²)</span></span>: Bei doppelter Listenlänge steigt die Laufzeit etwa auf das <span class="luecke" style="--b:22mm"><span class="loes">Vierfache</span></span>.</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Verfahren verändern und vergleichen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Bubblesort verändern</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> die Zeile aus A1 <b class="op">an</b>, die du ändern musst, damit <b>absteigend</b> sortiert wird, und <b class="op">notiere</b> die neue Zeile. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes"><code>if liste[i] &lt; liste[i + 1]:</code> (Vergleich umdrehen)</span></div>
+      <p class="teil"><span class="tb">b)</span>Schafft Bubblesort eine ganze Runde ohne Vertauschung, ist die Liste fertig. <b class="op">Implementiere</b> diesen vorzeitigen Abbruch. <span class="afb">AFB III</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile"><span class="k">def</span> bubblesort_schnell(liste):
+    n = len(liste)
+    <span class="k">for</span> runde <span class="k">in</span> range(n - 1):
+        getauscht = False</div>
+        <div class="zeilen" style="--z:6"><span class="loes">        for i in range(n - 1 - runde):
+            if liste[i] &gt; liste[i + 1]:
+                liste[i], liste[i + 1] = liste[i + 1], liste[i]
+                getauscht = True
+        if not getauscht:
+            break</span></div>
+        <div class="kopfzeile">    <span class="k">return</span> liste</div>
+      </div>
+      <p class="teil mt"><span class="tb">c)</span><b class="op">Gib</b> mithilfe deiner Tabelle aus A1 <b class="op">an</b>, nach welcher Runde die neue Version abbricht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">nach Runde 4 (erste Runde ohne Vertauschung); Runde 5 entfällt</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Die drei Verfahren vergleichen</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle für eine Liste mit <em>n</em> Elementen. <b class="op">Vergleicht</b> eure Tabellen danach zu zweit. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:27%">Kriterium</th><th>Bubblesort</th><th>Selectionsort</th><th>Insertion Sort</th></tr>
+        <tr><td class="k">Vergleiche (Durchschnitt)</td><td><span class="loes">ca. n²/2</span></td><td><span class="loes">ca. n²/2</span></td><td><span class="loes">ca. n²/4</span></td></tr>
+        <tr><td class="k">Vertauschungen</td><td><span class="loes">viele</span></td><td><span class="loes">höchstens n − 1</span></td><td><span class="loes">viele Verschiebungen</span></td></tr>
+        <tr><td class="k">stabil?</td><td><span class="loes">ja</span></td><td><span class="loes">nein</span></td><td><span class="loes">ja</span></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Erklärt</b>, warum Selectionsort höchstens <em>n</em> − 1 Vertauschungen braucht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Pro Durchlauf der äußeren Schleife (start = 0 … n − 2) wird genau einmal getauscht, egal wie durcheinander die Liste ist: also n − 1 Mal.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Insertion Sort bei fast sortierten Listen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Berechne</b> die Anzahl der Vergleiche von Insertion Sort für n = 20. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:27%">Liste</th><th>sortiert: <code>list(range(20))</code></th><th>umgekehrt: <code>list(range(20, 0, -1))</code></th></tr>
+        <tr><td class="k">Vergleiche</td><td><span class="loes">n − 1 = 19</span></td><td><span class="loes">n · (n − 1) / 2 = 190</span></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">b)</span>Eine Klassenliste ist alphabetisch sortiert, nur zwei neue Namen stehen am Ende. <b class="op">Beurteile</b>, welches der drei Verfahren hier am besten geeignet ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Insertion Sort: Bei den alten Namen bricht die while-Schleife sofort ab (fast O(n)), nur die zwei neuen wandern nach links. Selectionsort braucht immer ca. n²/2 Vergleiche.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

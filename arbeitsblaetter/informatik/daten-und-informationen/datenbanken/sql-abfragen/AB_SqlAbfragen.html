@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Abfragen mit SQL – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Daten & Informationen" data-thema="Abfragen mit SQL" data-url="https://tinfo.space/students/informatik/daten-und-informationen/datenbanken/sql-abfragen">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>SQL: Fragen an die Datenbank stellen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann mit SQL Daten filtern, sortieren, zählen und verknüpfen sowie Datensätze einfügen, ändern und löschen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg ohne-bild">
+      <div>
+        <h2><span class="badge">Einstieg</span> Fragen an die Bibliothek <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Die Bibliotheksdatenbank unten ist gefüllt. Jetzt wollen wir Fragen stellen, z. B.: <i>Welche Bücher sind über 300 Seiten lang? Welche Klasse liest am meisten?</i> Dafür gibt es die Abfragesprache <b>SQL</b> (<i>Structured Query Language</i>).</p>
+        <p><b class="op">Beantworte</b> die erste Frage mit der Tabelle <code>buch</code> und <b class="op">beschreibe</b>, wie du vorgegangen bist.</p>
+        <div class="linien" style="--z:1"><span class="loes">Momo, Die unendliche Geschichte, Krabat; jede Zeile mit 300 verglichen</span></div>
+      </div>
+    </div>
+
+    <!-- Material -->
+    <div class="info">
+      <p class="mb"><b>Unsere Beispieldatenbank</b> (gilt für alle Aufgaben)</p>
+      <div class="spalten-60-40">
+        <div>
+          <p class="mono"><b>buch</b></p>
+          <table class="raster">
+            <tr><th class="mono">buch_id</th><th class="mono">titel</th><th class="mono">jahr</th><th class="mono">seiten</th><th class="mono">autor_id</th></tr>
+            <tr><td>1</td><td>Momo</td><td>1973</td><td>304</td><td>1</td></tr>
+            <tr><td>2</td><td>Die unendliche Geschichte</td><td>1979</td><td>480</td><td>1</td></tr>
+            <tr><td>3</td><td>Tschick</td><td>2010</td><td>256</td><td>2</td></tr>
+            <tr><td>4</td><td>Krabat</td><td>1971</td><td>336</td><td>3</td></tr>
+            <tr><td>5</td><td>Die kleine Hexe</td><td>1957</td><td>128</td><td>3</td></tr>
+          </table>
+          <p class="mono mt-s"><b>autor</b></p>
+          <table class="raster">
+            <tr><th class="mono">autor_id</th><th class="mono">name</th><th class="mono">geburtsjahr</th></tr>
+            <tr><td>1</td><td>Michael Ende</td><td>1929</td></tr>
+            <tr><td>2</td><td>Wolfgang Herrndorf</td><td>1965</td></tr>
+            <tr><td>3</td><td>Otfried Preußler</td><td>1923</td></tr>
+          </table>
+        </div>
+        <div>
+          <p class="mono"><b>leser</b></p>
+          <table class="raster">
+            <tr><th class="mono">ausweis_nr</th><th class="mono">vorname</th><th class="mono">klasse</th></tr>
+            <tr><td>101</td><td>Mia</td><td>7a</td></tr>
+            <tr><td>102</td><td>Noah</td><td>9b</td></tr>
+            <tr><td>103</td><td>Emma</td><td>9b</td></tr>
+            <tr><td>104</td><td>Ali</td><td>10c</td></tr>
+          </table>
+          <p class="mono mt-s"><b>ausleihe</b></p>
+          <table class="raster">
+            <tr><th class="mono">ausweis_nr</th><th class="mono">buch_id</th><th class="mono">ausleihdatum</th></tr>
+            <tr><td>101</td><td>5</td><td>2025-09-01</td></tr>
+            <tr><td>102</td><td>3</td><td>2025-09-03</td></tr>
+            <tr><td>103</td><td>3</td><td>2025-06-12</td></tr>
+            <tr><td>103</td><td>1</td><td>2025-09-04</td></tr>
+            <tr><td>104</td><td>4</td><td>2025-09-05</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Grundgerüst SELECT … FROM … WHERE</div>
+      <div class="spalten">
+        <div>
+          <p class="lueckentext"><code>SELECT spalten</code> → <span class="luecke" style="--b:28mm"><span class="loes">WAS</span></span> will ich sehen?<br><code>FROM tabelle</code> → <span class="luecke" style="--b:28mm"><span class="loes">WOHER</span></span> kommen die Daten?<br><code>WHERE bedingung</code> → <span class="luecke" style="--b:28mm"><span class="loes">WELCHE</span></span> Zeilen?<br><code>SELECT *</code> liefert <span class="luecke" style="--b:20mm"><span class="loes">alle</span></span> Spalten.</p>
+        </div>
+        <div>
+          <p class="lueckentext">Vergleich mit <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>; verknüpfen mit <code>AND</code>, <span class="luecke" style="--b:14mm"><span class="loes"><code>OR</code></span></span>, <code>NOT</code>; Textmuster mit <span class="luecke" style="--b:18mm"><span class="loes"><code>LIKE</code></span></span>, <code>%</code> steht für <span class="luecke" style="--b:44mm"><span class="loes">beliebig viele Zeichen</span></span>. Texte in einfachen <span class="luecke" style="--b:36mm"><span class="loes">Anführungszeichen</span></span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A1</span><h2>Bedingungen lesen und schreiben</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Notiere</b> das Ergebnis jeder Abfrage. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:72%">Abfrage</th><th>Ergebnis</th></tr>
+        <tr><td class="mono">SELECT titel FROM buch WHERE jahr &lt; 1975 AND seiten &lt; 320;</td><td><span class="loes">Momo, Die kleine Hexe</span></td></tr>
+        <tr><td class="mono">SELECT vorname FROM leser WHERE klasse = '9b';</td><td><span class="loes">Noah, Emma</span></td></tr>
+        <tr><td class="mono">SELECT titel FROM buch WHERE titel LIKE '%Geschichte%';</td><td><span class="loes">Die unendliche Geschichte</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Formuliere</b> die Einstiegsfrage in SQL (Titel und Seitenzahl). <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:1"><span class="loes">SELECT titel, seiten FROM buch WHERE seiten &gt; 300;</span></div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Filtern, sortieren und zählen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Sortieren und doppelte Werte entfernen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Notiere</b> das Ergebnis jeder Abfrage für die Beispieldatenbank. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:68%">Abfrage</th><th>Ergebnis</th></tr>
+        <tr><td class="mono">SELECT DISTINCT klasse FROM leser;</td><td><span class="loes">7a, 9b, 10c</span></td></tr>
+        <tr><td class="mono">SELECT titel, jahr FROM buch ORDER BY jahr DESC LIMIT 3;</td><td><span class="loes">Tschick (2010), Die unendl. Geschichte (1979), Momo (1973)</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b> die Wirkung von <code>ORDER BY … DESC</code>, <code>LIMIT 3</code> und <code>DISTINCT</code>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">ORDER BY … DESC sortiert absteigend (ASC aufsteigend), LIMIT 3 zeigt nur die ersten drei Zeilen, DISTINCT zeigt jeden Wert nur einmal.</span></div>
+    </section>
+
+    <!-- Merke Aggregat -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Zählen und berechnen</div>
+      <table class="raster">
+        <tr><th style="width:20%">Funktion</th><th style="width:28%">Bedeutung</th><th>Beispiel</th><th style="width:14%">Ergebnis</th></tr>
+        <tr><td class="mono">COUNT(*)</td><td><span class="loes">Anzahl Zeilen</span></td><td class="mono">SELECT COUNT(*) FROM buch;</td><td><span class="loes">5</span></td></tr>
+        <tr><td class="mono">MIN(), MAX()</td><td><span class="loes">kleinster/größter Wert</span></td><td class="mono">SELECT MIN(jahr), MAX(jahr) FROM buch;</td><td><span class="loes">1957, 2010</span></td></tr>
+        <tr><td class="mono">AVG()</td><td><span class="loes">Durchschnitt</span></td><td class="mono">SELECT AVG(seiten) FROM buch;</td><td><span class="loes">300,8</span></td></tr>
+        <tr><td class="mono">SUM()</td><td><span class="loes">Summe</span></td><td class="mono">SELECT SUM(seiten) FROM buch;</td><td><span class="loes">1504</span></td></tr>
+      </table>
+      <p class="lueckentext mt-s"><code>GROUP BY spalte</code> bildet <span class="luecke" style="--b:24mm"><span class="loes">Gruppen</span></span> mit gleichem Wert und berechnet die Funktion für jede Gruppe. Mit <span class="luecke" style="--b:22mm"><span class="loes"><code>HAVING</code></span></span> filtert man <b>nach</b> dem Gruppieren.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A3</span><h2>Abfragen schreiben</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Formuliere</b> die Abfragen. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile"><span class="c">-- (1) alle Titel, die vor 1975 erschienen sind, sortiert nach Titel</span></div>
+        <div class="zeilen" style="--z:1"><span class="loes">SELECT titel FROM buch WHERE jahr &lt; 1975 ORDER BY titel;</span></div>
+        <div class="kopfzeile">-- (2) Anzahl der Leser:innen in der Klasse 9b</div>
+        <div class="zeilen" style="--z:1"><span class="loes">SELECT COUNT(*) FROM leser WHERE klasse = '9b';</span></div>
+        <div class="kopfzeile">-- (3) alle Leser:innen, die nicht in der 9b sind</div>
+        <div class="zeilen" style="--z:1"><span class="loes">SELECT * FROM leser WHERE klasse &lt;&gt; '9b';</span></div>
+        <div class="kopfzeile">-- (4) Anzahl der Bücher je Autor, nur Autor:innen mit mehr als einem Buch</div>
+        <div class="zeilen" style="--z:2"><span class="loes">SELECT autor_id, COUNT(*) AS anzahl FROM buch
+GROUP BY autor_id HAVING COUNT(*) &gt; 1;</span></div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Tauscht</b> eure Abfragen <b class="op">aus</b> und <b class="op">ermittelt</b> jeweils das Ergebnis aus den Tabellen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">(1) Die kleine Hexe, Krabat, Momo; (2) 2; (3) Mia, Ali; (4) Autor 1: 2, Autor 3: 2</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erkläre</b> den Unterschied zwischen <code>WHERE</code> und <code>HAVING</code> an Abfrage (4). <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">WHERE filtert einzelne Zeilen vor dem Gruppieren. HAVING filtert danach ganze Gruppen, z. B. nur Autor:innen mit COUNT(*) &gt; 1.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 3 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Tabellen verknüpfen und Daten verändern</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- Merke JOIN -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Tabellen verknüpfen mit JOIN</div>
+      <div class="spalten">
+<pre class="code neutral"><span class="k">SELECT</span> buch.titel, autor.name
+<span class="k">FROM</span> buch
+<span class="k">JOIN</span> autor <span class="k">ON</span> buch.autor_id = autor.autor_id;</pre>
+        <p class="lueckentext">Im <code>buch</code> steht nur die <code>autor_id</code>. Den Namen holt man über den <span class="luecke" style="--b:34mm"><span class="loes">Fremdschlüssel</span></span> aus der Tabelle <span class="luecke" style="--b:18mm"><span class="loes"><code>autor</code></span></span>. Hinter <code>ON</code> steht, welche <span class="luecke" style="--b:22mm"><span class="loes">Spalten</span></span> übereinstimmen müssen.</p>
+      </div>
+    </div>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>JOIN anwenden</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Notiere</b> das Ergebnis der Abfrage: Wer aus der 9b hat was ausgeliehen? <span class="afb">AFB II</span></p>
+      <div class="spalten" style="margin-left:19px">
+<pre class="code neutral"><span class="k">SELECT</span> leser.vorname, buch.titel
+<span class="k">FROM</span> ausleihe
+<span class="k">JOIN</span> leser <span class="k">ON</span> ausleihe.ausweis_nr = leser.ausweis_nr
+<span class="k">JOIN</span> buch  <span class="k">ON</span> ausleihe.buch_id = buch.buch_id
+<span class="k">WHERE</span> leser.klasse = <span class="s">'9b'</span>;</pre>
+        <table class="raster">
+          <tr><th class="mono">vorname</th><th class="mono">titel</th></tr>
+          <tr><td><span class="loes">Noah</span></td><td><span class="loes">Tschick</span></td></tr>
+          <tr><td><span class="loes">Emma</span></td><td><span class="loes">Tschick</span></td></tr>
+          <tr><td><span class="loes">Emma</span></td><td><span class="loes">Momo</span></td></tr>
+        </table>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Formuliere</b> eine Abfrage, die zu jedem Buch den Titel und das Geburtsjahr der Autorin bzw. des Autors ausgibt. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:2"><span class="loes">SELECT buch.titel, autor.geburtsjahr FROM buch
+JOIN autor ON buch.autor_id = autor.autor_id;</span></div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Entwickle</b> eine Abfrage: Welche Klasse hat wie viele Ausleihen? <span class="afb">AFB III</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:3"><span class="loes">SELECT leser.klasse, COUNT(*) AS anzahl FROM ausleihe
+JOIN leser ON ausleihe.ausweis_nr = leser.ausweis_nr
+GROUP BY leser.klasse;          -- 7a: 1, 9b: 3, 10c: 1</span></div>
+      </div>
+      <div class="tipp mt-s"><b>Tipp:</b> Verknüpfe <code>ausleihe</code> mit <code>leser</code> und gruppiere nach <code>klasse</code>.</div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Daten verändern</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="klein mb"><code>INSERT INTO leser (ausweis_nr, vorname, klasse) VALUES (105, 'Lina', '8c');</code> fügt ein · <code>UPDATE … SET … WHERE …;</code> ändert · <code>DELETE FROM … WHERE …;</code> löscht</p>
+      <p class="teil"><span class="tb">a)</span>Das Sekretariat meldet: Ali ist in die 10b gewechselt. <b class="op">Ändert</b> den Datensatz mit SQL. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:1"><span class="loes">UPDATE leser SET klasse = '10b' WHERE ausweis_nr = 104;</span></div>
+      </div>
+      <p class="teil"><span class="tb">b)</span>Jemand tippt <code>DELETE FROM ausleihe;</code> statt <code>DELETE FROM ausleihe WHERE ausweis_nr = 101 AND buch_id = 5;</code>. <b class="op">Beurteilt</b> die Folgen. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Ohne WHERE werden alle Zeilen gelöscht: Alle fünf Ausleihen sind weg, nicht nur Mias. UPDATE und DELETE immer mit WHERE prüfen.</span></div>
+      <p class="teil"><span class="tb">c)</span>Ben (Ausweis 106) aus der 7a meldet sich an. <b class="op">Fügt</b> ihn mit SQL in die Tabelle <code>leser</code> <b class="op">ein</b>. <span class="afb">AFB I</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:1"><span class="loes">INSERT INTO leser (ausweis_nr, vorname, klasse) VALUES (106, 'Ben', '7a');</span></div>
+      </div>
+    </section>
+
+  </main>
+</section>
+
+</body>
+</html>

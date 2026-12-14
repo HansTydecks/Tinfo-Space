@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Vererbung &amp; Polymorphie – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Vererbung &amp; Polymorphie" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/fortgeschritten/vererbung">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Vererbung: Gemeinsames nur einmal programmieren</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Unterklassen ableiten, Methoden überschreiben, Polymorphie erklären und mit <code>isinstance</code> Typen prüfen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="310" height="172" viewBox="0 0 310 172" aria-label="Klassendiagramm: Auto und Fahrrad erben von Fahrzeug; zwei leere Beschriftungslinien">
+          <defs>
+            <marker id="ver-dreieck" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#1F2433" stroke-width="1.3"/></marker>
+          </defs>
+          <!-- Oberklasse -->
+          <rect x="98" y="4" width="114" height="58" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <text x="155" y="19" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">Fahrzeug</text>
+          <line x1="98" y1="24" x2="212" y2="24" stroke="#3F8CF0" stroke-width="1.2"/>
+          <g font-size="10.5" class="mono" fill="#1F2433"><text x="106" y="38">marke, max_kmh</text><text x="106" y="54">beschreibung()</text></g>
+          <!-- Vererbungspfeile -->
+          <polyline points="64,100 64,82 246,82 246,100" fill="none" stroke="#1F2433" stroke-width="1.5"/>
+          <line x1="155" y1="82" x2="155" y2="63" stroke="#1F2433" stroke-width="1.5" marker-end="url(#ver-dreieck)"/>
+          <text x="166" y="78" font-size="10.5" fill="#5B6272">erbt von</text>
+          <!-- Unterklassen -->
+          <g stroke-dasharray="5 3">
+            <rect x="4" y="100" width="120" height="54" rx="4" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+            <rect x="186" y="100" width="120" height="54" rx="4" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+          </g>
+          <text x="64" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">Auto</text>
+          <text x="246" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">Fahrrad</text>
+          <g font-size="10.5" class="mono" fill="#1F2433"><text x="12" y="135">tueren</text><text x="12" y="148">geraeusch()</text>
+            <text x="194" y="135">gaenge</text><text x="194" y="148">geraeusch()</text></g>
+          <line x1="4" y1="120" x2="124" y2="120" stroke="#F2A12E" stroke-width="1.2"/>
+          <line x1="186" y1="120" x2="306" y2="120" stroke="#F2A12E" stroke-width="1.2"/>
+          <!-- Beschriftungslinien -->
+          <g stroke="#1F2433" stroke-width="1.1"><line x1="2" y1="36" x2="92" y2="36"/><line x1="102" y1="168" x2="208" y2="168"/></g>
+          <g class="loes" font-size="11.5" text-anchor="middle"><text x="47" y="32">Oberklasse</text><text x="155" y="164">Unterklassen</text></g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Autos und Fahrräder <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Autos und Fahrräder haben vieles gemeinsam: eine Marke, eine Höchstgeschwindigkeit, sie können fahren. Das Gemeinsame steht <b>einmal</b> in <code>Fahrzeug</code>.</p>
+        <p><b class="op">Beschrifte</b> das Diagramm mit <b>Oberklasse</b> und <b>Unterklassen</b>. <b class="op">Nenne</b>, was ein <code>Auto</code>-Objekt alles hat.</p>
+        <div class="linien" style="--z:2"><span class="loes">marke, max_kmh, beschreibung() (geerbt) sowie tueren und geraeusch() (eigen)</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Erben, ergänzen, überschreiben</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+<pre class="code"><span class="k">class</span> <span class="f">Fahrzeug</span>:
+    <span class="k">def</span> <span class="f">__init__</span>(self, marke, max_kmh):
+        self.marke = marke
+        self.max_kmh = max_kmh
+    <span class="k">def</span> <span class="f">beschreibung</span>(self):
+        <span class="k">return</span> f<span class="s">"{self.marke}, bis {self.max_kmh} km/h"</span>
+
+<span class="k">class</span> <span class="f">Fahrrad</span>(Fahrzeug):
+    <span class="k">def</span> <span class="f">__init__</span>(self, marke, gaenge):
+        super().__init__(marke, <span class="z">30</span>)
+        self.gaenge = gaenge</pre>
+      <div class="spalten mt-s">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Unterklasse <code>Auto</code> mit dem zusätzlichen Attribut <code>tueren</code>. <span class="afb">AFB I</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="kopfzeile"><span class="k">class</span> Auto(Fahrzeug):
+    <span class="k">def</span> __init__(self, marke, max_kmh, tueren):</div>
+            <div class="zeilen" style="--z:2"><span class="loes">        super().__init__(marke, max_kmh)
+        self.tueren = tueren</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, wozu <code>super().__init__(…)</code> dient. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:4"><span class="loes">Ruft den Konstruktor der Oberklasse auf: marke und max_kmh werden nicht doppelt programmiert.</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><code>Auto</code> bekommt zusätzlich diese Methode. <b class="op">Gib</b> die Ausgaben der beiden <code>print</code>-Anweisungen <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <div class="spalten" style="grid-template-columns: 1fr 1fr">
+<pre class="code" style="margin-left:19px">    <span class="k">def</span> <span class="f">beschreibung</span>(self):
+        <span class="k">return</span> <span class="s">"Auto: "</span> + super().beschreibung() \
+               + f<span class="s">", {self.tueren} Türen"</span>
+
+print(Auto(<span class="s">"VW"</span>, <span class="z">180</span>, <span class="z">3</span>).beschreibung())
+print(Fahrrad(<span class="s">"Cube"</span>, <span class="z">21</span>).beschreibung())</pre>
+        <div class="linien" style="--z:4"><span class="loes mono">Auto: VW, bis 180 km/h, 3 Türen<br>Cube, bis 30 km/h<br></span><span class="loes">Fahrrad nutzt die geerbte Methode, Auto die überschriebene.</span></div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Vererbung</div>
+      <p class="lueckentext">Mit <code>class Auto(Fahrzeug):</code> wird <code>Auto</code> eine <span class="luecke" style="--b:28mm"><span class="loes">Unterklasse</span></span> von <code>Fahrzeug</code>. Sie <span class="luecke" style="--b:18mm"><span class="loes">erbt</span></span> alle Attribute und Methoden der <span class="luecke" style="--b:26mm"><span class="loes">Oberklasse</span></span> und ergänzt nur das Besondere. Ein Auto <b>ist ein</b> Fahrzeug (<span class="luecke" style="--b:34mm"><span class="loes">ist-ein-Beziehung</span></span>). Mit <code>super().__init__(…)</code> ruft die Unterklasse den <span class="luecke" style="--b:26mm"><span class="loes">Konstruktor</span></span> der Oberklasse auf. Definiert die Unterklasse eine Methode mit demselben Namen, wird die geerbte Methode <span class="luecke" style="--b:30mm"><span class="loes">überschrieben</span></span>.</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Polymorphie: gleicher Aufruf, anderes Verhalten</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Tiere, die verschieden klingen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 1fr 1fr">
+<pre class="code"><span class="k">class</span> <span class="f">Tier</span>:
+    <span class="k">def</span> <span class="f">__init__</span>(self, name):
+        self.name = name
+    <span class="k">def</span> <span class="f">laut</span>(self):
+        <span class="k">return</span> <span class="s">"..."</span>
+<span class="k">class</span> <span class="f">Hund</span>(Tier):
+    <span class="k">def</span> <span class="f">laut</span>(self):
+        <span class="k">return</span> <span class="s">"Wuff!"</span>
+<span class="k">class</span> <span class="f">Katze</span>(Tier):
+    <span class="k">def</span> <span class="f">laut</span>(self):
+        <span class="k">return</span> <span class="s">"Miau!"</span>
+tiere = [Hund(<span class="s">"Bello"</span>), Katze(<span class="s">"Minka"</span>),
+         Tier(<span class="s">"Unbekannt"</span>)]
+<span class="k">for</span> tier <span class="k">in</span> tiere:
+    print(f<span class="s">"{tier.name} sagt {tier.laut()}"</span>)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> die Ausgabe <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes mono">Bello sagt Wuff!<br>Minka sagt Miau!<br>Unbekannt sagt ...</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Ergänze</b> eine Klasse <code>Schaf</code> und <b class="op">füge</b> ein Schaf zur Liste <b class="op">hinzu</b>. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="zeilen" style="--z:4"><span class="loes">class Schaf(Tier):
+    def laut(self):
+        return "Mäh!"
+tiere.append(Schaf("Dolly"))</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erläutere</b> den Begriff <b>Polymorphie</b> und warum die Schleife unverändert bleibt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Gleicher Aufruf tier.laut(), anderes Verhalten je nach Klasse; Python wählt die Methode selbst.</span></div>
+    </section>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Typ prüfen mit isinstance</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 1fr 1fr">
+        <div>
+          <p class="teil"><span class="tb">a)</span>Es gilt <code>bello = Hund("Bello")</code>. <b class="op">Ergänze</b> die Ergebnisse. <span class="afb">AFB I</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th>Ausdruck</th><th style="width:28%">Ergebnis</th></tr>
+            <tr><td class="mono">isinstance(bello, Hund)</td><td class="mono"><span class="loes">True</span></td></tr>
+            <tr><td class="mono">isinstance(bello, Tier)</td><td class="mono"><span class="loes">True</span></td></tr>
+            <tr><td class="mono">isinstance(bello, Katze)</td><td class="mono"><span class="loes">False</span></td></tr>
+            <tr><td class="mono">isinstance(Tier("X"), Hund)</td><td class="mono"><span class="loes">False</span></td></tr>
+          </table>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Implementiere</b> eine Schleife, die die <code>Auto</code>-Objekte in <code>fahrzeuge</code> zählt. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="kopfzeile">anzahl = 0</div>
+            <div class="zeilen" style="--z:3"><span class="loes">for f in fahrzeuge:
+    if isinstance(f, Auto):
+        anzahl += 1</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Formen und Flächen</h2><span class="zusatz">arbeitsteilig zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Gegeben ist die Oberklasse <code>Form</code> mit <code>flaeche()</code>, die <code>0</code> liefert. <b class="op">Entwickelt</b> die Unterklassen arbeitsteilig: Eine Person schreibt <code>Rechteck(breite, hoehe)</code>, die andere <code>Kreis(radius)</code> (mit <code>math.pi</code>). <span class="afb">AFB III</span></p>
+      <div class="spalten" style="grid-template-columns: minmax(0,1fr) minmax(0,1fr)">
+        <div class="codefeld">
+          <div class="zeilen" style="--z:6"><span class="loes">class Rechteck(Form):
+    def __init__(self, breite, hoehe):
+        self.breite = breite
+        self.hoehe = hoehe
+    def flaeche(self):
+        return self.breite * self.hoehe</span></div>
+        </div>
+        <div class="codefeld">
+          <div class="zeilen" style="--z:6"><span class="loes">class Kreis(Form):
+    def __init__(self, radius):
+        self.radius = radius
+    def flaeche(self):
+        return math.pi * self.radius**2</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Berechnet</b> die Gesamtfläche von <code>[Rechteck(2, 3), Kreis(1), Rechteck(4, 4)]</code> und <b class="op">beurteilt</b>, warum dafür kein <code>isinstance</code> nötig ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">6 + 3,14 + 16 ≈ 25,14. Jede Form berechnet ihre Fläche mit ihrem eigenen flaeche() (Polymorphie), z. B. sum(f.flaeche() for f in formen).</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

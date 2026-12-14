@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Endliche Automaten – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Sprachen &amp; Automaten" data-thema="Endliche Automaten" data-url="https://tinfo.space/students/informatik/sprachen-und-automaten/endliche-automaten">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Endliche Automaten: Wörter schrittweise prüfen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann einen DEA als Graph und 5-Tupel beschreiben, Wörter prüfen, Automaten entwerfen und ihre Grenzen erklären.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="132" viewBox="0 0 236 132" aria-label="Türschloss mit Zahlencode und Tastenfeld">
+          <rect x="8" y="6" width="96" height="120" rx="8" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+          <rect x="18" y="14" width="76" height="20" rx="3" fill="#fff" stroke="#1F2433" stroke-width="1.1"/>
+          <text x="56" y="29" text-anchor="middle" class="mono" font-size="12" fill="#1F2433">1 2 _</text>
+          <g fill="#fff" stroke="#1F2433" stroke-width="1.1">
+            <rect x="18" y="42" width="22" height="18" rx="3"/><rect x="45" y="42" width="22" height="18" rx="3"/><rect x="72" y="42" width="22" height="18" rx="3"/>
+            <rect x="18" y="65" width="22" height="18" rx="3"/><rect x="45" y="65" width="22" height="18" rx="3"/><rect x="72" y="65" width="22" height="18" rx="3"/>
+            <rect x="18" y="88" width="22" height="18" rx="3"/><rect x="45" y="88" width="22" height="18" rx="3"/><rect x="72" y="88" width="22" height="18" rx="3"/>
+          </g>
+          <g font-size="11" text-anchor="middle" fill="#1F2433">
+            <text x="29" y="55">1</text><text x="56" y="55">2</text><text x="83" y="55">3</text>
+            <text x="29" y="78">4</text><text x="56" y="78">5</text><text x="83" y="78">6</text>
+            <text x="29" y="101">7</text><text x="56" y="101">8</text><text x="83" y="101">9</text>
+          </g>
+          <!-- Tür -->
+          <rect x="128" y="6" width="100" height="120" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <circle cx="212" cy="70" r="5" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="178" y="60" text-anchor="middle" font-size="11" fill="#1F63C6">Code</text>
+          <text x="178" y="76" text-anchor="middle" font-size="12" font-weight="700" class="mono" fill="#1F63C6">1 2 3</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein Schloss mit Gedächtnis? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Die Tür öffnet nur bei 1, 2, 3. Gerade wurden 1 und 2 gedrückt.</p>
+        <p><b class="op">Beschreibe</b>, was sich das Schloss jetzt merken muss und was nach der nächsten Taste passiert.</p>
+        <div class="linien" style="--z:2"><span class="loes">Nur, dass 1 und 2 richtig waren (ein Zustand). Bei 3 öffnet es, bei einer anderen Taste beginnt es von vorn.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Gerade Anzahl Einsen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Der Automat prüft, ob ein Binärwort gerade viele Einsen enthält. <b>G</b>: bisher gerade viele, <b>U</b>: bisher ungerade viele.</p>
+      <div class="spalten-60-40">
+        <svg width="364" height="149" viewBox="0 0 420 172" aria-label="Übergangsgraph mit den Zuständen G (Start und Endzustand) und U">
+          <defs>
+            <marker id="ea-pf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <g fill="none" stroke="#1F2433" stroke-width="2">
+            <line x1="22" y1="112" x2="88" y2="112" marker-end="url(#ea-pf)"/>
+            <path d="M144,96 Q220,56 294,96" marker-end="url(#ea-pf)"/>
+            <path d="M294,128 Q220,168 146,128" marker-end="url(#ea-pf)"/>
+            <path d="M104,86 C85,28 155,28 136,86" marker-end="url(#ea-pf)"/>
+            <path d="M304,86 C285,28 355,28 336,86" marker-end="url(#ea-pf)"/>
+          </g>
+          <circle cx="120" cy="112" r="30" fill="#E6F4EC" stroke="#1E8449" stroke-width="2"/>
+          <circle cx="120" cy="112" r="24" fill="none" stroke="#1E8449" stroke-width="2"/>
+          <circle cx="320" cy="112" r="30" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="2" stroke-dasharray="6 3"/>
+          <g font-size="16" font-weight="700" text-anchor="middle" fill="#1F2433">
+            <text x="120" y="118">G</text><text x="320" y="118">U</text>
+          </g>
+          <g font-size="14" text-anchor="middle" fill="#1F2433" class="mono">
+            <text x="220" y="68">1</text><text x="220" y="166">1</text>
+            <text x="120" y="30">0</text><text x="320" y="30">0</text>
+          </g>
+          <text x="30" y="102" font-size="12" fill="#5B6272">Start</text>
+        </svg>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Überführungstabelle δ. <span class="afb">AFB I</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th>δ</th><th class="mitte">0</th><th class="mitte">1</th></tr>
+            <tr><td class="k">→ G (Ende)</td><td><span class="loes">G</span></td><td><span class="loes">U</span></td></tr>
+            <tr><td class="k">U</td><td><span class="loes">U</span></td><td><span class="loes">G</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Verfolge</b> die Wörter durch den Automaten und <b class="op">entscheide</b>, ob sie akzeptiert werden. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:14%">Wort</th><th>Zustandsfolge</th><th class="mitte" style="width:16%">akzeptiert?</th></tr>
+        <tr><td class="mono">0110</td><td class="mono">G →0 G →1 U →1 G →0 G</td><td class="mitte">ja</td></tr>
+        <tr><td class="mono">0100</td><td class="mono"><span class="loes">G →0 G →1 U →0 U →0 U</span></td><td class="mitte"><span class="loes">nein</span></td></tr>
+        <tr><td class="mono">1011</td><td class="mono"><span class="loes">G →1 U →0 U →1 G →1 U</span></td><td class="mitte"><span class="loes">nein</span></td></tr>
+        <tr><td class="mono">ε (leer)</td><td class="mono"><span class="loes">G (kein Zeichen gelesen)</span></td><td class="mitte"><span class="loes">ja</span></td></tr>
+      </table>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Deterministischer endlicher Automat (DEA)</div>
+      <p class="lueckentext">Ein DEA ist ein 5-Tupel <b>A = (Q, Σ, δ, q₀, F)</b>. Dabei ist Q die endliche Menge der <span class="luecke" style="--b:24mm"><span class="loes">Zustände</span></span>, Σ das <span class="luecke" style="--b:34mm"><span class="loes">Eingabealphabet</span></span>, δ: Q × Σ → Q die <span class="luecke" style="--b:42mm"><span class="loes">Überführungsfunktion</span></span>, q₀ ∈ Q der <span class="luecke" style="--b:28mm"><span class="loes">Startzustand</span></span> und F ⊆ Q die Menge der <span class="luecke" style="--b:28mm"><span class="loes">Endzustände</span></span>. Ein Wort wird <b>akzeptiert</b>, wenn der Automat nach dem letzten Zeichen in einem <span class="luecke" style="--b:28mm"><span class="loes">Endzustand</span></span> ist. <i>Deterministisch</i> heißt: Aus jedem Zustand führt für jedes Zeichen <span class="luecke" style="--b:26mm"><span class="loes">genau ein</span></span> Pfeil. Aus einem <b>Fehlerzustand</b> (Falle) führt <span class="luecke" style="--b:26mm"><span class="loes">kein Weg</span></span> mehr heraus.</p>
+    </div>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Weitere Automatentypen</h2><span class="zusatz">Leistungskurs</span>
+        <div class="rechts"><span class="afb">AFB I</span><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb"><b class="op">Ordne</b> jedem Automatentyp seine Besonderheit <b class="op">zu</b>.</p>
+      <div class="zuordnen">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 1 DEA</div>
+        <div class="eintrag"><b>A</b> unendliches Band zum Lesen und Schreiben</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 2 NEA</div>
+        <div class="eintrag"><b>B</b> zusätzlich ein Stapelspeicher (Keller)</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 3 Kellerautomat</div>
+        <div class="eintrag"><b>C</b> genau ein Folgezustand</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 4 Turingmaschine</div>
+        <div class="eintrag"><b>D</b> mehrere Folgezustände möglich</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 5 Registermaschine</div>
+        <div class="eintrag"><b>E</b> Speicherzellen, einfache Befehle</div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Automaten entwerfen und ihre Grenzen erkennen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Wörter, die auf ab enden</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Der DEA über {a, b} soll alle Wörter akzeptieren, die mit <span class="mono">ab</span> enden. q1 heißt „zuletzt a gelesen“, q2 „zuletzt ab gelesen“.</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> den Graphen, sodass aus jedem Zustand für a und für b genau ein Pfeil führt. <span class="afb">AFB II</span></p>
+      <svg width="520" height="186" viewBox="0 0 520 186" aria-label="Unvollständiger Automat mit drei Zuständen q0, q1 und q2" style="margin-left:19px">
+        <defs>
+          <marker id="ea-pf2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          <marker id="ea-pfr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#C0262D"/></marker>
+        </defs>
+        <g fill="none" stroke="#1F2433" stroke-width="2">
+          <line x1="14" y1="80" x2="54" y2="80" marker-end="url(#ea-pf2)"/>
+          <line x1="104" y1="80" x2="234" y2="80" marker-end="url(#ea-pf2)"/>
+          <line x1="284" y1="80" x2="414" y2="80" marker-end="url(#ea-pf2)"/>
+        </g>
+        <g font-size="14" text-anchor="middle" fill="#1F2433" class="mono"><text x="170" y="72">a</text><text x="350" y="72">b</text></g>
+        <circle cx="80" cy="80" r="24" fill="#F3F4F7" stroke="#1F2433" stroke-width="2"/>
+        <circle cx="260" cy="80" r="24" fill="#F3F4F7" stroke="#1F2433" stroke-width="2"/>
+        <circle cx="440" cy="80" r="24" fill="#E6F4EC" stroke="#1E8449" stroke-width="2"/>
+        <circle cx="440" cy="80" r="19" fill="none" stroke="#1E8449" stroke-width="2"/>
+        <g font-size="14" font-weight="700" text-anchor="middle" fill="#1F2433"><text x="80" y="85">q0</text><text x="260" y="85">q1</text><text x="440" y="85">q2</text></g>
+        <g class="loes">
+          <g fill="none" stroke="#C0262D" stroke-width="2">
+            <path d="M70,58 C52,12 108,12 90,58" marker-end="url(#ea-pfr)"/>
+            <path d="M250,58 C232,12 288,12 270,58" marker-end="url(#ea-pfr)"/>
+            <path d="M424,98 Q350,138 276,98" marker-end="url(#ea-pfr)"/>
+            <path d="M446,103 C446,178 74,178 74,104" marker-end="url(#ea-pfr)"/>
+          </g>
+          <g font-size="14" text-anchor="middle" class="mono"><text x="80" y="20">b</text><text x="260" y="20">a</text><text x="350" y="133">a</text><text x="260" y="182">b</text></g>
+        </g>
+      </svg>
+      <p class="teil"><span class="tb">b)</span><b class="op">Gib</b> die Zustandsfolge für das Wort <span class="mono">baab</span> <b class="op">an</b>. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt mono" style="--z:1"><span class="loes">q0 →b q0 →a q1 →a q1 →b q2   akzeptiert</span></div>
+    </section>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Binärzahlen ohne führende Nullen</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Entwerft</b> einen DEA, der <span class="mono">0, 1, 10, 110</span> akzeptiert, aber nicht <span class="mono">01</span>. Nutzt einen Fehlerzustand. <span class="afb">AFB III</span></p>
+      <div class="feld kariert" style="--h:42mm; margin-left:19px">
+        <svg class="loes" width="520" height="128" viewBox="0 -4 520 128" aria-label="Lösung: DEA mit Start S, Endzuständen N und Z und Falle F">
+          <g fill="none" stroke="#C0262D" stroke-width="1.8">
+            <line x1="14" y1="64" x2="46" y2="64" marker-end="url(#ea-pfr)"/>
+            <line x1="86" y1="54" x2="196" y2="30" marker-end="url(#ea-pfr)"/>
+            <line x1="86" y1="74" x2="196" y2="98" marker-end="url(#ea-pfr)"/>
+            <line x1="240" y1="24" x2="376" y2="24" marker-end="url(#ea-pfr)"/>
+            <path d="M238,92 C285,72 285,124 238,108" marker-end="url(#ea-pfr)"/>
+            <path d="M418,16 C462,0 462,46 418,32" marker-end="url(#ea-pfr)"/>
+            <circle cx="66" cy="64" r="20"/>
+            <circle cx="218" cy="24" r="20"/><circle cx="218" cy="24" r="15"/>
+            <circle cx="218" cy="100" r="20"/><circle cx="218" cy="100" r="15"/>
+            <circle cx="398" cy="24" r="20"/>
+          </g>
+          <g font-size="13" text-anchor="middle">
+            <text x="66" y="69">S</text><text x="218" y="29">N</text><text x="218" y="105">Z</text><text x="398" y="29">F</text>
+            <text x="136" y="32" class="mono">0</text><text x="136" y="104" class="mono">1</text>
+            <text x="308" y="18" class="mono">0, 1</text><text x="300" y="104" class="mono">0, 1</text><text x="485" y="28" class="mono">0, 1</text>
+            <text x="398" y="62" font-size="11">Falle</text>
+          </g>
+        </svg>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erklärt</b>, wozu euer Automat den Fehlerzustand braucht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Nach „0“ darf nichts mehr folgen. Die Falle fängt Wörter wie 01 ab, und aus jedem Zustand führt für jedes Zeichen genau ein Pfeil.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Grenzen endlicher Automaten</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Erkläre</b>, warum kein endlicher Automat alle Palindrome wie <span class="mono">abba</span> erkennen kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Er müsste sich die ganze erste Hälfte merken, die beliebig lang sein kann. Er hat aber nur endlich viele Zustände als Gedächtnis.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Nenne</b> zwei weitere Sprachen, die ein endlicher Automat nicht erkennt. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">gleich viele a wie b; korrekt geklammerte Ausdrücke</span></div>
+      <p class="teil"><span class="tb">c)</span>Jemand behauptet: „Mit genug Zuständen erkennt ein DEA alle Palindrome bis zur Länge 10.“ <b class="op">Nimm</b> dazu <b class="op">Stellung</b>. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Stimmt: Es sind endlich viele Wörter, dafür reichen endlich viele Zustände. Für Palindrome beliebiger Länge gilt das nicht.</span></div>
+    </section>
+
+  </main>
+</section>
+
+</body>
+</html>

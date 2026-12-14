@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Vigenère-Verschlüsselung – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Netzwerke" data-thema="Vigenère-Verschlüsselung" data-url="https://tinfo.space/students/informatik/netzwerke/verschluesselungen/vigenere">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Vigenère: Cäsar mit einem Schlüsselwort</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Wörter mit dem Vigenère-Verfahren ver- und entschlüsseln, das Vigenère-Quadrat nutzen und beurteilen, wie sicher Vigenère ist.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="210" height="120" viewBox="0 0 210 120" aria-label="Cäsar mit k = 3: hallo wird zu KDOOR, aus dem doppelten ll wird das doppelte OO">
+          <defs>
+            <marker id="vig-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <rect x="82" y="8" width="76" height="32" rx="5" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <rect x="82" y="72" width="76" height="32" rx="5" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <g class="mono" style="font-size:19px" text-anchor="middle" fill="#1F2433">
+            <text x="28" y="31">h</text><text x="64" y="31">a</text><text x="100" y="31">l</text><text x="140" y="31">l</text><text x="178" y="31">o</text>
+            <text x="28" y="95" font-weight="700">K</text><text x="64" y="95" font-weight="700">D</text><text x="100" y="95" font-weight="700">O</text><text x="140" y="95" font-weight="700">O</text><text x="178" y="95" font-weight="700">R</text>
+          </g>
+          <g stroke="#1F2433" stroke-width="1.6">
+            <line x1="28" y1="42" x2="28" y2="66" marker-end="url(#vig-pf)"/><line x1="64" y1="42" x2="64" y2="66" marker-end="url(#vig-pf)"/>
+            <line x1="100" y1="42" x2="100" y2="66" marker-end="url(#vig-pf)"/><line x1="140" y1="42" x2="140" y2="66" marker-end="url(#vig-pf)"/>
+            <line x1="178" y1="42" x2="178" y2="66" marker-end="url(#vig-pf)"/>
+          </g>
+          <text x="4" y="114" font-size="10.5" fill="#5B6272">Cäsar mit k = 3</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Die Schwächen von Cäsar <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Bei Cäsar werden gleiche Buchstaben immer gleich verschlüsselt. Im 16.&nbsp;Jahrhundert beschrieb <b>Blaise de Vigenère</b> ein besseres Verfahren.</p>
+        <p><b class="op">Notiere</b> eine Idee, wie aus <code>ll</code> zwei verschiedene Geheimbuchstaben werden könnten.</p>
+        <div class="linien" style="--z:1"><span class="loes">Nicht jeden Buchstaben gleich weit verschieben.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Ein Schlüsselwort statt einer Zahl</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Jeder Buchstabe eines <b>Schlüsselworts</b> (z. B. <code>KEY</code>) steht für eine eigene Cäsar-Verschiebung.</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Verschiebungen in der Tabelle. <span class="afb">AFB I</span></p>
+      <table class="raster mono" style="margin-left:19px; width:calc(100% - 19px); table-layout:fixed; font-size:11px">
+        <tr><th class="k" style="width:96px">Buchstabe</th><th class="mitte" style="padding:2px 0">A</th><th class="mitte" style="padding:2px 0">B</th><th class="mitte" style="padding:2px 0">C</th><th class="mitte" style="padding:2px 0">D</th><th class="mitte" style="padding:2px 0">E</th><th class="mitte" style="padding:2px 0">F</th><th class="mitte" style="padding:2px 0">G</th><th class="mitte" style="padding:2px 0">H</th><th class="mitte" style="padding:2px 0">I</th><th class="mitte" style="padding:2px 0">J</th><th class="mitte" style="padding:2px 0">K</th><th class="mitte" style="padding:2px 0">L</th><th class="mitte" style="padding:2px 0">M</th><th class="mitte" style="padding:2px 0">N</th><th class="mitte" style="padding:2px 0">O</th><th class="mitte" style="padding:2px 0">P</th><th class="mitte" style="padding:2px 0">Q</th><th class="mitte" style="padding:2px 0">R</th><th class="mitte" style="padding:2px 0">S</th><th class="mitte" style="padding:2px 0">T</th><th class="mitte" style="padding:2px 0">U</th><th class="mitte" style="padding:2px 0">V</th><th class="mitte" style="padding:2px 0">W</th><th class="mitte" style="padding:2px 0">X</th><th class="mitte" style="padding:2px 0">Y</th><th class="mitte" style="padding:2px 0">Z</th></tr>
+        <tr><td class="k">Verschiebung</td><td class="mitte" style="padding:2px 0">0</td><td class="mitte" style="padding:2px 0">1</td><td class="mitte" style="padding:2px 0">2</td><td class="mitte" style="padding:2px 0"><span class="loes">3</span></td><td class="mitte" style="padding:2px 0"><span class="loes">4</span></td><td class="mitte" style="padding:2px 0"><span class="loes">5</span></td><td class="mitte" style="padding:2px 0"><span class="loes">6</span></td><td class="mitte" style="padding:2px 0"><span class="loes">7</span></td><td class="mitte" style="padding:2px 0"><span class="loes">8</span></td><td class="mitte" style="padding:2px 0"><span class="loes">9</span></td><td class="mitte" style="padding:2px 0">10</td><td class="mitte" style="padding:2px 0"><span class="loes">11</span></td><td class="mitte" style="padding:2px 0"><span class="loes">12</span></td><td class="mitte" style="padding:2px 0"><span class="loes">13</span></td><td class="mitte" style="padding:2px 0"><span class="loes">14</span></td><td class="mitte" style="padding:2px 0"><span class="loes">15</span></td><td class="mitte" style="padding:2px 0"><span class="loes">16</span></td><td class="mitte" style="padding:2px 0"><span class="loes">17</span></td><td class="mitte" style="padding:2px 0"><span class="loes">18</span></td><td class="mitte" style="padding:2px 0"><span class="loes">19</span></td><td class="mitte" style="padding:2px 0">20</td><td class="mitte" style="padding:2px 0"><span class="loes">21</span></td><td class="mitte" style="padding:2px 0"><span class="loes">22</span></td><td class="mitte" style="padding:2px 0"><span class="loes">23</span></td><td class="mitte" style="padding:2px 0"><span class="loes">24</span></td><td class="mitte" style="padding:2px 0"><span class="loes">25</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span>Das Schlüsselwort steht so oft unter dem Klartext, bis jeder Buchstabe einen Schlüsselbuchstaben hat. <b class="op">Verschlüssle</b> <code>geheim</code> mit dem Schlüsselwort <code>BOB</code>. Links siehst du ein Beispiel. <span class="afb">AFB II</span></p>
+      <div class="spalten" style="margin-left:19px; grid-template-columns: 5fr 6fr">
+        <table class="raster mono zentriert" style="table-layout:fixed">
+          <tr><th class="k" style="width:96px">Klartext</th><th class="mitte">h</th><th class="mitte">a</th><th class="mitte">l</th><th class="mitte">l</th><th class="mitte">o</th></tr>
+          <tr><td class="k">Schlüssel</td><td>K</td><td>E</td><td>Y</td><td>K</td><td>E</td></tr>
+          <tr><td class="k">Verschiebung</td><td>10</td><td>4</td><td>24</td><td>10</td><td>4</td></tr>
+          <tr><td class="k">Geheimtext</td><td><b>R</b></td><td><b>E</b></td><td><b>J</b></td><td><b>V</b></td><td><b>S</b></td></tr>
+        </table>
+        <table class="raster mono zentriert" style="table-layout:fixed">
+          <tr><th class="k" style="width:96px">Klartext</th><th class="mitte">g</th><th class="mitte">e</th><th class="mitte">h</th><th class="mitte">e</th><th class="mitte">i</th><th class="mitte">m</th></tr>
+          <tr><td class="k">Schlüssel</td><td>B</td><td>O</td><td>B</td><td><span class="loes">B</span></td><td><span class="loes">O</span></td><td><span class="loes">B</span></td></tr>
+          <tr><td class="k">Verschiebung</td><td><span class="loes">1</span></td><td><span class="loes">14</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td><span class="loes">14</span></td><td><span class="loes">1</span></td></tr>
+          <tr><td class="k">Geheimtext</td><td><span class="loes">H</span></td><td><span class="loes">S</span></td><td><span class="loes">I</span></td><td><span class="loes">F</span></td><td><span class="loes">W</span></td><td><span class="loes">N</span></td></tr>
+        </table>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span>Aus <code>ll</code> wird <code>JV</code>. <b class="op">Erkläre</b>, warum der Trick mit dem häufigsten Buchstaben hier kaum hilft. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Gleiche Klartextbuchstaben ergeben verschiedene Geheimbuchstaben. Das e wird nicht immer zum selben Buchstaben, also verrät der häufigste Geheimbuchstabe den Schlüssel nicht.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Vigenère-Verschlüsselung</div>
+      <p class="lueckentext"><b>1.</b> Schreibe das <span class="luecke" style="--b:34mm"><span class="loes">Schlüsselwort</span></span> wiederholt unter den Klartext (Leerzeichen überspringen). <b>2.</b> Jeder Schlüsselbuchstabe gibt eine <span class="luecke" style="--b:32mm"><span class="loes">Verschiebung</span></span> an: A = <span class="luecke" style="--b:10mm"><span class="loes">0</span></span>, B = 1, … Z = <span class="luecke" style="--b:10mm"><span class="loes">25</span></span>. <b>3.</b> Verschiebe jeden Klartextbuchstaben wie bei <span class="luecke" style="--b:22mm"><span class="loes">Cäsar</span></span> um <b>seine</b> Verschiebung. <b>Entschlüsseln:</b> genauso, aber jeden Buchstaben um seine Verschiebung <span class="luecke" style="--b:22mm"><span class="loes">zurück</span></span>.<br>Vigenère ist ein <span class="luecke" style="--b:44mm"><span class="loes">Substitutionsverfahren</span></span>, aber anders als bei Cäsar wird nicht jeder Buchstabe <span class="luecke" style="--b:26mm"><span class="loes">gleich weit</span></span> verschoben.</p>
+    </div>
+
+    <!-- A3 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Entschlüsseln</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><b class="op">Entschlüssle</b> <code>IOVESPEU</code> mit dem Schlüsselwort <code>ABC</code>. <span class="afb">AFB II</span></p>
+      <table class="raster mono zentriert" style="margin-left:19px; width:calc(100% - 19px); table-layout:fixed">
+        <tr><th class="k" style="width:130px">Geheimtext</th><th class="mitte">I</th><th class="mitte">O</th><th class="mitte">V</th><th class="mitte">E</th><th class="mitte">S</th><th class="mitte">P</th><th class="mitte">E</th><th class="mitte">U</th></tr>
+        <tr><td class="k">Schlüssel</td><td>A</td><td>B</td><td>C</td><td><span class="loes">A</span></td><td><span class="loes">B</span></td><td><span class="loes">C</span></td><td><span class="loes">A</span></td><td><span class="loes">B</span></td></tr>
+        <tr><td class="k">zurück um</td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">2</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">2</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td></tr>
+        <tr><td class="k">Klartext</td><td><span class="loes">i</span></td><td><span class="loes">n</span></td><td><span class="loes">t</span></td><td><span class="loes">e</span></td><td><span class="loes">r</span></td><td><span class="loes">n</span></td><td><span class="loes">e</span></td><td><span class="loes">t</span></td></tr>
+      </table>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Mit dem Vigenère-Quadrat arbeiten und die Sicherheit prüfen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Das Vigenère-Quadrat</h2><span class="zusatz">Ausschnitt: nur einige Zeilen</span>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb"><b>Zeile</b> = Schlüsselbuchstabe, <b>Spalte</b> = Klartextbuchstabe. Beispiel: Zeile <b>K</b>, Spalte <b>h</b> → <b>R</b>.</p>
+      <table class="raster mono" style="margin-left:19px; width:calc(100% - 19px); table-layout:fixed; font-size:11.5px">
+        <tr><th class="k" style="padding:2px 4px"></th><th class="mitte" style="padding:2px 0">a</th><th class="mitte" style="padding:2px 0">b</th><th class="mitte" style="padding:2px 0">c</th><th class="mitte" style="padding:2px 0">d</th><th class="mitte" style="padding:2px 0">e</th><th class="mitte" style="padding:2px 0">f</th><th class="mitte" style="padding:2px 0">g</th><th class="mitte" style="padding:2px 0">h</th><th class="mitte" style="padding:2px 0">i</th><th class="mitte" style="padding:2px 0">j</th><th class="mitte" style="padding:2px 0">k</th><th class="mitte" style="padding:2px 0">l</th><th class="mitte" style="padding:2px 0">m</th><th class="mitte" style="padding:2px 0">n</th><th class="mitte" style="padding:2px 0">o</th><th class="mitte" style="padding:2px 0">p</th><th class="mitte" style="padding:2px 0">q</th><th class="mitte" style="padding:2px 0">r</th><th class="mitte" style="padding:2px 0">s</th><th class="mitte" style="padding:2px 0">t</th><th class="mitte" style="padding:2px 0">u</th><th class="mitte" style="padding:2px 0">v</th><th class="mitte" style="padding:2px 0">w</th><th class="mitte" style="padding:2px 0">x</th><th class="mitte" style="padding:2px 0">y</th><th class="mitte" style="padding:2px 0">z</th></tr>
+        <tr><td class="k mitte" style="padding:2px 0"><b>A</b></td><td class="mitte" style="padding:2px 0">A</td><td class="mitte" style="padding:2px 0">B</td><td class="mitte" style="padding:2px 0">C</td><td class="mitte" style="padding:2px 0">D</td><td class="mitte" style="padding:2px 0">E</td><td class="mitte" style="padding:2px 0">F</td><td class="mitte" style="padding:2px 0">G</td><td class="mitte" style="padding:2px 0">H</td><td class="mitte" style="padding:2px 0">I</td><td class="mitte" style="padding:2px 0">J</td><td class="mitte" style="padding:2px 0">K</td><td class="mitte" style="padding:2px 0">L</td><td class="mitte" style="padding:2px 0">M</td><td class="mitte" style="padding:2px 0">N</td><td class="mitte" style="padding:2px 0">O</td><td class="mitte" style="padding:2px 0">P</td><td class="mitte" style="padding:2px 0">Q</td><td class="mitte" style="padding:2px 0">R</td><td class="mitte" style="padding:2px 0">S</td><td class="mitte" style="padding:2px 0">T</td><td class="mitte" style="padding:2px 0">U</td><td class="mitte" style="padding:2px 0">V</td><td class="mitte" style="padding:2px 0">W</td><td class="mitte" style="padding:2px 0">X</td><td class="mitte" style="padding:2px 0">Y</td><td class="mitte" style="padding:2px 0">Z</td></tr>
+        <tr><td class="k mitte" style="padding:2px 0"><b>B</b></td><td class="mitte" style="padding:2px 0">B</td><td class="mitte" style="padding:2px 0">C</td><td class="mitte" style="padding:2px 0">D</td><td class="mitte" style="padding:2px 0">E</td><td class="mitte" style="padding:2px 0">F</td><td class="mitte" style="padding:2px 0">G</td><td class="mitte" style="padding:2px 0">H</td><td class="mitte" style="padding:2px 0">I</td><td class="mitte" style="padding:2px 0">J</td><td class="mitte" style="padding:2px 0">K</td><td class="mitte" style="padding:2px 0">L</td><td class="mitte" style="padding:2px 0">M</td><td class="mitte" style="padding:2px 0">N</td><td class="mitte" style="padding:2px 0">O</td><td class="mitte" style="padding:2px 0">P</td><td class="mitte" style="padding:2px 0">Q</td><td class="mitte" style="padding:2px 0">R</td><td class="mitte" style="padding:2px 0">S</td><td class="mitte" style="padding:2px 0">T</td><td class="mitte" style="padding:2px 0">U</td><td class="mitte" style="padding:2px 0">V</td><td class="mitte" style="padding:2px 0">W</td><td class="mitte" style="padding:2px 0">X</td><td class="mitte" style="padding:2px 0">Y</td><td class="mitte" style="padding:2px 0">Z</td><td class="mitte" style="padding:2px 0">A</td></tr>
+        <tr><td class="k mitte" style="padding:2px 0"><b>C</b></td><td class="mitte" style="padding:2px 0">C</td><td class="mitte" style="padding:2px 0">D</td><td class="mitte" style="padding:2px 0">E</td><td class="mitte" style="padding:2px 0">F</td><td class="mitte" style="padding:2px 0">G</td><td class="mitte" style="padding:2px 0">H</td><td class="mitte" style="padding:2px 0">I</td><td class="mitte" style="padding:2px 0">J</td><td class="mitte" style="padding:2px 0">K</td><td class="mitte" style="padding:2px 0">L</td><td class="mitte" style="padding:2px 0">M</td><td class="mitte" style="padding:2px 0">N</td><td class="mitte" style="padding:2px 0">O</td><td class="mitte" style="padding:2px 0">P</td><td class="mitte" style="padding:2px 0">Q</td><td class="mitte" style="padding:2px 0">R</td><td class="mitte" style="padding:2px 0">S</td><td class="mitte" style="padding:2px 0">T</td><td class="mitte" style="padding:2px 0">U</td><td class="mitte" style="padding:2px 0">V</td><td class="mitte" style="padding:2px 0">W</td><td class="mitte" style="padding:2px 0">X</td><td class="mitte" style="padding:2px 0">Y</td><td class="mitte" style="padding:2px 0">Z</td><td class="mitte" style="padding:2px 0">A</td><td class="mitte" style="padding:2px 0">B</td></tr>
+        <tr><td class="k mitte" style="padding:2px 0"><b>E</b></td><td class="mitte" style="padding:2px 0">E</td><td class="mitte" style="padding:2px 0">F</td><td class="mitte" style="padding:2px 0">G</td><td class="mitte" style="padding:2px 0">H</td><td class="mitte" style="padding:2px 0">I</td><td class="mitte" style="padding:2px 0">J</td><td class="mitte" style="padding:2px 0">K</td><td class="mitte" style="padding:2px 0">L</td><td class="mitte" style="padding:2px 0">M</td><td class="mitte" style="padding:2px 0">N</td><td class="mitte" style="padding:2px 0">O</td><td class="mitte" style="padding:2px 0">P</td><td class="mitte" style="padding:2px 0">Q</td><td class="mitte" style="padding:2px 0">R</td><td class="mitte" style="padding:2px 0">S</td><td class="mitte" style="padding:2px 0">T</td><td class="mitte" style="padding:2px 0">U</td><td class="mitte" style="padding:2px 0">V</td><td class="mitte" style="padding:2px 0">W</td><td class="mitte" style="padding:2px 0">X</td><td class="mitte" style="padding:2px 0">Y</td><td class="mitte" style="padding:2px 0">Z</td><td class="mitte" style="padding:2px 0">A</td><td class="mitte" style="padding:2px 0">B</td><td class="mitte" style="padding:2px 0">C</td><td class="mitte" style="padding:2px 0">D</td></tr>
+        <tr><td class="k mitte" style="padding:2px 0"><b>K</b></td><td class="mitte" style="padding:2px 0">K</td><td class="mitte" style="padding:2px 0">L</td><td class="mitte" style="padding:2px 0">M</td><td class="mitte" style="padding:2px 0">N</td><td class="mitte" style="padding:2px 0">O</td><td class="mitte" style="padding:2px 0">P</td><td class="mitte" style="padding:2px 0">Q</td><td class="mitte" style="padding:2px 0">R</td><td class="mitte" style="padding:2px 0">S</td><td class="mitte" style="padding:2px 0">T</td><td class="mitte" style="padding:2px 0">U</td><td class="mitte" style="padding:2px 0">V</td><td class="mitte" style="padding:2px 0">W</td><td class="mitte" style="padding:2px 0">X</td><td class="mitte" style="padding:2px 0">Y</td><td class="mitte" style="padding:2px 0">Z</td><td class="mitte" style="padding:2px 0">A</td><td class="mitte" style="padding:2px 0">B</td><td class="mitte" style="padding:2px 0">C</td><td class="mitte" style="padding:2px 0">D</td><td class="mitte" style="padding:2px 0">E</td><td class="mitte" style="padding:2px 0">F</td><td class="mitte" style="padding:2px 0">G</td><td class="mitte" style="padding:2px 0">H</td><td class="mitte" style="padding:2px 0">I</td><td class="mitte" style="padding:2px 0">J</td></tr>
+        <tr><td class="k mitte" style="padding:2px 0"><b>O</b></td><td class="mitte" style="padding:2px 0">O</td><td class="mitte" style="padding:2px 0">P</td><td class="mitte" style="padding:2px 0">Q</td><td class="mitte" style="padding:2px 0">R</td><td class="mitte" style="padding:2px 0">S</td><td class="mitte" style="padding:2px 0">T</td><td class="mitte" style="padding:2px 0">U</td><td class="mitte" style="padding:2px 0">V</td><td class="mitte" style="padding:2px 0">W</td><td class="mitte" style="padding:2px 0">X</td><td class="mitte" style="padding:2px 0">Y</td><td class="mitte" style="padding:2px 0">Z</td><td class="mitte" style="padding:2px 0">A</td><td class="mitte" style="padding:2px 0">B</td><td class="mitte" style="padding:2px 0">C</td><td class="mitte" style="padding:2px 0">D</td><td class="mitte" style="padding:2px 0">E</td><td class="mitte" style="padding:2px 0">F</td><td class="mitte" style="padding:2px 0">G</td><td class="mitte" style="padding:2px 0">H</td><td class="mitte" style="padding:2px 0">I</td><td class="mitte" style="padding:2px 0">J</td><td class="mitte" style="padding:2px 0">K</td><td class="mitte" style="padding:2px 0">L</td><td class="mitte" style="padding:2px 0">M</td><td class="mitte" style="padding:2px 0">N</td></tr>
+        <tr><td class="k mitte" style="padding:2px 0"><b>Y</b></td><td class="mitte" style="padding:2px 0">Y</td><td class="mitte" style="padding:2px 0">Z</td><td class="mitte" style="padding:2px 0">A</td><td class="mitte" style="padding:2px 0">B</td><td class="mitte" style="padding:2px 0">C</td><td class="mitte" style="padding:2px 0">D</td><td class="mitte" style="padding:2px 0">E</td><td class="mitte" style="padding:2px 0">F</td><td class="mitte" style="padding:2px 0">G</td><td class="mitte" style="padding:2px 0">H</td><td class="mitte" style="padding:2px 0">I</td><td class="mitte" style="padding:2px 0">J</td><td class="mitte" style="padding:2px 0">K</td><td class="mitte" style="padding:2px 0">L</td><td class="mitte" style="padding:2px 0">M</td><td class="mitte" style="padding:2px 0">N</td><td class="mitte" style="padding:2px 0">O</td><td class="mitte" style="padding:2px 0">P</td><td class="mitte" style="padding:2px 0">Q</td><td class="mitte" style="padding:2px 0">R</td><td class="mitte" style="padding:2px 0">S</td><td class="mitte" style="padding:2px 0">T</td><td class="mitte" style="padding:2px 0">U</td><td class="mitte" style="padding:2px 0">V</td><td class="mitte" style="padding:2px 0">W</td><td class="mitte" style="padding:2px 0">X</td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Verschlüssle</b> <code>eeee</code> mit dem Schlüsselwort <code>KEY</code>. <b class="op">Nutze</b> das Quadrat. <span class="afb">AFB I</span></p>
+      <p class="lueckentext" style="margin-left:19px"><code>eeee</code> → <span class="luecke mono" style="--b:40mm"><span class="loes">OICO</span></span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Vergleiche</b> das Ergebnis mit der Cäsar-Verschlüsselung. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Derselbe Buchstabe e wird zu verschiedenen Geheimbuchstaben (O, I, C). Bei Cäsar wäre es viermal derselbe Buchstabe.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Ist Vigenère sicher?</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="info mb">Bei einem Schlüsselwort mit 5 Buchstaben gibt es 26⁵ ≈ 12 Millionen Schlüssel. Vigenère galt fast 300 Jahre als unknackbar. Im 19. Jahrhundert fanden <b>Charles Babbage</b> und <b>Friedrich Kasiski</b> trotzdem einen Weg: Weil sich das Schlüsselwort <b>wiederholt</b>, wiederholen sich auch Muster im Geheimtext. Daraus kann man die Länge des Schlüsselworts erraten und den Text in mehrere Cäsar-Rätsel zerlegen.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Begründet</b>, warum das Schlüsselwort <code>AAA</code> eine schlechte Wahl ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">A bedeutet Verschiebung 0. Der Geheimtext wäre gleich dem Klartext.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erklärt</b>, welche Schwäche Babbage und Kasiski ausnutzten. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Das Schlüsselwort wiederholt sich. Dadurch entstehen Muster, aus denen man seine Länge errät; dann knackt man jede Spalte wie ein Cäsar-Rätsel.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Entwickelt</b> eine Regel für ein Schlüsselwort, das niemand knacken kann. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Das Schlüsselwort so lang wie die Nachricht wählen, völlig zufällig und nur ein einziges Mal benutzen (One-Time-Pad). Dann wiederholt sich nichts.</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… mit einem Schlüsselwort ver- und entschlüsseln.</td><td></td><td></td><td></td></tr>
+        <tr><td>… erklären, warum Vigenère sicherer als Cäsar ist.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist.</p>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

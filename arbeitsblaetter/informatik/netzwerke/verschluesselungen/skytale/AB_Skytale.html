@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Skytale – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Netzwerke" data-thema="Skytale" data-url="https://tinfo.space/students/informatik/netzwerke/verschluesselungen/skytale">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Skytale: Nachrichten mit einem Stab verschlüsseln</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Nachrichten mit der Skytale ver- und entschlüsseln, erklären, warum sie ein Transpositionsverfahren ist, und beschreiben, wie man sie knackt.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="134" viewBox="0 0 236 134" aria-label="Skytale: ein Lederstreifen ist schräg um einen Stab gewickelt, die Nachricht steht längs des Stabs; darunter der abgewickelte Streifen mit durcheinander stehenden Buchstaben">
+          <defs>
+            <marker id="sky-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <rect x="8" y="40" width="222" height="40" rx="6" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+          <g fill="#FDF2E0" stroke="#C77A0A" stroke-width="1.2"><polygon points="18,40 32,40 42,80 28,80"/><polygon points="40,40 54,40 64,80 50,80"/><polygon points="62,40 76,40 86,80 72,80"/><polygon points="84,40 98,40 108,80 94,80"/><polygon points="106,40 120,40 130,80 116,80"/><polygon points="128,40 142,40 152,80 138,80"/><polygon points="150,40 164,40 174,80 160,80"/><polygon points="172,40 186,40 196,80 182,80"/><polygon points="194,40 208,40 218,80 204,80"/></g>
+          <g class="mono" style="font-size:13px" font-weight="700" text-anchor="middle" fill="#1F2433"><text x="31" y="65">g</text><text x="53" y="65">e</text><text x="75" y="65">h</text><text x="97" y="65">e</text><text x="119" y="65">i</text></g>
+          <text x="8" y="30" font-size="11" fill="#5B6272">Stab mit aufgewickeltem Streifen</text>
+          <line x1="118" y1="84" x2="118" y2="100" stroke="#1F2433" stroke-width="1.6" marker-end="url(#sky-pf)"/>
+          <text x="128" y="96" font-size="10.5" fill="#5B6272">abwickeln</text>
+          <rect x="2" y="106" width="228" height="22" rx="2" fill="#FDF2E0" stroke="#C77A0A" stroke-width="1.2"/>
+          <g class="mono" style="font-size:12px" text-anchor="middle" fill="#1F2433"><text x="9" y="122">G</text><text x="24" y="122">M</text><text x="39" y="122">E</text><text x="54" y="122">E</text><text x="69" y="122">E</text><text x="84" y="122">F</text><text x="99" y="122">H</text><text x="114" y="122">S</text><text x="129" y="122">F</text><text x="144" y="122">E</text><text x="159" y="122">T</text><text x="174" y="122">E</text><text x="189" y="122">I</text><text x="204" y="122">R</text><text x="219" y="122">N</text></g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Der Stab der Spartaner <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Die <b>Skytale</b> ist eines der ältesten bekannten Verschlüsselungsverfahren. Schon vor rund 2500 Jahren nutzten die <b>Spartaner</b> im antiken Griechenland einen Holzstab, um geheime Befehle zu übermitteln.</p>
+        <p><b class="op">Notiere</b> eine Vermutung, warum der Empfänger einen <b>gleich dicken</b> Stab braucht.</p>
+        <div class="linien" style="--z:2"><span class="loes">Nur bei gleicher Dicke liegen die Buchstaben beim Aufwickeln wieder richtig nebeneinander.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>So funktioniert die Skytale</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Bringe</b> die Schritte in die richtige Reihenfolge. <b class="op">Trage</b> die Zahlen 1 bis 4 <b class="op">ein</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px; grid-template-columns:1fr">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">3</span></span> <span>Der Streifen wird abgewickelt. Jetzt stehen die Buchstaben scheinbar wild durcheinander.</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">1</span></span> <span>Ein schmaler Lederstreifen wird eng und ohne Lücken um einen Stab gewickelt.</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">4</span></span> <span>Wer einen gleich dicken Stab hat, wickelt den Streifen wieder auf und kann lesen.</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">2</span></span> <span>Die Nachricht wird längs des Stabs auf den Streifen geschrieben, Zeile für Zeile.</span></div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Nenne</b> den Schlüssel der Skytale und was er bestimmt. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">die Dicke des Stabs: wie viele Buchstaben auf eine Umdrehung passen</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Auf Papier: das Raster</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 170px 1fr; gap:20px">
+        <div><table class="raster mono zentriert" style="width:auto; table-layout:fixed"><tr><td class="mitte" style="width:28px; padding:2px 0">g</td><td class="mitte" style="width:28px; padding:2px 0">e</td><td class="mitte" style="width:28px; padding:2px 0">h</td><td class="mitte" style="width:28px; padding:2px 0">e</td><td class="mitte" style="width:28px; padding:2px 0">i</td></tr><tr><td class="mitte" style="width:28px; padding:2px 0">m</td><td class="mitte" style="width:28px; padding:2px 0">e</td><td class="mitte" style="width:28px; padding:2px 0">s</td><td class="mitte" style="width:28px; padding:2px 0">t</td><td class="mitte" style="width:28px; padding:2px 0">r</td></tr><tr><td class="mitte" style="width:28px; padding:2px 0">e</td><td class="mitte" style="width:28px; padding:2px 0">f</td><td class="mitte" style="width:28px; padding:2px 0">f</td><td class="mitte" style="width:28px; padding:2px 0">e</td><td class="mitte" style="width:28px; padding:2px 0">n</td></tr></table><p class="klein mt-s">Beispiel mit 3 Zeilen</p></div>
+        <p>Ohne Stab geht es mit einem Raster, hier für <code>geheimes treffen</code>. Die Zahl der <b>Zeilen</b> entspricht der Stabdicke. Schreibe den Klartext <b>zeilenweise</b> hinein und lies den Geheimtext <b>spaltenweise</b> ab, also von oben nach unten, Spalte für Spalte: <code>GMEEEFHSFETEIRN</code>.</p>
+      </div>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Verschlüssle</b> <code>morgen frei</code> mit einer Skytale mit <b>2 Zeilen</b>. <span class="afb">AFB II</span></p>
+      <div class="spalten" style="margin-left:19px; grid-template-columns: 200px 1fr; align-items:center">
+        <table class="raster mono zentriert" style="width:auto; table-layout:fixed"><tr><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">m</span></td><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">o</span></td><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">r</span></td><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">g</span></td><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">e</span></td></tr><tr><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">n</span></td><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">f</span></td><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">r</span></td><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">e</span></td><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">i</span></td></tr></table>
+        <p class="lueckentext">Geheimtext: <span class="luecke mono" style="--b:60mm"><span class="loes">MNOFRRGEEI</span></span></p>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b>, was man tun muss, wenn am Ende Felder im Raster frei bleiben. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Man füllt die freien Felder beim Verschlüsseln mit X auf.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Skytale</div>
+      <p class="lueckentext"><b>Verschlüsseln:</b> Klartext <span class="luecke" style="--b:30mm"><span class="loes">zeilenweise</span></span> ins Raster schreiben, Geheimtext <span class="luecke" style="--b:30mm"><span class="loes">spaltenweise</span></span> lesen.<br><b>Entschlüsseln:</b> Geheimtext <span class="luecke" style="--b:30mm"><span class="loes">spaltenweise</span></span> ins Raster schreiben, Klartext <span class="luecke" style="--b:30mm"><span class="loes">zeilenweise</span></span> lesen.<br><b>Schlüssel:</b> die Anzahl der <span class="luecke" style="--b:24mm"><span class="loes">Zeilen</span></span>, also die <span class="luecke" style="--b:34mm"><span class="loes">Dicke des Stabs</span></span>.</p>
+      <div class="tipp mt"><b>Bastel-Tipp:</b> Wickle einen Papierstreifen (ca. 1 cm × 40 cm) schräg und ohne Lücken um einen Stift. Schreibe längs des Stifts, pro Windung ein Buchstabe.</div>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Skytale entschlüsseln, knacken und einordnen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Entschlüsseln</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><b class="op">Entschlüssle</b> <code>PEIAAOUMSSKK</code>. Der Schlüssel ist <b>3 Zeilen</b>. <span class="afb">AFB II</span></p>
+      <div class="spalten" style="margin-left:19px; grid-template-columns: 170px 1fr; align-items:center">
+        <table class="raster mono zentriert" style="width:auto; table-layout:fixed"><tr><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">p</span></td><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">a</span></td><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">u</span></td><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">s</span></td></tr><tr><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">e</span></td><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">a</span></td><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">m</span></td><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">k</span></td></tr><tr><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">i</span></td><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">o</span></td><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">s</span></td><td class="mitte" style="width:34px; padding:2px 0"><span class="loes">k</span></td></tr></table>
+        <p class="lueckentext">Klartext: <span class="luecke" style="--b:70mm"><span class="loes">pause am kiosk</span></span></p>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Eve knackt die Skytale</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Eve kennt den Schlüssel nicht. <b class="op">Beschreibe</b>, wie sie vorgehen kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Sie probiert nacheinander 2, 3, 4 … Zeilen aus, bis ein sinnvoller Text erscheint (Brute Force). Es gibt nur wenige sinnvolle Stabdicken.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Probiere</b> es mit <code>WEHIHEREIGNM</code> wie Eve aus: erst mit 2, dann mit 3 Zeilen. <b class="op">Gib</b> den Klartext <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <div class="spalten" style="margin-left:19px; grid-template-columns: 230px 190px 1fr; align-items:center">
+        <div><p class="klein">2 Zeilen:</p><table class="raster mono zentriert" style="width:auto; table-layout:fixed"><tr><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">w</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">h</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">h</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">r</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">i</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">n</span></td></tr><tr><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">e</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">i</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">e</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">e</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">g</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">m</span></td></tr></table></div>
+        <div><p class="klein">3 Zeilen:</p><table class="raster mono zentriert" style="width:auto; table-layout:fixed"><tr><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">w</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">i</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">r</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">g</span></td></tr><tr><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">e</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">h</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">e</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">n</span></td></tr><tr><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">h</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">e</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">i</span></td><td class="mitte" style="width:30px; padding:2px 0"><span class="loes">m</span></td></tr></table></div>
+        <p class="lueckentext">Klartext: <span class="luecke" style="--b:46mm"><span class="loes">wir gehen heim</span></span><br>Schlüssel: <span class="luecke" style="--b:26mm"><span class="loes">3 Zeilen</span></span></p>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Transpositionsverfahren</div>
+      <p class="lueckentext"><i>Transponere</i> heißt <span class="luecke" style="--b:40mm"><span class="loes">versetzen, umstellen</span></span>. Kein Buchstabe wird <span class="luecke" style="--b:22mm"><span class="loes">ersetzt</span></span>: Es stehen <span class="luecke" style="--b:26mm"><span class="loes">dieselben</span></span> Buchstaben da, nur ihre <span class="luecke" style="--b:28mm"><span class="loes">Reihenfolge</span></span> ist anders.</p>
+    </div>
+
+    <!-- A5 -->
+    <section class="aufgabe">
+      <header><span class="badge">A5</span><h2>Substitution oder Transposition?</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständigt</b> den Vergleich. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:34%"></th><th style="width:33%">Cäsar, Vigenère</th><th>Skytale</th></tr>
+        <tr><td class="k">Buchstaben im Geheimtext</td><td><span class="loes">andere als im Klartext</span></td><td><span class="loes">dieselben wie im Klartext</span></td></tr>
+        <tr><td class="k">Reihenfolge</td><td><span class="loes">bleibt</span></td><td><span class="loes">wird umgestellt</span></td></tr>
+        <tr><td class="k">Familie</td><td><span class="loes">Substitution</span></td><td><span class="loes">Transposition</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span>Ist <code>KDOOR</code> (aus <code>hallo</code>) mit Skytale oder mit Cäsar verschlüsselt? <b class="op">Begründet</b> eure Antwort. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Cäsar: K, D, O und R kommen in hallo gar nicht vor. Die Buchstaben wurden also ersetzt, nicht umgestellt.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Beurteilt</b>, wie sicher die Skytale ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Unsicher: Es gibt nur wenige sinnvolle Stabdicken zum Ausprobieren. Die Buchstabenhäufigkeit verrät sofort, dass deutscher Text nur umgestellt wurde.</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… mit dem Raster ver- und entschlüsseln.</td><td></td><td></td><td></td></tr>
+        <tr><td>… Substitution und Transposition unterscheiden.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt-s"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist.</p>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

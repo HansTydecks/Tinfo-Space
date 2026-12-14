@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Tracking und Werbung – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Daten &amp; Informationen" data-thema="Tracking und Werbung" data-url="https://tinfo.space/students/informatik/daten-und-informationen/datenbanken/tracking">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Tracking: Wie verdienen kostenlose Apps Geld?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann erklären, was Tracking ist, Tracking-Methoden beschreiben, aus Einkaufsdaten ein Profil ableiten und Werberegeln als SQL-Abfrage formulieren und beurteilen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="138" viewBox="0 0 250 138" aria-label="Eine App kostet 0 Euro, der Anbieter verdient trotzdem Milliarden">
+          <defs>
+            <marker id="tr-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Handy -->
+          <rect x="10" y="14" width="56" height="94" rx="9" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+          <rect x="16" y="26" width="44" height="68" rx="2" fill="#fff" stroke="#1F2433" stroke-width="1.1"/>
+          <rect x="24" y="36" width="28" height="28" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.2"/>
+          <text x="38" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#1E8449">0 €</text>
+          <text x="38" y="120" text-anchor="middle" font-size="10.5" fill="#5B6272">App: kostenlos</text>
+          <!-- Pfeil mit Fragezeichen -->
+          <line x1="74" y1="60" x2="156" y2="60" stroke="#1F2433" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#tr-pf)"/>
+          <circle cx="114" cy="40" r="11" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="114" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2433">?</text>
+          <!-- Anbieter -->
+          <path d="M168 40 L205 18 L242 40 Z" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+          <rect x="172" y="40" width="66" height="58" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+          <g fill="#fff" stroke="#C77A0A" stroke-width="1"><rect x="182" y="50" width="12" height="14"/><rect x="216" y="50" width="12" height="14"/><rect x="198" y="74" width="14" height="24"/></g>
+          <text x="205" y="120" text-anchor="middle" font-size="10.5" fill="#5B6272">Anbieter:</text><text x="205" y="134" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2433">Milliarden €</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Kostenlos, aber nicht umsonst <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Viele Apps und Websites sind <b>kostenlos</b>. Trotzdem verdienen die Anbieter Milliarden.</p>
+        <p><b class="op">Notiere</b> eine Vermutung, womit sie ihr Geld verdienen.</p>
+        <div class="linien" style="--z:2"><span class="loes">Mit Werbung: Sie sammeln Daten über uns und verkaufen damit gezielte, personalisierte Werbung.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Wie wird getrackt?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jeder Tracking-Methode die passende Beschreibung <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px; grid-template-columns: 220px 1fr">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 1 Cookies</div>
+        <div class="eintrag"><b>A</b> eine Nummer deines Handys, über die verschiedene Apps dich demselben Profil zuordnen</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 2 App-Berechtigungen</div>
+        <div class="eintrag"><b>B</b> Rabatt im Tausch gegen jeden Einkauf mit Uhrzeit und Filiale</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 3 Nutzungsverhalten</div>
+        <div class="eintrag"><b>C</b> kleine Dateien im Browser, die dich wiedererkennen, auch auf fremden Seiten</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 4 Kundenkarten, Rabatt-Apps</div>
+        <div class="eintrag"><b>D</b> was du likest, wie lange du ein Video ansiehst, wann du die App öffnest</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 5 Werbe-IDs</div>
+        <div class="eintrag"><b>E</b> Zugriff auf Standort, Kontakte und Mikrofon</div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b>, warum eine Werbe-ID für Werbefirmen so wertvoll ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Über die gleiche Nummer lassen sich Daten aus vielen Apps zu einem einzigen, sehr genauen Profil derselben Person zusammenführen.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Tracking</div>
+      <p class="lueckentext"><b>Tracking</b> bedeutet, das <span class="luecke" style="--b:26mm"><span class="loes">Verhalten</span></span> von Nutzer:innen über längere Zeit und oft über verschiedene Websites und Apps hinweg <span class="luecke" style="--b:30mm"><span class="loes">aufzuzeichnen</span></span>. Aus den gesammelten Daten entsteht ein <span class="luecke" style="--b:22mm"><span class="loes">Profil</span></span> (Interessen, Wohnort, Alter, Kaufkraft …), mit dem <span class="luecke" style="--b:40mm"><span class="loes">personalisierte Werbung</span></span> verkauft wird.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Daten als Handelsware</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">Standortdaten aus Apps werden teilweise über <b>Datenhändler</b> weiterverkauft. Journalist:innen konnten auf diesem Weg Datensätze kaufen, in denen sich einzelne Personen bis zu ihrer Wohnadresse und ihrem Arbeitsplatz verfolgen ließen.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Erkläre</b>, wie man aus Standortdaten Wohnadresse und Arbeitsplatz einer Person ablesen kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Wo das Handy fast jede Nacht ist, wohnt die Person. Wo es werktags tagsüber ist, liegt meist der Arbeitsplatz.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Nenne</b> eine Möglichkeit, wie du verhinderst, dass eine App deinen Standort sammelt. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">In den App-Berechtigungen den Zugriff auf den Standort verweigern.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Profile bilden und Werberegeln beurteilen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Was die Rabatt-App verrät</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Für 10 % Rabatt auf Schokolade nutzt eine Person die Rabatt-App eines Supermarkts. Der Supermarkt speichert dabei (Beispielwerte):</p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:24%">Zeitpunkt</th><th style="width:20%">Filiale</th><th>Einkauf</th></tr>
+        <tr><td>Woche 1, Fr 22:40</td><td>am Bahnhof</td><td>4 Energy-Drinks, Chips</td></tr>
+        <tr><td>Woche 2, Sa 10:15</td><td>Hauptstraße</td><td>Tofu, vegetarische Bratwurst, Hafermilch</td></tr>
+        <tr><td>Woche 30, Sa 10:20</td><td>Hauptstraße</td><td>Windeln, Babynahrung, Feuchttücher</td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">a)</span><b class="op">Arbeite</b> aus den Daten <b class="op">heraus</b>, was der Supermarkt über die Person erfahren kann. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:30%">Was?</th><th>Vermutung des Supermarkts</th></tr>
+        <tr><td class="k">Ernährung, Gewohnheiten</td><td><span class="loes">ernährt sich vegetarisch, trinkt Energy-Drinks, ist spätabends unterwegs</span></td></tr>
+        <tr><td class="k">Wann und wo?</td><td><span class="loes">kauft samstags vormittags in der Hauptstraße, wohnt vermutlich in der Nähe</span></td></tr>
+        <tr><td class="k">Lebensveränderung</td><td><span class="loes">hat seit Kurzem ein Baby (Windeln, Babynahrung)</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Beurteile</b>, ob 10 % Rabatt auf Schokolade ein fairer Tausch für diese Daten ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Eher nicht: Der Rabatt ist klein, die Daten verraten aber viel über Privatleben, Familie und Gewohnheiten und sind für gezielte Werbung viel wert. Eigene begründete Meinung zählt.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Die SQL-Sicht auf Werbung</h2><span class="zusatz">a), b) allein, c) zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+<pre class="code">SELECT nutzer_id FROM likes
+WHERE kategorie = <span class="s">'Fitness'</span> AND alter_jahre BETWEEN <span class="z">14</span> AND <span class="z">18</span>;
+<span class="c">-- → Allen gefundenen Nutzer:innen wird die Anzeige für Proteinriegel gezeigt.</span></pre>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Beschreibe</b> in einem Satz, wer diese Anzeige zu sehen bekommt. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Alle 14- bis 18-Jährigen, die etwas aus der Kategorie Fitness geliked haben.</span></div>
+      <p class="teil"><span class="tb">b)</span>Ein Spielehersteller will 12- bis 16-Jährigen mit Likes in der Kategorie „Gaming“ eine Anzeige zeigen. <b class="op">Formuliere</b> dazu die SQL-Abfrage. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile">SELECT nutzer_id FROM likes</div>
+        <div class="zeilen" style="--z:1"><span class="loes">WHERE kategorie = 'Gaming' AND alter_jahre BETWEEN 12 AND 16;</span></div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span>Eine Firma will 13- bis 16-Jährigen mit Likes in der Kategorie „Abnehmen“ Werbung für Diätpillen zeigen. <b class="op">Diskutiert</b>, ob diese Werberegel unfair oder manipulativ ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Manipulativ: Sie nutzt gezielt Unsicherheiten junger Menschen aus, die sich mit ihrem Körper beschäftigen. Die Pillen können zudem gesundheitlich riskant sein.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Und bei dir?</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Denke an eine Werbung, die dir zuletzt angezeigt wurde. <b class="op">Notiere</b>, welche Daten die App genutzt haben könnte, um genau dich auszuwählen. <b class="op">Vergleicht</b> eure Beispiele zu zweit. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">z. B. Werbung für Fußballschuhe: Likes von Fußballvideos, Alter, Standort in der Nähe eines Sportgeschäfts.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

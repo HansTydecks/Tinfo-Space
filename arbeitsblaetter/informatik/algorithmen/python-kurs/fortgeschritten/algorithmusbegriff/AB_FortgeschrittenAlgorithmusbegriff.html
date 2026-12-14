@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Erweiterter Algorithmusbegriff – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Erweiterter Algorithmusbegriff" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/fortgeschritten/algorithmusbegriff">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Erweiterter Algorithmusbegriff im Überblick</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die Eigenschaften klassischer Algorithmen nennen, reaktive, randomisierte und heuristische Algorithmen unterscheiden und beurteilen, auf welche Eigenschaft oder Garantie sie verzichten.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="270" height="112" viewBox="0 0 270 112" aria-label="Drei Beispiele: Spielkonsole, Würfel und Münzen">
+          <!-- Gamepad -->
+          <rect x="8" y="22" width="76" height="42" rx="18" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <path d="M24 43 h14 M31 36 v14" stroke="#1F2433" stroke-width="2.4"/>
+          <circle cx="62" cy="38" r="3.6" fill="#1F2433"/><circle cx="70" cy="47" r="3.6" fill="#1F2433"/>
+          <text x="46" y="84" text-anchor="middle" font-size="11" fill="#1F2433" font-weight="600">Videospiel</text>
+          <text x="46" y="99" text-anchor="middle" font-size="10.5" fill="#5B6272">endlos</text>
+          <!-- Würfel -->
+          <rect x="112" y="18" width="46" height="46" rx="8" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <circle cx="124" cy="30" r="3.6" fill="#1F2433"/><circle cx="135" cy="41" r="3.6" fill="#1F2433"/><circle cx="146" cy="52" r="3.6" fill="#1F2433"/>
+          <text x="135" y="84" text-anchor="middle" font-size="11" fill="#1F2433" font-weight="600">Würfel</text>
+          <text x="135" y="99" text-anchor="middle" font-size="10.5" fill="#5B6272">zufällig</text>
+          <!-- Münzen -->
+          <circle cx="206" cy="44" r="20" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.5"/>
+          <circle cx="236" cy="36" r="16" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <text x="206" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2433">4</text>
+          <text x="236" y="41" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">1</text>
+          <text x="222" y="84" text-anchor="middle" font-size="11" fill="#1F2433" font-weight="600">Wechselgeld</text>
+          <text x="222" y="99" text-anchor="middle" font-size="10.5" fill="#5B6272">nicht optimal</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Noch ein Algorithmus? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Klassische Algorithmen halten an und liefern bei gleicher Eingabe immer dasselbe. Die drei Beispiele tun das nicht immer.</p>
+        <p><b class="op">Stelle</b> eine begründete Vermutung <b class="op">auf</b>, ob man sie trotzdem Algorithmen nennen sollte.</p>
+        <div class="linien" style="--z:1"><span class="loes">Ja: Sie arbeiten schrittweise nach festen Regeln.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Eigenschaften klassischer Algorithmen</h2>
+        <div class="rechts"><span class="afb">AFB I</span><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb"><b class="op">Ordne</b> jeder Eigenschaft die passende Bedeutung <b class="op">zu</b>.</p>
+      <div class="zuordnen" style="margin-left:19px; grid-template-columns: 200px 1fr">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 1 Ausführbarkeit</div>
+        <div class="eintrag"><b>A</b> Gleiche Eingabe liefert immer die gleiche Ausgabe.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 2 Endlichkeit</div>
+        <div class="eintrag"><b>B</b> Der nächste Schritt ist immer eindeutig festgelegt.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 3 Eindeutigkeit</div>
+        <div class="eintrag"><b>C</b> Jeder Schritt kann tatsächlich ausgeführt werden.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 4 Determinismus</div>
+        <div class="eintrag"><b>D</b> Endlich lange Beschreibung; hält nach endlich vielen Schritten.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 5 Determiniertheit</div>
+        <div class="eintrag"><b>E</b> Jeder Schritt ist unmissverständlich beschrieben.</div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Drei erweiterte Algorithmentypen</div>
+      <table class="raster" style="background:#fff">
+        <tr><th style="width:16%">Typ</th><th style="width:46%">Grundidee</th><th>Worauf er verzichtet</th></tr>
+        <tr><td><b>reaktiv</b></td><td>reagiert in einer <span class="luecke" style="--b:34mm"><span class="loes">Ereignisschleife</span></span> auf Ereignisse</td><td><span class="loes">Endlichkeit: hält nie von selbst an</span></td></tr>
+        <tr><td><b>randomisiert</b></td><td>trifft Entscheidungen mit <span class="luecke" style="--b:34mm"><span class="loes">Zufallszahlen</span></span></td><td><span class="loes">Determiniertheit: Ergebnis variiert</span></td></tr>
+        <tr><td><b>heuristisch</b></td><td>nutzt eine schnelle <span class="luecke" style="--b:28mm"><span class="loes">Faustregel</span></span></td><td><span class="loes">Optimalität: gut, nicht unbedingt optimal</span></td></tr>
+      </table>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Reaktiv: eine Ereignisschleife verfolgen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 290px 1fr">
+<pre class="code">ereignisse = [<span class="s">"taste_rechts"</span>,
+  <span class="s">"taste_rechts"</span>, <span class="s">"taste_oben"</span>,
+  <span class="s">"klick"</span>, <span class="s">"taste_links"</span>, <span class="s">"ende"</span>]
+x, y = <span class="z">0</span>, <span class="z">0</span>
+<span class="k">for</span> ereignis <span class="k">in</span> ereignisse:
+    <span class="k">if</span> ereignis == <span class="s">"taste_rechts"</span>:
+        x += <span class="z">1</span>
+    <span class="k">elif</span> ereignis == <span class="s">"taste_links"</span>:
+        x -= <span class="z">1</span>
+    <span class="k">elif</span> ereignis == <span class="s">"taste_oben"</span>:
+        y += <span class="z">1</span>
+    <span class="k">elif</span> ereignis == <span class="s">"klick"</span>:
+        print(<span class="s">"Klick bei"</span>, (x, y))
+    <span class="k">elif</span> ereignis == <span class="s">"ende"</span>:
+        print(<span class="s">"Programm beendet."</span>)
+        <span class="k">break</span>
+    print(ereignis, <span class="s">"->"</span>, (x, y))</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> das Programm. <b class="op">Trage</b> alle Ausgaben <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th style="width:36%">Ereignis</th><th>Ausgabe</th></tr>
+            <tr><td class="mono">taste_rechts</td><td class="mono"><span class="loes">taste_rechts -&gt; (1, 0)</span></td></tr>
+            <tr><td class="mono">taste_rechts</td><td class="mono"><span class="loes">taste_rechts -&gt; (2, 0)</span></td></tr>
+            <tr><td class="mono">taste_oben</td><td class="mono"><span class="loes">taste_oben -&gt; (2, 1)</span></td></tr>
+            <tr><td class="mono">klick</td><td class="mono"><span class="loes">Klick bei (2, 1)<br>klick -&gt; (2, 1)</span></td></tr>
+            <tr><td class="mono">taste_links</td><td class="mono"><span class="loes">taste_links -&gt; (1, 1)</span></td></tr>
+            <tr><td class="mono">ende</td><td class="mono"><span class="loes">Programm beendet.</span></td></tr>
+          </table>
+          <p class="teil mt-s"><span class="tb">b)</span>Im echten Spiel steht dort <code>while True:</code>. <b class="op">Erläutere</b>, welche Eigenschaft dann fehlt und warum. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Endlichkeit: Das Spiel soll endlos auf Ereignisse warten, bis man es schließt.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Ereignisse, Zufall und Faustregeln anwenden</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Reaktiv: ein Getränkeautomat</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b>: <code>"muenze"</code> → Guthaben + 1 €; <code>"cola"</code> → Cola ab 2 € Guthaben, sonst „Zu wenig Geld“. <span class="afb">AFB II</span></p>
+      <div class="spalten" style="grid-template-columns: 1fr 190px; margin-left:19px; width:calc(100% - 19px)">
+        <div class="codefeld">
+          <div class="kopfzeile">ereignisse = ["muenze", "cola", "muenze", "cola", "cola"]
+guthaben = 0
+for ereignis in ereignisse:</div>
+          <div class="zeilen" style="--z:9"><span class="loes">    if ereignis == "muenze":
+        guthaben += 1
+        print("Guthaben:", guthaben)
+    elif ereignis == "cola":
+        if guthaben >= 2:
+            guthaben -= 2
+            print("Cola ausgegeben!")
+        else:
+            print("Zu wenig Geld")</span></div>
+        </div>
+        <div>
+          <p class="teil" style="padding-left:0"><span class="tb">b)</span><b class="op">Gib</b> die Ausgaben <b class="op">an</b>. <span class="afb">AFB II</span></p>
+          <div class="linien" style="--z:5"><span class="loes">Guthaben: 1<br>Zu wenig Geld<br>Guthaben: 2<br>Cola ausgegeben!<br>Zu wenig Geld</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Randomisiert: π mit Monte-Carlo schätzen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 200px 1fr">
+        <figure>
+          <svg width="196" height="190" viewBox="0 0 196 190" aria-label="Einheitsquadrat mit Viertelkreis und 20 zufälligen Punkten">
+            <path d="M30 170 L180 170 A150 150 0 0 0 30 20 Z" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+            <rect x="30" y="20" width="150" height="150" fill="none" stroke="#1F2433" stroke-width="1.3"/>
+            <g font-size="10.5" fill="#5B6272">
+              <text x="30" y="184" text-anchor="middle">0</text><text x="180" y="184" text-anchor="middle">1</text>
+              <text x="22" y="24" text-anchor="end">1</text>
+              <text x="108" y="184" text-anchor="middle">x</text><text x="14" y="98">y</text>
+            </g>
+            <g fill="#1F2433">
+              <circle cx="45" cy="140" r="3"/><circle cx="75" cy="95" r="3"/><circle cx="105" cy="155" r="3"/><circle cx="135" cy="125" r="3"/>
+              <circle cx="60" cy="50" r="3"/><circle cx="90" cy="117.5" r="3"/><circle cx="120" cy="80" r="3"/><circle cx="52.5" cy="87.5" r="3"/>
+              <circle cx="150" cy="147.5" r="3"/><circle cx="82.5" cy="57.5" r="3"/><circle cx="112.5" cy="110" r="3"/><circle cx="67.5" cy="125" r="3"/>
+              <circle cx="97.5" cy="72.5" r="3"/><circle cx="142.5" cy="102.5" r="3"/><circle cx="37.5" cy="42.5" r="3"/><circle cx="123" cy="152" r="3"/>
+              <circle cx="165" cy="50" r="3"/><circle cx="172.5" cy="87.5" r="3"/><circle cx="120" cy="27.5" r="3"/><circle cx="157.5" cy="35" r="3"/>
+            </g>
+          </svg>
+        </figure>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Erkläre</b>, warum der Anteil der Punkte im Viertelkreis ungefähr π/4 beträgt. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Viertelkreis hat die Fläche π · 1² / 4, das Quadrat 1. Zufällige Punkte treffen im Verhältnis der Flächen.</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Bestimme</b> <code>4 * treffer / anzahl</code> für die 20 Beispielpunkte. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">16 Treffer: 4 · 16 / 20 = 3,2</span></div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Erläutere</b>, wozu man <code>random.seed(42)</code> an den Anfang setzt. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Pseudo-Zufallszahlen werden aus einem Startwert berechnet. Mit festem seed kommen bei jedem Lauf dieselben Zahlen, z. B. zum Testen.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Heuristisch: gierig wechseln</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 330px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">wechselgeld_gierig</span>(betrag, muenzen):
+    ergebnis = []
+    <span class="k">for</span> m <span class="k">in</span> sorted(muenzen, reverse=<span class="k">True</span>):
+        <span class="k">while</span> betrag &gt;= m:
+            ergebnis.append(m)
+            betrag -= m
+    <span class="k">return</span> ergebnis</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> das Ergebnis für den Betrag 6 und die Münzen <code>[1, 3, 4]</code> <b class="op">an</b>. <b class="op">Vergleiche</b> mit der besten Lösung. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">[4, 1, 1]: 3 Münzen; optimal [3, 3]: 2.</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Ermittelt</b> für die Münzen <code>[1, 5, 6, 9]</code> einen Betrag bis 20, bei dem „gierig“ zu viele Münzen nimmt. <span class="afb">AFB III</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">11: [9, 1, 1] statt [6, 5]; auch 12</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span>Für die kürzeste Rundreise durch 50 Städte nutzt man Heuristiken. <b class="op">Beurteilt</b> diese Entscheidung. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Es gibt zu viele Möglichkeiten, um alle auszuprobieren. Eine gute Lösung jetzt ist wertvoller als die beste in tausend Jahren; man nimmt in Kauf, dass sie nicht optimal ist.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>
