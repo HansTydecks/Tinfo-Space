@@ -79,6 +79,7 @@ Kontrolliere deine Antworten am Ende mit der Musterlösung.
 | Thema | Stufe | Arbeitsblatt | Musterlösung |
 |---|---|---|---|
 | [Problemlöseprozess](/students/informatik/algorithmen/python-kurs/problemloeseprozess) | Klasse 9/10 | [📄 PDF](/ab/informatik/AB_Problemloeseprozess.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_Problemloeseprozess_Musterloesung.pdf){target="_blank"} |
+| [Problemlöseprozess (Oberstufe)](/students/informatik/algorithmen/python-kurs/problemloeseprozess) | Oberstufe | [📄 PDF](/ab/informatik/AB_ProblemloeseprozessOberstufe.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_ProblemloeseprozessOberstufe_Musterloesung.pdf){target="_blank"} |
 | [Erste Schritte](/students/informatik/algorithmen/python-kurs/einsteiger/erste-schritte) | Klasse 9/10 | [📄 PDF](/ab/informatik/AB_ErsteSchritte.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_ErsteSchritte_Musterloesung.pdf){target="_blank"} |
 | [Datentypen](/students/informatik/algorithmen/python-kurs/einsteiger/datentypen) | Klasse 9/10 | [📄 PDF](/ab/informatik/AB_Datentypen.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_Datentypen_Musterloesung.pdf){target="_blank"} |
 | [Ausgabe mit print()](/students/informatik/algorithmen/python-kurs/einsteiger/ausgabe) | Klasse 9/10 | [📄 PDF](/ab/informatik/AB_Ausgabe.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_Ausgabe_Musterloesung.pdf){target="_blank"} |

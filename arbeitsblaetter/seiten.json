@@ -453,6 +453,17 @@
   {
     "fach": "Informatik",
     "gruppe": "Python-Kurs · Einsteiger",
+    "stufe": "Oberstufe",
+    "titel": "Problemlöseprozess (Oberstufe)",
+    "seite": "/students/informatik/algorithmen/python-kurs/problemloeseprozess",
+    "quelle": "docs/students/informatik/algorithmen/python-kurs/problemloeseprozess.md",
+    "ordner": "arbeitsblaetter/informatik/algorithmen/python-kurs/problemloeseprozess",
+    "datei": "AB_ProblemloeseprozessOberstufe",
+    "pdf": "/ab/informatik/AB_ProblemloeseprozessOberstufe.pdf"
+  },
+  {
+    "fach": "Informatik",
+    "gruppe": "Python-Kurs · Einsteiger",
     "stufe": "Klasse 9/10",
     "titel": "Erste Schritte",
     "seite": "/students/informatik/algorithmen/python-kurs/einsteiger/erste-schritte",
