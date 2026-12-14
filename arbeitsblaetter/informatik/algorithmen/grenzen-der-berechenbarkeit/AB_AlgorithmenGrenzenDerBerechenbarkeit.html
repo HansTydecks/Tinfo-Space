@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Grenzen der Berechenbarkeit – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Grenzen der Berechenbarkeit" data-url="https://tinfo.space/students/informatik/algorithmen/grenzen-der-berechenbarkeit">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Kann ein Computer jedes Problem lösen?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann das Wachstum von Komplexitätsklassen vergleichen, schwere Probleme benennen, eine Näherungslösung anwenden und die Beweisidee zum Halteproblem erläutern.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="140" viewBox="0 0 250 140" aria-label="Schematische Kurven: Aufwand wächst linear, quadratisch und exponentiell mit n">
+          <line x1="30" y1="120" x2="240" y2="120" stroke="#A3A9B5" stroke-width="1.2"/>
+          <line x1="30" y1="120" x2="30" y2="8" stroke="#A3A9B5" stroke-width="1.2"/>
+          <text x="236" y="134" font-size="11" fill="#5B6272" text-anchor="end">Eingabegröße n</text>
+          <text x="22" y="64" font-size="11" fill="#5B6272" text-anchor="middle" transform="rotate(-90 22 64)">Aufwand</text>
+          <!-- n -->
+          <path d="M30 120 L230 96" fill="none" stroke="#1E8449" stroke-width="2"/>
+          <text x="232" y="92" font-size="11" fill="#1E8449" text-anchor="end">n</text>
+          <!-- n^2 -->
+          <path d="M30 120 Q150 118 230 40" fill="none" stroke="#3F8CF0" stroke-width="2" stroke-dasharray="6 3"/>
+          <text x="236" y="40" font-size="11" fill="#1F63C6">n²</text>
+          <!-- 2^n -->
+          <path d="M30 119 C110 118 130 100 150 10" fill="none" stroke="#D64545" stroke-width="2.4" stroke-dasharray="1.5 3" stroke-linecap="round"/>
+          <text x="156" y="16" font-size="11" fill="#D64545" font-weight="600">2ⁿ</text>
+          <text x="60" y="20" font-size="10.5" fill="#5B6272">schematisch</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Immer schnellere Computer <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Computer werden jedes Jahr schneller. Kann man also irgendwann <b>jedes</b> Problem lösen?</p>
+        <p><b class="op">Stelle</b> eine begründete Vermutung <b class="op">auf</b>. Die Grafik hilft dir.</p>
+        <div class="linien" style="--z:2"><span class="loes">Nein: Wächst der Aufwand wie 2ⁿ, hilft mehr Tempo kaum. Manche Probleme sind sogar grundsätzlich unlösbar.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Wachstum von Komplexitätsklassen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die fehlenden Einträge der Tabelle. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:16%">Komplexität</th><th style="width:36%">Beispiel</th><th style="width:22%">n = 10</th><th>n = 100</th></tr>
+        <tr><td class="k">O(log n)</td><td><span class="loes">binäre Suche</span></td><td>≈ 3 Schritte</td><td>≈ 7 Schritte</td></tr>
+        <tr><td class="k">O(n)</td><td>lineare Suche</td><td><span class="loes">10</span></td><td><span class="loes">100</span></td></tr>
+        <tr><td class="k">O(n²)</td><td><span class="loes">Bubble Sort</span></td><td><span class="loes">100</span></td><td><span class="loes">10 000</span></td></tr>
+        <tr><td class="k">O(2ⁿ)</td><td>alle Teilmengen ausprobieren</td><td><span class="loes">1 024</span></td><td>≈ 1,3 · 10³⁰</td></tr>
+        <tr><td class="k">O(n!)</td><td><span class="loes">alle Reihenfolgen ausprobieren</span></td><td>3 628 800</td><td>≈ 9,3 · 10¹⁵⁷</td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">b)</span>Ein O(2ⁿ)-Algorithmus schafft in einer Stunde Eingaben bis n = 40. Ein neuer Computer ist 1000-mal schneller. <b class="op">Bestimme</b>, bis zu welchem n er in einer Stunde kommt, und <b class="op">begründe</b>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Etwa n = 50, denn 2¹⁰ = 1024 ≈ 1000. Tausendfaches Tempo bringt nur etwa 10 Elemente mehr.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Praktische Grenze: exponentieller Aufwand</div>
+      <p class="lueckentext">Wie der Aufwand mit der Eingabegröße n wächst, beschreibt die <span class="luecke" style="--b:28mm"><span class="loes">O-Notation</span></span>. Wächst er <span class="luecke" style="--b:30mm"><span class="loes">exponentiell</span></span> (2ⁿ) oder noch schneller (n!), hilft auch ein tausendmal schnellerer Computer kaum: Schon wenige zusätzliche <span class="luecke" style="--b:34mm"><span class="loes">Eingabeelemente</span></span> machen den Gewinn zunichte.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Klassische schwere Probleme</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jedem Problem die passende Frage <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px; grid-template-columns: 0.75fr 1.25fr">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 1 Handlungsreisender (TSP)</div>
+        <div class="eintrag"><b>A</b> Aus welchen Primzahlen besteht eine riesige Zahl?</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 2 Rucksackproblem</div>
+        <div class="eintrag"><b>B</b> Gibt es einen Rundweg über jeden Knoten genau einmal?</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 3 Hamiltonkreis</div>
+        <div class="eintrag"><b>C</b> Was ist die kürzeste Rundreise durch n Städte?</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 4 Primfaktorzerlegung</div>
+        <div class="eintrag"><b>D</b> Was einpacken für größten Wert bei Gewichtsgrenze?</div>
+      </div>
+      <p class="teil mt"><span class="tb">b)</span>Das Königsberger Brückenproblem fragt nach einem Weg, der jede <i>Kante</i> genau einmal benutzt. Es lässt sich schnell entscheiden. <b class="op">Vergleiche</b> es mit dem Hamiltonkreis. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Königsberg: jede Kante genau einmal, schnell entscheidbar. Hamiltonkreis: jeder Knoten genau einmal, gilt als schwer.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erläutere</b> am TSP den Unterschied zwischen Lösung finden und Lösung prüfen (Lk: NP). <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">„Ist diese Rundreise kürzer als 1000 km?“ ist schnell nachgerechnet; sie zu finden, ist sehr aufwendig.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Näherungslösungen und das Halteproblem</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Das Problem des Handlungsreisenden</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Berechne</b> mit (n − 1)! / 2 die Zahl der verschiedenen Rundreisen. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:28%">Städte n</th><th>5</th><th>10</th><th>20</th></tr>
+        <tr><td class="k">Rundreisen</td><td><span class="loes">12</span></td><td><span class="loes">181 440</span></td><td><span class="loes">≈ 6,08 · 10¹⁶</span></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">b)</span>Ein Computer prüft eine Milliarde Rundreisen pro Sekunde. <b class="op">Berechne</b>, wie lange er für 20 Städte braucht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">6,08 · 10¹⁶ / 10⁹ ≈ 6,08 · 10⁷ s ≈ 704 Tage ≈ 1,9 Jahre</span></div>
+      <div class="spalten-40-60 mt">
+        <div>
+          <svg width="250" height="172" viewBox="0 0 250 172" aria-label="Vier Städte A, B, C, D mit sechs Verbindungen und Entfernungen" style="margin-left:19px">
+            <g stroke="#5B6272" stroke-width="1.4">
+              <line x1="40" y1="30" x2="200" y2="30"/>
+              <line x1="200" y1="30" x2="200" y2="130"/>
+              <line x1="200" y1="130" x2="40" y2="130"/>
+              <line x1="40" y1="130" x2="40" y2="30"/>
+              <line x1="40" y1="30" x2="200" y2="130" stroke-dasharray="5 3"/>
+              <line x1="200" y1="30" x2="40" y2="130" stroke-dasharray="5 3"/>
+            </g>
+            <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5">
+              <circle cx="40" cy="30" r="13"/><circle cx="200" cy="30" r="13"/><circle cx="200" cy="130" r="13"/><circle cx="40" cy="130" r="13"/>
+            </g>
+            <g font-size="12" font-weight="700" fill="#1F2433" text-anchor="middle">
+              <text x="40" y="34">A</text><text x="200" y="34">B</text><text x="200" y="134">C</text><text x="40" y="134">D</text>
+            </g>
+            <g font-size="12" fill="#1F2433" text-anchor="middle" font-weight="600">
+              <text x="120" y="22">2</text><text x="214" y="84">3</text><text x="120" y="150">7</text><text x="27" y="84">5</text>
+              <text x="82" y="50">4</text><text x="158" y="50">4</text>
+            </g>
+            <text x="120" y="168" font-size="10.5" fill="#5B6272" text-anchor="middle">Entfernungen: Beispielwerte</text>
+          </svg>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">c)</span>Näherung: „Fahre immer zur nächstgelegenen noch nicht besuchten Stadt.“ <b class="op">Wende</b> die Regel ab A <b class="op">an</b>. <b class="op">Gib</b> Rundreise und Länge <b class="op">an</b>. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">A → B → C → D → A: 2 + 3 + 7 + 5 = 17</span></div>
+          <p class="teil"><span class="tb">d)</span><b class="op">Prüfe</b> alle drei möglichen Rundreisen. <b class="op">Beurteile</b> die Näherung. <span class="afb">AFB III</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">A-B-C-D-A = 17, A-B-D-C-A = 17, A-C-B-D-A = 16. Die Näherung ist schnell und ordentlich, aber nicht optimal (17 statt 16).</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Theoretische Grenze: das Halteproblem</div>
+      <p class="lueckentext">Es gibt <span class="luecke" style="--b:16mm"><span class="loes">kein</span></span> Programm, das für jedes beliebige Programm und jede Eingabe entscheiden kann, ob dieses Programm irgendwann <span class="luecke" style="--b:22mm"><span class="loes">anhält</span></span> oder <span class="luecke" style="--b:26mm"><span class="loes">endlos läuft</span></span>. Das hat <span class="luecke" style="--b:28mm"><span class="loes">Alan Turing</span></span> 1936 bewiesen. Solche Probleme heißen algorithmisch unlösbar bzw. <span class="luecke" style="--b:32mm"><span class="loes">unentscheidbar</span></span>. Nach der <b>Church-Turing-These</b> kann alles, was intuitiv berechenbar ist, auch eine <span class="luecke" style="--b:34mm"><span class="loes">Turingmaschine</span></span> berechnen.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Beweisidee: Das Programm trotz</h2><span class="zusatz">a) allein, b)–c) zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten-40-60">
+        <div>
+<pre class="code"><span class="c"># Annahme: haelt(p, x) sagt immer
+# richtig „ja“ oder „nein“</span>
+<span class="k">def</span> <span class="f">trotz</span>(p):
+    <span class="k">if</span> haelt(p, p):
+        <span class="k">while</span> <span class="k">True</span>:
+            <span class="k">pass</span>
+    <span class="k">else</span>:
+        <span class="k">return</span></pre>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> den Aufruf <code>trotz(trotz)</code> für beide Annahmen. <span class="afb">AFB II</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th style="width:34%">Annahme</th><th style="width:30%"><code>haelt</code> sagt …</th><th>Dann tut <code>trotz</code> …</th></tr>
+            <tr><td>trotz(trotz) hält an</td><td><span class="loes">„ja“</span></td><td><span class="loes">läuft endlos</span></td></tr>
+            <tr><td>trotz(trotz) läuft endlos</td><td><span class="loes">„nein“</span></td><td><span class="loes">hält an</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Erklärt</b> euch gegenseitig, warum aus der Tabelle folgt, dass <code>haelt</code> nicht existieren kann. <b class="op">Notiert</b> die Schlussfolgerung. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Beide Annahmen führen zum Widerspruch. Also war die Annahme falsch: Ein solches Programm haelt kann es nicht geben.</span></div>
+      <p class="teil"><span class="tb">c)</span>Ein Mitschüler sagt: „In 50 Jahren sind Computer so schnell, dass sie jedes Problem lösen.“ <b class="op">Beurteilt</b> die Aussage mit beiden Grenzen. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Falsch. Praktisch: Bei exponentiellem Aufwand bringt mehr Tempo nur wenige Elemente mehr. Theoretisch: Unentscheidbare Probleme wie das Halteproblem kann kein Computer lösen, egal wie schnell.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Unterprogramme – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Unterprogramme" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/fortgeschritten/unterprogramme">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Unterprogramme: Werte hinein, Ergebnisse heraus</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Funktionen mit Standardwerten aufrufen, lokal und global unterscheiden und reine Funktionen testen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="300" height="118" viewBox="0 3 300 118" aria-label="Eine Funktion als Kasten: zwei Werte gehen hinein, ein Ergebnis kommt heraus; drei leere Beschriftungslinien">
+          <defs>
+            <marker id="up-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Eingaben -->
+          <text x="22" y="56" font-size="15" font-weight="700" fill="#1F63C6" text-anchor="middle" class="mono">3</text>
+          <text x="22" y="88" font-size="15" font-weight="700" fill="#1F63C6" text-anchor="middle" class="mono">4</text>
+          <line x1="34" y1="51" x2="92" y2="51" stroke="#3F8CF0" stroke-width="2" marker-end="url(#up-pf)"/>
+          <line x1="34" y1="83" x2="92" y2="83" stroke="#3F8CF0" stroke-width="2" marker-end="url(#up-pf)"/>
+          <!-- Funktion -->
+          <rect x="98" y="34" width="124" height="66" rx="8" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.5"/>
+          <text x="160" y="58" text-anchor="middle" font-size="11" class="mono" fill="#1F2433">flaeche_rechteck</text>
+          <text x="160" y="80" text-anchor="middle" font-size="11" class="mono" fill="#5B6272">breite * hoehe</text>
+          <!-- Ausgabe -->
+          <line x1="222" y1="67" x2="262" y2="67" stroke="#F2A12E" stroke-width="2.4" stroke-dasharray="6 3" marker-end="url(#up-pf)"/>
+          <text x="282" y="72" font-size="15" font-weight="700" fill="#C77A0A" text-anchor="middle" class="mono">12</text>
+          <!-- Beschriftungslinien -->
+          <g stroke="#1F2433" stroke-width="1.1">
+            <line x1="4" y1="20" x2="108" y2="20"/>
+            <line x1="108" y1="118" x2="212" y2="118"/>
+            <line x1="186" y1="20" x2="298" y2="20"/>
+          </g>
+          <g stroke="#A3A9B5" stroke-width="1" stroke-dasharray="2 2">
+            <line x1="40" y1="24" x2="30" y2="42"/><line x1="160" y1="102" x2="160" y2="112"/><line x1="260" y1="24" x2="276" y2="54"/>
+          </g>
+          <g class="loes" font-size="11.5" text-anchor="middle">
+            <text x="56" y="16">Argumente</text>
+            <text x="160" y="114">Funktion</text>
+            <text x="242" y="16">Rückgabewert</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Funktion als Maschine <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Ein <b>Unterprogramm</b> (Python: <b>Funktion</b>) fasst Anweisungen unter einem Namen zusammen. Über <b>Parameter</b> kommen Werte hinein, mit <code>return</code> ein Ergebnis heraus.</p>
+        <p><b class="op">Beschrifte</b> die Grafik mit <b>Argumente</b>, <b>Funktion</b> und <b>Rückgabewert</b>.</p>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Standardwerte und Schlüsselwortargumente</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+<pre class="code"><span class="k">def</span> <span class="f">begruessen</span>(name, gruss=<span class="s">"Hallo"</span>, zeichen=<span class="s">"!"</span>):
+    <span class="k">return</span> gruss + <span class="s">" "</span> + name + zeichen</pre>
+      <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> jeweils den Rückgabewert <b class="op">an</b>. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:72%">Aufruf</th><th>Rückgabewert</th></tr>
+        <tr><td class="mono">begruessen("Ada")</td><td class="mono"><span class="loes">"Hallo Ada!"</span></td></tr>
+        <tr><td class="mono">begruessen("Alan", "Moin")</td><td class="mono"><span class="loes">"Moin Alan!"</span></td></tr>
+        <tr><td class="mono">begruessen("Grace", zeichen="?")</td><td class="mono"><span class="loes">"Hallo Grace?"</span></td></tr>
+        <tr><td class="mono">begruessen(zeichen=".", name="Linus", gruss="Servus")</td><td class="mono"><span class="loes">"Servus Linus."</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Begründe</b>, warum die Kopfzeile <code>def begruessen(gruss="Hallo", name):</code> nicht erlaubt ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Parameter mit Standardwert müssen hinter denen ohne Standardwert stehen.</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Lokal oder global?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+<pre class="code">zaehler = <span class="z">0</span>          <span class="c"># global</span>
+<span class="k">def</span> <span class="f">erhoehen</span>():
+    zaehler = <span class="z">100</span>
+    print(<span class="s">"innen:"</span>, zaehler)
+erhoehen()
+print(<span class="s">"außen:"</span>, zaehler)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> die Ausgabe des Programms <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes mono">innen: 100<br>außen: 0</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b> die zweite Zeile der Ausgabe. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">zaehler = 100 erzeugt eine neue lokale Variable, die die globale überschattet. Die globale bleibt 0.</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Schreibe</b> <code>erhoehen</code> mit Parameter und <code>return</code> <b class="op">um</b>. <b class="op">Ergänze</b> den Aufruf. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile"><span class="k">def</span> erhoehen(wert):</div>
+        <div class="zeilen" style="--z:2"><span class="loes">    return wert + 1
+zaehler = erhoehen(zaehler)     # zaehler ist jetzt 1</span></div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Parameter, Rückgabe, Gültigkeit</div>
+      <p class="lueckentext">Fehlt beim Aufruf ein Parameter, gilt sein <span class="luecke" style="--b:28mm"><span class="loes">Standardwert</span></span> . Mit Namen übergebene Argumente machen die <span class="luecke" style="--b:26mm"><span class="loes">Reihenfolge</span></span> egal. <code>return a, b</code> liefert ein <span class="luecke" style="--b:18mm"><span class="loes">Tupel</span></span> zurück. Variablen, die in einer Funktion entstehen, sind <span class="luecke" style="--b:18mm"><span class="loes">lokal</span></span>, außerhalb aller Funktionen <span class="luecke" style="--b:18mm"><span class="loes">global</span></span>. Besser als <code>global</code>: Werte als <span class="luecke" style="--b:24mm"><span class="loes">Parameter</span></span> hinein und mit <span class="luecke" style="--b:18mm"><span class="loes">return</span></span> heraus.</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Reine Funktionen, Tests und Docstrings</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Seiteneffekt oder rein?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 330px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">verdoppeln_mit_seiteneffekt</span>(liste):
+    <span class="k">for</span> i <span class="k">in</span> range(len(liste)):
+        liste[i] *= <span class="z">2</span>
+<span class="k">def</span> <span class="f">verdoppeln_rein</span>(liste):
+    <span class="k">return</span> [x * <span class="z">2</span> <span class="k">for</span> x <span class="k">in</span> liste]
+zahlen = [<span class="z">1</span>, <span class="z">2</span>, <span class="z">3</span>]
+neu = verdoppeln_rein(zahlen)
+print(zahlen, neu)
+verdoppeln_mit_seiteneffekt(zahlen)
+print(zahlen)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> die beiden Ausgaben <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes mono">[1, 2, 3] [2, 4, 6]<br>[2, 4, 6]</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum sich <code>zahlen</code> beim zweiten Aufruf verändert. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">Listen werden bei der Übergabe nicht kopiert. liste und zahlen sind dieselbe Liste, die Funktion ändert das Original.</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Implementiere</b> die reine Funktion <code>ohne_negative(liste)</code>, die eine neue Liste ohne negative Zahlen liefert. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile"><span class="k">def</span> ohne_negative(liste):</div>
+        <div class="zeilen" style="--z:4"><span class="loes">    ergebnis = []
+    for x in liste:
+        if x &gt;= 0: ergebnis.append(x)
+    return ergebnis</span></div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Reine Funktionen, Tests, Docstrings</div>
+      <p class="lueckentext">Eine <b>reine Funktion</b> hängt nur von ihren <span class="luecke" style="--b:24mm"><span class="loes">Parametern</span></span> ab und verändert nichts außerhalb: gleiche Eingabe, gleiche <span class="luecke" style="--b:20mm"><span class="loes">Ausgabe</span></span>. Verändert eine Funktion etwas „draußen“, hat sie einen <span class="luecke" style="--b:28mm"><span class="loes">Seiteneffekt</span></span>. <code>assert bedingung</code> bricht mit einem <span class="luecke" style="--b:30mm"><span class="loes">AssertionError</span></span> ab, wenn die Bedingung falsch ist. Gute Tests prüfen auch <span class="luecke" style="--b:22mm"><span class="loes">Randfälle</span></span> wie die leere Liste oder 0. Der <span class="luecke" style="--b:22mm"><span class="loes">Docstring</span></span> in dreifachen Anführungszeichen beschreibt, was eine Funktion tut.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Testen mit assert</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 1fr 1fr">
+<pre class="code fehler"><span class="k">def</span> <span class="f">ist_schaltjahr</span>(jahr):
+    <span class="s">"""Gibt True zurück, wenn jahr
+    ein Schaltjahr ist."""</span>
+    <span class="k">return</span> jahr % <span class="z">4</span> == <span class="z">0</span>
+<span class="k">assert</span> ist_schaltjahr(<span class="z">2024</span>) == <span class="k">True</span></pre>
+        <div class="tipp"><b>Regel:</b> Durch 4 teilbar → Schaltjahr, <b>außer</b> durch 100 teilbar – <b>es sei denn</b>, durch 400 teilbar. 1900 ist also <b>kein</b> Schaltjahr, 2000 schon.</div>
+      </div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> drei Tests mit <code>assert</code> (auch 1900, 2000). <b class="op">Markiere</b> den Test, der scheitert. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:3"><span class="loes">assert ist_schaltjahr(2023) == False
+assert ist_schaltjahr(1900) == False    # scheitert (AssertionError)
+assert ist_schaltjahr(2000) == True</span></div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Tests. <b class="op">Korrigiert</b> gemeinsam die Rückgabezeile. <span class="afb">AFB III</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:1"><span class="loes">    return jahr % 4 == 0 and (jahr % 100 != 0 or jahr % 400 == 0)</span></div>
+      </div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

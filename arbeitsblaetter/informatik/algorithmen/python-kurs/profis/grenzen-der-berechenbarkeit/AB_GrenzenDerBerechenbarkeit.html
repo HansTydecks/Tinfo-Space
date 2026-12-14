@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Grenzen der Berechenbarkeit – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Grenzen der Berechenbarkeit" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/profis/grenzen-der-berechenbarkeit">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Berechenbarkeit: Hält dieses Programm an?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann begründen, ob einfache Programme anhalten, die Idee eines Widerspruchsbeweises erklären, den Beweis zum Halteproblem nachvollziehen und Folgen für die Praxis beurteilen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="270" height="112" viewBox="0 0 270 112" aria-label="Zahlenstrahl von 0 bis 13: i springt in Dreierschritten 0, 3, 6, 9, 12 über die 10 hinweg">
+          <line x1="10" y1="78" x2="262" y2="78" stroke="#A3A9B5" stroke-width="1.2"/>
+          <g stroke="#A3A9B5" stroke-width="1">
+            <line x1="16" y1="74" x2="16" y2="82"/><line x1="34" y1="74" x2="34" y2="82"/><line x1="52" y1="74" x2="52" y2="82"/><line x1="70" y1="74" x2="70" y2="82"/><line x1="88" y1="74" x2="88" y2="82"/><line x1="106" y1="74" x2="106" y2="82"/><line x1="124" y1="74" x2="124" y2="82"/><line x1="142" y1="74" x2="142" y2="82"/><line x1="160" y1="74" x2="160" y2="82"/><line x1="178" y1="74" x2="178" y2="82"/><line x1="196" y1="74" x2="196" y2="82"/><line x1="214" y1="74" x2="214" y2="82"/><line x1="232" y1="74" x2="232" y2="82"/><line x1="250" y1="74" x2="250" y2="82"/>
+          </g>
+          <g font-size="10.5" fill="#5B6272" text-anchor="middle">
+            <text x="16" y="96">0</text><text x="70" y="96">3</text><text x="124" y="96">6</text><text x="178" y="96">9</text><text x="232" y="96">12</text>
+          </g>
+          <!-- Ziel 10 -->
+          <circle cx="196" cy="78" r="8" fill="#FBEAEA" stroke="#D64545" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <text x="196" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#D64545">10</text>
+          <text x="196" y="110" text-anchor="middle" font-size="10.5" fill="#D64545">nie getroffen</text>
+          <!-- Spruenge -->
+          <g fill="none" stroke="#3F8CF0" stroke-width="1.8">
+            <path d="M16 72 Q43 34 70 72"/><path d="M70 72 Q97 34 124 72"/><path d="M124 72 Q151 34 178 72"/><path d="M178 72 Q205 34 232 72"/>
+          </g>
+          <g font-size="10.5" fill="#1F63C6" text-anchor="middle"><text x="43" y="46">+3</text><text x="97" y="46">+3</text><text x="151" y="46">+3</text><text x="205" y="46">+3</text></g>
+          <g fill="#3F8CF0"><circle cx="16" cy="78" r="3.5"/><circle cx="70" cy="78" r="3.5"/><circle cx="124" cy="78" r="3.5"/><circle cx="178" cy="78" r="3.5"/><circle cx="232" cy="78" r="3.5"/></g>
+          <text x="12" y="16" font-size="11" class="mono" fill="#1F2433">i = 0; while i != 10: i += 3</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Über das Ziel hinaus <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Die Schleife <code>while i &lt; 10: i += 1</code> endet nach 10 Durchläufen. Die Schleife links läuft endlos.</p>
+        <p><b class="op">Erkläre</b> mit der Grafik, warum das so ist.</p>
+        <div class="linien" style="--z:2"><span class="loes">i nimmt 0, 3, 6, 9, 12, … an und springt über die 10. Also ist i != 10 immer wahr. Mit i &lt; 10 wäre es nicht passiert.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Endlos oder nicht?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Entscheide</b> ohne Ausführen, ob das Programm anhält, und <b class="op">begründe</b> kurz. <span class="afb">AFB II</span></p>
+      <div class="spalten-3 mt-s" style="margin-left:19px">
+<pre class="code"><span class="c"># ①</span>
+n = <span class="z">100</span>
+<span class="k">while</span> n &gt; <span class="z">0</span>:
+    n -= <span class="z">7</span></pre>
+<pre class="code"><span class="c"># ②</span>
+n = <span class="z">1</span>
+<span class="k">while</span> n != <span class="z">0</span>:
+    n *= <span class="z">2</span></pre>
+<pre class="code"><span class="c"># ③</span>
+x = <span class="z">5</span>
+<span class="k">while</span> x != <span class="z">1</span>:
+    x = x // <span class="z">2</span></pre>
+      </div>
+      <table class="raster mt-s" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:8%"></th><th class="kreuz" style="width:9%">hält</th><th class="kreuz" style="width:10%">endlos</th><th>Begründung</th></tr>
+        <tr><td class="k">①</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td><span class="loes">n wird immer kleiner und ist irgendwann ≤ 0 (bei −5).</span></td></tr>
+        <tr><td class="k">②</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">n wächst (1, 2, 4, 8, …) und wird nie 0.</span></td></tr>
+        <tr><td class="k">③</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td><span class="loes">5 → 2 → 1; Halbieren landet bei jeder positiven Zahl bei 1.</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Verändere</b> die Bedingung in Programm ② so, dass es sicher anhält. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">z. B. while n &lt; 1000: – n wächst und überschreitet die Grenze sicher.</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Collatz – wir wissen es nicht</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 290px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">collatz_schritte</span>(n):
+    schritte = <span class="z">0</span>
+    <span class="k">while</span> n != <span class="z">1</span>:
+        <span class="k">if</span> n % <span class="z">2</span> == <span class="z">0</span>:
+            n = n // <span class="z">2</span>
+        <span class="k">else</span>:
+            n = <span class="z">3</span> * n + <span class="z">1</span>
+        schritte += <span class="z">1</span>
+    <span class="k">return</span> schritte</pre>
+        <div>
+          <p>Ist <em>n</em> gerade, halbiere es, sonst rechne 3 · <em>n</em> + 1. Wiederhole, bis 1 erreicht ist.</p>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> den Aufruf <code>collatz_schritte(6)</code>. <span class="afb">AFB I</span></p>
+          <table class="raster zentriert mono" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k">n</td><td>6</td><td><span class="loes">3</span></td><td><span class="loes">10</span></td><td><span class="loes">5</span></td><td><span class="loes">16</span></td><td><span class="loes">8</span></td><td><span class="loes">4</span></td><td><span class="loes">2</span></td><td><span class="loes">1</span></td></tr>
+          </table>
+          <p class="mt-s" style="margin-left:19px">Rückgabewert: <span class="luecke" style="--b:16mm"><span class="loes">8</span></span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Bestimme</b> ohne neue Rechnung den Wert von <code>collatz_schritte(12)</code>. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">9: 12 → 6, danach 8 Schritte wie oben</span></div>
+        </div>
+      </div>
+      <div class="info mt">Bisher hat das Programm für jede getestete Startzahl angehalten; Computer haben das bis weit über 10²⁰ geprüft. Bewiesen ist es nicht: Die <b>Collatz-Vermutung</b> ist seit 1937 ungelöst.</div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erläutere</b>, warum Testen bis 10²⁰ kein Beweis ist und warum „einfach laufen lassen und warten“ die Frage nicht klärt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Es gibt unendlich viele Startzahlen; eine ungetestete könnte endlos laufen. Läuft ein Programm nach einer Stunde noch, weiß man nicht, ob es nach zwei Stunden fertig wäre oder nie.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Widerspruchsbeweis und Halteproblem</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Widerspruchsbeweis: Es gibt keine größte Primzahl</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Annahme: Es gibt nur endlich viele Primzahlen, nämlich 2, 3, 5, 7, 11 und 13. Multipliziere alle und addiere 1.</p>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Berechne</b> die Zahl <em>n</em> = 2 · 3 · 5 · 7 · 11 · 13 + 1. <span class="afb">AFB I</span></p>
+          <p class="mt-s" style="margin-left:19px"><em>n</em> = <span class="luecke" style="--b:50mm"><span class="loes">30030 + 1 = 30031</span></span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Begründe</b>, warum <em>n</em> bei Division durch jede Primzahl der Liste den Rest 1 lässt. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">30030 ist durch jede Zahl der Liste teilbar; n ist um 1 größer, also bleibt Rest 1.</span></div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">c)</span>Es gilt 30031 = 59 · 509. <b class="op">Erkläre</b>, warum das der Annahme widerspricht, und <b class="op">formuliere</b> die Schlussfolgerung. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">59 ist prim, fehlt aber in der Liste (klappt mit jeder Liste). Widerspruch zu „alle“: Es gibt unendlich viele Primzahlen.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Das Halteproblem</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Frage: Gibt es eine Funktion <code>haelt(programm, eingabe)</code>, die für <b>jedes</b> Programm und jede Eingabe richtig <code>True</code> (hält an) oder <code>False</code> (läuft endlos) liefert? Angenommen ja. Dann lässt sich dieses Programm bauen:</p>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">paradox</span>(p):
+    <span class="k">if</span> haelt(p, p):
+        <span class="k">while</span> True:
+            <span class="k">pass</span>
+    <span class="k">else</span>:
+        <span class="k">return</span></pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle für den Aufruf <code>paradox(paradox)</code>. <span class="afb">AFB II</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th><code>haelt(paradox, paradox)</code> sagt</th><th><code>paradox(paradox)</code> tut</th><th style="width:22%">haelt richtig?</th></tr>
+            <tr><td>True (hält)</td><td><span class="loes">läuft endlos</span></td><td><span class="loes">nein</span></td></tr>
+            <tr><td>False (endlos)</td><td><span class="loes">hält sofort</span></td><td><span class="loes">nein</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erläutere</b>, was aus der Tabelle folgt und warum es egal ist, wie schlau <code>haelt</code> innen programmiert ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Beide möglichen Antworten sind falsch: Widerspruch, also kann es haelt nicht geben. paradox fragt haelt selbst und tut immer das Gegenteil – unabhängig vom Innenleben.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Widerspruchsbeweis und Halteproblem</div>
+      <p class="lueckentext">Ein <b>Widerspruchsbeweis</b> nimmt das <span class="luecke" style="--b:24mm"><span class="loes">Gegenteil</span></span> an, folgert daraus einen <span class="luecke" style="--b:28mm"><span class="loes">Widerspruch</span></span> und schließt, dass die Annahme <span class="luecke" style="--b:18mm"><span class="loes">falsch</span></span> war. Alan <span class="luecke" style="--b:20mm"><span class="loes">Turing</span></span> bewies 1936 so: Es gibt kein Programm, das für <span class="luecke" style="--b:14mm"><span class="loes">alle</span></span> Programme und Eingaben entscheidet, ob sie anhalten. Daher gibt es keinen perfekten <span class="luecke" style="--b:24mm"><span class="loes">Bug-Finder</span></span> und keinen perfekten Virenscanner. Für <span class="luecke" style="--b:20mm"><span class="loes">einzelne</span></span> Programme kann man das Anhalten aber oft beweisen.</p>
+    </div>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Der Zeitlimit-Trick</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="info mb">Lisa schlägt vor: „Wir lassen jedes Programm eine Stunde laufen. Ist es dann nicht fertig, sagen wir: läuft endlos.“</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beurteile</b> Lisas Vorschlag als Umsetzung von <code>haelt</code>. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Funktioniert nicht: Ein Programm kann regulär länger als eine Stunde rechnen (z. B. Brute-Force beim Handlungsreisenden) und dann halten. Bei jedem Zeitlimit gibt es Programme, die knapp länger brauchen.</span></div>
+      <p class="teil"><span class="tb">b)</span>Virenscanner nutzen Muster. <b class="op">Diskutiert</b>, warum sie sich manchmal irren müssen; <b class="op">notiert</b> das Ergebnis. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Ob ein Programm irgendwann Bösartiges tut, ist wie das Halteproblem im Allgemeinen nicht entscheidbar. Heuristiken liefern nur Näherungen: Fehlalarme oder übersehene Schädlinge.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

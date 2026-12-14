@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Daten im Alltag – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Daten &amp; Informationen" data-thema="Daten im Alltag" data-url="https://tinfo.space/students/informatik/daten-und-informationen/datenbanken/daten-im-alltag">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Daten im Alltag: Datenbanken überall</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Datenbanken in meinem Alltag erkennen, Big Data mit seinen Merkmalen erklären, Chancen und Risiken abwägen und beurteilen, was Metadaten über mich verraten.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="244" height="112" viewBox="0 0 244 112" aria-label="Vier Alltagssituationen als Symbole: Bus, Musik, Einkaufswagen, Barcode an der Kasse">
+          <g fill="#fff" stroke="#1F2433" stroke-width="1.3">
+            <rect x="4" y="18" width="52" height="56" rx="8"/><rect x="66" y="18" width="52" height="56" rx="8"/>
+            <rect x="128" y="18" width="52" height="56" rx="8"/><rect x="190" y="18" width="52" height="56" rx="8"/>
+          </g>
+          <!-- Bus -->
+          <rect x="14" y="30" width="32" height="28" rx="5" fill="#EAF2FD" stroke="#1F63C6" stroke-width="1.3"/>
+          <line x1="14" y1="44" x2="46" y2="44" stroke="#1F63C6" stroke-width="1.2"/>
+          <circle cx="21" cy="60" r="3.5" fill="#1F2433"/><circle cx="39" cy="60" r="3.5" fill="#1F2433"/>
+          <!-- Musik -->
+          <g fill="#1F2433"><ellipse cx="84" cy="58" rx="5" ry="4"/><ellipse cx="102" cy="54" rx="5" ry="4"/></g>
+          <path d="M89 58 L89 32 L107 28 L107 54" fill="none" stroke="#1F2433" stroke-width="2"/>
+          <!-- Einkaufswagen -->
+          <path d="M136 32 L142 32 L148 52 L170 52 L174 38 L145 38" fill="none" stroke="#1F2433" stroke-width="1.8"/>
+          <circle cx="151" cy="60" r="3" fill="#1F2433"/><circle cx="168" cy="60" r="3" fill="#1F2433"/>
+          <!-- Barcode -->
+          <g stroke="#1F2433">
+            <line x1="200" y1="32" x2="200" y2="60" stroke-width="2"/><line x1="205" y1="32" x2="205" y2="60" stroke-width="1"/><line x1="209" y1="32" x2="209" y2="60" stroke-width="2.5"/>
+            <line x1="215" y1="32" x2="215" y2="60" stroke-width="1"/><line x1="219" y1="32" x2="219" y2="60" stroke-width="2"/><line x1="224" y1="32" x2="224" y2="60" stroke-width="1"/>
+            <line x1="228" y1="32" x2="228" y2="60" stroke-width="2.5"/><line x1="233" y1="32" x2="233" y2="60" stroke-width="1"/>
+          </g>
+          <g font-size="10.5" fill="#5B6272" text-anchor="middle">
+            <text x="30" y="90">Bus-App</text><text x="92" y="90">Musik</text><text x="154" y="90">Onlineshop</text><text x="216" y="90">Kasse</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Mein Tag mit Datenbanken <span class="sozial partner" style="margin-left:auto">Partnerarbeit</span></h2>
+        <p>Immer wenn große Datenmengen abgerufen oder verarbeitet werden, steckt meist eine Datenbank dahinter.</p>
+        <p><b class="op">Überlegt</b> zu zweit, wann ihr heute schon mit einer Datenbank in Kontakt gekommen seid. <b class="op">Notiert</b> zwei Situationen.</p>
+        <div class="linien" style="--z:2"><span class="loes">z. B. Busverbindung in der App gesucht; Musik gestreamt; in LernSax eine Datei geöffnet.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Was steckt in der Datenbank?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Nenne</b> zu jeder Situation Daten, die in der Datenbank gespeichert sind. Die erste Zeile ist ein Beispiel. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:32%">Situation</th><th>Daten in der Datenbank</th></tr>
+        <tr><td class="k">Busfahrplan-App</td><td>Haltestellen, Linien, Echtzeitdaten</td></tr>
+        <tr><td class="k">Streamingdienst</td><td><span class="loes">Songs, Playlists, was du zuletzt gehört hast</span></td></tr>
+        <tr><td class="k">Onlineshop</td><td><span class="loes">Produkte, Lagerbestand, Bestellungen</span></td></tr>
+        <tr><td class="k">LernSax / Schulverwaltung</td><td><span class="loes">Klassen, Kurse, Dateien</span></td></tr>
+        <tr><td class="k">Arztpraxis</td><td><span class="loes">Termine, Patientenakten</span></td></tr>
+        <tr><td class="k">Supermarktkasse</td><td><span class="loes">Preise zu jedem Barcode</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b> am Beispiel der Supermarktkasse, warum hier eine Datenbank nötig ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Ein Supermarkt hat sehr viele Produkte. Zu jedem Barcode muss die Kasse sofort den richtigen Preis finden, und Preisänderungen gelten sofort an allen Kassen.</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Schätzen: Daten pro Minute</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Schätzt</b> in der Gruppe die Werte und <b class="op">notiert</b>, wie ihr vorgegangen seid. <span class="afb">AFB II</span></p>
+      <table class="raster hoch" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:34%">Frage</th><th style="width:16%">Schätzung</th><th>So sind wir vorgegangen</th></tr>
+        <tr><td>Wie viele Nachrichten werden weltweit pro Minute verschickt?</td><td><span class="loes">individuell</span></td><td><span class="loes">z. B. Nutzerzahl · Nachrichten pro Person und Tag ÷ 1 440 Minuten</span></td></tr>
+        <tr><td>Wie viele Stunden Video werden pro Minute auf Videoplattformen hochgeladen?</td><td><span class="loes">individuell</span></td><td><span class="loes">z. B. Uploads pro Tag · Videolänge ÷ 1 440 Minuten</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span>Später recherchiert ihr aktuelle Zahlen. <b class="op">Begründet</b>, warum ihr dabei darauf achten müsst, <b>wer</b> die Zahlen veröffentlicht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Firmen können ihre Zahlen schönen, um größer zu wirken; Zahlen können veraltet sein. Wer dahintersteckt, zeigt, wie vertrauenswürdig die Zahl ist.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Big Data</div>
+      <p class="lueckentext"><b>Big Data</b> bezeichnet Datenmengen, die so <span class="luecke" style="--b:22mm"><span class="loes">groß</span></span>, so <span class="luecke" style="--b:38mm"><span class="loes">schnell entstehend</span></span> und so <span class="luecke" style="--b:26mm"><span class="loes">vielfältig</span></span> sind, dass man sie mit <span class="luecke" style="--b:30mm"><span class="loes">herkömmlichen</span></span> Programmen nicht mehr verarbeiten kann.</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Big Data und Metadaten</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Big Data: Quellen, Nutzen, Risiken</h2><span class="zusatz">a) allein, b) und c) in der Gruppe</span>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Quellen</span><span>Fitness-Tracker</span><span>Social Media</span><span>Kartendienste</span><span>Sensoren in Autos und Fabriken</span><span>Wettersatelliten</span><span>Onlinehandel</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jeder Nutzung mindestens eine passende Datenquelle aus dem Kasten <b class="op">zu</b>. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:38%">Big Data wird genutzt, um …</th><th>mögliche Datenquelle</th></tr>
+        <tr><td>Staus vorherzusagen</td><td><span class="loes">Kartendienste, Sensoren in Autos</span></td></tr>
+        <tr><td>Krankheiten früher zu erkennen</td><td><span class="loes">Fitness-Tracker</span></td></tr>
+        <tr><td>Werbung zu personalisieren</td><td><span class="loes">Social Media, Onlinehandel</span></td></tr>
+        <tr><td>Energie im Stromnetz zu verteilen</td><td><span class="loes">Wettersatelliten, Sensoren in Fabriken</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Diskutiert</b> Chancen und Risiken von Big Data. <b class="op">Notiert</b> je zwei Argumente. <span class="afb">AFB II</span></p>
+      <table class="raster hoch" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:50%">Chancen</th><th>Risiken</th></tr>
+        <tr><td><span class="loes">Medizin: Krankheiten früher erkennen</span></td><td><span class="loes">detaillierte Profile über Menschen</span></td></tr>
+        <tr><td><span class="loes">Klimaschutz: Energie besser verteilen</span></td><td><span class="loes">Wer die Daten besitzt, hat Macht (z. B. Wahlkämpfe steuern).</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Nehmt Stellung</b>: Wo überwiegen die Chancen, wo die Risiken? <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">z. B. Chancen überwiegen bei Stauvorhersage und Medizin, wenn Daten anonym sind. Risiken überwiegen bei Werbung und Wahlkampf, weil Profile über Personen entstehen.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Metadaten</div>
+      <p class="lueckentext"><b>Metadaten</b> sind <span class="luecke" style="--b:36mm"><span class="loes">Daten über Daten</span></span>. Sie beschreiben, wann, <span class="luecke" style="--b:16mm"><span class="loes">wo</span></span>, wie und von <span class="luecke" style="--b:18mm"><span class="loes">wem</span></span> andere Daten entstanden sind. Sie sind oft leichter automatisch auszuwerten als der Inhalt.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Was Fotos verraten</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Jemand hat sechs Fotos von dir, aber nur ihre Metadaten (Beispielwerte). <b class="op">Werte</b> die Tabelle <b class="op">aus</b>: Was erfährt die Person über dich? <span class="afb">AFB II</span></p>
+      <div class="spalten-40-60" style="margin-left:19px">
+        <table class="raster zentriert">
+          <tr><th style="width:16%">Foto</th><th style="width:36%">Aufnahmezeit</th><th style="white-space:nowrap">Ort (GPS)</th></tr>
+          <tr><td>1</td><td>Mo 07:10</td><td>Ort A</td></tr>
+          <tr><td>2</td><td>Mo 10:30</td><td>Ort B</td></tr>
+          <tr><td>3</td><td>Di 07:05</td><td>Ort A</td></tr>
+          <tr><td>4</td><td>Di 11:45</td><td>Ort B</td></tr>
+          <tr><td>5</td><td>Sa 15:20</td><td style="white-space:nowrap">Ort C (900 km)</td></tr>
+          <tr><td>6</td><td>So 21:30</td><td>Ort A</td></tr>
+        </table>
+        <div class="linien" style="--z:6"><span class="loes">Ort A ist wohl mein Wohnort (früh morgens und abends). Ort B ist meine Schule (werktags vormittags). Ort C ist ein Urlaubs- oder Ausflugsziel. Außerdem kennt die Person meinen Tagesablauf: früh wach, vormittags in der Schule.</span></div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Beurteile</b>, ob man vor dem Teilen eines Fotos die Standortdaten entfernen sollte. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Ja, meistens: Schon wenige Fotos verraten Wohnort und Schule. Nur bei Fotos, deren Ort ohnehin öffentlich sein soll, ist es unbedenklich.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

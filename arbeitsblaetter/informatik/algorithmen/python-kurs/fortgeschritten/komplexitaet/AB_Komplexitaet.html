@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Effizienz &amp; Komplexität – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Effizienz &amp; Komplexität" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/fortgeschritten/komplexitaet">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Effizienz &amp; Komplexität: Wie wächst der Aufwand?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Operationen in Abhängigkeit von der Eingabegröße <em>n</em> zählen, die wichtigsten Komplexitätsklassen zuordnen, Algorithmen nach Laufzeit vergleichen und ihre Speicherkomplexität abschätzen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="118" viewBox="0 0 250 118" aria-label="Dasselbe Programm braucht auf einem Laptop 0,4 Sekunden und auf einem älteren Schulrechner 1,1 Sekunden">
+          <!-- Laptop -->
+          <rect x="14" y="14" width="96" height="62" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <rect x="4" y="76" width="116" height="9" rx="3" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="62" y="38" text-anchor="middle" font-size="10.5" class="mono" fill="#1F2433">summe(10**7)</text>
+          <text x="62" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#1F63C6">0,4 s</text>
+          <text x="62" y="104" text-anchor="middle" font-size="11" fill="#5B6272">neuer Laptop</text>
+          <!-- Schulrechner -->
+          <rect x="140" y="10" width="100" height="66" rx="5" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <rect x="180" y="76" width="20" height="8" fill="#fff" stroke="#1F2433" stroke-width="1.2"/>
+          <rect x="166" y="84" width="48" height="5" rx="2" fill="#fff" stroke="#1F2433" stroke-width="1.2"/>
+          <text x="190" y="36" text-anchor="middle" font-size="10.5" class="mono" fill="#1F2433">summe(10**7)</text>
+          <text x="190" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#C77A0A">1,1 s</text>
+          <text x="190" y="104" text-anchor="middle" font-size="11" fill="#5B6272">alter Schulrechner</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Zwei Rechner, zwei Zeiten <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Dasselbe Python-Programm läuft auf zwei Rechnern unterschiedlich schnell (Beispielwerte).</p>
+        <p><b class="op">Erläutere</b>, warum die gemessenen Sekunden kein gutes Maß für die Effizienz eines Algorithmus sind, und <b class="op">nenne</b> ein besseres Maß.</p>
+        <div class="linien" style="--z:2"><span class="loes">Die Zeit hängt vom Rechner ab (Prozessor, Last). Besser: Schritte in Abhängigkeit von n zählen.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Die wichtigsten Komplexitätsklassen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 362px 1fr">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die Kurven mit O(1), O(log <em>n</em>), O(<em>n</em>), O(<em>n</em>²) und O(2ⁿ). <span class="afb">AFB I</span></p>
+          <svg width="362" height="186" viewBox="0 0 362 186" aria-label="Schrittzahl verschiedener Algorithmen in Abhängigkeit von n, fünf unbeschriftete Kurven">
+            <defs>
+              <marker id="kx-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+            </defs>
+            <line x1="40" y1="165" x2="272" y2="165" stroke="#1F2433" stroke-width="1.3" marker-end="url(#kx-pf)"/>
+            <line x1="40" y1="165" x2="40" y2="6" stroke="#1F2433" stroke-width="1.3" marker-end="url(#kx-pf)"/>
+            <text x="156" y="182" text-anchor="middle" font-size="11" fill="#5B6272">Eingabegröße <tspan font-style="italic">n</tspan></text>
+            <text x="34" y="90" text-anchor="middle" font-size="11" fill="#5B6272" transform="rotate(-90 30 90)">Schritte</text>
+            <!-- Kurven -->
+            <line x1="40" y1="155" x2="260" y2="155" stroke="#5B6272" stroke-width="2" stroke-dasharray="1.5 3"/>
+            <polyline points="40,165 47,160 55,156 62,152 69,150 77,147 84,145 91,143 99,142 106,140 113,139 121,137 128,136 135,135 143,134 150,133 157,132 165,131 172,130 179,129 187,128 194,128 201,127 209,126 216,125 223,125 231,124 238,123 245,123 253,122 260,122" fill="none" stroke="#1E8449" stroke-width="2" stroke-dasharray="7 3"/>
+            <line x1="40" y1="165" x2="260" y2="85" stroke="#3F8CF0" stroke-width="2.2"/>
+            <polyline points="40,165 47,165 55,164 62,163 69,161 77,159 84,156 91,153 99,149 106,145 113,140 121,135 128,129 135,123 143,116 150,109 157,101 165,93 172,84 179,75 187,65 194,55 201,44 209,33 216,21 221,12" fill="none" stroke="#F2A12E" stroke-width="2.2" stroke-dasharray="10 3 2 3"/>
+            <polyline points="40,160 47,159 55,157 62,155 69,152 77,149 84,145 91,140 99,133 106,125 113,115 121,102 128,85 135,64 143,38 148,12" fill="none" stroke="#D64545" stroke-width="2.2" stroke-dasharray="3 2"/>
+            <!-- Schreiblinien -->
+            <g stroke="#1F2433" stroke-width="1.1">
+              <line x1="48" y1="20" x2="140" y2="20"/>
+              <line x1="228" y1="20" x2="320" y2="20"/>
+              <line x1="266" y1="88" x2="358" y2="88"/>
+              <line x1="266" y1="125" x2="358" y2="125"/>
+              <line x1="266" y1="158" x2="358" y2="158"/>
+            </g>
+            <g class="loes mono" font-size="12">
+              <text x="94" y="16" text-anchor="middle">O(2ⁿ)</text>
+              <text x="274" y="16" text-anchor="middle">O(n²)</text>
+              <text x="312" y="84" text-anchor="middle">O(n)</text>
+              <text x="312" y="121" text-anchor="middle">O(log n)</text>
+              <text x="312" y="154" text-anchor="middle">O(1)</text>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Ordne</b> jedem Beispiel seine Klasse <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th>Beispiel</th><th style="width:34%">Klasse</th></tr>
+            <tr><td>auf <code>liste[5]</code> zugreifen</td><td class="mono"><span class="loes">O(1)</span></td></tr>
+            <tr><td>binäre Suche</td><td class="mono"><span class="loes">O(log n)</span></td></tr>
+            <tr><td>Summe einer Liste</td><td class="mono"><span class="loes">O(n)</span></td></tr>
+            <tr><td>gute Sortierverfahren</td><td class="mono" style="white-space:nowrap"><span class="loes">O(n log n)</span></td></tr>
+            <tr><td>Bubblesort, alle Paare</td><td class="mono"><span class="loes">O(n²)</span></td></tr>
+            <tr><td>naive rekursive Fibonacci</td><td class="mono"><span class="loes">O(2ⁿ)</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> O-Notation</div>
+      <p class="lueckentext">Die <b>O-Notation</b> beschreibt, wie die Zahl der <span class="luecke" style="--b:26mm"><span class="loes">Schritte</span></span> eines Algorithmus wächst, wenn die Eingabegröße <em>n</em> <span class="luecke" style="--b:22mm"><span class="loes">groß wird</span></span>. Eine Schleife über <em>n</em> Elemente ergibt <span class="luecke" style="--b:20mm"><span class="loes">O(n)</span></span>, eine Schleife in einer Schleife <span class="luecke" style="--b:20mm"><span class="loes">O(n²)</span></span>. Meist betrachtet man den <span class="luecke" style="--b:28mm"><span class="loes">Worst Case</span></span>, also den ungünstigsten Fall. Die <b>Speicherkomplexität</b> gibt an, wie viel <span class="luecke" style="--b:28mm"><span class="loes">zusätzlichen</span></span> Speicher ein Algorithmus neben der Eingabe braucht; <span class="luecke" style="--b:20mm"><span class="loes">O(1)</span></span> heißt <i>in-place</i>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Schritte zählen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> für jeden Codeblock die O-Klasse <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <div class="spalten-3" style="margin-left:19px; grid-template-columns: 1fr 1fr 1fr 1fr">
+        <div>
+<pre class="code">x = <span class="z">42</span>
+y = x + <span class="z">1</span>
+print(y)</pre>
+          <p class="mt-s">① <span class="luecke" style="--b:24mm"><span class="loes">O(1)</span></span></p>
+        </div>
+        <div>
+<pre class="code">s = <span class="z">0</span>
+<span class="k">for</span> i <span class="k">in</span> range(n):
+    s += i</pre>
+          <p class="mt-s">② <span class="luecke" style="--b:24mm"><span class="loes">O(n)</span></span></p>
+        </div>
+        <div>
+<pre class="code"><span class="k">for</span> a <span class="k">in</span> L:
+  <span class="k">for</span> b <span class="k">in</span> L:
+    p += <span class="z">1</span></pre>
+          <p class="mt-s">③ <span class="luecke" style="--b:24mm"><span class="loes">O(n²)</span></span></p>
+        </div>
+        <div>
+<pre class="code"><span class="k">while</span> n &gt; <span class="z">1</span>:
+    n = n // <span class="z">2</span>
+    z += <span class="z">1</span></pre>
+          <p class="mt-s">④ <span class="luecke" style="--b:24mm"><span class="loes">O(log n)</span></span></p>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Begründe</b> deine Antwort zu ④ am Beispiel <em>n</em> = 16. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">16 → 8 → 4 → 2 → 1: nur 4 Durchläufe = log₂ 16; Halbieren braucht etwa log₂ n Schritte.</span></div>
+      <p class="teil"><span class="tb">c)</span>In Block ② wird in jedem Durchlauf eine binäre Suche ausgeführt. <b class="op">Ermittle</b> die neue O-Klasse. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">n Durchläufe mit je log n Schritten → O(n log n), wie gute Sortierverfahren.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Laufzeit messen, Speicher abschätzen, abwägen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Doppelte finden</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">hat_doppelte</span>(liste):
+    <span class="k">for</span> i <span class="k">in</span> range(len(liste)):
+        <span class="k">for</span> j <span class="k">in</span> range(i + <span class="z">1</span>, len(liste)):
+            <span class="k">if</span> liste[i] == liste[j]:
+                <span class="k">return</span> True
+    <span class="k">return</span> False</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Bestimme</b>, wie viele Vergleiche <code>hat_doppelte([1, 2, 3, 4])</code> ausführt. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">3 + 2 + 1 = 6 Vergleiche (allgemein n · (n − 1) / 2)</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Gib</b> die O-Klasse <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">O(n²) – zwei verschachtelte Schleifen über die Liste</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Nenne</b> eine Eingabe für den Best Case und eine für den Worst Case. <b class="op">Begründe</b> kurz. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Best: [5, 5, 1, 2] – nach 1 Vergleich fertig. Worst: list(range(n)) – keine Doppelten, alle Paare geprüft.</span></div>
+      <p class="teil"><span class="tb">d)</span>Für <em>n</em> = 1000 wurden 0,02 s gemessen (Beispielwert). <b class="op">Ermittle</b> die zu erwartenden Zeiten. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><td class="k" style="width:22%"><em>n</em></td><td>1000</td><td>2000</td><td>4000</td><td>8000</td></tr>
+        <tr><td class="k">Zeit (geschätzt)</td><td>0,02 s</td><td><span class="loes">0,08 s</span></td><td><span class="loes">0,32 s</span></td><td><span class="loes">1,28 s</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Speicher abschätzen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten-3">
+<pre class="code"><span class="k">def</span> <span class="f">maximum</span>(liste):
+    m = liste[<span class="z">0</span>]
+    <span class="k">for</span> x <span class="k">in</span> liste:
+        <span class="k">if</span> x &gt; m:
+            m = x
+    <span class="k">return</span> m</pre>
+<pre class="code"><span class="k">def</span> <span class="f">quadrate</span>(liste):
+    <span class="k">return</span> [x * x
+      <span class="k">for</span> x <span class="k">in</span> liste]
+
+
+</pre>
+<pre class="code"><span class="k">def</span> <span class="f">countdown</span>(n):
+    <span class="k">if</span> n == <span class="z">0</span>:
+        <span class="k">return</span>
+    countdown(n - <span class="z">1</span>)
+
+</pre>
+      </div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> für jede Funktion die Speicherkomplexität <b class="op">an</b> und <b class="op">begründe</b> sie. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:20%">Funktion</th><th style="width:16%">Speicher</th><th>Begründung</th></tr>
+        <tr><td class="mono">maximum</td><td class="mono"><span class="loes">O(1)</span></td><td><span class="loes">nur die Hilfsvariable m, egal wie lang die Liste ist</span></td></tr>
+        <tr><td class="mono">quadrate</td><td class="mono"><span class="loes">O(n)</span></td><td><span class="loes">legt eine neue Liste mit n Elementen an</span></td></tr>
+        <tr><td class="mono">countdown</td><td class="mono"><span class="loes">O(n)</span></td><td><span class="loes">Rekursion ist n Aufrufe tief (Aufrufstapel)</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum <code>countdown(100_000)</code> mit einem <code>RecursionError</code> abbricht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Alle 100 000 offenen Aufrufe liegen auf dem Aufrufstapel; Python erlaubt nur etwa 1000.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Zeit gegen Speicher</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 1fr 1fr">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Entwickle</b> eine Version von <code>hat_doppelte</code>, die jede Zahl nur einmal ansieht und gesehene Zahlen in einer Menge (<code>set</code>) speichert. <span class="afb">AFB III</span></p>
+          <div class="tipp mt-s"><b>Tipp:</b> <code>x in menge</code> dauert bei einem <code>set</code> etwa O(1); <code>menge.add(x)</code> fügt hinzu.</div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Lösungen. <b class="op">Beurteilt</b>, wann ihr welche Version einsetzen würdet. <span class="afb">AFB III</span></p>
+          <div class="linien eingerueckt" style="--z:4"><span class="loes">Neu: Zeit O(n), Speicher O(n). Alt: Zeit O(n²), Speicher O(1). Große Listen → neue Version; sehr knapper Speicher, kleine Listen → alte.</span></div>
+        </div>
+        <div class="codefeld">
+          <div class="kopfzeile"><span class="k">def</span> hat_doppelte_schnell(liste):</div>
+          <div class="zeilen" style="--z:7"><span class="loes">    gesehen = set()
+    for x in liste:
+        if x in gesehen:
+            return True
+        gesehen.add(x)
+    return False</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

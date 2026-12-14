@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Agile Softwareentwicklung – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Agile Softwareentwicklung" data-url="https://tinfo.space/students/informatik/algorithmen/softwareentwicklung/agile-entwicklung">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Klassisch oder agil? Vorgehensmodelle vergleichen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann klassische und agile Vorgehensmodelle vergleichen, Scrum und Kanban beschreiben, User Stories formulieren und ein passendes Vorgehen für ein Projekt begründen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="260" height="140" viewBox="0 0 260 140" aria-label="Oben vier Phasen nacheinander mit einem Produkt am Ende, unten drei Schleifen mit je einem wachsenden Zwischenstand">
+          <defs>
+            <marker id="ag-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <text x="4" y="12" font-size="11" font-weight="600" fill="#1F63C6">Klassisch</text>
+          <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3">
+            <rect x="4" y="20" width="36" height="22" rx="4"/><rect x="56" y="20" width="36" height="22" rx="4"/><rect x="108" y="20" width="36" height="22" rx="4"/><rect x="160" y="20" width="36" height="22" rx="4"/>
+          </g>
+          <g stroke="#1F2433" stroke-width="1.5" marker-end="url(#ag-pf)"><line x1="40" y1="31" x2="52" y2="31"/><line x1="92" y1="31" x2="104" y2="31"/><line x1="144" y1="31" x2="156" y2="31"/><line x1="196" y1="31" x2="214" y2="31"/></g>
+          <rect x="220" y="14" width="34" height="34" rx="4" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+          <text x="237" y="35" text-anchor="middle" font-size="10.5" fill="#1F2433">fertig</text>
+          <text x="4" y="72" font-size="11" font-weight="600" fill="#1E8449">Agil</text>
+          <g fill="none" stroke="#1E8449" stroke-width="1.6" stroke-dasharray="5 3">
+            <circle cx="40" cy="100" r="22"/><circle cx="120" cy="100" r="22"/><circle cx="200" cy="100" r="22"/>
+          </g>
+          <g stroke="#1F2433" stroke-width="1.5" marker-end="url(#ag-pf)"><line x1="64" y1="100" x2="94" y2="100"/><line x1="144" y1="100" x2="174" y2="100"/></g>
+          <g fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.3"><rect x="33" y="93" width="14" height="14" rx="2"/><rect x="110" y="90" width="20" height="20" rx="2"/><rect x="187" y="87" width="26" height="26" rx="2"/></g>
+          <g font-size="10.5" fill="#5B6272" text-anchor="middle"><text x="40" y="136">Sprint 1</text><text x="120" y="136">Sprint 2</text><text x="200" y="136">Sprint 3</text></g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Erst beim Ausprobieren klar <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Beim Wasserfallmodell wird alles nacheinander abgearbeitet. Doch was, wenn die Kund:innen erst beim Ausprobieren merken, was sie wirklich wollen?</p>
+        <p><b class="op">Beschreibe</b> den Unterschied der beiden Abläufe in der Grafik.</p>
+        <div class="linien" style="--z:2"><span class="loes">Klassisch: Phasen nacheinander, erst am Ende ein Produkt. Agil: kurze Runden, nach jeder ein wachsender Zwischenstand.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Klassisch und agil im Vergleich</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> die Tabelle. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:18%"></th><th style="width:41%">Klassisch (Wasserfall, V-Modell)</th><th>Agil (z. B. Scrum, Kanban)</th></tr>
+        <tr><td class="k">Planung</td><td>alles zu Beginn</td><td><span class="loes">grob zu Beginn, Details laufend</span></td></tr>
+        <tr><td class="k">Ablauf</td><td><span class="loes">Phasen nacheinander</span></td><td>kurze Iterationen (Sprints)</td></tr>
+        <tr><td class="k">Ergebnis</td><td>am Ende ein fertiges Produkt</td><td><span class="loes">nach jedem Sprint ein lauffähiger Zwischenstand</span></td></tr>
+        <tr><td class="k">Änderungen</td><td><span class="loes">teuer und schwierig</span></td><td><span class="loes">ausdrücklich erwünscht</span></td></tr>
+        <tr><td class="k">Kund:innen</td><td>vor allem am Anfang und Ende beteiligt</td><td><span class="loes">regelmäßig beteiligt, geben Feedback</span></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Kreuze</b> <b class="op">an</b>, welches Vorgehen passt, und <b class="op">begründe</b> kurz. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:36%">Projekt</th><th class="kreuz">klassisch</th><th class="kreuz">agil</th><th>Begründung</th></tr>
+        <tr><td>Steuersoftware für ein Beatmungsgerät</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td><span class="loes">klare, stabile Anforderungen, Sicherheit</span></td></tr>
+        <tr><td>Website für den Schulsportverein</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">Wünsche entstehen beim Ausprobieren</span></td></tr>
+        <tr><td>neue Lern-App mit Feedback von Schüler:innen</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">Anforderungen ändern sich, Feedback nötig</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Das V-Modell</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten-60-40">
+        <div>
+          <svg width="400" height="170" viewBox="0 0 400 170" aria-label="V-Modell: links drei Entwurfsphasen absteigend, unten Implementierung, rechts drei leere Testphasen aufsteigend, mit gestrichelten Verbindungen">
+            <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4">
+              <rect x="4" y="6" width="120" height="30" rx="5"/><rect x="36" y="50" width="120" height="30" rx="5"/><rect x="68" y="94" width="120" height="30" rx="5"/>
+            </g>
+            <rect x="140" y="134" width="120" height="30" rx="5" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3"/>
+            <g fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4">
+              <rect x="276" y="6" width="120" height="30" rx="5"/><rect x="244" y="50" width="120" height="30" rx="5"/><rect x="212" y="94" width="120" height="30" rx="5"/>
+            </g>
+            <g font-size="12" fill="#1F2433" text-anchor="middle">
+              <text x="64" y="25">Anforderungen</text><text x="96" y="69">Grobentwurf</text><text x="128" y="113">Feinentwurf</text><text x="200" y="153">Implementierung</text>
+            </g>
+            <g stroke="#5B6272" stroke-width="1.2" stroke-dasharray="5 3"><line x1="124" y1="21" x2="276" y2="21"/><line x1="156" y1="65" x2="244" y2="65"/><line x1="188" y1="109" x2="212" y2="109"/></g>
+            <g stroke="#1F2433" stroke-width="1"><line x1="286" y1="29" x2="386" y2="29"/><line x1="254" y1="73" x2="354" y2="73"/><line x1="222" y1="117" x2="322" y2="117"/></g>
+            <g class="loes" font-size="12" text-anchor="middle"><text x="336" y="26">Abnahmetest</text><text x="304" y="70">Systemtest</text><text x="272" y="114">Modultest</text></g>
+          </svg>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die rechte Seite mit Abnahmetest, Systemtest und Modultest. <span class="afb">AFB I</span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, was das V-Modell gegenüber dem Wasserfall verbessert. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Zu jeder Entwurfsphase gehört eine passende Testphase.</span></div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Begründe</b>, für welches Projekt aus A1 b) das V-Modell besonders gut passt. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Beatmungsgerät: stabile Anforderungen, Fehler wären gefährlich.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Scrum, Kanban, Prototypen und Architektur</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Scrum in Kürze</div>
+      <p class="lueckentext">Das <span class="luecke" style="--b:34mm"><span class="loes">Product Backlog</span></span> ist die Liste aller Wünsche, formuliert als <span class="luecke" style="--b:28mm"><span class="loes">User Stories</span></span>. In einem <span class="luecke" style="--b:20mm"><span class="loes">Sprint</span></span>, einem festen Zeitraum von z. B. 1–2 Wochen, setzt das Team ausgewählte Stories um. Im <span class="luecke" style="--b:20mm"><span class="loes">Daily</span></span> klärt es täglich kurz: Was habe ich geschafft? Was mache ich als Nächstes? Wo hänge ich? In <b>Review</b> und <span class="luecke" style="--b:30mm"><span class="loes">Retrospektive</span></span> führt es das Ergebnis vor, holt Feedback und verbessert die Zusammenarbeit.</p>
+    </div>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>User Stories schreiben</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="info mb">Muster: „Als <b>Schüler:in</b> möchte ich <b>meine Noten sehen</b>, damit <b>ich weiß, wo ich stehe</b>.“</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Formuliere</b> zwei User Stories für eine Vertretungsplan-App deiner Schule, einmal aus Sicht einer Lehrkraft. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Als Schüler:in möchte ich Änderungen für meine Klasse als Nachricht bekommen, damit ich nicht umsonst früh komme.
+Als Lehrkraft möchte ich sehen, welche Stunden ich vertreten muss, damit ich mich vorbereiten kann.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Tauscht</b> eure Stories <b class="op">aus</b> und <b class="op">prüft</b>, ob Rolle, Wunsch und Nutzen genannt sind. <b class="op">Notiert</b> eine Verbesserung. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">z. B. Nutzen fehlte: „damit ich nicht umsonst früh komme“ ergänzt.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Ein Kanban-Board lesen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten-60-40">
+        <div>
+          <svg width="400" height="150" viewBox="0 0 400 150" aria-label="Kanban-Board mit vier Spalten To Do, In Arbeit, Review, Fertig und Karten für ein Spiel">
+            <defs>
+              <marker id="ag-kb" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#C0262D"/></marker>
+            </defs>
+            <rect x="2" y="2" width="396" height="146" rx="6" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+            <g stroke="#A3A9B5" stroke-width="1"><line x1="101" y1="2" x2="101" y2="148"/><line x1="200" y1="2" x2="200" y2="148"/><line x1="299" y1="2" x2="299" y2="148"/><line x1="2" y1="26" x2="398" y2="26"/></g>
+            <g font-size="11.5" font-weight="700" fill="#1F2433" text-anchor="middle"><text x="51" y="18">To Do</text><text x="150" y="18">In Arbeit</text><text x="249" y="18">Review</text><text x="348" y="18">Fertig</text></g>
+            <g fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.2">
+              <rect x="9" y="36" width="85" height="34" rx="3"/><rect x="9" y="78" width="85" height="34" rx="3"/>
+              <rect x="108" y="36" width="85" height="34" rx="3"/><rect x="207" y="36" width="85" height="34" rx="3"/><rect x="306" y="36" width="85" height="34" rx="3"/>
+            </g>
+            <g font-size="10.5" fill="#1F2433" text-anchor="middle">
+              <text x="51" y="57">Startbildschirm</text>
+              <text x="51" y="92">Highscore</text><text x="51" y="105">speichern</text>
+              <text x="150" y="50">Spielfigur</text><text x="150" y="63">bewegen</text>
+              <text x="249" y="57">Punktezähler</text>
+              <text x="348" y="57">Menü</text>
+            </g>
+            <g class="loes">
+              <rect x="306" y="78" width="85" height="34" rx="3" fill="none" stroke="#C0262D" stroke-width="1.3" stroke-dasharray="4 2"/>
+              <text x="348" y="99" font-size="10.5" text-anchor="middle">Punktezähler</text>
+              <path d="M270 72 Q300 100 302 95" fill="none" stroke="#C0262D" stroke-width="1.6" marker-end="url(#ag-kb)"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span>Der Punktezähler hat das Review bestanden. <b class="op">Zeichne</b> <b class="op">ein</b>, wohin seine Karte wandert. <span class="afb">AFB I</span></p>
+          <p class="teil"><span class="tb">b)</span>Ein Teammitglied will jetzt zusätzlich „Startbildschirm“ und „Highscore“ beginnen. <b class="op">Beurteile</b> das mit der Kanban-Regel. <span class="afb">AFB III</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">Nein: nur wenige Aufgaben zugleich in Arbeit. Erst „Spielfigur bewegen“ fertig machen.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Prototyp, Architektur, Versionsverwaltung</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> die Teile einer Quiz-App der MVC-Architektur <b class="op">zu</b>: Model (M), View (V), Controller (C). <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px; grid-template-columns: 1fr 1fr 1fr">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">V</span></span> Frage anzeigen</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> Klick auswerten</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">M</span></span> Punktestand speichern</div>
+      </div>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Erläutere</b> einen Vorteil von MVC gegenüber einem Monolithen und den Nutzen eines Prototyps. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">MVC: Teile lassen sich getrennt entwickeln und austauschen; ein Monolith ist später schwer zu ändern. Prototyp: Ideen früh testen, bevor man viel Arbeit investiert.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Ergänze</b> die Begriffe zu Git (Lk). <span class="afb">AFB I</span></p>
+      <p class="lueckentext" style="margin-left:19px">Jede Änderung wird als <span class="luecke" style="--b:22mm"><span class="loes">Commit</span></span> mit Beschreibung gespeichert. In einem <span class="luecke" style="--b:22mm"><span class="loes">Branch</span></span> entwickelt man neue Funktionen, ohne den funktionierenden Stand zu gefährden.</p>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

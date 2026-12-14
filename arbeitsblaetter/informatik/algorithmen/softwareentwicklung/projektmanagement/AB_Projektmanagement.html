@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Projektmanagement – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Projektmanagement" data-url="https://tinfo.space/students/informatik/algorithmen/softwareentwicklung/projektmanagement">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Projektmanagement: Ein Teamprojekt planen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann das magische Dreieck erklären, Projektphasen passende Werkzeuge zuordnen, einen Projektstrukturplan und ein Gantt-Diagramm erstellen und unser Vorgehen begründen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="230" height="128" viewBox="0 0 230 128" aria-label="Drei vereinfachte Personen um einen Laptop, darüber ein Kalender mit Abgabetermin">
+          <!-- Kalender -->
+          <rect x="140" y="6" width="80" height="62" rx="5" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <rect x="140" y="6" width="80" height="16" rx="5" fill="#FBEAEA" stroke="#D64545" stroke-width="1.3"/>
+          <text x="180" y="18" text-anchor="middle" font-size="10.5" font-weight="700" fill="#D64545">Abgabe</text>
+          <text x="180" y="54" text-anchor="middle" font-size="22" font-weight="700" fill="#1F2433">4</text>
+          <text x="180" y="65" text-anchor="middle" font-size="10.5" fill="#5B6272">Wochen</text>
+          <!-- Laptop -->
+          <rect x="70" y="80" width="56" height="34" rx="3" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <line x1="60" y1="118" x2="136" y2="118" stroke="#1F2433" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- Personen -->
+          <g fill="#fff" stroke="#1F2433" stroke-width="1.5">
+            <circle cx="30" cy="62" r="9"/><path d="M14 104 Q30 74 46 104"/>
+            <circle cx="98" cy="40" r="9"/><path d="M82 72 Q98 52 114 72"/>
+            <circle cx="166" cy="90" r="9"/><path d="M150 124 Q166 102 182 124"/>
+          </g>
+          <text x="20" y="20" font-size="22" font-weight="700" fill="#F2A12E">?</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Vier Wochen bis zur Abgabe <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Im informatischen Projekt entwickelt ihr im Team eine eigene Lösung, z. B. ein Spiel, eine Web-App oder ein vernetztes Gerät.</p>
+        <p><b class="op">Nenne</b> zwei Dinge, die schiefgehen können, wenn das Team ohne Plan startet.</p>
+        <div class="linien" style="--z:2"><span class="loes">Zwei arbeiten am Gleichen, anderes bleibt liegen. Kurz vor der Abgabe ist nichts fertig.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Das magische Dreieck</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten-40-60">
+        <div>
+          <svg width="250" height="170" viewBox="0 0 250 170" aria-label="Dreieck mit drei leeren Beschriftungslinien an den Ecken und dem Wort Projekt in der Mitte">
+            <path d="M125 28 L222 140 L28 140 Z" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.8"/>
+            <text x="125" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#1F63C6">Projekt</text>
+            <g fill="#1F2433"><circle cx="125" cy="28" r="4"/><circle cx="222" cy="140" r="4"/><circle cx="28" cy="140" r="4"/></g>
+            <g stroke="#1F2433" stroke-width="1"><line x1="70" y1="18" x2="180" y2="18"/><line x1="4" y1="162" x2="110" y2="162"/><line x1="140" y1="162" x2="246" y2="162"/></g>
+            <g class="loes" font-size="12" text-anchor="middle"><text x="125" y="14">Qualität (Umfang)</text><text x="57" y="158">Zeit</text><text x="193" y="158">Kosten</text></g>
+          </svg>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die Ecken des magischen Dreiecks. <span class="afb">AFB I</span></p>
+          <p class="teil"><span class="tb">b)</span>Zwei Wochen vor der Abgabe möchte euer Team noch einen Mehrspielermodus einbauen. <b class="op">Erläutere</b> mit dem Dreieck die Folgen. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:4"><span class="loes">Mehr Umfang in gleicher Zeit geht nur mit mehr Leuten (Kosten) oder weniger Qualität. Sonst muss die Abgabe später sein. Eine Ecke zieht an den anderen.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Magisches Dreieck</div>
+      <p class="lueckentext">Jedes Projekt bewegt sich zwischen <span class="luecke" style="--b:24mm"><span class="loes">Qualität</span></span> (Umfang), <span class="luecke" style="--b:18mm"><span class="loes">Zeit</span></span> und <span class="luecke" style="--b:20mm"><span class="loes">Kosten</span></span> (Ressourcen). Verändert man eine Ecke, wirkt sich das auf die <span class="luecke" style="--b:22mm"><span class="loes">anderen</span></span> aus: Mehr Funktionen in gleicher Zeit gehen nur mit <span class="luecke" style="--b:30mm"><span class="loes">mehr Leuten</span></span> oder weniger Qualität.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Projektphasen und Werkzeuge</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jeder Phase das passende Werkzeug <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 1 Idee finden</div>
+        <div class="eintrag"><b>A</b> Gantt-Diagramm oder Sprints</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">F</span></span> 2 Beteiligte klären</div>
+        <div class="eintrag"><b>B</b> Dokumentation und Reflexion</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 3 Aufgaben zerlegen</div>
+        <div class="eintrag"><b>C</b> Kanban-Board, regelmäßige Treffen</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 4 Zeit planen</div>
+        <div class="eintrag"><b>D</b> Brainstorming, Mindmap, 6-3-5-Methode</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 5 Durchführen</div>
+        <div class="eintrag"><b>E</b> Projektstrukturplan oder User Stories</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 6 Abschließen</div>
+        <div class="eintrag"><b>F</b> Stakeholderanalyse</div>
+      </div>
+      <p class="teil mt"><span class="tb">b)</span>Eine Stakeholderanalyse fragt: Wer hat Interesse, wer ist betroffen, wer entscheidet? <b class="op">Wende</b> sie auf eine Quiz-App für die 5. Klassen <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Interesse: Projektteam, Lehrkraft der Klasse 5. Betroffen: Fünftklässler:innen als Nutzer. Entscheidet: Informatiklehrkraft (Bewertung).</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Aufgaben zerlegen und Zeit planen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Projektstrukturplan (PSP)</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>Präsentation</span><span>Fragenkatalog sammeln</span><span>Werbeplakat</span><span>Punktestand</span><span>Test mit Fünftklässler:innen</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> den PSP mit Arbeitspaketen aus dem Wortspeicher. Eines passt nicht. <span class="afb">AFB I</span></p>
+      <svg width="660" height="214" viewBox="0 0 660 214" aria-label="Projektstrukturplan als Baum: Projekt oben, darunter vier Teilprojekte mit Arbeitspaketen, vier Felder sind leer">
+        <rect x="220" y="4" width="220" height="30" rx="5" fill="#1F2433"/>
+        <text x="330" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Quiz-App für die 5. Klassen</text>
+        <g stroke="#1F2433" stroke-width="1.2" fill="none">
+          <path d="M330 34 V46 M82 46 H578 M82 46 V56 M247 46 V56 M413 46 V56 M578 46 V56"/>
+          <path d="M14 86 V151 M14 109 H22 M14 151 H22"/>
+          <path d="M179 86 V193 M179 109 H187 M179 151 H187 M179 193 H187"/>
+          <path d="M345 86 V109 M345 109 H353"/>
+          <path d="M510 86 V151 M510 109 H518 M510 151 H518"/>
+        </g>
+        <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4">
+          <rect x="6" y="56" width="152" height="30" rx="5"/><rect x="171" y="56" width="152" height="30" rx="5"/><rect x="337" y="56" width="152" height="30" rx="5"/><rect x="502" y="56" width="152" height="30" rx="5"/>
+        </g>
+        <g font-size="12" font-weight="700" fill="#1F63C6" text-anchor="middle"><text x="82" y="75">1 Planung</text><text x="247" y="75">2 Umsetzung</text><text x="413" y="75">3 Test</text><text x="578" y="75">4 Abschluss</text></g>
+        <g fill="#fff" stroke="#1F2433" stroke-width="1.2">
+          <rect x="22" y="92" width="136" height="34" rx="4"/><rect x="22" y="134" width="136" height="34" rx="4"/>
+          <rect x="187" y="92" width="136" height="34" rx="4"/><rect x="187" y="134" width="136" height="34" rx="4"/><rect x="187" y="176" width="136" height="34" rx="4"/>
+          <rect x="353" y="92" width="136" height="34" rx="4"/>
+          <rect x="518" y="92" width="136" height="34" rx="4"/><rect x="518" y="134" width="136" height="34" rx="4"/>
+        </g>
+        <g font-size="10.5" fill="#1F2433">
+          <text x="28" y="106">1.1 Anforderungen</text><text x="28" y="119">mit Klasse 5 besprechen</text>
+          <text x="28" y="148">1.2</text>
+          <text x="193" y="113">2.1 Startbildschirm</text>
+          <text x="193" y="148">2.2 Fragen anzeigen</text><text x="193" y="161">und auswerten</text>
+          <text x="193" y="190">2.3</text>
+          <text x="359" y="106">3.1</text>
+          <text x="524" y="113">4.1 Dokumentation</text>
+          <text x="524" y="148">4.2</text>
+        </g>
+        <g class="loes" font-size="10.5">
+          <text x="46" y="148">Fragenkatalog</text><text x="46" y="162">sammeln</text>
+          <text x="211" y="190">Punktestand</text>
+          <text x="377" y="106">Test mit echten</text><text x="377" y="120">Fünftklässler:innen</text>
+          <text x="542" y="148">Präsentation</text>
+        </g>
+      </svg>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Erkläre</b>, warum ein PSP die Arbeit im Team erleichtert. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Kleine Arbeitspakete: Man sieht, was zu tun ist, und kann sie im Team verteilen.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Gantt-Diagramm</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">Plan: Planung in Woche 1. Startbildschirm in Woche 2. Fragen &amp; Auswertung in Woche 2 und 3. Test in der ersten Hälfte von Woche 4. Dokumentation &amp; Präsentation von der Mitte der Woche 3 bis Ende Woche 4.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Zeichne</b> die Balken in das Gantt-Diagramm <b class="op">ein</b>. <span class="afb">AFB I</span></p>
+      <svg width="640" height="164" viewBox="0 0 640 164" aria-label="Leeres Gantt-Diagramm mit fünf Aufgaben und vier Wochen" style="margin-left:19px">
+        <defs>
+          <pattern id="pm-schraffur" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#C0262D" stroke-width="1.6"/></pattern>
+        </defs>
+        <rect x="1" y="1" width="638" height="162" fill="#fff" stroke="#A3A9B5"/>
+        <g stroke="#A3A9B5" stroke-width="1"><line x1="190" y1="1" x2="190" y2="163"/><line x1="302" y1="1" x2="302" y2="163"/><line x1="414" y1="1" x2="414" y2="163"/><line x1="526" y1="1" x2="526" y2="163"/>
+          <line x1="1" y1="28" x2="639" y2="28"/><line x1="1" y1="55" x2="639" y2="55"/><line x1="1" y1="82" x2="639" y2="82"/><line x1="1" y1="109" x2="639" y2="109"/><line x1="1" y1="136" x2="639" y2="136"/></g>
+        <g stroke="#E3E6EC" stroke-width="1" stroke-dasharray="3 3"><line x1="246" y1="28" x2="246" y2="163"/><line x1="358" y1="28" x2="358" y2="163"/><line x1="470" y1="28" x2="470" y2="163"/><line x1="582" y1="28" x2="582" y2="163"/></g>
+        <g font-size="12" font-weight="700" fill="#1F2433" text-anchor="middle"><text x="246" y="19">Woche 1</text><text x="358" y="19">Woche 2</text><text x="470" y="19">Woche 3</text><text x="582" y="19">Woche 4</text></g>
+        <g font-size="11.5" fill="#1F2433"><text x="10" y="46">Planung</text><text x="10" y="73">Startbildschirm</text><text x="10" y="100">Fragen &amp; Auswertung</text><text x="10" y="127">Test</text><text x="10" y="154">Dokumentation &amp; Präsentation</text></g>
+        <g class="loes">
+          <rect x="194" y="34" width="104" height="15" fill="url(#pm-schraffur)" stroke="#C0262D" stroke-width="1.2"/>
+          <rect x="306" y="61" width="104" height="15" fill="url(#pm-schraffur)" stroke="#C0262D" stroke-width="1.2"/>
+          <rect x="306" y="88" width="216" height="15" fill="url(#pm-schraffur)" stroke="#C0262D" stroke-width="1.2"/>
+          <rect x="530" y="115" width="50" height="15" fill="url(#pm-schraffur)" stroke="#C0262D" stroke-width="1.2"/>
+          <rect x="472" y="142" width="162" height="15" fill="url(#pm-schraffur)" stroke="#C0262D" stroke-width="1.2"/>
+        </g>
+      </svg>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Erkläre</b> an einem Beispiel, was die Frage „Was hängt wovon ab?“ für den Plan bedeutet. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Der Test kann erst starten, wenn Fragen &amp; Auswertung fertig sind.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Klassisch oder agil planen?</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Entscheidet</b>, ob ihr die Quiz-App klassisch (alles vorab, Wasserfall) oder agil (in Sprints) plant. <b class="op">Begründet</b> eure Wahl. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">z. B. agil: Die Klasse 5 kann nach jedem Sprint testen und Wünsche äußern; Fragen und Design ändern sich noch. Klassisch wäre möglich, wenn die Anforderungen schon feststehen.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

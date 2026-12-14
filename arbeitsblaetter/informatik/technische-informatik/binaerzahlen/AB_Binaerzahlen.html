@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Binärzahlen – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Technische Informatik" data-thema="Binärzahlen" data-url="https://tinfo.space/students/informatik/technische-informatik/binaerzahlen">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Binärzahlen: Wie zählt ein Computer mit 0 und 1?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann erklären, warum Computer mit zwei Zuständen arbeiten, und Zahlen zwischen dem Binär- und dem Dezimalsystem umrechnen.</p>
+
+    <!-- Einstieg: Zählen mit einer Hand -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="124" viewBox="0 0 236 124" aria-label="Schematische Hand mit fünf Fingern; Finger mit den Werten 16, 4 und 2 sind ausgestreckt, 8 und 1 eingeklappt">
+          <!-- Stellenwerte -->
+          <g font-size="12" font-weight="700" fill="#1F63C6" text-anchor="middle">
+            <text x="42" y="14">16</text><text x="80" y="14">8</text><text x="118" y="14">4</text><text x="156" y="14">2</text><text x="194" y="14">1</text>
+          </g>
+          <!-- ausgestreckte Finger (Bit 1) -->
+          <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5">
+            <rect x="29" y="22" width="26" height="76" rx="12"/>
+            <rect x="105" y="22" width="26" height="76" rx="12"/>
+            <rect x="143" y="22" width="26" height="76" rx="12"/>
+          </g>
+          <!-- eingeklappte Finger (Bit 0), gestrichelt -->
+          <g fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3" stroke-dasharray="4 3">
+            <rect x="67" y="66" width="26" height="32" rx="12"/>
+            <rect x="181" y="66" width="26" height="32" rx="12"/>
+          </g>
+          <!-- Handfläche -->
+          <rect x="20" y="84" width="196" height="36" rx="12" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+          <text x="118" y="107" text-anchor="middle" font-size="11" fill="#5B6272">ausgestreckt = 1 · eingeklappt = 0</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Zählen mit einer Hand <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Meist zählt man mit einer Hand bis 5. Mit Stellenwerten geht mehr. <b class="op">Berechne</b> die Zahl, die die Hand zeigt. <b class="op">Notiere</b> auch die größte Zahl, die eine Hand zeigen kann.</p>
+        <div class="linien" style="--z:1"><span class="loes">16 + 4 + 2 = 22 · größte Zahl: 31 (alle Finger)</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Analog oder digital?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb"><b>Analog:</b> beliebig viele Zwischenwerte möglich. <b>Digital:</b> nur klar getrennte Werte.</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> für jedes Beispiel <b class="op">an</b>, ob es analog oder digital ist. <span class="afb">AFB I</span></p>
+      <div class="spalten" style="margin-left:19px">
+        <table class="raster">
+          <tr><th>Beispiel</th><th class="kreuz">analog</th><th class="kreuz">digital</th></tr>
+          <tr><td>Temperatur im Zimmer</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+          <tr><td>Farbe einer Ampel</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+          <tr><td>Wasserstand im Glas</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        </table>
+        <table class="raster">
+          <tr><th>Beispiel</th><th class="kreuz">analog</th><th class="kreuz">digital</th></tr>
+          <tr><td>Lichtschalter (an/aus)</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+          <tr><td>Augenzahl eines Würfels</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+          <tr><td>Länge eines Bleistifts</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        </table>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span>Ein Computer enthält Milliarden winziger Schalter (Transistoren). <b class="op">Erkläre</b>, warum er nur die zwei Zustände „Strom an“ und „Strom aus“ nutzt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Zwei Zustände lassen sich sehr zuverlässig unterscheiden, auch wenn die Spannung etwas schwankt. Bei vielen Stufen käme es leichter zu Verwechslungen.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Bit, Byte und Binärsystem</div>
+      <p class="lueckentext">Computer arbeiten mit nur zwei Zuständen: <b>1</b> (Strom an) und <b>0</b> (Strom <span class="luecke" style="--b:16mm"><span class="loes">aus</span></span>). Eine solche Stelle heißt <span class="luecke" style="--b:18mm"><span class="loes">Bit</span></span>, <span class="luecke" style="--b:10mm"><span class="loes">8</span></span> Bit ergeben ein <span class="luecke" style="--b:20mm"><span class="loes">Byte</span></span>. Im <b>Binärsystem</b> gibt es nur die Ziffern 0 und 1. Jede Stelle hat den <span class="luecke" style="--b:26mm"><span class="loes">doppelten</span></span> Wert der Stelle rechts daneben: 1, 2, 4, 8, <span class="luecke" style="--b:12mm"><span class="loes">16</span></span>, <span class="luecke" style="--b:12mm"><span class="loes">32</span></span>, <span class="luecke" style="--b:12mm"><span class="loes">64</span></span>, <span class="luecke" style="--b:14mm"><span class="loes">128</span></span>. Im Dezimalsystem hat jede Stelle dagegen den <span class="luecke" style="--b:26mm"><span class="loes">zehnfachen</span></span> Wert.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Binär → Dezimal</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Berechne</b> den Dezimalwert. Die erste Zeile ist ein Beispiel. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th class="k" style="width:7%">128</th><th class="k" style="width:7%">64</th><th class="k" style="width:7%">32</th><th class="k" style="width:7%">16</th><th class="k" style="width:7%">8</th><th class="k" style="width:7%">4</th><th class="k" style="width:7%">2</th><th class="k" style="width:7%">1</th><th>Rechnung = Dezimalzahl</th></tr>
+        <tr><td class="mono">1</td><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td><td>128 + 16 + 4 + 1 = <b>149</b></td></tr>
+        <tr><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td><td><span class="loes">4 + 1 = 5</span></td></tr>
+        <tr><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td><td><span class="loes">8 + 2 = 10</span></td></tr>
+        <tr><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td><td class="mono">1</td><td><span class="loes">16 + 8 + 2 + 1 = 27</span></td></tr>
+        <tr><td class="mono">1</td><td class="mono">1</td><td class="mono">1</td><td class="mono">1</td><td class="mono">1</td><td class="mono">1</td><td class="mono">1</td><td class="mono">1</td><td><span class="loes">128 + 64 + … + 1 = 255</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Markiere</b> in der Tabelle alle ungeraden Zahlen. <b class="op">Erkläre</b>, woran du an der Binärzahl sofort erkennst, ob sie ungerade ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Ungerade: 149, 5, 27, 255. Die letzte Stelle ist eine 1, denn nur der Stellenwert 1 ist ungerade; alle anderen sind gerade.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Dezimal → Binär umrechnen und Bits zählen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Zwei Wege ins Binärsystem</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+          <div class="info mb"><b>Methode 1: Stellenwerte abziehen.</b> Beginne beim größten Stellenwert, der noch hineinpasst.<br>Beispiel 45: 45 − 32 = 13 → 13 − 8 = 5 → 5 − 4 = 1 → 1 − 1 = 0. Also 32, 8, 4, 1 → <b class="mono">101101</b></div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Rechne</b> 26 und 100 mit Methode 1 ins Binärsystem <b class="op">um</b>. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:5"><span class="loes">26 − 16 = 10 → 10 − 8 = 2 → 2 − 2 = 0<br>16, 8, 2 → 11010<br>100 − 64 = 36 → 36 − 32 = 4 → 4 − 4 = 0<br>64, 32, 4 → 1100100</span></div>
+        </div>
+        <div>
+          <div class="info mb"><b>Methode 2: Durch 2 teilen.</b> Die Reste <b>von unten nach oben</b> gelesen ergeben die Binärzahl.</div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Rechne</b> 37 mit Methode 2 <b class="op">um</b>. <span class="afb">AFB I</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th>Rechnung</th><th>Ergebnis</th><th>Rest</th></tr>
+            <tr><td class="k">37 : 2 =</td><td><span class="loes">18</span></td><td><span class="loes">1</span></td></tr>
+            <tr><td class="k"><span class="loes">18 : 2 =</span></td><td><span class="loes">9</span></td><td><span class="loes">0</span></td></tr>
+            <tr><td class="k"><span class="loes">9 : 2 =</span></td><td><span class="loes">4</span></td><td><span class="loes">1</span></td></tr>
+            <tr><td class="k"><span class="loes">4 : 2 =</span></td><td><span class="loes">2</span></td><td><span class="loes">0</span></td></tr>
+            <tr><td class="k"><span class="loes">2 : 2 =</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td></tr>
+            <tr><td class="k"><span class="loes">1 : 2 =</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td></tr>
+          </table>
+          <p class="mt-s" style="margin-left:19px">37 = <span class="luecke" style="--b:30mm"><span class="loes mono">100101</span></span>₂</p>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Überprüfe</b> deine drei Ergebnisse, indem du sie zurück ins Dezimalsystem rechnest. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">11010 = 16 + 8 + 2 = 26 ✓ · 1100100 = 64 + 32 + 4 = 100 ✓ · 100101 = 32 + 4 + 1 = 37 ✓</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Wie viele Werte passen in n Bits?</h2><span class="zusatz">a) allein, b) und c) zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="info mb">Mit <i>n</i> Bits kann man <b>2<sup><i>n</i></sup></b> verschiedene Werte darstellen (wichtig z. B. für IP-Adressen und Farbwerte).</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><td class="k" style="width:30%">Anzahl Bits <i>n</i></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>8</td><td>10</td></tr>
+        <tr><td class="k">Anzahl Werte 2<sup><i>n</i></sup></td><td>2</td><td><span class="loes">4</span></td><td><span class="loes">8</span></td><td><span class="loes">16</span></td><td><span class="loes">32</span></td><td><span class="loes">256</span></td><td><span class="loes">1024</span></td></tr>
+        <tr><td class="k">größte Zahl</td><td>1</td><td><span class="loes">3</span></td><td><span class="loes">7</span></td><td><span class="loes">15</span></td><td><span class="loes">31</span></td><td><span class="loes">255</span></td><td><span class="loes">1023</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span>Lina sagt: „Mit 8 Bit gibt es 256 Werte. Also ist 256 die größte Zahl.“ <b class="op">Erklärt</b> euch gegenseitig, was an Linas Aussage falsch ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Es gibt 256 Werte, aber man beginnt bei 0 zu zählen: 0 bis 255. Die größte Zahl ist 11111111 = 255.</span></div>
+      <p class="teil"><span class="tb">c)</span>Ein Hotel hat 300 Zimmer. Jedes Zimmer bekommt eine eigene Binärnummer. <b class="op">Bestimmt</b>, wie viele Bits mindestens nötig sind, und <b class="op">begründet</b> eure Antwort. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">8 Bit reichen nicht: 2⁸ = 256 Nummern sind weniger als 300. Mit 9 Bit gibt es 2⁹ = 512 Nummern. Also mindestens 9 Bit.</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… erklären, warum Computer mit 0 und 1 arbeiten.</td><td></td><td></td><td></td></tr>
+        <tr><td>… Binär- und Dezimalzahlen ineinander umrechnen.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Notiere</b>, welche Methode du lieber nutzt (Becimal auf der Website hilft beim Üben). <span class="satzanfang">Ich nutze lieber …, weil …</span></p>
+      <div class="linien" style="--z:1"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

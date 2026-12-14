@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Textanalyse – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Textanalyse" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/fortgeschritten/textanalyse">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Textanalyse: Wörter zählen mit einem Dictionary</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann einen Text mit <code>.split()</code> in Wörter zerlegen, ein Dictionary als Zähler nutzen und das häufigste Element eines Textes bestimmen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="280" height="132" viewBox="0 0 280 132" aria-label="Ein Satz auf einem Zettel und eine Zähltabelle mit fünf Wörtern">
+          <defs>
+            <marker id="txt-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Zettel -->
+          <rect x="4" y="22" width="112" height="84" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <g font-size="12" class="mono" fill="#1F2433">
+            <text x="14" y="48">die katze</text><text x="14" y="68">jagt die maus</text><text x="14" y="88">die maus rennt</text>
+          </g>
+          <line x1="122" y1="64" x2="144" y2="64" stroke="#1F2433" stroke-width="2" marker-end="url(#txt-pf)"/>
+          <!-- Tabelle -->
+          <g stroke="#1F2433" stroke-width="1.1" fill="none">
+            <rect x="152" y="6" width="124" height="122"/>
+            <line x1="152" y1="28" x2="276" y2="28"/><line x1="152" y1="48" x2="276" y2="48"/><line x1="152" y1="68" x2="276" y2="68"/>
+            <line x1="152" y1="88" x2="276" y2="88"/><line x1="152" y1="108" x2="276" y2="108"/>
+            <line x1="216" y1="6" x2="216" y2="128"/>
+          </g>
+          <rect x="152.5" y="6.5" width="123" height="21" fill="#F3F4F7"/>
+          <g font-size="11" font-weight="600" fill="#1F2433"><text x="160" y="22">Wort</text><text x="222" y="22">Anzahl</text></g>
+          <g font-size="11.5" class="mono" fill="#1F2433">
+            <text x="160" y="43">die</text><text x="160" y="63">katze</text><text x="160" y="83">jagt</text><text x="160" y="103">maus</text><text x="160" y="123">rennt</text>
+          </g>
+          <g class="loes" font-size="12" text-anchor="middle">
+            <text x="246" y="43">3</text><text x="246" y="63">1</text><text x="246" y="83">1</text><text x="246" y="103">2</text><text x="246" y="123">1</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Zählen von Hand <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Wie oft kommt jedes Wort vor? Ein Programm soll das für sehr lange Texte herausfinden.</p>
+        <p><b class="op">Ergänze</b> die Tabelle. <b class="op">Beschreibe</b>, wie du beim Zählen vorgegangen bist.</p>
+        <div class="linien" style="--z:2"><span class="loes">Wort für Wort lesen; ist das Wort neu, eine Zeile mit 1 anlegen, sonst die Anzahl um 1 erhöhen.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Text zerlegen und Dictionary benutzen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+<pre class="code">text = <span class="s">"die katze jagt die maus"</span>
+woerter = text.split()
+
+zaehler = {}
+zaehler[<span class="s">"die"</span>] = <span class="z">3</span>
+zaehler[<span class="s">"maus"</span>] = <span class="z">2</span></pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> den Wert jedes Ausdrucks <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k mono" style="width:50%">woerter</td><td class="mono"><span class="loes">['die', 'katze', 'jagt', 'die', 'maus']</span></td></tr>
+            <tr><td class="k mono">len(woerter)</td><td class="mono"><span class="loes">5</span></td></tr>
+            <tr><td class="k mono">zaehler["die"]</td><td class="mono"><span class="loes">3</span></td></tr>
+            <tr><td class="k mono">"katze" in zaehler</td><td class="mono"><span class="loes">False</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b> den Unterschied beim Zugriff auf eine Liste und auf ein Dictionary. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Eine Liste greift über eine Zahl (Index) zu, z. B. woerter[1]. Ein Dictionary über einen frei wählbaren Schlüssel, z. B. zaehler["die"].</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Zählen mit einem Dictionary</div>
+      <p class="lueckentext"><code>text.split()</code> zerlegt einen Text an den <span class="luecke" style="--b:30mm"><span class="loes">Leerzeichen</span></span> in eine Liste von Wörtern. Ein Dictionary ordnet jedem <span class="luecke" style="--b:24mm"><span class="loes">Schlüssel</span></span> (hier: dem Wort) einen <span class="luecke" style="--b:20mm"><span class="loes">Wert</span></span> (hier: seine Anzahl) zu. Mit <code>wort in zaehler</code> prüft man, ob ein Schlüssel schon <span class="luecke" style="--b:24mm"><span class="loes">vorhanden</span></span> ist. Kurz zählt man so: <code>zaehler[wort] =</code> <span class="luecke" style="--b:50mm"><span class="loes mono">zaehler.get(wort, 0) + 1</span></span>. Die Methode <code>.get(wort, 0)</code> liefert <span class="luecke" style="--b:10mm"><span class="loes">0</span></span>, wenn das Wort neu ist.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Wörter zählen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+<pre class="code">text = <span class="s">"die katze jagt die maus die maus rennt"</span>
+zaehler = {}
+<span class="k">for</span> wort <span class="k">in</span> text.split():
+    <span class="k">if</span> wort <span class="k">in</span> zaehler:
+        zaehler[wort] += <span class="z">1</span>
+    <span class="k">else</span>:
+        zaehler[wort] = <span class="z">1</span>
+print(zaehler)</pre>
+      <div class="spalten mt-s">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> die Ausgabe des Programms <b class="op">an</b>. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt mono" style="--z:2"><span class="loes">{'die': 3, 'katze': 1, 'jagt': 1,<br>'maus': 2, 'rennt': 1}</span></div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erläutere</b>, warum der <code>else</code>-Zweig nötig ist. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Ein neues Wort ist noch kein Schlüssel. zaehler[wort] += 1 gäbe dann einen KeyError.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Das Häufigste finden und eigene Analysen schreiben</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Das häufigste Wort bestimmen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+<pre class="code"><span class="c"># zaehler wie in A2</span>
+haeufigstes = <span class="s">""</span>
+max_anzahl = <span class="z">0</span>
+<span class="k">for</span> wort <span class="k">in</span> zaehler:
+    <span class="k">if</span> zaehler[wort] &gt; max_anzahl:
+        max_anzahl = zaehler[wort]
+        haeufigstes = wort
+print(haeufigstes, max_anzahl)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> die Schleife. <b class="op">Trage</b> die Werte nach jedem Durchlauf <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th>wort</th><th>zaehler[wort]</th><th>max_anzahl</th><th>haeufigstes</th></tr>
+            <tr><td class="mono">die</td><td><span class="loes">3</span></td><td><span class="loes">3</span></td><td class="mono"><span class="loes">die</span></td></tr>
+            <tr><td class="mono">katze</td><td><span class="loes">1</span></td><td><span class="loes">3</span></td><td class="mono"><span class="loes">die</span></td></tr>
+            <tr><td class="mono">jagt</td><td><span class="loes">1</span></td><td><span class="loes">3</span></td><td class="mono"><span class="loes">die</span></td></tr>
+            <tr><td class="mono">maus</td><td><span class="loes">2</span></td><td><span class="loes">3</span></td><td class="mono"><span class="loes">die</span></td></tr>
+            <tr><td class="mono">rennt</td><td><span class="loes">1</span></td><td><span class="loes">3</span></td><td class="mono"><span class="loes">die</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span>Für <code>"rot blau rot grün blau rot gelb blau"</code> gilt <code>{'rot': 3, 'blau': 3, …}</code>. <b class="op">Beurteile</b>, welches Wort ausgegeben wird und ob das Ergebnis aussagekräftig ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">rot, weil wegen &gt; nur ein echt größerer Wert ersetzt; blau (gleich oft) wird übersehen. Bei Gleichstand sollte man alle besten Wörter ausgeben.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Buchstaben statt Wörter</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Dasselbe Muster funktioniert für Zeichen. <b class="op">Ergänze</b> die Zählschleife. Leerzeichen sollen nicht gezählt werden. <span class="afb">AFB II</span></p>
+      <div class="spalten" style="grid-template-columns: 1fr 210px; margin-left:19px; width:calc(100% - 19px)">
+        <div class="codefeld">
+          <div class="kopfzeile">text = "programmieren macht wirklich freude"
+zaehler = {}</div>
+          <div class="zeilen" style="--z:3"><span class="loes">for zeichen in text:
+    if zeichen != " ":
+        zaehler[zeichen] = zaehler.get(zeichen, 0) + 1</span></div>
+        </div>
+        <div>
+          <p class="teil" style="padding-left:0"><span class="tb">b)</span><b class="op">Bestimme</b> den häufigsten Buchstaben. <span class="afb">AFB I</span></p>
+          <div class="linien" style="--z:1"><span class="loes">r, 5-mal</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Eigene Analysen programmieren</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="spalten" style="grid-template-columns: minmax(0,1fr) minmax(0,1fr)">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b>: Zähle jeden Vokal (a, e, i, o, u). <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile">t = "informatik ist ein spannendes fach"
+v = {}    # Vokal -&gt; Anzahl</div>
+            <div class="zeilen" style="--z:3"><span class="loes">for zeichen in t:
+    if zeichen in "aeiou":
+        v[zeichen] = v.get(zeichen, 0) + 1</span></div>
+          </div>
+          <p class="lueckentext mt-s" style="margin-left:19px">Ergebnis: <span class="luecke" style="--b:52mm"><span class="loes mono">{'i': 4, 'o': 1, 'a': 3, 'e': 3}</span></span></p>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Implementiere</b>: Gib für <code>"rot blau rot grün blau rot gelb blau"</code> alle Wörter aus, die mindestens 2-mal vorkommen. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"># zaehler ist schon gefüllt</div>
+            <div class="zeilen" style="--z:3"><span class="loes">for wort in zaehler:
+    if zaehler[wort] >= 2:
+        print(wort)   # rot, blau</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt"><span class="tb">c)</span><b class="op">Entwickle</b> einen Ausdruck, der angibt, wie viele <b>verschiedene</b> Wörter ein Text enthält. <b class="op">Vergleicht</b> eure Lösungen und <b class="op">berechnet</b> den Wert für „wenn fliegen hinter fliegen fliegen fliegen fliegen fliegen nach“. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">len(zaehler) – jedes Wort ist genau einmal Schlüssel. Ergebnis: 4 (wenn, fliegen, hinter, nach)</span></div>
+    </section>
+
+  </main>
+</section>
+
+</body>
+</html>

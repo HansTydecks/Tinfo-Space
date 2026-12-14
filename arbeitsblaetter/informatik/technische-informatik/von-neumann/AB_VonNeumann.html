@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Von-Neumann-Architektur – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Technische Informatik" data-thema="Von-Neumann-Architektur" data-url="https://tinfo.space/students/informatik/technische-informatik/von-neumann">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Von-Neumann-Architektur: ein Bauplan für fast alle Computer</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die Komponenten eines Von-Neumann-Rechners benennen und ihre Aufgaben beschreiben, die drei Busse unterscheiden, adressierbare Speicherzellen berechnen und den Von-Neumann-Flaschenhals erklären.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="134" viewBox="0 -10 250 134" aria-label="EVAS-Modell: Eingabe, Verarbeitung als schwarze Kiste mit Fragezeichen, Ausgabe, darunter Speicher">
+          <defs>
+            <marker id="vn-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <rect x="4" y="18" width="62" height="40" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <text x="35" y="42" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2433">Eingabe</text>
+          <line x1="68" y1="38" x2="88" y2="38" stroke="#1F2433" stroke-width="2" marker-end="url(#vn-pf)"/>
+          <rect x="94" y="10" width="62" height="56" rx="6" fill="#1F2433"/>
+          <text x="125" y="46" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">?</text>
+          <text x="125" y="6" text-anchor="middle" font-size="10.5" fill="#5B6272" dy="0">Verarbeitung</text>
+          <line x1="158" y1="38" x2="178" y2="38" stroke="#1F2433" stroke-width="2" marker-end="url(#vn-pf)"/>
+          <rect x="184" y="18" width="62" height="40" rx="6" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+          <text x="215" y="42" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2433">Ausgabe</text>
+          <line x1="125" y1="70" x2="125" y2="84" stroke="#1F2433" stroke-width="2" marker-start="url(#vn-pf)" marker-end="url(#vn-pf)"/>
+          <rect x="94" y="88" width="62" height="32" rx="6" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4"/>
+          <text x="125" y="108" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2433">Speicher</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Was steckt in der Blackbox? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Im <b>EVAS-Prinzip</b> bleibt die Verarbeitung eine <b>Blackbox</b>. John von Neumann beschrieb 1945 einen Bauplan, der hineinschaut.</p>
+        <p><b class="op">Notiere</b>, welches Bauteil eines Computers du in der Blackbox vermutest und was es tun muss.</p>
+        <div class="linien" style="--z:2"><span class="loes">Den Prozessor (CPU). Er muss rechnen und die Befehle des Programms der Reihe nach ausführen.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Aufbau eines Von-Neumann-Rechners</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>Speicherwerk</span><span>CPU</span><span>Bussystem</span><span>Netzteil</span><span>Rechenwerk (ALU)</span><span>Ausgabewerk</span><span>Steuerwerk (CU)</span><span>Eingabewerk</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die sieben Felder des Schemas mit Begriffen aus dem Wortspeicher. <span class="afb">AFB I</span></p>
+      <svg width="636" height="252" viewBox="0 0 660 262" style="margin-left:12px" aria-label="Schema eines Von-Neumann-Rechners: oben ein großer Kasten mit zwei inneren Kästen, darunter ein breiter Balken, an dem unten drei Kästen hängen">
+        <defs>
+          <marker id="vn-pf2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+        </defs>
+        <!-- CPU -->
+        <rect x="100" y="6" width="460" height="104" rx="8" fill="#fff" stroke="#3F8CF0" stroke-width="1.6" stroke-dasharray="6 3"/>
+        <rect x="120" y="44" width="200" height="54" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+        <rect x="340" y="44" width="200" height="54" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+        <line x1="322" y1="71" x2="338" y2="71" stroke="#1F2433" stroke-width="1.6" marker-start="url(#vn-pf2)" marker-end="url(#vn-pf2)"/>
+        <!-- Bus -->
+        <rect x="20" y="140" width="620" height="32" rx="6" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+        <line x1="330" y1="112" x2="330" y2="136" stroke="#1F2433" stroke-width="2" marker-start="url(#vn-pf2)" marker-end="url(#vn-pf2)"/>
+        <line x1="120" y1="174" x2="120" y2="196" stroke="#1F2433" stroke-width="2" marker-start="url(#vn-pf2)" marker-end="url(#vn-pf2)"/>
+        <line x1="330" y1="174" x2="330" y2="196" stroke="#1F2433" stroke-width="2" marker-start="url(#vn-pf2)" marker-end="url(#vn-pf2)"/>
+        <line x1="540" y1="174" x2="540" y2="196" stroke="#1F2433" stroke-width="2" marker-start="url(#vn-pf2)" marker-end="url(#vn-pf2)"/>
+        <!-- Werke -->
+        <rect x="30" y="200" width="180" height="56" rx="6" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+        <rect x="240" y="200" width="180" height="56" rx="6" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4"/>
+        <rect x="450" y="200" width="180" height="56" rx="6" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+        <g font-size="10.5" fill="#5B6272" text-anchor="middle">
+          <text x="120" y="214">Tastatur, Maus …</text>
+          <text x="330" y="214">Programme + Daten</text>
+          <text x="540" y="214">Bildschirm, Drucker …</text>
+          <text x="220" y="60">rechnet</text>
+          <text x="440" y="60">steuert</text>
+        </g>
+        <!-- Schreiblinien -->
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="250" y1="32" x2="410" y2="32"/>
+          <line x1="135" y1="88" x2="305" y2="88"/>
+          <line x1="355" y1="88" x2="525" y2="88"/>
+          <line x1="235" y1="164" x2="425" y2="164"/>
+          <line x1="45" y1="246" x2="195" y2="246"/>
+          <line x1="255" y1="246" x2="405" y2="246"/>
+          <line x1="465" y1="246" x2="615" y2="246"/>
+        </g>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="330" y="28">CPU</text>
+          <text x="220" y="84">Rechenwerk (ALU)</text>
+          <text x="440" y="84">Steuerwerk (CU)</text>
+          <text x="330" y="160">Bussystem</text>
+          <text x="120" y="242">Eingabewerk</text>
+          <text x="330" y="242">Speicherwerk</text>
+          <text x="540" y="242">Ausgabewerk</text>
+        </g>
+      </svg>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Ordne</b> den Teilen des EVAS-Prinzips die Komponenten der Von-Neumann-Architektur <b class="op">zu</b>. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th class="k" style="width:15%">EVAS</th><th style="width:17%">Eingabe</th><th style="width:22%">Verarbeitung</th><th style="width:17%">Ausgabe</th><th style="width:15%">Speicher</th><th>(fehlt)</th></tr>
+        <tr><td class="k">Von Neumann</td><td><span class="loes">Eingabewerk</span></td><td><span class="loes">CPU = ALU + CU</span></td><td><span class="loes">Ausgabewerk</span></td><td><span class="loes">Speicherwerk</span></td><td><span class="loes">Bussystem</span></td></tr>
+      </table>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Die Komponenten (Rechenwerk + Steuerwerk = CPU)</div>
+      <table class="raster">
+        <tr><th style="width:26%">Komponente</th><th>Aufgabe</th></tr>
+        <tr><td class="k">Rechenwerk (ALU)</td><td>führt <span class="luecke" style="--b:60mm"><span class="loes">Rechen- und Logikoperationen</span></span> aus</td></tr>
+        <tr><td class="k">Steuerwerk (CU)</td><td>holt Befehle aus dem Speicher, <span class="luecke" style="--b:30mm"><span class="loes">entschlüsselt</span></span> sie und <span class="luecke" style="--b:24mm"><span class="loes">steuert</span></span> alle anderen Komponenten</td></tr>
+        <tr><td class="k">Speicherwerk</td><td>speichert <span class="luecke" style="--b:62mm"><span class="loes">Programme und Daten gemeinsam</span></span></td></tr>
+        <tr><td class="k">Ein-/Ausgabewerk</td><td>Verbindung zu <span class="luecke" style="--b:56mm"><span class="loes">Ein- und Ausgabegeräten</span></span></td></tr>
+        <tr><td class="k">Bussystem</td><td>Leitungen zum <span class="luecke" style="--b:36mm"><span class="loes">Datentransport</span></span> zwischen allen Komponenten</td></tr>
+      </table>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Bus, Arbeitsspeicher und der Flaschenhals</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Drei Busse, ein Lesezugriff</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jedem Bus seine Aufgabe <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 1 Datenbus</div>
+        <div class="eintrag"><b>A</b> gibt an, welche Speicherzelle angesprochen wird</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 2 Adressbus</div>
+        <div class="eintrag"><b>B</b> überträgt Steuersignale wie „lesen“ oder „schreiben“</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 3 Steuerbus</div>
+        <div class="eintrag"><b>C</b> überträgt die eigentlichen Daten</div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span>Die CPU liest aus der Speicherzelle 1027 den Wert 42 (Beispielwerte). <b class="op">Gib</b> für jeden Bus <b class="op">an</b>, was er überträgt und in welche Richtung. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th class="k" style="width:22%"></th><th>Adressbus</th><th>Steuerbus</th><th>Datenbus</th></tr>
+        <tr><td class="k">Inhalt</td><td><span class="loes">1027</span></td><td><span class="loes">„lesen“</span></td><td><span class="loes">42</span></td></tr>
+        <tr><td class="k">Richtung</td><td><span class="loes">CPU → Speicher</span></td><td><span class="loes">CPU → Speicher</span></td><td><span class="loes">Speicher → CPU</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Adressleitungen und Speichergröße</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten-40-60">
+        <table class="raster zentriert">
+          <tr><th>Adressleitungen <i>n</i></th><th>Speicherzellen 2<sup><i>n</i></sup></th></tr>
+          <tr><td>8</td><td>256</td></tr>
+          <tr><td>16</td><td><span class="loes">65 536</span></td></tr>
+          <tr><td>32</td><td><span class="loes">4 294 967 296</span></td></tr>
+          <tr><td><span class="loes">34</span></td><td>16 GiB (2<sup>34</sup>)</td></tr>
+        </table>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Berechne</b> die fehlenden Werte der Tabelle. Eine Zelle fasst 1 Byte. <span class="afb">AFB II</span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum 32-Bit-Systeme höchstens etwa 4 GB RAM nutzen konnten. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">32 Adressleitungen unterscheiden nur 2³² Zellen = 4 GiB. Weitere Speicherzellen hätten keine eigene Adresse.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Arbeitsspeicher und Flaschenhals</div>
+      <p class="lueckentext">Der <b>Arbeitsspeicher (RAM)</b> enthält Programme und Daten, die die CPU <span class="luecke" style="--b:20mm"><span class="loes">gerade</span></span> verarbeitet. <i>Random Access</i> bedeutet: Die CPU kann auf <span class="luecke" style="--b:54mm"><span class="loes">jede Speicherzelle direkt</span></span> zugreifen. RAM ist <span class="luecke" style="--b:22mm"><span class="loes">flüchtig</span></span>: Ohne Strom sind die Daten weg. SSD und Festplatte sind <span class="luecke" style="--b:30mm"><span class="loes">nichtflüchtig</span></span>. Mit <i>n</i> Adressleitungen unterscheidet man <span class="luecke" style="--b:14mm"><span class="loes">2ⁿ</span></span> Speicherzellen. Weil alle Daten und Befehle <span class="luecke" style="--b:62mm"><span class="loes">nacheinander über denselben Bus</span></span> müssen, entsteht der <b>Von-Neumann-Flaschenhals</b>.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Flaschenhals und Prozessoren heute</h2><span class="zusatz">zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Erklärt</b> den Von-Neumann-Flaschenhals mit einem Vergleich aus dem Alltag. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Wie eine schnelle Kasse, zu der alle Waren über ein einziges schmales Band kommen: Die CPU wartet oft auf Daten.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Entwickelt</b> eine Idee, wie man den Flaschenhals verringern könnte, und <b class="op">begründet</b> sie. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">z. B. schneller kleiner Zwischenspeicher (Cache) in der CPU, breiterer Bus oder getrennte Wege für Befehle und Daten.</span></div>
+      <p class="teil"><span class="tb">c)</span>Ein Smartphone nutzt den Befehlssatz ARM, ein PC x86. <b class="op">Erläutert</b>, warum ein PC-Programm nicht direkt auf dem Smartphone läuft. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Der Befehlssatz legt fest, welche Grundbefehle die CPU versteht. Das Programm besteht aus x86-Befehlen, die eine ARM-CPU nicht kennt.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

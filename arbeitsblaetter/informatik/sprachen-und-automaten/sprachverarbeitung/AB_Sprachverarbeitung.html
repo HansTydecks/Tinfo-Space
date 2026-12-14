@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Sprachverarbeitung – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Sprachen &amp; Automaten" data-thema="Sprachverarbeitung" data-url="https://tinfo.space/students/informatik/sprachen-und-automaten/sprachverarbeitung">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Sprachverarbeitung: Quelltext übersetzen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Compiler und Interpreter vergleichen, die Phasen einer Übersetzung an einem Beispiel durchführen und Chancen und Risiken der Sprachverarbeitung beurteilen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="262" height="112" viewBox="0 0 262 112" aria-label="Quelltext print Hallo, ein Fragezeichen, Maschinencode aus Nullen und Einsen">
+          <defs>
+            <marker id="sv-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <rect x="4" y="30" width="98" height="46" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <text x="53" y="58" text-anchor="middle" class="mono" font-size="10.5" fill="#1F2433">print("Hallo")</text>
+          <text x="53" y="96" text-anchor="middle" font-size="11" fill="#5B6272">Quelltext</text>
+          <line x1="106" y1="53" x2="122" y2="53" stroke="#1F2433" stroke-width="2" marker-end="url(#sv-pf)"/>
+          <circle cx="140" cy="53" r="14" fill="#fff" stroke="#1F2433" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="140" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2433">?</text>
+          <line x1="158" y1="53" x2="174" y2="53" stroke="#1F2433" stroke-width="2" marker-end="url(#sv-pf)"/>
+          <rect x="180" y="24" width="78" height="58" rx="6" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <g class="mono" font-size="10.5" fill="#1F2433" text-anchor="middle">
+            <text x="219" y="44">10110000</text><text x="219" y="58">01100001</text><text x="219" y="72">11001101</text>
+          </g>
+          <text x="219" y="96" text-anchor="middle" font-size="11" fill="#5B6272">Maschinencode</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Was versteht der Prozessor? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Der Prozessor versteht nur Maschinenbefehle aus Nullen und Einsen. Wir schreiben aber <span class="mono">print("Hallo")</span>.</p>
+        <p><b class="op">Nenne</b>, was an der Stelle des Fragezeichens geschehen muss.</p>
+        <div class="linien" style="--z:2"><span class="loes">Ein Programm (Compiler oder Interpreter) muss den Quelltext in Maschinenbefehle übersetzen.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Compiler oder Interpreter?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> für jede Aussage <b class="op">an</b>, ob sie auf einen Compiler oder einen Interpreter zutrifft. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th>Aussage</th><th class="kreuz" style="width:15%">Compiler</th><th class="kreuz" style="width:15%">Interpreter</th></tr>
+        <tr><td>übersetzt das ganze Programm vorab in Maschinencode</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>übersetzt und führt Anweisung für Anweisung aus</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>Ergebnis ist eine eigenständige ausführbare Datei</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>Fehler zeigen sich erst, wenn die Zeile erreicht wird</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>schnell bei der Ausführung, Fehler zeigen sich vor dem Start</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>flexibel und gut zum Ausprobieren</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>typische Beispiele: C, C++, Rust</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>typische Beispiele (vereinfacht): Python, JavaScript</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span>Ein Team entwickelt ein Computerspiel, das auf vielen Rechnern ohne Zusatzsoftware flüssig laufen soll. <b class="op">Begründe</b>, welche Übersetzungsart besser passt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Compiler: Die ausführbare Datei läuft ohne Interpreter und ist bei der Ausführung schnell. Viele Fehler zeigen sich schon vor dem Start.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Der Übersetzungsprozess</div>
+      <table class="raster">
+        <tr><th style="width:37%">Phase</th><th>Was passiert?</th></tr>
+        <tr><td><b>1</b> <span class="luecke" style="--b:28mm"><span class="loes">Lexikalische</span></span> Analyse (Scanner)</td><td>Der Text wird in <span class="luecke" style="--b:22mm"><span class="loes">Tokens</span></span> zerlegt. Dafür nutzt man reguläre Ausdrücke bzw. <span class="luecke" style="--b:38mm"><span class="loes">endliche Automaten</span></span>.</td></tr>
+        <tr><td><b>2</b> Syntaktische Analyse: <span class="luecke" style="--b:18mm"><span class="loes">Parser</span></span></td><td>Mit der <span class="luecke" style="--b:26mm"><span class="loes">Grammatik</span></span> wird geprüft, ob die Tokens in erlaubter Reihenfolge stehen; es entsteht ein <span class="luecke" style="--b:28mm"><span class="loes">Syntaxbaum</span></span>.</td></tr>
+        <tr><td><b>3</b> <span class="luecke" style="--b:28mm"><span class="loes">Semantische</span></span> Analyse</td><td>Ist die Bedeutung sinnvoll? Ist jede Variable überhaupt <span class="luecke" style="--b:24mm"><span class="loes">definiert</span></span>?</td></tr>
+        <tr><td><b>4</b> Code-Erzeugung</td><td>Aus dem Baum entsteht <span class="luecke" style="--b:30mm"><span class="loes">Maschinencode</span></span> oder Bytecode.</td></tr>
+      </table>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Programmiersprachen einordnen</h2><span class="zusatz">Leistungskurs</span>
+        <div class="rechts"><span class="afb">AFB I</span><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb"><b class="op">Ordne</b> die Begriffe Assembler, Python, Maschinensprache und Java von hardwarenah (links) nach gut lesbar (rechts).</p>
+      <div class="gleichung" style="margin-left:19px">
+        <span class="luecke" style="--b:36mm"><span class="loes">Maschinensprache</span></span>
+        <span class="pfeil"></span>
+        <span class="luecke" style="--b:26mm"><span class="loes">Assembler</span></span>
+        <span class="pfeil"></span>
+        <span class="luecke" style="--b:34mm"><span class="loes">Python, Java</span></span>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Übersetzen im Detail und natürliche Sprache</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Eine Zeile übersetzen</h2><span class="zusatz">Leistungskurs</span>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Beispiel aus dem Unterricht: <span class="mono">summe = a + 42</span> wird zu <span class="mono">BEZEICHNER(summe) ZUWEISUNG BEZEICHNER(a) PLUS ZAHL(42)</span>.</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Zerlege</b> die Zeile <span class="mono">flaeche = breite * 3</span> ebenso in Tokens. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt mono" style="--z:1"><span class="loes">BEZEICHNER(flaeche) ZUWEISUNG BEZEICHNER(breite) MAL ZAHL(3)</span></div>
+      <div class="spalten-40-60 mt-s">
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Zeichne</b> den Syntaxbaum zu dieser Zeile. <span class="afb">AFB II</span></p>
+          <div class="feld kariert" style="--h:34mm; margin-left:19px">
+            <svg class="loes" width="230" height="108" viewBox="0 0 230 108" aria-label="Lösung: Syntaxbaum mit = an der Wurzel">
+              <g stroke="#C0262D" stroke-width="1.5">
+                <line x1="110" y1="22" x2="56" y2="48"/><line x1="110" y1="22" x2="164" y2="48"/>
+                <line x1="164" y1="66" x2="126" y2="88"/><line x1="164" y1="66" x2="200" y2="88"/>
+              </g>
+              <g class="mono" font-size="13" text-anchor="middle">
+                <text x="110" y="16">=</text><text x="56" y="62">flaeche</text><text x="164" y="62">*</text>
+                <text x="122" y="102">breite</text><text x="204" y="102">3</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Ordne</b> jeder fehlerhaften Zeile die Fehlermeldung und die Phase <b class="op">zu</b>, die den Fehler findet. <span class="afb">AFB II</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th style="width:40%">Zeile</th><th>Fehler und Phase</th></tr>
+            <tr><td class="mono">x = = 3</td><td><span class="loes">SyntaxError, Parser</span></td></tr>
+            <tr><td><span class="mono">x = hoehe * 3</span><br>(hoehe gibt es nicht)</td><td><span class="loes">NameError, spätere Prüfung (Semantik)</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merke Turing -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Turing-Test</div>
+      <p class="lueckentext">Alan Turing schlug 1950 vor: Eine Person unterhält sich <span class="luecke" style="--b:26mm"><span class="loes">schriftlich</span></span> mit einem Menschen und einer Maschine, ohne zu wissen, wer wer ist. Kann sie die Maschine <span class="luecke" style="--b:40mm"><span class="loes">nicht zuverlässig</span></span> erkennen, hat die Maschine den Test bestanden. Natürliche Sprache ist mehrdeutig; heute verarbeitet man sie meist mit <span class="luecke" style="--b:42mm"><span class="loes">maschinellem Lernen</span></span> statt mit festen Grammatiken.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Chancen und Risiken</h2>
+        <div class="rechts"><span class="afb">AFB II</span><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="mb"><b class="op">Stellt</b> zu Sprachassistenten, Übersetzern und Chatbots je drei Chancen und Risiken in der Tabelle <b class="op">gegenüber</b>.</p>
+      <table class="raster hoch">
+        <tr><th style="width:50%">Chancen</th><th>Risiken</th></tr>
+        <tr><td><span class="loes">Barrierefreiheit (Vorlesen, Sprachsteuerung)</span></td><td><span class="loes">Mikrofone, die ständig „zuhören“</span></td></tr>
+        <tr><td><span class="loes">Übersetzung über Sprachgrenzen hinweg</span></td><td><span class="loes">Bots, die sich als Menschen ausgeben</span></td></tr>
+        <tr><td><span class="loes">schneller Zugang zu Informationen</span></td><td><span class="loes">Fehler bei wichtigen Entscheidungen</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Diskussion: Denken Chatbots?</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Chatbots bestehen den Turing-Test heute in vielen Situationen. <b class="op">Diskutiert</b>, ob sie damit denken können, und <b class="op">haltet</b> euer Ergebnis <b class="op">fest</b>. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Der Test prüft nur, ob Antworten menschlich wirken, nicht Verstehen oder Bewusstsein. Pro: Leistung zählt. Contra: Muster aus Daten statt Denken. Eigenes Urteil begründet.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Nimm</b> Stellung: Sollten Bots im Netz immer als Bots gekennzeichnet sein müssen? <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">z. B. ja: Menschen sollen wissen, mit wem sie sprechen; Bots können sonst Meinungen beeinflussen. Gegenargument: schwer zu kontrollieren. Begründetes Urteil.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

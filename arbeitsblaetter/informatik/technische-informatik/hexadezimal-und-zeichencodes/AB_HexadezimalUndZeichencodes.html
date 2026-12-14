@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Hexadezimalsystem und Zeichencodes – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Technische Informatik" data-thema="Hexadezimalsystem und Zeichencodes" data-url="https://tinfo.space/students/informatik/technische-informatik/hexadezimal-und-zeichencodes">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Hexadezimalsystem: Binärzahlen kurz schreiben</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Zahlen zwischen Binär-, Hexadezimal- und Dezimalsystem umrechnen, Texte mit ASCII kodieren und erklären, warum es Unicode und UTF-8 gibt.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="112" viewBox="0 0 236 112" aria-label="Zwei Beispiele für Hexadezimalzahlen: der HTML-Farbcode #FF0000 mit roter Farbfläche und eine MAC-Adresse">
+          <!-- Farbcode -->
+          <rect x="4" y="4" width="228" height="52" rx="6" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <rect x="14" y="16" width="32" height="32" rx="4" fill="#D64545" stroke="#1F2433" stroke-width="1.2"/>
+          <text x="58" y="28" font-size="11" fill="#5B6272">Farbcode in HTML</text>
+          <text x="58" y="47" font-size="15" font-weight="700" class="mono" fill="#1F2433">color: #FF0000</text>
+          <!-- MAC-Adresse -->
+          <rect x="4" y="60" width="228" height="50" rx="6" fill="#fff" stroke="#1F2433" stroke-width="1.3" stroke-dasharray="5 3"/>
+          <text x="14" y="80" font-size="11" fill="#5B6272">MAC-Adresse einer Netzwerkkarte</text>
+          <text x="14" y="100" font-size="14" font-weight="700" class="mono" fill="#1F2433">3C:22:FB:9A:01:7E</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Seltsame Codes <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Solche Codes stehen in Webseiten und Netzwerken (MAC-Adresse: Beispielwert). <b class="op">Beschreibe</b>, welche Zeichen darin vorkommen.</p>
+        <div class="linien" style="--z:1"><span class="loes">Nur die Ziffern 0 bis 9 und die Buchstaben A bis F.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Sechzehn Ziffern</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Das <b>Hexadezimalsystem</b> hat die Basis 16, nach der 9 folgen A bis F. <b class="op">Ergänze</b> die Tabelle. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><td class="k" style="width:14%">Dezimal</td><td>5</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr>
+        <tr><td class="k">Hex</td><td class="mono">5</td><td class="mono"><span class="loes">9</span></td><td class="mono">A</td><td class="mono"><span class="loes">B</span></td><td class="mono"><span class="loes">C</span></td><td class="mono"><span class="loes">D</span></td><td class="mono"><span class="loes">E</span></td><td class="mono"><span class="loes">F</span></td></tr>
+        <tr><td class="k">Binär</td><td class="mono">0101</td><td class="mono"><span class="loes">1001</span></td><td class="mono"><span class="loes">1010</span></td><td class="mono"><span class="loes">1011</span></td><td class="mono"><span class="loes">1100</span></td><td class="mono"><span class="loes">1101</span></td><td class="mono"><span class="loes">1110</span></td><td class="mono"><span class="loes">1111</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Begründe</b>, warum sich Hex als Kurzschrift für Binärzahlen besser eignet als das Dezimalsystem. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">16 = 2⁴: Jede Hex-Ziffer steht für genau 4 Bit, man kann gruppenweise ohne Rechnen übersetzen. Dezimalziffern passen nicht zu festen Bitgruppen.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Umrechnen mit Hex</div>
+      <p class="lueckentext">Eine Hex-Ziffer fasst genau <span class="luecke" style="--b:12mm"><span class="loes">4</span></span> Bit zusammen, denn mit 4 Bit gibt es 2<sup>4</sup> = <span class="luecke" style="--b:12mm"><span class="loes">16</span></span> Werte. <b>Binär → Hex:</b> Die Binärzahl von <span class="luecke" style="--b:18mm"><span class="loes">rechts</span></span> in Vierergruppen teilen und jede Gruppe in eine Hex-Ziffer übersetzen: <span class="mono">1111 1010</span> → <span class="luecke" style="--b:14mm"><span class="loes mono">FA</span></span>. <b>Hex → Dezimal:</b> Die Stellenwerte sind 16<sup>0</sup> = 1, 16<sup>1</sup> = <span class="luecke" style="--b:12mm"><span class="loes">16</span></span>, 16<sup>2</sup> = <span class="luecke" style="--b:14mm"><span class="loes">256</span></span>. Also FA<sub>16</sub> = 15 · 16 + 10 · 1 = <span class="luecke" style="--b:14mm"><span class="loes">250</span></span>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Zwischen drei Zahlensystemen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die fehlenden Einträge. Die erste Zeile ist ein Beispiel. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:36%">Binär</th><th>Hexadezimal</th><th>Dezimal</th></tr>
+        <tr><td class="mono">1111 1010</td><td class="mono">FA</td><td>15 · 16 + 10 = 250</td></tr>
+        <tr><td class="mono">0011 1100</td><td class="mono"><span class="loes">3C</span></td><td><span class="loes">3 · 16 + 12 = 60</span></td></tr>
+        <tr><td class="mono"><span class="loes">1100 1000</span></td><td class="mono"><span class="loes">C8</span></td><td>200</td></tr>
+        <tr><td class="mono"><span class="loes">1 1111 0100</span></td><td class="mono">1F4</td><td><span class="loes">256 + 15 · 16 + 4 = 500</span></td></tr>
+        <tr><td class="mono">101101011</td><td class="mono"><span class="loes">16B</span></td><td><span class="loes">256 + 6 · 16 + 11 = 363</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b> am Beispiel <span class="mono">101101011</span>, warum man die Vierergruppen von rechts bildet. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Die rechte Gruppe gehört zu den Stellenwerten 1 bis 8. Von links gruppiert (1011 0101 1) lägen die Bits an falschen Stellen. Richtig: 1 | 0110 | 1011 = 16B.</span></div>
+      <p class="teil"><span class="tb">c)</span>Eine IPv6-Adresse ist 128 Bit lang. <b class="op">Bestimme</b>, wie viele Hex-Ziffern man zum Aufschreiben braucht, und <b class="op">beurteile</b>, warum IPv6-Adressen weder binär noch dezimal notiert werden. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">128 : 4 = 32 Hex-Ziffern. Binär wären es 128 Ziffern (unlesbar, fehleranfällig); dezimal ließen sich die Bitgruppen nicht mehr ablesen. Hex ist kurz und bitgenau.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Zeichencodes: Wie speichert ein Computer Text?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- Merke ASCII -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Zeichenkodierung und ASCII</div>
+      <div class="spalten-60-40">
+        <p class="lueckentext">Ein Computer speichert keine Buchstaben, sondern <span class="luecke" style="--b:22mm"><span class="loes">Zahlen</span></span>. Eine <b>Zeichenkodierung</b> legt fest, welche Zahl für welches Zeichen steht. Der <b>ASCII</b>-Code (American Standard Code for Information Interchange) ordnet <span class="luecke" style="--b:14mm"><span class="loes">128</span></span> Zeichen eine Zahl zu und braucht dafür <span class="luecke" style="--b:12mm"><span class="loes">7</span></span> Bit. Die Buchstaben folgen lückenlos aufeinander: A&nbsp;=&nbsp;65, B&nbsp;=&nbsp;66, C&nbsp;=&nbsp;67 …</p>
+        <table class="raster zentriert">
+          <tr><th>Zeichen</th><th>Dezimal</th><th>Binär</th></tr>
+          <tr><td class="mono">0</td><td>48</td><td class="mono">0011 0000</td></tr>
+          <tr><td class="mono">A</td><td>65</td><td class="mono">0100 0001</td></tr>
+          <tr><td class="mono">a</td><td>97</td><td class="mono">0110 0001</td></tr>
+          <tr><td>Leerzeichen</td><td>32</td><td class="mono">0010 0000</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Kodieren und Dekodieren mit ASCII</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kodiere</b> das Wort „Byte“ in ASCII. Nutze die Tabelle im Merkkasten. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><td class="k" style="width:16%">Zeichen</td><td class="mono">B</td><td class="mono">y</td><td class="mono">t</td><td class="mono">e</td></tr>
+        <tr><td class="k">Dezimal</td><td><span class="loes">66</span></td><td><span class="loes">121</span></td><td><span class="loes">116</span></td><td><span class="loes">101</span></td></tr>
+        <tr><td class="k">Binär</td><td class="mono"><span class="loes">0100 0010</span></td><td class="mono"><span class="loes">0111 1001</span></td><td class="mono"><span class="loes">0111 0100</span></td><td class="mono"><span class="loes">0110 0101</span></td></tr>
+        <tr><td class="k">Hex</td><td class="mono"><span class="loes">42</span></td><td class="mono"><span class="loes">79</span></td><td class="mono"><span class="loes">74</span></td><td class="mono"><span class="loes">65</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Dekodiere</b> die Bitfolge <span class="mono">0100 1001 0101 0100</span>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">0100 1001 = 73 = I; 0101 0100 = 84 = T → „IT“</span></div>
+      <p class="teil"><span class="tb">c)</span>Groß- und Kleinbuchstaben unterscheiden sich immer um 32 (A = 65, a = 97). <b class="op">Erkläre</b> mit den Binärcodes, warum man dafür nur ein einziges Bit ändern muss. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">32 = 0010 0000 ist genau ein Stellenwert. A = 0100 0001, a = 0110 0001: Nur das Bit mit dem Wert 32 ist verschieden.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Unicode und UTF-8</h2><span class="zusatz">a) allein, b) und c) zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="info mb">ASCII hat keinen Platz für ä, ö, ü, ß, é, kyrillische, arabische oder chinesische Schriftzeichen. <b>Unicode</b> gibt jedem Schriftzeichen der Welt eine eindeutige Nummer (über 150 000 Zeichen). <b>UTF-8</b> speichert diese Nummern mit 1 bis 4 Byte: ASCII-Zeichen brauchen weiter 1 Byte, ä und ß je 2 Byte (ä = <span class="mono">C3 A4</span>), € 3 Byte (<span class="mono">E2 82 AC</span>), viele Emojis 4 Byte.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Berechne</b>, wie viele Byte der Text „Grüße für 5 €“ in UTF-8 braucht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">13 Zeichen: G, r, e, f, r, 5 und 3 Leerzeichen je 1 Byte = 9; ü, ß, ü je 2 = 6; € = 3.<br>Zusammen 18 Byte.</span></div>
+      <p class="teil"><span class="tb">b)</span>Auf einer Website steht <span class="mono">Ã¤</span> statt ä. <b class="op">Erklärt</b> euch gegenseitig, wie dieser Fehler entsteht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Der Text ist in UTF-8 gespeichert (ä = C3 A4, 2 Byte). Er wird aber mit einer älteren Kodierung gelesen, die jedes Byte als eigenes Zeichen deutet: C3 → Ã, A4 → ¤.</span></div>
+      <p class="teil"><span class="tb">c)</span>Tom schlägt vor: „Speichert doch jedes Zeichen einfach mit 4 Byte, dann ist es einfacher.“ <b class="op">Beurteilt</b> diesen Vorschlag im Vergleich mit UTF-8. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Einfacher wäre es: jedes Zeichen gleich lang. Aber Texte aus ASCII-Zeichen würden viermal so viel Platz brauchen, und alte ASCII-Dateien wären nicht mehr lesbar. UTF-8 spart Platz und bleibt abwärtskompatibel, daher ist es die bessere Lösung.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

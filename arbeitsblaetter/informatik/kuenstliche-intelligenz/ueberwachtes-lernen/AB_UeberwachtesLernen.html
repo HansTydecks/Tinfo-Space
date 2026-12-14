@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Überwachtes Lernen – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Künstliche Intelligenz" data-thema="Überwachtes Lernen" data-url="https://tinfo.space/students/informatik/kuenstliche-intelligenz/ueberwachtes-lernen">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Überwachtes Lernen: Lernen aus Beispielen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann erklären, wie überwachtes Lernen mit beschrifteten Beispielen arbeitet, einen Entscheidungsbaum aufstellen und anwenden und begründen, was gute Trainingsdaten ausmacht.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="120" viewBox="0 0 250 120" aria-label="Bilderbuch mit einem Zylinder und einem Quader, jeweils beschriftet; daneben eine neue, unbeschriftete Form">
+          <!-- Buch -->
+          <path d="M4 12 L84 18 L84 108 L4 102 Z" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <path d="M164 12 L84 18 L84 108 L164 102 Z" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <!-- Zylinder -->
+          <path d="M26 40 L26 74 A18 6 0 0 0 62 74 L62 40" fill="#EAF2FD" stroke="#1F2433" stroke-width="1.4"/>
+          <ellipse cx="44" cy="40" rx="18" ry="6" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+          <text x="44" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2433">Zylinder</text>
+          <!-- Quader -->
+          <path d="M104 46 L136 46 L136 76 L104 76 Z" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.4"/>
+          <path d="M104 46 L114 36 L146 36 L136 46 Z" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+          <path d="M136 46 L146 36 L146 66 L136 76 Z" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+          <text x="124" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2433">Quader</text>
+          <!-- neue Form: niedriger, breiter Zylinder -->
+          <path d="M184 52 L184 70 A28 8 0 0 0 240 70 L240 52" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.5"/>
+          <ellipse cx="212" cy="52" rx="28" ry="8" fill="#fff" stroke="#1E8449" stroke-width="1.5"/>
+          <text x="212" y="100" text-anchor="middle" font-size="20" font-weight="700" fill="#A3A9B5">?</text>
+          <text x="212" y="30" text-anchor="middle" font-size="10.5" fill="#5B6272">neu</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Das Bilderbuch <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Ein Kind lernt Formen mit einem Bilderbuch: Auf jeder Seite steht, was zu sehen ist. Rechts siehst du eine Form, die es noch nie gesehen hat.</p>
+        <p><b class="op">Benenne</b> die neue Form und <b class="op">erkläre</b>, woran das Kind sie erkennt.</p>
+        <div class="linien" style="--z:2"><span class="loes">Zylinder: rund, oben und unten flach. Das Kind hat diese Merkmale an vielen beschrifteten Beispielen gelernt.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Überwachtes Lernen (Supervised Learning)</div>
+      <p class="lueckentext">Beim <b>überwachten Lernen</b> bekommt das Lernverfahren Beispieldaten mit der <span class="luecke" style="--b:36mm"><span class="loes">richtigen Antwort</span></span>, einem <b>Label</b> (einer <span class="luecke" style="--b:32mm"><span class="loes">Beschriftung</span></span>). Daraus sucht es <span class="luecke" style="--b:22mm"><span class="loes">Regeln</span></span>, die Eingaben den passenden Beschriftungen zuordnen. Das trainierte <span class="luecke" style="--b:24mm"><span class="loes">Modell</span></span> wendet diese Regeln auf <span class="luecke" style="--b:28mm"><span class="loes">neue Daten</span></span> an. Ziel: etwas <span class="luecke" style="--b:30mm"><span class="loes">vorhersagen</span></span> oder klassifizieren.</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A1</span><h2>Beißt das Äffchen?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Du bist Tierpfleger:in im Zoo. Von den Affen, die schon da sind, weißt du, welche beißen. Ein <b>Entscheidungsbaum</b> stellt Fragen zu Merkmalen, bis eine Entscheidung feststeht.</p>
+      <div class="spalten" style="grid-template-columns: 1fr 330px">
+        <div>
+          <table class="raster zentriert">
+            <tr><th>Affe</th><th>Zähne sichtbar</th><th>Ohren spitz</th><th>beißt</th></tr>
+            <tr><td class="k">1</td><td>ja</td><td>ja</td><td>ja</td></tr>
+            <tr><td class="k">2</td><td>ja</td><td>nein</td><td>nein</td></tr>
+            <tr><td class="k">3</td><td>nein</td><td>ja</td><td>nein</td></tr>
+            <tr><td class="k">4</td><td>nein</td><td>nein</td><td>nein</td></tr>
+            <tr><td class="k">5</td><td>ja</td><td>ja</td><td>ja</td></tr>
+            <tr><td class="k">6</td><td>ja</td><td>ja</td><td>nein</td></tr>
+          </table>
+          <p class="klein mt-s">Trainingsdaten: ausgedachte Beispielwerte</p>
+        </div>
+        <svg width="330" height="184" viewBox="0 0 330 184" aria-label="Entscheidungsbaum: oben die Frage Zähne sichtbar, bei ja die Frage Ohren spitz; drei leere Blätter">
+          <g stroke="#1F2433" stroke-width="1.6" fill="none">
+            <line x1="145" y1="32" x2="110" y2="74"/><line x1="190" y1="32" x2="265" y2="74"/>
+            <line x1="90" y1="102" x2="60" y2="150"/><line x1="130" y1="102" x2="195" y2="150"/>
+          </g>
+          <rect x="95" y="4" width="140" height="28" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <text x="165" y="23" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2433">Zähne sichtbar?</text>
+          <rect x="50" y="74" width="120" height="28" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <text x="110" y="93" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2433">Ohren spitz?</text>
+          <g fill="#fff" stroke="#1F2433" stroke-width="1.3" stroke-dasharray="5 3">
+            <rect x="205" y="74" width="120" height="28" rx="6"/>
+            <rect x="0" y="150" width="120" height="28" rx="6"/>
+            <rect x="135" y="150" width="120" height="28" rx="6"/>
+          </g>
+          <g font-size="11" fill="#5B6272" font-weight="600">
+            <text x="108" y="55">ja</text><text x="232" y="50">nein</text>
+            <text x="56" y="130">ja</text><text x="168" y="128">nein</text>
+          </g>
+          <g class="loes" font-size="12" text-anchor="middle">
+            <text x="265" y="93">beißt nicht</text><text x="60" y="169">beißt</text><text x="195" y="169">beißt nicht</text>
+          </g>
+        </svg>
+      </div>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Vervollständige</b> die drei Blätter des Baums so, dass er möglichst gut zu den Trainingsdaten passt. <span class="afb">AFB II</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Bestimme</b>, wie viele der sechs Affen dein Baum richtig einordnet. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">5 von 6. Affe 6 hat sichtbare Zähne und spitze Ohren, beißt aber nicht.</span></div>
+      <p class="teil"><span class="tb">c)</span>Zwei neue Affen kommen in den Zoo. <b class="op">Sage</b> mit deinem Baum <b class="op">vorher</b>, ob sie beißen. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th>Affe</th><th>Zähne sichtbar</th><th>Ohren spitz</th><th style="width:30%">Vorhersage</th></tr>
+        <tr><td class="k">7</td><td>ja</td><td>nein</td><td><span class="loes">beißt nicht</span></td></tr>
+        <tr><td class="k">8</td><td>ja</td><td>ja</td><td><span class="loes">beißt</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">d)</span>Ben fragt nur „Zähne sichtbar?“: ja → beißt, nein → beißt nicht. <b class="op">Vergleiche</b> seinen Baum mit deinem anhand der Trainingsdaten. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Bens Baum ordnet 4 von 6 richtig ein (Affe 2 und 6 falsch), meiner 5 von 6. Meiner passt besser zu den Daten.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Gute Trainingsdaten: Garbage In, Garbage Out</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Fehleranalyse: ein schlechter Datensatz</h2><span class="zusatz">a) allein, b) zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="info mb">Mia trainiert ein Bilderkennungsmodell, das Äpfel von Birnen unterscheiden soll. Sie macht je 5 Fotos, alle von oben. Die Äpfel liegen auf einem roten Tisch, die Birnen auf einem weißen. Auf vielen Fotos ist ihre Hand zu sehen. Das Modell erkennt später oft eine Birne auf rotem Tisch als Apfel.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ermittle</b> drei Fehler in Mias Datensatz und <b class="op">gib</b> jeweils eine Verbesserung <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:45%">Fehler</th><th>Verbesserung</th></tr>
+        <tr><td><span class="loes">nur 5 Fotos pro Kategorie</span></td><td><span class="loes">viele Beispiele pro Kategorie</span></td></tr>
+        <tr><td><span class="loes">alle Fotos von oben</span></td><td><span class="loes">vielfältig: Perspektiven, Abstände, Licht</span></td></tr>
+        <tr><td><span class="loes">Tischfarbe und Hand im Bild</span></td><td><span class="loes">Störfaktoren vermeiden: gleicher Hintergrund</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erklärt</b> euch gegenseitig, warum das Modell eine Birne auf rotem Tisch für einen Apfel hält. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Es hat die Tischfarbe als Merkmal gelernt: Rot gehörte in den Trainingsdaten immer zu „Apfel“, nicht die Form der Frucht.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Garbage In, Garbage Out (GIGO)</div>
+      <p class="lueckentext">Schlechte <span class="luecke" style="--b:36mm"><span class="loes">Trainingsdaten</span></span> führen zu schlechten <span class="luecke" style="--b:30mm"><span class="loes">Ergebnissen</span></span>. Gute Trainingsdaten sind <span class="luecke" style="--b:20mm"><span class="loes">viele</span></span> und <span class="luecke" style="--b:28mm"><span class="loes">vielfältige</span></span> Beispiele ohne <span class="luecke" style="--b:30mm"><span class="loes">Störfaktoren</span></span>, bei denen die Merkmale gut sichtbar sind. Kategorien, die sich sehr ähnlich sehen, werden leicht verwechselt.</p>
+    </div>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Der Chatbot Tay</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">2016 veröffentlichte Microsoft den Chatbot <b>Tay</b>, der von Nutzer:innen auf Twitter lernen sollte. Nach wenigen Stunden verbreitete er beleidigende und hetzerische Posts und wurde nach 16 Stunden abgeschaltet.<span class="quelle">Quelle: tinfo.space, Seite „Überwachtes Lernen“</span></div>
+      <p class="teil"><b class="op">Erkläre</b> mit dem GIGO-Prinzip, wie es dazu kommen konnte. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Tay lernte aus den Nachrichten der Nutzer:innen. Viele schickten ihm gezielt beleidigende Inhalte; schlechte Daten führten zu schlechten Antworten.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Kein Modell ist perfekt</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="mb">Überwachtes Lernen erkennt z. B. Tumore auf Röntgen- oder MRT-Bildern. Oft ordnet selbst das beste Modell nicht alle Fälle richtig ein.</p>
+      <p class="teil"><b class="op">Beurteilt</b>, ob eine Klinik die Diagnose allein dem Modell überlassen sollte. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:4"><span class="loes">Nein: Das Modell irrt manchmal, ein Fehler hat schwere Folgen. Es ist nur so gut wie seine Trainingsdaten. Sinnvoll als Hilfe, die auf verdächtige Stellen hinweist; die Entscheidung trifft eine Ärztin oder ein Arzt.</span></div>
+    </section>
+
+  </main>
+</section>
+
+</body>
+</html>

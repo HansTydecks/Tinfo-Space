@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Was ist KI? – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Künstliche Intelligenz" data-thema="Was ist KI?" data-url="https://tinfo.space/students/informatik/kuenstliche-intelligenz/was-ist-ki">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Was ist KI? Wann nennen wir etwas intelligent?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Merkmale von Intelligenz nennen, schwache und starke KI unterscheiden und erklären, worin sich ein KI-System von einem klassischen Algorithmus unterscheidet.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="256" height="112" viewBox="0 0 256 112" aria-label="Vier Bilder: Taschenrechner, Krähe mit Nuss, Schachbrett, Chatbot-Sprechblase">
+          <!-- 1 Taschenrechner -->
+          <rect x="8" y="14" width="44" height="64" rx="5" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <rect x="14" y="20" width="32" height="14" rx="2" fill="#EAF2FD" stroke="#1F2433" stroke-width="1"/>
+          <text x="43" y="31" text-anchor="end" font-size="10.5" class="mono" fill="#1F2433">42</text>
+          <g fill="#F3F4F7" stroke="#1F2433" stroke-width="1">
+            <rect x="14" y="40" width="8" height="8" rx="1"/><rect x="26" y="40" width="8" height="8" rx="1"/><rect x="38" y="40" width="8" height="8" rx="1"/>
+            <rect x="14" y="52" width="8" height="8" rx="1"/><rect x="26" y="52" width="8" height="8" rx="1"/><rect x="38" y="52" width="8" height="8" rx="1"/>
+            <rect x="14" y="64" width="8" height="8" rx="1"/><rect x="26" y="64" width="8" height="8" rx="1"/><rect x="38" y="64" width="8" height="8" rx="1"/>
+          </g>
+          <!-- 2 Krähe mit Nuss -->
+          <ellipse cx="92" cy="52" rx="20" ry="13" fill="#1F2433"/>
+          <circle cx="110" cy="38" r="8" fill="#1F2433"/>
+          <path d="M117 36 L126 39 L117 41 Z" fill="#5B6272"/>
+          <path d="M74 50 L62 44 L66 56 Z" fill="#1F2433"/>
+          <line x1="88" y1="64" x2="86" y2="76" stroke="#1F2433" stroke-width="1.6"/><line x1="96" y1="64" x2="98" y2="76" stroke="#1F2433" stroke-width="1.6"/>
+          <circle cx="118" cy="72" r="5" fill="#FDF2E0" stroke="#C77A0A" stroke-width="1.4"/>
+          <line x1="62" y1="78" x2="132" y2="78" stroke="#A3A9B5" stroke-width="1.5"/>
+          <!-- 3 Schachbrett -->
+          <rect x="140" y="30" width="48" height="48" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+          <g fill="#A3A9B5"><rect x="140" y="30" width="12" height="12"/><rect x="164" y="30" width="12" height="12"/><rect x="152" y="42" width="12" height="12"/><rect x="176" y="42" width="12" height="12"/><rect x="140" y="54" width="12" height="12"/><rect x="164" y="54" width="12" height="12"/><rect x="152" y="66" width="12" height="12"/><rect x="176" y="66" width="12" height="12"/></g>
+          <path d="M159 26 L169 26 L167 18 A4 4 0 1 0 161 18 Z" fill="#1F2433"/>
+          <!-- 4 Chatbot -->
+          <path d="M200 18 L248 18 A6 6 0 0 1 254 24 L254 56 A6 6 0 0 1 248 62 L216 62 L206 72 L208 62 L200 62 A6 6 0 0 1 194 56 L194 24 A6 6 0 0 1 200 18 Z" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <g fill="#1F63C6"><circle cx="212" cy="40" r="3"/><circle cx="224" cy="40" r="3"/><circle cx="236" cy="40" r="3"/></g>
+          <!-- Beschriftung -->
+          <g font-size="11" fill="#5B6272" text-anchor="middle">
+            <text x="30" y="98">1 Rechner</text><text x="96" y="98">2 Krähe</text><text x="164" y="98">3 Schach</text><text x="224" y="98">4 Chatbot</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Wer ist intelligent? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Ein Taschenrechner, eine Krähe, die Nüsse auf die Straße legt, damit Autos sie knacken, ein Schachcomputer, ein Chatbot.</p>
+        <p><b class="op">Entscheide</b>, wer davon intelligent ist. <b class="op">Notiere</b> dein Kriterium in einem Satz.</p>
+        <div class="linien" style="--z:2"><span class="loes">Individuell, z. B.: Krähe und Chatbot, weil sie Probleme lösen bzw. aus Erfahrung lernen; der Rechner folgt nur festen Regeln.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Was ist Intelligenz?</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Nenne</b> drei Merkmale, an denen du Intelligenz erkennst. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Probleme lösen, aus Erfahrung lernen, sich an neue Situationen anpassen (auch: Zusammenhänge erkennen, Wissen anwenden, über das eigene Handeln nachdenken).</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Merkmale und <b class="op">ergänzt</b> zwei, die euer Partner genannt hat. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">z. B. Zusammenhänge erkennen, Wissen aufnehmen, speichern und anwenden.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Prüft</b> mit euren Merkmalen, ob die Krähe aus dem Einstieg intelligent handelt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Ja: Sie löst ein Problem (Nuss knacken), erkennt einen Zusammenhang (Autos zerdrücken Nüsse) und nutzt ihn für sich.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Intelligenz und KI</div>
+      <p class="lueckentext"><b>Intelligenz</b> beschreibt die geistige <span class="luecke" style="--b:40mm"><span class="loes">Leistungsfähigkeit</span></span>, besonders beim <span class="luecke" style="--b:40mm"><span class="loes">Lösen von Problemen</span></span>, bei Menschen und in Teilen auch bei <span class="luecke" style="--b:22mm"><span class="loes">Tieren</span></span>. <b>Künstliche Intelligenz</b> nennt man <span class="luecke" style="--b:44mm"><span class="loes">Computersysteme</span></span>, die Aufgaben lösen, für die Menschen üblicherweise <span class="luecke" style="--b:30mm"><span class="loes">Intelligenz</span></span> brauchen.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Schwache und starke KI</h2><span class="zusatz">a), b) allein, c) zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> die Tabelle. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:16%"></th><th style="width:46%">schwache KI</th><th>starke KI</th></tr>
+        <tr><td class="k">Fähigkeit</td><td>ist auf <span class="luecke" style="--b:30mm"><span class="loes">einen Bereich</span></span> spezialisiert</td><td>käme in <span class="luecke" style="--b:30mm"><span class="loes">allen Bereichen</span></span> so gut zurecht wie ein Mensch</td></tr>
+        <tr><td class="k">Beispiele</td><td><span class="loes">Schachprogramm, Gesichtserkennung, Übersetzer</span></td><td>existiert (noch) <span class="luecke" style="--b:20mm"><span class="loes">nicht</span></span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b>, was man unter einer Künstlichen Superintelligenz versteht. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">eine gedachte (hypothetische) KI, die dem Menschen in allem überlegen wäre</span></div>
+      <p class="teil"><span class="tb">c)</span>ChatGPT berechnet wahrscheinliche Fortsetzungen, handelt nicht selbstständig und macht Fehler. <b class="op">Begründet</b> zu zweit, ob es eine schwache oder starke KI ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Schwache KI: Es wirkt nur allgemein, rechnet aber bloß Wahrscheinlichkeiten aus. Ohne eigenes Handeln und Weltverständnis kommt es nicht in allen Bereichen wie ein Mensch zurecht.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>KI oder „normaler“ Algorithmus?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Programmiert oder gelernt?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> den Vergleich. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:50%">klassischer Algorithmus</th><th>KI-System (maschinelles Lernen)</th></tr>
+        <tr><td>Verhalten ist vollständig vom <span class="luecke" style="--b:28mm"><span class="loes">Menschen</span></span> programmiert</td><td>Verhalten wird aus <span class="luecke" style="--b:24mm"><span class="loes">Daten</span></span> trainiert</td></tr>
+        <tr><td>feste Regeln: gleiche Eingabe → <span class="luecke" style="--b:34mm"><span class="loes">gleiche Ausgabe</span></span></td><td>Ergebnisse oft <span class="luecke" style="--b:52mm"><span class="loes">wahrscheinlichkeitsbasiert</span></span></td></tr>
+        <tr><td>passt sich <span class="luecke" style="--b:18mm"><span class="loes">nicht</span></span> an</td><td>kann sich an <span class="luecke" style="--b:30mm"><span class="loes">neue Daten</span></span> anpassen</td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Kreuze</b> für jedes System <b class="op">an</b>, wozu es gehört. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:50%">System</th><th class="kreuz" style="width:25%">klassischer Algorithmus</th><th class="kreuz">KI-System</th></tr>
+        <tr><td>Sortierverfahren für eine Namensliste</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>Spam-Filter im E-Mail-Programm</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>Passwortprüfung beim Login</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>Bilderkennung in der Foto-App</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+      </table>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Unsere Unterscheidung</div>
+      <p class="lueckentext">Wird die Lösung <span class="luecke" style="--b:40mm"><span class="loes">explizit programmiert</span></span> oder aus <span class="luecke" style="--b:24mm"><span class="loes">Daten</span></span> gelernt? Wir nennen ein System KI, wenn es sein Verhalten auf Basis von <span class="luecke" style="--b:24mm"><span class="loes">Daten</span></span> verändert, ohne dass alle <span class="luecke" style="--b:24mm"><span class="loes">Regeln</span></span> einprogrammiert wurden.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Ist das schon KI?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">Thermostat A schaltet die Heizung immer ein, sobald es kälter als 20 °C ist. Thermostat B merkt sich, wann die Familie morgens aufsteht, und heizt nach einigen Wochen schon vorher.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beurteile</b> mit dem Merksatz, welches Thermostat eine KI ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">A ist keine KI: feste Regel, gleiche Eingabe → gleiche Ausgabe. B ist eine KI: Es verändert sein Verhalten auf Basis gesammelter Daten.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Nenne</b> ein weiteres Gerät oder Programm aus deinem Alltag, das nach unserer Unterscheidung eine KI ist. <b class="op">Begründe</b> kurz. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">z. B. Übersetzer-App: aus vielen Beispieltexten trainiert, nicht jede Regel programmiert.</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… Merkmale von Intelligenz nennen und schwache und starke KI unterscheiden.</td><td></td><td></td><td></td></tr>
+        <tr><td>… erklären, ob ein System programmiert ist oder aus Daten lernt.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Notiere</b> eine Frage, die du noch zu KI hast. <span class="satzanfang">Ich frage mich noch, …</span></p>
+      <div class="linien" style="--z:1"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Rechnen mit Binärzahlen – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Technische Informatik" data-thema="Rechnen mit Binärzahlen" data-url="https://tinfo.space/students/informatik/technische-informatik/binaer-rechnen">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Rechnen mit Binärzahlen: schriftlich addieren</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Binärzahlen schriftlich addieren, mein Ergebnis durch Umrechnen kontrollieren und Binärzahlen durch Schieben verdoppeln und halbieren.</p>
+
+    <!-- Einstieg: schriftliche Addition im Dezimalsystem -->
+    <div class="einstieg">
+      <figure>
+        <div style="width:200px"><table class="raster zentriert"><tr><td class="k"></td><td class="mono"></td><td class="mono">4</td><td class="mono">7</td><td class="mono">8</td></tr><tr><td class="k">+</td><td class="mono"></td><td class="mono">3</td><td class="mono">6</td><td class="mono">5</td></tr><tr><td class="k">Ü</td><td class="mono"></td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"></td></tr><tr><td class="k" style="border-top:2px solid #1F2433">=</td><td class="mono" style="border-top:2px solid #1F2433"></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">8</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">4</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">3</span></td></tr></table></div>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Erinnerst du dich? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>So addierst du seit der Grundschule. In der Zeile Ü stehen die <b>Überträge</b>.</p>
+        <p><b class="op">Rechne</b> 478 + 365 schriftlich. <b class="op">Beschreibe</b>, wann in einer Spalte ein Übertrag entsteht.</p>
+        <div class="linien" style="--z:2"><span class="loes">Ergebnis 843. Ein Übertrag entsteht, wenn die Summe einer Spalte 10 oder mehr ist.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Die vier Regeln der binären Addition</div>
+      <div class="spalten-40-60">
+        <table class="raster zentriert">
+          <tr><th>Rechnung</th><th>Ergebnis</th><th>Übertrag</th></tr>
+          <tr><td class="mono">0 + 0</td><td>0</td><td>0</td></tr>
+          <tr><td class="mono">0 + 1</td><td><span class="loes">1</span></td><td><span class="loes">0</span></td></tr>
+          <tr><td class="mono">1 + 0</td><td><span class="loes">1</span></td><td><span class="loes">0</span></td></tr>
+          <tr><td class="mono">1 + 1</td><td><span class="loes">0</span></td><td><span class="loes">1</span></td></tr>
+          <tr><td class="mono">1 + 1 + 1</td><td><span class="loes">1</span></td><td><span class="loes">1</span></td></tr>
+        </table>
+        <p class="lueckentext">Binärzahlen addiert man <b>genau wie Dezimalzahlen</b> schriftlich untereinander. Man rechnet von <span class="luecke" style="--b:20mm"><span class="loes">rechts</span></span> nach <span class="luecke" style="--b:20mm"><span class="loes">links</span></span>. Weil es nur die Ziffern 0 und 1 gibt, entsteht schon bei 1 + 1 ein Übertrag: 1 + 1 = 2 = <span class="luecke" style="--b:14mm"><span class="loes mono">10</span></span>₂. Man schreibt <span class="luecke" style="--b:10mm"><span class="loes">0</span></span> und überträgt <span class="luecke" style="--b:10mm"><span class="loes">1</span></span> in die nächste Spalte. Mit Übertrag gilt 1 + 1 + 1 = 3 = <span class="luecke" style="--b:14mm"><span class="loes mono">11</span></span>₂.</p>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A1</span><h2>Schriftlich addieren</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> im Beispiel die Überträge und das Ergebnis. Halte dich an die Regeln im Merkkasten. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Addiere</b> die drei Zahlenpaare b1) bis b3) schriftlich. <span class="afb">AFB I</span></p>
+      <div class="spalten mt-s" style="margin-left:19px; column-gap:28px">
+        <div><p class="klein mb"><b>a)</b> Beispiel: 106 + 105</p><table class="raster zentriert"><tr><td class="k"></td><td class="mono"></td><td class="mono">1</td><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td></tr><tr><td class="k">+</td><td class="mono"></td><td class="mono">1</td><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td></tr><tr><td class="k">Ü</td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"></td><td class="mono"><span class="loes">1</span></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td></tr><tr><td class="k" style="border-top:2px solid #1F2433">=</td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">0</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">0</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">0</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td></tr></table></div>
+        <div><p class="klein mb"><b>b1)</b> 1010 + 11</p><table class="raster zentriert"><tr><td class="k"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td></tr><tr><td class="k">+</td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono">1</td><td class="mono">1</td></tr><tr><td class="k">Ü</td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"><span class="loes">1</span></td><td class="mono"></td><td class="mono"></td></tr><tr><td class="k" style="border-top:2px solid #1F2433">=</td><td class="mono" style="border-top:2px solid #1F2433"></td><td class="mono" style="border-top:2px solid #1F2433"></td><td class="mono" style="border-top:2px solid #1F2433"></td><td class="mono" style="border-top:2px solid #1F2433"></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">0</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td></tr></table></div>
+      </div>
+      <div class="spalten mt" style="margin-left:19px; column-gap:28px">
+        <div><p class="klein mb"><b>b2)</b> 1001 + 10100</p><table class="raster zentriert"><tr><td class="k"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono">1</td><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td></tr><tr><td class="k">+</td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td><td class="mono">0</td></tr><tr><td class="k">Ü</td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td></tr><tr><td class="k" style="border-top:2px solid #1F2433">=</td><td class="mono" style="border-top:2px solid #1F2433"></td><td class="mono" style="border-top:2px solid #1F2433"></td><td class="mono" style="border-top:2px solid #1F2433"></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">0</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td></tr></table></div>
+        <div><p class="klein mb"><b>b3)</b> 1111 + 1</p><table class="raster zentriert"><tr><td class="k"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono">1</td><td class="mono">1</td><td class="mono">1</td><td class="mono">1</td></tr><tr><td class="k">+</td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono">1</td></tr><tr><td class="k">Ü</td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"></td></tr><tr><td class="k" style="border-top:2px solid #1F2433">=</td><td class="mono" style="border-top:2px solid #1F2433"></td><td class="mono" style="border-top:2px solid #1F2433"></td><td class="mono" style="border-top:2px solid #1F2433"></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">0</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">0</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">0</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">0</span></td></tr></table></div>
+      </div>
+      <p class="teil mt"><span class="tb">c)</span><b class="op">Überprüfe</b> b1) und b2), indem du alle Zahlen ins Dezimalsystem umrechnest. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">b1) 1010 = 10, 11 = 3, 10 + 3 = 13 = 1101 ✓<br>b2) 1001 = 9, 10100 = 20, 9 + 20 = 29 = 11101 ✓</span></div>
+      <p class="teil"><span class="tb">d)</span><b class="op">Erkläre</b>, warum die Ergebnisse im Beispiel und in b3) eine Stelle mehr haben als die Summanden. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">In der vordersten Spalte entsteht noch ein Übertrag, der zu einer neuen Stelle ganz links wird. Die Summe ist größer als die größte Zahl mit so vielen Stellen (127 bzw. 15).</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Drei Summanden, Schieben und Multiplizieren</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Drei Summanden</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten-60-40">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Addiere</b> die drei Zahlen schriftlich. <span class="afb">AFB II</span></p>
+          <div class="spalten" style="margin-left:19px">
+            <div><p class="klein mb"><b>a1)</b> 1001 + 111 + 11</p><table class="raster zentriert"><tr><td class="k"></td><td class="mono"></td><td class="mono"></td><td class="mono">1</td><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td></tr><tr><td class="k">+</td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono">1</td><td class="mono">1</td><td class="mono">1</td></tr><tr><td class="k">+</td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono">1</td><td class="mono">1</td></tr><tr><td class="k">Ü</td><td class="mono"></td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">1</span></td><td class="mono"></td></tr><tr><td class="k" style="border-top:2px solid #1F2433">=</td><td class="mono" style="border-top:2px solid #1F2433"></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">0</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">0</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td></tr></table></div>
+            <div><p class="klein mb"><b>a2)</b> 10101 + 1001 + 1</p><table class="raster zentriert"><tr><td class="k"></td><td class="mono"></td><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td><td class="mono">0</td><td class="mono">1</td></tr><tr><td class="k">+</td><td class="mono"></td><td class="mono"></td><td class="mono">1</td><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td></tr><tr><td class="k">+</td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono">1</td></tr><tr><td class="k">Ü</td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"></td><td class="mono"><span class="loes">1</span></td><td class="mono"></td></tr><tr><td class="k" style="border-top:2px solid #1F2433">=</td><td class="mono" style="border-top:2px solid #1F2433"></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td><td class="mono" style="border-top:2px solid #1F2433"><span class="loes">1</span></td></tr></table></div>
+          </div>
+        </div>
+        <div>
+          <div class="tipp"><b>Tipp:</b> Zähle in jeder Spalte die Einsen (mit Übertrag). Bei 2 Einsen schreibst du 0, bei 3 Einsen schreibst du 1, und jeweils 1 wandert als Übertrag nach links.</div>
+          <p class="teil mt"><span class="tb">b)</span><b class="op">Überprüfe</b> a1) im Dezimalsystem. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">9 + 7 + 3 = 19<br>19 = 16 + 2 + 1 = 10011 ✓</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Schieben und Multiplizieren</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">Im Dezimalsystem multiplizierst du mit 10, indem du eine 0 anhängst. Im Binärsystem gilt das für <b>2</b>: <b>Linksschieben</b> um 1 Stelle bedeutet mal 2 (<span class="mono">101</span> → <span class="mono">1010</span>), <b>Rechtsschieben</b> um 1 Stelle bedeutet durch 2 ohne Rest (<span class="mono">1010</span> → <span class="mono">101</span>).</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th>Zahl (binär)</th><th>dezimal</th><th>links geschoben</th><th>dezimal</th><th>rechts geschoben</th><th>dezimal</th></tr>
+        <tr><td class="mono">110</td><td><span class="loes">6</span></td><td class="mono"><span class="loes">1100</span></td><td><span class="loes">12</span></td><td class="mono"><span class="loes">11</span></td><td><span class="loes">3</span></td></tr>
+        <tr><td class="mono">10010</td><td><span class="loes">18</span></td><td class="mono"><span class="loes">100100</span></td><td><span class="loes">36</span></td><td class="mono"><span class="loes">1001</span></td><td><span class="loes">9</span></td></tr>
+        <tr><td class="mono">1011</td><td><span class="loes">11</span></td><td class="mono"><span class="loes">10110</span></td><td><span class="loes">22</span></td><td class="mono"><span class="loes">101</span></td><td><span class="loes">5</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b>, warum beim Rechtsschieben von <span class="mono">1011</span> nicht 5,5 herauskommt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Die letzte 1 fällt beim Schieben weg. Es wird ohne Rest geteilt: 11 : 2 = 5 Rest 1.</span></div>
+      <p class="teil"><span class="tb">c)</span>Beispiel: 5 · 3 = 5 · (2 + 1) = <span class="mono">1010</span> + <span class="mono">101</span> = <span class="mono">1111</span> = 15. <b class="op">Berechne</b> ebenso 6 · 5 nur mit Schieben und Addieren. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">6 · 5 = 6 · (4 + 1): 110 zweimal links schieben → 11000 (24)<br>11000 + 110 = 11110 = 30 ✓</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Fehlersuche</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="spalten-40-60">
+        <div>
+          <p class="klein mb">Max hat gerechnet:</p>
+<pre class="code fehler">    1 0 1 1
+  + 0 1 1 0
+  ─────────
+    1 1 0 1</pre>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Beschreibe</b> Max’ Fehler und <b class="op">berichtige</b> die Rechnung. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Max hat die Überträge vergessen (bei 1 + 1). Richtig: 1011 + 0110 = 10001 (11 + 6 = 17).</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span>Max behauptet: „Zwei 4-stellige Binärzahlen ergeben zusammen immer eine 4-stellige Zahl.“ <b class="op">Vergleicht</b> eure Ergebnisse aus a) und <b class="op">beurteilt</b> Max’ Aussage mit einem Beispiel. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Falsch: Schon 1011 + 0110 = 10001 hat 5 Stellen, ebenso 1111 + 1111 = 11110 (15 + 15 = 30). Die größte 4-stellige Zahl ist 15, Summen über 15 brauchen eine 5. Stelle. Mehr als 5 Stellen entstehen aber nie (höchstens 30).</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

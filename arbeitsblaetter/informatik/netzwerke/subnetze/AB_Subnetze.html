@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Subnetze &amp; Subnetzmasken – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Netzwerke" data-thema="Subnetze &amp; Subnetzmasken" data-url="https://tinfo.space/students/informatik/netzwerke/subnetze">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Subnetze: Liegt das Ziel in meinem Netz?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann mit der Subnetzmaske Netzwerk- und Hostanteil einer IPv4-Adresse bestimmen, Netz- und Broadcast-Adressen berechnen, die CIDR-Schreibweise anwenden und die Zahl nutzbarer Hosts ermitteln.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="256" height="136" viewBox="0 0 256 136" aria-label="Ein Router erhält ein Paket und muss entscheiden: eigenes Netz oder weiterschicken">
+          <defs>
+            <marker id="sn-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Paket -->
+          <rect x="86" y="4" width="84" height="34" rx="5" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+          <text x="128" y="18" text-anchor="middle" font-size="10.5" fill="#1F2433">Paket an</text>
+          <text x="128" y="32" text-anchor="middle" font-size="10.5" class="mono" font-weight="700" fill="#1F2433">192.168.1.37</text>
+          <line x1="128" y1="40" x2="128" y2="54" stroke="#1F2433" stroke-width="2" marker-end="url(#sn-pf)"/>
+          <!-- Router -->
+          <circle cx="128" cy="74" r="16" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <path d="M120 70 L136 70 M132 66 L136 70 L132 74 M136 79 L120 79 M124 75 L120 79 L124 83" fill="none" stroke="#1F63C6" stroke-width="1.4"/>
+          <text x="128" y="104" text-anchor="middle" font-size="11" fill="#5B6272">Router</text>
+          <!-- links: eigenes Netz -->
+          <line x1="110" y1="74" x2="88" y2="74" stroke="#1F2433" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#sn-pf)"/>
+          <rect x="2" y="50" width="80" height="48" rx="6" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4"/>
+          <rect x="17" y="58" width="20" height="14" rx="2" fill="#fff" stroke="#1F2433" stroke-width="1.1"/>
+          <rect x="47" y="58" width="20" height="14" rx="2" fill="#fff" stroke="#1F2433" stroke-width="1.1"/>
+          <text x="42" y="89" text-anchor="middle" font-size="10.5" fill="#1E8449" font-weight="600">eigenes Netz</text>
+          <text x="46" y="116" text-anchor="middle" font-size="10.5" class="mono" fill="#1F2433">192.168.1.0/24</text>
+          <!-- rechts: weiterschicken -->
+          <line x1="146" y1="74" x2="182" y2="74" stroke="#1F2433" stroke-width="1.4" stroke-dasharray="1.5 3" stroke-linecap="round" marker-end="url(#sn-pf)"/>
+          <path d="M196 92 C182 92 182 74 194 72 C194 58 214 54 222 64 C234 56 252 66 246 80 C256 86 248 96 238 92 Z" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="219" y="84" text-anchor="middle" font-size="10.5" fill="#1F2433">andere</text>
+          <text x="219" y="116" text-anchor="middle" font-size="10.5" fill="#5B6272">weiterschicken</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Zustellen oder weiterschicken? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Ein Router erhält ein Paket an <span class="mono">192.168.1.37</span>. Sein eigenes Netz ist <span class="mono">192.168.1.0</span> mit der Maske <span class="mono">255.255.255.0</span>.</p>
+        <p><b class="op">Begründe</b> in einem Satz, ob das Ziel im eigenen Netz liegt.</p>
+        <div class="linien" style="--z:1"><span class="loes">Ja: Die ersten drei Bytes (192.168.1) stimmen überein.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Netzwerk- und Hostanteil</div>
+      <p class="lueckentext">Der <b>Netzwerkanteil</b> gibt an, <span class="luecke" style="--b:42mm"><span class="loes">in welchem Netz</span></span> ein Gerät liegt. Der <b>Hostanteil</b> kennzeichnet <span class="luecke" style="--b:42mm"><span class="loes">das einzelne Gerät</span></span> in diesem Netz. Die <b>Subnetzmaske</b> legt die Grenze fest: Eine <span class="luecke" style="--b:10mm"><span class="loes">1</span></span> in der Maske bedeutet Netzwerkanteil, eine <span class="luecke" style="--b:10mm"><span class="loes">0</span></span> bedeutet Hostanteil. Die <b>Netzadresse</b> erhält man, indem man IP-Adresse und Maske <span class="luecke" style="--b:44mm"><span class="loes">bitweise UND-verknüpft</span></span>. <b>CIDR</b> zählt die <span class="luecke" style="--b:22mm"><span class="loes">Einsen</span></span> der Maske: <span class="mono">255.255.255.0</span> = <span class="luecke" style="--b:14mm"><span class="loes">/24</span></span>.</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Netzadresse bitweise berechnen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> für <span class="mono">192.168.1.100/28</span> die Subnetzmaske dezimal und binär. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Berechne</b> die Netzadresse durch bitweises UND von IP-Adresse und Maske. <span class="afb">AFB II</span></p>
+      <p class="teil"><span class="tb">c)</span><b class="op">Bestimme</b> die Broadcast-Adresse: Alle Hostbits sind 1. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px); margin-top:6px">
+        <tr><th style="width:25%"></th><th style="width:24%">dezimal</th><th>binär</th></tr>
+        <tr><td class="k">IP-Adresse</td><td class="mono">192.168.1.100</td><td class="mono">11000000.10101000.00000001.01100100</td></tr>
+        <tr><td class="k">a) Subnetzmaske</td><td class="mono"><span class="loes">255.255.255.240</span></td><td class="mono"><span class="loes">11111111.11111111.11111111.11110000</span></td></tr>
+        <tr><td class="k">b) Netzadresse</td><td class="mono"><span class="loes">192.168.1.96</span></td><td class="mono"><span class="loes">11000000.10101000.00000001.01100000</span></td></tr>
+        <tr><td class="k">c) Broadcast-Adresse</td><td class="mono"><span class="loes">192.168.1.111</span></td><td class="mono"><span class="loes">11000000.10101000.00000001.01101111</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Masken, CIDR und Hosts</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="merke mb" style="margin-top:2px">
+        <div class="merke-titel"><span class="badge">Merke</span> Nutzbare Hosts</div>
+        <p class="lueckentext">Hat der Hostanteil <i>h</i> Bits, gibt es 2<sup><i>h</i></sup> Adressen. Reserviert sind die <b>Netzadresse</b> (alle Hostbits <span class="luecke" style="--b:10mm"><span class="loes">0</span></span>) und die <b>Broadcast-Adresse</b> (alle Hostbits <span class="luecke" style="--b:10mm"><span class="loes">1</span></span>, „an alle“). Anzahl nutzbarer Hosts = <span class="luecke" style="--b:22mm"><span class="loes">2<sup>h</sup> − 2</span></span>.</p>
+      </div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> die Tabelle. Die erste Zeile ist ein Beispiel. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:30%">Subnetzmaske</th><th style="width:14%">CIDR</th><th style="width:16%">Hostbits <i>h</i></th><th>nutzbare Hosts</th></tr>
+        <tr><td class="mono">255.255.255.0</td><td class="mono">/24</td><td>8</td><td>2<sup>8</sup> − 2 = 254</td></tr>
+        <tr><td class="mono">255.255.0.0</td><td class="mono"><span class="loes">/16</span></td><td><span class="loes">16</span></td><td><span class="loes">2<sup>16</sup> − 2 = 65 534</span></td></tr>
+        <tr><td class="mono"><span class="loes">255.255.255.240</span></td><td class="mono">/28</td><td><span class="loes">4</span></td><td><span class="loes">2<sup>4</sup> − 2 = 14</span></td></tr>
+        <tr><td class="mono"><span class="loes">255.0.0.0</span></td><td class="mono">/8</td><td><span class="loes">24</span></td><td><span class="loes">2<sup>24</sup> − 2 = 16 777 214</span></td></tr>
+        <tr><td class="mono">255.255.255.252</td><td class="mono"><span class="loes">/30</span></td><td><span class="loes">2</span></td><td><span class="loes">2<sup>2</sup> − 2 = 2</span></td></tr>
+      </table>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Selbes Netz? Subnetze prüfen und planen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Liegen zwei Geräte im selben Netz?</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="mb">Zwei Geräte liegen im selben Netz, wenn ihr <b>Netzwerkanteil gleich</b> ist.</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Entscheide</b> für jedes Paar, ob es im selben Netz liegt, und <b class="op">begründe</b> kurz. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:4%">#</th><th style="width:17%">IP A</th><th style="width:17%">IP B</th><th style="width:16%">Maske</th><th style="width:9%">selbes Netz?</th><th>Begründung</th></tr>
+        <tr><td>1</td><td class="mono">192.168.5.20</td><td class="mono">192.168.5.200</td><td class="mono">/24</td><td class="mitte"><span class="loes">ja</span></td><td><span class="loes">192.168.5 = 192.168.5</span></td></tr>
+        <tr><td>2</td><td class="mono">10.1.2.3</td><td class="mono">10.7.2.3</td><td class="mono">255.0.0.0</td><td class="mitte"><span class="loes">ja</span></td><td><span class="loes">nur das erste Byte zählt: 10 = 10</span></td></tr>
+        <tr><td>3</td><td class="mono">10.1.2.3</td><td class="mono">10.7.2.3</td><td class="mono">255.255.0.0</td><td class="mitte"><span class="loes">nein</span></td><td><span class="loes">10.1 ≠ 10.7</span></td></tr>
+        <tr><td>4</td><td class="mono">172.16.4.9</td><td class="mono">172.16.4.130</td><td class="mono">/25</td><td class="mitte"><span class="loes">nein</span></td><td><span class="loes">1. Bit im 4. Byte: 9 → 0, 130 → 1</span></td></tr>
+        <tr><td>5</td><td class="mono">10.20.30.40</td><td class="mono">10.20.31.5</td><td class="mono">/23</td><td class="mitte"><span class="loes">ja</span></td><td><span class="loes">30 = 0001111<u>0</u>, 31 = 0001111<u>1</u>: nur letztes Bit anders, ist Hostbit</span></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Ergebnisse zu zweit. <b class="op">Erklärt</b> einander, warum ihr bei /23 und /25 binär rechnen müsst. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Die Grenze liegt mitten in einem Byte, also muss man einzelne Bits vergleichen.</span></div>
+      <div class="tipp mt-s"><b>Tipp:</b> Mit dem Rechner <span class="mono">becimal.tinfo.space</span> kannst du deine Binärumrechnungen überprüfen.</div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Fehleranalyse: Stimmt das?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> für jede Aussage <b class="op">an</b>, ob sie richtig (r) oder falsch (f) ist. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Berichtige</b> die falschen Aussagen. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:44%">Aussage</th><th class="kreuz">r</th><th class="kreuz">f</th><th>Berichtigung</th></tr>
+        <tr><td>Je mehr Einsen die Subnetzmaske hat, desto mehr Hosts passen ins Netz.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">Mehr Einsen = weniger Hostbits = weniger Hosts.</span></td></tr>
+        <tr><td><span class="mono">255.255.255.0</span> und <span class="mono">/24</span> beschreiben dieselbe Maske.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td></td></tr>
+        <tr><td>In einem /24-Netz kann man 256 Rechner betreiben.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">Nur 254: Netz- und Broadcast-Adresse sind reserviert.</span></td></tr>
+        <tr><td>Die Adresse <span class="mono">192.168.1.0</span> im Netz /24 kann man keinem Rechner geben.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td></td></tr>
+      </table>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Ein Netz planen</h2><span class="zusatz">c) für den Leistungskurs</span>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Ein Computerraum soll ein eigenes Netz für 50 Geräte bekommen (Beispielwert).</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ermittle</b> die kleinste passende Maske in CIDR- und Punktschreibweise. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">h = 5: 2⁵ − 2 = 30 (zu wenig); h = 6: 2⁶ − 2 = 62 ≥ 50. Also 32 − 6 = /26 = 255.255.255.192.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Beurteile</b>, ob für den Raum auch /24 eine gute Wahl wäre. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Möglich (254 Hosts), aber über 200 Adressen blieben ungenutzt. Ist der Adressraum knapp, ist /26 sparsamer; /24 lässt Platz für Wachstum.</span></div>
+      <p class="teil"><span class="tb">c)</span>Beim <b>Subnetting</b> „leiht“ man Hostbits für den Netzwerkanteil aus. <b class="op">Teile</b> <span class="mono">192.168.1.0/24</span> in vier gleich große Teilnetze <b class="op">auf</b> und <b class="op">gib</b> ihre Netzadressen <b class="op">an</b>. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">2 Bits ausleihen → /26 (je 62 Hosts): 192.168.1.0/26, 192.168.1.64/26, 192.168.1.128/26, 192.168.1.192/26</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

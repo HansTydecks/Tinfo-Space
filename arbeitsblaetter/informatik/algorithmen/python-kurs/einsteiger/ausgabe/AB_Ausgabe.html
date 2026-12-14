@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Ausgabe mit print() – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Ausgabe mit print()" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/einsteiger/ausgabe">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Ausgabe mit print(): Komma oder Plus?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann mehrere Werte mit <code>print()</code> ausgeben, den Unterschied zwischen Komma und <code>+</code> erklären und Ausgaben mit f-Strings, <code>sep</code> und <code>end</code> gestalten.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="270" height="126" viewBox="0 0 270 126" aria-label="Python-Code mit print und Komma, darunter die Ausgabe Tom hat 42 Punkte">
+          <defs>
+            <marker id="aus-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <text x="4" y="11" font-size="10.5" fill="#5B6272">Code</text>
+          <rect x="4" y="16" width="262" height="52" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <g class="mono" font-size="10.5" fill="#1F2433">
+            <text x="12" y="31">name = "Tom"</text>
+            <text x="12" y="45">punkte = 42</text>
+            <text x="12" y="59">print(name, "hat", punkte, "Punkte")</text>
+          </g>
+          <line x1="135" y1="71" x2="135" y2="86" stroke="#1F2433" stroke-width="2" marker-end="url(#aus-pf)"/>
+          <text x="146" y="83" font-size="10.5" fill="#5B6272">Ausgabe</text>
+          <rect x="4" y="92" width="262" height="30" rx="6" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+          <text x="12" y="112" class="mono" font-size="12.5" font-weight="700" fill="#1F2433">Tom hat 42 Punkte</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Leerzeichen-Rätsel <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Im Code stehen <code>"hat"</code> und <code>"Punkte"</code> ohne Leerzeichen. Trotzdem erscheint eine ordentliche Zeile.</p>
+        <p><b class="op">Stelle</b> eine Vermutung <b class="op">auf</b>, woher die Leerzeichen in der Ausgabe kommen.</p>
+        <div class="linien" style="--z:2"><span class="loes">Bei jedem Komma in print() setzt Python automatisch ein Leerzeichen zwischen die Werte.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Ausgaben vorhersagen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> für jede Zeile die Ausgabe <b class="op">an</b>. Schreibe „Fehler“, wenn das Programm abstürzt. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:52%">Code</th><th>Ausgabe</th></tr>
+        <tr><td class="mono">print("Guten" + "Morgen")</td><td class="mono"><span class="loes">GutenMorgen</span></td></tr>
+        <tr><td class="mono">print("Guten", "Morgen")</td><td class="mono"><span class="loes">Guten Morgen</span></td></tr>
+        <tr><td class="mono">print("Summe:", 7 + 5)</td><td class="mono"><span class="loes">Summe: 12</span></td></tr>
+        <tr><td class="mono">print("3 Stunden =", 3 * 60, "Minuten")</td><td class="mono"><span class="loes">3 Stunden = 180 Minuten</span></td></tr>
+        <tr><td class="mono">print("Punkte: " + 42)</td><td class="mono"><span class="loes">Fehler</span></td></tr>
+        <tr><td class="mono">print("a", "b", "c", sep="-")</td><td class="mono"><span class="loes">a-b-c</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b> den Unterschied zwischen den ersten beiden Zeilen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">„+“ hängt die Strings ohne Leerzeichen aneinander, das Komma setzt ein Leerzeichen dazwischen.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Mehrere Werte ausgeben</div>
+      <p class="lueckentext">Trennt man Werte in <code>print()</code> mit einem <span class="luecke" style="--b:24mm"><span class="loes">Komma</span></span>, setzt Python automatisch ein <span class="luecke" style="--b:30mm"><span class="loes">Leerzeichen</span></span> dazwischen – egal welcher Datentyp. Mit <code>+</code> kann man nur <span class="luecke" style="--b:24mm"><span class="loes">Strings</span></span> verketten, und zwar ohne Leerzeichen. Eine Zahl muss man dafür erst mit <span class="luecke" style="--b:22mm"><span class="loes">str()</span></span> umwandeln. In <code>print()</code> darf man auch direkt <span class="luecke" style="--b:26mm"><span class="loes">rechnen</span></span>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Fehleranalyse</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+<pre class="code fehler">temperatur = <span class="z">21</span>
+print(<span class="s">"Es sind "</span> + temperatur + <span class="s">" Grad"</span>)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Erkläre</b>, warum das Programm abstürzt. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">temperatur ist eine Zahl (int). Mit + lassen sich nur Strings verketten → TypeError.</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Korrigiere</b> die zweite Zeile auf zwei verschiedene Arten. <span class="afb">AFB II</span></p>
+      <div class="spalten" style="margin-left:19px; width:calc(100% - 19px)">
+        <div class="codefeld">
+          <div class="kopfzeile"># Reparatur 1: mit str()</div>
+          <div class="zeilen" style="--z:1"><span class="loes">print("Es sind " + str(temperatur) + " Grad")</span></div>
+        </div>
+        <div class="codefeld">
+          <div class="kopfzeile"># Reparatur 2: mit Komma</div>
+          <div class="zeilen" style="--z:1"><span class="loes">print("Es sind", temperatur, "Grad")</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Beurteile</b>, welche der beiden Reparaturen du verwenden würdest. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Das Komma: kürzer, keine Umwandlung nötig, Leerzeichen kommen automatisch. str() nur, wenn kein Leerzeichen gewünscht ist.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>f-Strings, sep und end: Ausgaben gestalten</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>f-Strings verstehen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+<pre class="code">name = <span class="s">"Lena"</span>
+alter = <span class="z">17</span>
+preis = <span class="z">2.5</span>
+print(<span class="s">f"{name} ist {alter} Jahre alt."</span>)
+print(<span class="s">f"In 3 Jahren: {alter + 3}"</span>)
+print(<span class="s">f"Gesamt: {preis * 4:.2f} Euro"</span>)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> die drei Ausgabezeilen <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="zeilen" style="--z:3"><span class="loes">Lena ist 17 Jahre alt.
+In 3 Jahren: 20
+Gesamt: 10.00 Euro</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, was in den geschweiften Klammern passiert und was <code>:.2f</code> bewirkt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Der Wert oder die Rechnung in {} wird ausgewertet und in den Text eingesetzt. :.2f zeigt die Zahl mit genau zwei Nachkommastellen.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> f-Strings, sep und end</div>
+      <p class="lueckentext">Ein <b>f-String</b> beginnt mit einem <span class="luecke" style="--b:12mm"><span class="loes">f</span></span> vor dem Anführungszeichen. In <span class="luecke" style="--b:44mm"><span class="loes">geschweiften Klammern { }</span></span> steht ein Wert oder eine Rechnung. Mit <code>sep</code> legt man das <span class="luecke" style="--b:30mm"><span class="loes">Trennzeichen</span></span> zwischen den Werten fest. Mit <code>end</code> legt man fest, was statt des <span class="luecke" style="--b:34mm"><span class="loes">Zeilenumbruchs</span></span> am Ende ausgegeben wird.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Kassenbon</h2><span class="zusatz">Beispielwerte</span>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Gegeben sind <code>artikel = "Brötchen"</code>, <code>anzahl = 6</code> und <code>einzelpreis = 0.45</code>. <b class="op">Implementiere</b> mit einem f-String die Ausgabe <code>6 x Brötchen = 2.70 Euro</code>. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:1"><span class="loes">print(f"{anzahl} x {artikel} = {anzahl * einzelpreis:.2f} Euro")</span></div>
+      </div>
+      <p class="teil"><span class="tb">b)</span>Dazu kommen 2 Flaschen Milch zu je 1.19 Euro. <b class="op">Entwickle</b> zwei weitere Codezeilen: eine Bonzeile für die Milch und die Zeile <code>Summe: 5.08 Euro</code>. <span class="afb">AFB III</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:2"><span class="loes">print(f"2 x Milch = {2 * 1.19:.2f} Euro")
+print(f"Summe: {anzahl * einzelpreis + 2 * 1.19:.2f} Euro")</span></div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Countdown mit sep und end</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> in <b>einer</b> <code>print()</code>-Zeile die Ausgabe <code>3 ... 2 ... 1 ... Start!</code> mit <code>sep</code>. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:1"><span class="loes">print(3, 2, 1, "Start!", sep=" ... ")</span></div>
+      </div>
+      <div class="spalten mt-s" style="grid-template-columns: 250px 1fr">
+<pre class="code">print(<span class="s">"Laden"</span>, end=<span class="s">""</span>)
+print(<span class="s">"."</span>, end=<span class="s">""</span>)
+print(<span class="s">"."</span>)
+print(<span class="s">"fertig"</span>)</pre>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Gib</b> die Ausgabe des Programms links <b class="op">an</b>. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="zeilen" style="--z:2"><span class="loes">Laden..
+fertig</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Vergleicht</b> eure Lösungen zu a) und b). <b class="op">Erklärt</b> euch gegenseitig, warum „fertig“ in einer neuen Zeile steht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Das dritte print() hat kein end="" und endet mit dem normalen Zeilenumbruch.</span></div>
+    </section>
+
+  </main>
+</section>
+
+</body>
+</html>

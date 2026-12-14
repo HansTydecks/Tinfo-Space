@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>KI &amp; Ressourcen – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Künstliche Intelligenz" data-thema="KI &amp; Ressourcen" data-url="https://tinfo.space/students/informatik/kuenstliche-intelligenz/ki-und-ressourcen">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>KI &amp; Ressourcen: Was verbraucht KI wirklich?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann den Ressourcenverbrauch von KI nach Hardware, Training und Nutzung unterscheiden, Einflussfaktoren erläutern und Medienaussagen kriteriengeleitet prüfen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="128" viewBox="0 0 236 128" aria-label="Drei Zeitungsschlagzeilen zum Energie-, Wasser- und CO2-Verbrauch von KI">
+          <g fill="#fff" stroke="#1F2433" stroke-width="1.3">
+            <rect x="4" y="4" width="150" height="36" rx="4"/><rect x="44" y="46" width="150" height="36" rx="4"/><rect x="82" y="88" width="150" height="36" rx="4"/>
+          </g>
+          <g fill="#A3A9B5"><rect x="12" y="10" width="40" height="5"/><rect x="52" y="52" width="40" height="5"/><rect x="90" y="94" width="40" height="5"/></g>
+          <g font-size="10.5" font-weight="700" fill="#1F2433">
+            <text x="12" y="31">Chatbot = Glühbirne?</text>
+            <text x="52" y="73" fill="#1F63C6">KI trinkt Wasser!</text>
+            <text x="90" y="115" fill="#C77A0A">CO₂ wie mehrere Autos?</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Schlagzeilen über KI <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>In Medien liest man Aussagen wie: „Eine Chatbot-Anfrage verbraucht so viel Strom wie eine Glühbirne in einer Stunde.“</p>
+        <p><b class="op">Notiere</b>, was du wissen müsstest, um eine dieser Aussagen zu überprüfen.</p>
+        <div class="linien" style="--z:2"><span class="loes">z. B. welches Modell, wer gemessen hat, wie gerechnet wurde, ob nur eine Anfrage oder alles zusammen gemeint ist.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 Drei Phasen -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Drei Phasen unterscheiden</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <svg width="660" height="92" viewBox="0 0 660 92" aria-label="Drei Phasen als Kästen mit Pfeilen: Hardware, Training, Nutzung; Beschriftung auf Schreiblinien">
+        <defs>
+          <marker id="kr-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+        </defs>
+        <rect x="2" y="4" width="196" height="62" rx="8" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+        <rect x="232" y="4" width="196" height="62" rx="8" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4" stroke-dasharray="6 3"/>
+        <rect x="462" y="4" width="196" height="62" rx="8" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="2 3"/>
+        <line x1="202" y1="35" x2="226" y2="35" stroke="#1F2433" stroke-width="2" marker-end="url(#kr-pf)"/>
+        <line x1="432" y1="35" x2="456" y2="35" stroke="#1F2433" stroke-width="2" marker-end="url(#kr-pf)"/>
+        <g font-size="12" font-weight="700" fill="#1F2433"><text x="14" y="24">1</text><text x="244" y="24">2</text><text x="474" y="24">3</text></g>
+        <g stroke="#1F2433" stroke-width="1.1"><line x1="30" y1="26" x2="186" y2="26"/><line x1="260" y1="26" x2="416" y2="26"/><line x1="490" y1="26" x2="646" y2="26"/></g>
+        <g font-size="11" fill="#5B6272" text-anchor="middle">
+          <text x="100" y="48">Chips, Rechenzentren,</text><text x="100" y="61">Elektroschrott</text>
+          <text x="330" y="48">Tausende Chips rechnen</text><text x="330" y="61">wochen- bis monatelang</text>
+          <text x="560" y="48">Milliarden einzelne</text><text x="560" y="61">Anfragen pro Tag</text>
+        </g>
+        <g class="loes" font-size="12" text-anchor="middle"><text x="108" y="22">Hardware</text><text x="338" y="22">Training</text><text x="568" y="22">Nutzung (Inferenz)</text></g>
+        <text x="330" y="86" text-anchor="middle" font-size="10.5" fill="#5B6272">Strichart: durchgezogen = Phase 1, gestrichelt = Phase 2, gepunktet = Phase 3</text>
+      </svg>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Benenne</b> die drei Phasen in der Grafik. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Ordne</b> jeden Vorgang einer Phase <b class="op">zu</b> (Kreuz). <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th>Vorgang</th><th class="kreuz">1</th><th class="kreuz">2</th><th class="kreuz">3</th></tr>
+        <tr><td>Für Grafikkarten werden Rohstoffe und seltene Erden abgebaut.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="kreuz"></td></tr>
+        <tr><td>Ein neues Sprachmodell wird monatelang berechnet und dabei mit Wasser gekühlt.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>Eine Schülerin lässt sich von einem Chatbot einen Text zusammenfassen.</td><td class="kreuz"></td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>Alte Spezialchips werden ausgetauscht und zu Elektroschrott.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="kreuz"></td></tr>
+        <tr><td>Ein Bildgenerator erzeugt täglich Millionen Bilder für seine Nutzer:innen.</td><td class="kreuz"></td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Erläutere</b>, warum die Nutzung insgesamt viel verbrauchen kann, obwohl eine einzelne Anfrage wenig braucht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Milliarden kleine Anfragen pro Tag summieren sich, Tag für Tag, solange das Modell läuft.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Ressourcenverbrauch von KI</div>
+      <p class="lueckentext">Den Ressourcenverbrauch von KI kann man nur sinnvoll beurteilen, wenn man <span class="luecke" style="--b:26mm"><span class="loes">Hardware</span></span>, <span class="luecke" style="--b:24mm"><span class="loes">Training</span></span> und <span class="luecke" style="--b:24mm"><span class="loes">Nutzung</span></span> getrennt betrachtet. Er hängt stark ab von <span class="luecke" style="--b:30mm"><span class="loes">Modellgröße</span></span>, Auslastung, <span class="luecke" style="--b:24mm"><span class="loes">Kühlung</span></span> und <span class="luecke" style="--b:26mm"><span class="loes">Strommix</span></span> (Kohle oder Wind?).</p>
+    </div>
+
+    <!-- A2 Einflussfaktoren -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Einflussfaktoren</h2>
+        <div class="rechts"><span class="afb">AFB II</span><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb"><b class="op">Erläutere</b> für jeden Faktor, wie er den Verbrauch oder die Umweltwirkung verändert.</p>
+      <table class="raster">
+        <tr><th style="width:20%">Faktor</th><th>Wirkung</th></tr>
+        <tr><td class="k">Strommix</td><td><span class="loes">Gleicher Stromverbrauch, aber mit Kohlestrom viel mehr CO₂ als mit Wind- oder Solarstrom.</span></td></tr>
+        <tr><td class="k">Kühlung</td><td><span class="loes">Chips werden heiß; Kühlung braucht zusätzlich Strom und oft Wasser.</span></td></tr>
+        <tr><td class="k">Modellgröße</td><td><span class="loes">Größere Modelle brauchen mehr Chips und Rechenzeit, im Training und pro Anfrage.</span></td></tr>
+      </table>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Aussagen prüfen und eine Übersicht planen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 Aussagen prüfen -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Eine Medienaussage prüfen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">„Eine Chatbot-Anfrage verbraucht so viel Strom wie eine Glühbirne (60 W) in einer Stunde.“ Eine andere Schätzung nennt 0,3 Wh pro Anfrage.<span class="quelle">Beispielwerte für diese Aufgabe, keine geprüften Messwerte</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Berechne</b> den Verbrauch der Glühbirne in Wh und den Faktor zwischen beiden Angaben. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">60 W · 1 h = 60 Wh; 60 Wh : 0,3 Wh = 200, die Angaben unterscheiden sich um den Faktor 200.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Wende</b> die vier Prüffragen auf die Aussage <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:34%">Prüffrage</th><th>Was müsste man zu dieser Aussage wissen?</th></tr>
+        <tr><td>Welche Phase ist gemeint?</td><td><span class="loes">Nur Nutzung oder anteilig auch Training und Hardware?</span></td></tr>
+        <tr><td>Welches Modell, wann?</td><td><span class="loes">Wie groß ist das Modell, aus welchem Jahr stammt die Zahl?</span></td></tr>
+        <tr><td>Wer hat gemessen, mit welchen Annahmen?</td><td><span class="loes">Firma oder Forschende? Sind die Daten veröffentlicht?</span></td></tr>
+        <tr><td>Womit wird verglichen, ist das fair?</td><td><span class="loes">Glühbirnen sind kaum noch üblich; eine LED braucht viel weniger.</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Beurteile</b>, ob man aus solchen Zahlen schließen kann, dass KI-Nutzung „harmlos“ oder „extrem schädlich“ ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Nein, nicht eindeutig: Die Zahlen beruhen auf unterschiedlichen Annahmen, Modellen und Phasen, Firmen veröffentlichen oft keine Daten. Man muss Phase, Modell, Strommix und Menge der Anfragen kennen; eine einzelne Zahl ohne Kontext reicht für ein Urteil nicht.</span></div>
+    </section>
+
+    <!-- A4 Gruppenarbeit -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Eine Übersicht planen</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <p class="mb">Ihr recherchiert belastbare, nachvollziehbare Informationen zu <b>einer</b> Phase und gestaltet daraus eine Übersicht, die auch die Unsicherheiten zeigt.</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Nennt</b> drei Kriterien, an denen ihr belastbare Quellen erkennt. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Autor/Institution genannt, Messmethode und Annahmen offengelegt, Datum aktuell, unabhängig von Werbung.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Entwerft</b> eine Skizze eurer Übersicht mit Phase, Kernaussagen und Unsicherheiten. <span class="afb">AFB III</span></p>
+      <div class="feld kariert" style="--h:30mm; margin-left:19px"><span class="loes">z. B. Phase „Training“: Strom, Kühlwasser, Dauer; Spannweite der Schätzungen statt einer Zahl; Kasten „Was wir nicht wissen“ (fehlende Firmendaten); Quellenangaben.</span></div>
+    </section>
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… Hardware, Training und Nutzung als Phasen unterscheiden.</td><td></td><td></td><td></td></tr>
+        <tr><td>… Zahlen zum Verbrauch von KI mit Prüffragen hinterfragen.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Notiere</b>, was dich überrascht hat. <span class="satzanfang">Überrascht hat mich, …</span></p>
+      <div class="linien" style="--z:1"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

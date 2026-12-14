@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Adressen &amp; E-Mail – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Netzwerke" data-thema="Adressen &amp; E-Mail" data-url="https://tinfo.space/students/informatik/netzwerke/adressen-und-e-mail">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Adressen &amp; E-Mail: Wie findet eine Nachricht genau einen Empfänger?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann erklären, warum Adressen eindeutig sein müssen, die Teile von E-Mail- und Web-Adressen benennen und eine E-Mail mit An, CC, BCC und Betreff sinnvoll schreiben.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="118" viewBox="0 0 236 118" aria-label="Handynummer, Postanschrift und E-Mail-Adresse führen alle zu Stefan">
+          <defs>
+            <marker id="adr-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Handy -->
+          <rect x="8" y="4" width="20" height="32" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <line x1="14" y1="31" x2="22" y2="31" stroke="#1F2433" stroke-width="1.2"/>
+          <text x="36" y="25" font-size="11" fill="#1F2433">Handynummer</text>
+          <!-- Brief -->
+          <rect x="4" y="46" width="28" height="20" rx="2" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+          <path d="M4 47 L18 58 L32 47" fill="none" stroke="#1F2433" stroke-width="1.2"/>
+          <text x="36" y="60" font-size="11" fill="#1F2433">Postanschrift</text>
+          <!-- @ -->
+          <circle cx="18" cy="92" r="13" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4"/>
+          <text x="18" y="97" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2433">@</text>
+          <text x="36" y="96" font-size="11" fill="#1F2433">E-Mail-Adresse</text>
+          <!-- Pfeile -->
+          <line x1="116" y1="21" x2="168" y2="50" stroke="#1F2433" stroke-width="1.8" marker-end="url(#adr-pf)"/>
+          <line x1="116" y1="56" x2="164" y2="58" stroke="#1F2433" stroke-width="1.8" marker-end="url(#adr-pf)"/>
+          <line x1="122" y1="92" x2="168" y2="66" stroke="#1F2433" stroke-width="1.8" marker-end="url(#adr-pf)"/>
+          <!-- Stefan -->
+          <circle cx="200" cy="38" r="11" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <path d="M180 82 C180 60 220 60 220 82 Z" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <text x="200" y="100" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2433">Stefan</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Nur für Stefan <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Deine Nachricht soll <b>nur</b> deinen Freund Stefan erreichen.</p>
+        <p><b class="op">Notiere</b>, was Handynummer, Postanschrift und E-Mail-Adresse gemeinsam haben.</p>
+        <div class="linien" style="--z:1"><span class="loes">Jede gehört zu genau einer Person, nämlich Stefan.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Eine E-Mail-Adresse zerlegen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die vier Teile der E-Mail-Adresse: <b>Domain</b>, <b>„at“ = bei</b>, <b>Top-Level-Domain</b>, <b>lokaler Teil (Postfach)</b>. <span class="afb">AFB I</span></p>
+      <svg width="650" height="114" viewBox="0 0 650 114" aria-label="E-Mail-Adresse max.muster@schule-beispiel.de, in vier Teile zerlegt, mit Schreiblinien" style="margin-left:19px">
+        <g class="mono" style="font-size:20px" fill="#1F2433">
+          <text x="30" y="26">max.muster</text>
+          <text x="200" y="26" font-weight="700">@</text>
+          <text x="260" y="26">schule-beispiel</text>
+          <text x="500" y="26">.de</text>
+        </g>
+        <!-- Klammern -->
+        <g fill="none" stroke="#1F2433" stroke-width="1.3">
+          <path d="M30 34 v7 h120 v-7"/><line x1="90" y1="41" x2="90" y2="66"/>
+          <path d="M199 34 v7 h14 v-7"/><line x1="206" y1="41" x2="206" y2="94"/>
+          <path d="M260 34 v7 h181 v-7"/><line x1="350" y1="41" x2="350" y2="66"/>
+          <path d="M500 34 v7 h37 v-7"/><line x1="518" y1="41" x2="518" y2="94"/>
+        </g>
+        <!-- Schreiblinien -->
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="0" y1="82" x2="180" y2="82"/>
+          <line x1="250" y1="82" x2="450" y2="82"/>
+          <line x1="130" y1="110" x2="290" y2="110"/>
+          <line x1="420" y1="110" x2="630" y2="110"/>
+        </g>
+        <g class="loes" font-size="12.5" text-anchor="middle">
+          <text x="90" y="78">lokaler Teil (Postfach)</text>
+          <text x="350" y="78">Domain</text>
+          <text x="210" y="106">„at“ = bei</text>
+          <text x="525" y="106">Top-Level-Domain</text>
+        </g>
+      </svg>
+      <p class="teil mt-s"><span class="tb">b)</span>Max hat zwei Postfächer: <code>max.muster@schule-beispiel.de</code> und <code>max.muster@post-beispiel.de</code>. <b class="op">Erkläre</b>, warum beide Adressen trotzdem eindeutig sind. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Die Domain (der Anbieter) ist verschieden. Bei jedem Anbieter gibt es das Postfach max.muster nur einmal, also gehört jede Adresse zu genau einem Postfach.</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Web-Adressen (URL) lesen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die drei Teile der Web-Adresse: <b>Protokoll</b>, <b>Rechnername/Domain</b>, <b>Pfad zur Seite</b>. <span class="afb">AFB I</span></p>
+      <svg width="640" height="84" viewBox="0 0 640 84" aria-label="Web-Adresse https://www.beispiel.de/informatik/netzwerke in drei Teile zerlegt, mit Schreiblinien" style="margin-left:19px">
+        <g class="mono" style="font-size:19px" fill="#1F2433">
+          <text x="20" y="24">https://</text>
+          <text x="170" y="24">www.beispiel.de</text>
+          <text x="390" y="24">/informatik/netzwerke</text>
+        </g>
+        <g fill="none" stroke="#1F2433" stroke-width="1.3">
+          <path d="M20 32 v7 h92 v-7"/><line x1="66" y1="39" x2="66" y2="62"/>
+          <path d="M170 32 v7 h172 v-7"/><line x1="256" y1="39" x2="256" y2="62"/>
+          <path d="M390 32 v7 h240 v-7"/><line x1="510" y1="39" x2="510" y2="62"/>
+        </g>
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="0" y1="80" x2="140" y2="80"/>
+          <line x1="160" y1="80" x2="360" y2="80"/>
+          <line x1="400" y1="80" x2="620" y2="80"/>
+        </g>
+        <g class="loes" font-size="12.5" text-anchor="middle">
+          <text x="70" y="76">Protokoll</text>
+          <text x="260" y="76">Rechnername/Domain</text>
+          <text x="510" y="76">Pfad zur Seite</text>
+        </g>
+      </svg>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Kreuze</b> für jede Adresse <b class="op">an</b>, ob es eine E-Mail- oder eine Web-Adresse ist. <b class="op">Trage</b> die Domain <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th>Adresse (Beispiele)</th><th class="kreuz" style="width:10%">E-Mail</th><th class="kreuz" style="width:8%">Web</th><th style="width:30%">Domain</th></tr>
+        <tr><td class="mono">info@museum-beispiel.de</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="mono"><span class="loes">museum-beispiel.de</span></td></tr>
+        <tr><td class="mono">https://www.zoo-beispiel.org/tiere/loewen</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="mono"><span class="loes">www.zoo-beispiel.org</span></td></tr>
+        <tr><td class="mono">tim.k@mail-beispiel.com</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="mono"><span class="loes">mail-beispiel.com</span></td></tr>
+      </table>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Adressen in Netzwerken</div>
+      <p class="lueckentext">Adressen in Netzwerken müssen <span class="luecke" style="--b:28mm"><span class="loes">eindeutig</span></span> sein: Eine Adresse gehört zu genau <span class="luecke" style="--b:22mm"><span class="loes">einem</span></span> Empfänger. In einer E-Mail-Adresse steht vor dem @ das <span class="luecke" style="--b:26mm"><span class="loes">Postfach</span></span>, nach dem @ die <span class="luecke" style="--b:26mm"><span class="loes">Domain</span></span> des Anbieters und am Ende die Top-Level-Domain, z. B. <span class="luecke" style="--b:18mm"><span class="loes">.de</span></span>. Eine Web-Adresse (URL) beginnt mit dem <span class="luecke" style="--b:28mm"><span class="loes">Protokoll</span></span> wie https:// und endet mit dem <span class="luecke" style="--b:22mm"><span class="loes">Pfad</span></span> zur Seite.</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Eine gute E-Mail schreiben: An, CC, BCC und Betreff</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Die Felder einer E-Mail</h2>
+        <div class="rechts"><span class="afb">AFB I</span><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><b class="op">Ordne</b> jedem Feld seine Bedeutung <b class="op">zu</b>.</p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> <span>1 <b>An</b></span></div>
+        <div class="eintrag"><b>A</b> Kopie, die die anderen Empfänger nicht sehen</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> <span>2 <b>CC</b> (<i>carbon copy</i>)</span></div>
+        <div class="eintrag"><b>B</b> Anrede, Anliegen, Gruß</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> <span>3 <b>BCC</b> (<i>blind carbon copy</i>)</span></div>
+        <div class="eintrag"><b>C</b> Hauptempfänger:in, von der du etwas willst</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">F</span></span> <span>4 <b>Betreff</b></span></div>
+        <div class="eintrag"><b>D</b> optional: Dateien</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> <span>5 <b>Inhalt</b></span></div>
+        <div class="eintrag"><b>E</b> Kopie zur Information, für alle sichtbar</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> <span>6 <b>Anhang</b></span></div>
+        <div class="eintrag"><b>F</b> kurze Zusammenfassung des Anliegens</div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Ein guter Betreff</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> alle Betreffzeilen <b class="op">an</b>, die kurz und konkret sind. <span class="afb">AFB II</span></p>
+      <div class="spalten" style="margin-left:19px">
+        <div class="ankreuzen" style="margin-left:0">
+          <span>Hallo</span>
+          <span class="richtig">Frage zur Hausaufgabe S. 34, Nr. 2</span>
+          <span>Wichtig!!!</span>
+        </div>
+        <div class="ankreuzen" style="margin-left:0">
+          <span class="richtig">Referat Biologie: Folien bis Freitag</span>
+          <span>Hi, ich hätte da mal eine Frage …</span>
+          <span class="richtig">Entschuldigung für den Fehltag am Montag</span>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span>Du willst dein Referat später halten. <b class="op">Formuliere</b> einen Betreff für die Mail an deine Lehrkraft. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">z. B. „Bitte um Verschiebung meines Referats um eine Woche“</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe">
+      <header><span class="badge">A5</span><h2>An, CC oder BCC?</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><b class="op">Entscheidet</b>, in welches Feld die Personen gehören. <b class="op">Begründet</b> eure Entscheidung kurz. <span class="afb">AFB II</span></p>
+      <table class="raster hoch" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:42%">Situation</th><th style="width:22%">Feld</th><th>Begründung</th></tr>
+        <tr><td>Die Elternsprecherin lädt alle Eltern der Klasse zum Elternabend ein.</td><td><span class="loes">alle Eltern in BCC</span></td><td><span class="loes">Viele kennen sich nicht, ihre Adressen bleiben geschützt.</span></td></tr>
+        <tr><td>Du schickst deinem Lehrer euer Referat. Deine Partnerin soll es mitlesen.</td><td><span class="loes">Lehrer in An, Partnerin in CC</span></td><td><span class="loes">Der Lehrer soll es bewerten, sie wird nur informiert.</span></td></tr>
+        <tr><td>Du fragst deine Trainerin, ob das Training heute ausfällt.</td><td><span class="loes">Trainerin in An</span></td><td><span class="loes">Von ihr willst du eine Antwort.</span></td></tr>
+      </table>
+      <div class="tipp mt"><b>BCC schützt Daten:</b> Schreibst du an viele Menschen, die sich nicht kennen, gehören die Adressen in BCC.</div>
+    </section>
+
+    <!-- A6 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A6</span><h2>Eine E-Mail entwerfen</h2><span class="zusatz">a) allein, b) zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Entwirf</b> eine E-Mail an zwei Mitschüler:innen (An, CC), deine Lehrkraft steht in BCC. <span class="afb">AFB III</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><td class="k" style="width:10%">An</td><td style="width:40%"><span class="loes">Adresse Mitschüler:in 1</span></td><td class="k" style="width:10%">CC</td><td><span class="loes">Adresse Mitschüler:in 2</span></td></tr>
+        <tr><td class="k">BCC</td><td><span class="loes">Adresse der Lehrkraft</span></td><td class="k">Betreff</td><td><span class="loes">Treffen fürs Referat am Do.</span></td></tr>
+      </table>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Anrede (Hallo Lina,), Anliegen in wenigen klaren Sätzen (Wann und wo treffen wir uns? Was bringt jede mit?), Gruß mit Namen.</span></div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Tauscht</b> eure Entwürfe <b class="op">aus</b>. <b class="op">Prüft</b>, ob Felder, Betreff und Gruß passen, und notiert einen Verbesserungsvorschlag. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">z. B. Betreff nennt Datum und Thema; Lehrkraft steht in BCC, nicht in An.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

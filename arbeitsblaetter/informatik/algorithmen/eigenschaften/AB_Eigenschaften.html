@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Eigenschaften von Algorithmen – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Eigenschaften von Algorithmen" data-url="https://tinfo.space/students/informatik/algorithmen/eigenschaften">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Eigenschaften: Woran erkennt man einen Algorithmus?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die fünf Eigenschaften von Algorithmen nennen und erklären, prüfen, ob eine Anweisung ein Algorithmus ist, und einen eigenen Algorithmus schreiben und überprüfen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="240" height="124" viewBox="0 0 240 124" aria-label="Ein Mensch sagt zu einem Roboter: Mach mal was Leckeres. Der Roboter antwortet mit einem Fragezeichen.">
+          <!-- Mensch -->
+          <circle cx="30" cy="64" r="12" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <path d="M30 76 V104 M30 84 L16 96 M30 84 L44 96 M30 104 L20 120 M30 104 L40 120" fill="none" stroke="#1F2433" stroke-width="1.6"/>
+          <!-- Sprechblase Mensch -->
+          <path d="M2 6 H146 Q152 6 152 12 V34 Q152 40 146 40 H44 L32 50 L34 40 H8 Q2 40 2 34 V12 Q2 6 8 6 Z" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+          <text x="77" y="27" text-anchor="middle" font-size="11" fill="#1F2433">„Mach mal was Leckeres!“</text>
+          <!-- Roboter -->
+          <rect x="166" y="60" width="50" height="38" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <circle cx="181" cy="76" r="5" fill="#fff" stroke="#1F2433" stroke-width="1.3"/><circle cx="201" cy="76" r="5" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <line x1="180" y1="89" x2="202" y2="89" stroke="#1F2433" stroke-width="1.5"/>
+          <line x1="191" y1="60" x2="191" y2="50" stroke="#1F2433" stroke-width="1.4"/><circle cx="191" cy="47" r="3" fill="#1F2433"/>
+          <rect x="172" y="100" width="38" height="20" rx="3" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <!-- Fragezeichen -->
+          <circle cx="216" cy="30" r="14" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+          <text x="216" y="37" text-anchor="middle" font-size="18" font-weight="700" fill="#1F2433">?</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein ratloser Roboter <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Nicht jede Handlungsanweisung ist ein Algorithmus. „Mach mal was Leckeres“ ist keiner.</p>
+        <p><b class="op">Erkläre</b>, warum der Roboter mit dieser Anweisung nichts anfangen kann.</p>
+        <div class="linien" style="--z:2"><span class="loes">Es steht nicht da, was er machen soll und in welchen Schritten. „Lecker“ kann er nicht deuten.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Fünf Eigenschaften von Algorithmen</div>
+      <table class="raster">
+        <tr><th style="width:30%">Eigenschaft</th><th>Bedeutung</th></tr>
+        <tr><td class="k">Ausführbarkeit</td><td>Jeder Schritt kann tatsächlich <span class="luecke" style="--b:30mm"><span class="loes">ausgeführt</span></span> werden (von Mensch oder Maschine).</td></tr>
+        <tr><td class="k">Eindeutigkeit (Determinismus)</td><td>Der <span class="luecke" style="--b:34mm"><span class="loes">nächste Schritt</span></span> ist zu jedem Zeitpunkt klar, ohne Interpretationsspielraum.</td></tr>
+        <tr><td class="k">Determiniertheit</td><td>Gleiche Eingaben liefern immer das <span class="luecke" style="--b:40mm"><span class="loes">gleiche Ergebnis</span></span>.</td></tr>
+        <tr><td class="k">Endlichkeit (Finitheit)</td><td>Der Algorithmus ist durch einen <span class="luecke" style="--b:34mm"><span class="loes">endlichen Text</span></span> beschrieben.</td></tr>
+        <tr><td class="k">Terminierung</td><td>Der Algorithmus <span class="luecke" style="--b:22mm"><span class="loes">endet</span></span> nach endlich vielen Schritten und liefert ein Ergebnis.</td></tr>
+      </table>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A1</span><h2>Welche Eigenschaft fehlt?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Jede Anweisung verletzt eine Eigenschaft. <b class="op">Ordne</b> jeder Anweisung die verletzte Eigenschaft <b class="op">zu</b>. <span class="afb">AFB II</span></p>
+      <div class="zuordnen" style="margin-left:19px; grid-template-columns: 1.6fr 1fr">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 1 „Rühre, bis es perfekt ist.“</div>
+        <div class="eintrag"><b>A</b> Ausführbarkeit</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 2 „Fliege zum Mond.“</div>
+        <div class="eintrag"><b>B</b> Eindeutigkeit</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 3 eine Anleitung, die unendlich lang ist</div>
+        <div class="eintrag"><b>C</b> Determiniertheit</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 4 „Nimm etwas Mehl.“</div>
+        <div class="eintrag"><b>D</b> Terminierung</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 5 „Wirf eine Münze. Bei Kopf gib 3 aus, sonst 5.“</div>
+        <div class="eintrag"><b>E</b> Endlichkeit</div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Verbessere</b> die Anweisungen 1 und 4 so, dass sie die Eigenschaft erfüllen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">1: Rühre 2 Minuten lang. 4: Nimm 200 g Weizenmehl.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erkläre</b> den Unterschied zwischen Eindeutigkeit und Determiniertheit in eigenen Worten. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Eindeutig: Bei jedem Schritt ist klar, was als Nächstes kommt. Determiniert: Am Ende kommt bei gleicher Eingabe immer dasselbe Ergebnis heraus. Das eine betrifft den Weg, das andere das Ergebnis.</span></div>
+      <p class="teil"><span class="tb">d)</span><b class="op">Verändere</b> Anweisung 5 so, dass sie determiniert ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">z. B. „Gib 3 aus.“ (ohne Münzwurf, immer dasselbe Ergebnis)</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Algorithmen prüfen und selbst schreiben</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Ist das ein Algorithmus?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> für jede Anweisung <b class="op">an</b>, ob sie ein Algorithmus ist. <b class="op">Begründe</b> kurz mit einer Eigenschaft. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:36%">Anweisung</th><th class="kreuz" style="width:8%">ja</th><th class="kreuz" style="width:8%">nein</th><th>Begründung</th></tr>
+        <tr><td>Anleitung zum Aufbau eines Regals</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td><span class="loes">meist ja: Schritte klar, endet mit fertigem Regal</span></td></tr>
+        <tr><td>„Streiche das Brot schön ein.“</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">nicht eindeutig: Womit? Wie viel?</span></td></tr>
+        <tr><td>schriftliche Addition</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td><span class="loes">erfüllt alle Eigenschaften</span></td></tr>
+        <tr><td>„Zähle alle natürlichen Zahlen auf.“</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">terminiert nie</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span>Ein Social-Media-Feed schlägt dir Videos vor. <b class="op">Beurteile</b>, ob das ein Algorithmus ist und ob er determiniert ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Ja, ein Algorithmus wählt die Videos aus. Er ist aber nicht immer determiniert: Zufall und sich ständig ändernde Daten (z. B. was du zuletzt angesehen hast) führen zu anderen Vorschlägen.</span></div>
+    </section>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Ein Brot schmieren</h2><span class="zusatz">a) allein, b) und c) zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 1.25fr 1fr">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Schreibe</b> einen Algorithmus für das Schmieren eines Brotes mit Butter. <span class="afb">AFB III</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="kopfzeile">Algorithmus: Butterbrot</div>
+            <div class="zeilen" style="--z:8"><span class="loes">1. Lege einen Teller vor dich.
+2. Lege eine Scheibe Brot darauf.
+3. Öffne die Butterdose.
+4. Nimm ein Messer in die rechte Hand.
+5. Nimm mit dem Messer 10 g Butter.
+6. Streiche sie gleichmäßig auf das Brot,
+   bis die ganze Oberseite bedeckt ist.
+7. Lege das Messer ab. Ende.</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Tauscht</b> eure Algorithmen. <b class="op">Prüft</b> den Algorithmus eures Partners: Ist die Eigenschaft erfüllt? <span class="afb">AFB II</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th>Eigenschaft</th><th class="kreuz" style="width:16%">ja</th><th class="kreuz" style="width:18%">nein</th></tr>
+            <tr><td>Ausführbarkeit</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+            <tr><td>Eindeutigkeit</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+            <tr><td>Determiniertheit</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+            <tr><td>Endlichkeit</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+            <tr><td>Terminierung</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Notiert</b> eine Lücke, die ihr gefunden habt, und wie man sie schließt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">z. B. „Nimm Butter“: Menge fehlt (Eindeutigkeit) → „Nimm 10 g Butter“.</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… die fünf Eigenschaften von Algorithmen nennen und erklären.</td><td></td><td></td><td></td></tr>
+        <tr><td>… einen eindeutigen Algorithmus selbst schreiben.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Notiere</b>, welche Eigenschaft du dir am schwersten merken kannst. <span class="satzanfang">Am schwersten fällt mir …</span></p>
+      <div class="linien" style="--z:1"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PyTurtle Block 4 – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="PyTurtle Block 4: For-Schleifen und Zählschleifen" data-url="https://tinfo.space/students/informatik/algorithmen/pyturtle/block4">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>for-Schleifen: Anweisungen fest wiederholen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann for-Schleifen mit <code>range()</code> lesen und schreiben und damit geometrische Muster programmieren.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg ohne-bild">
+      <div>
+        <h2><span class="badge">Einstieg</span> Von Karol zu Tobi <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Bei Karol hast du Anweisungen mit <b>wiederhole n mal</b> mehrfach ausführen lassen. In Python heißt das <code>for i in range(…):</code>. <b class="op">Übertrage</b> Karols Programm nach Python. Ein Schritt soll 10 Einheiten lang sein.</p>
+        <div class="spalten mt-s" style="grid-template-columns: 230px 1fr; align-items:center">
+<pre class="code neutral"><span class="c"># Karol</span>
+wiederhole 5 mal
+  Schritt
+  RechtsDrehen
+endewiederhole</pre>
+          <div class="codefeld" style="background:#fff">
+            <div class="zeilen" style="--z:3"><span class="loes">for i in range(5):
+    t.forward(10)
+    t.right(90)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Was zählt <code>range()</code>?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> alle Werte <b class="op">an</b>, die <code>i</code> nacheinander annimmt. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:38%">Schleifenkopf</th><th>Werte von <code>i</code></th></tr>
+        <tr><td class="mono">for i in range(5):</td><td class="mono">0, 1, 2, 3, 4</td></tr>
+        <tr><td class="mono">for i in range(2, 8):</td><td class="mono"><span class="loes">2, 3, 4, 5, 6, 7</span></td></tr>
+        <tr><td class="mono">for i in range(0, 10, 2):</td><td class="mono"><span class="loes">0, 2, 4, 6, 8</span></td></tr>
+        <tr><td class="mono">for i in range(1, 6):</td><td class="mono"><span class="loes">1, 2, 3, 4, 5</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Bestimme</b> den Schleifenkopf, mit dem <code>i</code> die Werte 5, 10, 15, 20 durchläuft. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt mono" style="--z:1"><span class="loes">for i in range(5, 25, 5):   (auch range(5, 21, 5))</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> for-Schleife (Zählschleife)</div>
+      <p class="lueckentext">Mit <code>for i in range(anfang, ende):</code> wird der eingerückte Block eine <span class="luecke" style="--b:22mm"><span class="loes">feste</span></span> Anzahl von Malen wiederholt. Die <span class="luecke" style="--b:32mm"><span class="loes">Zählvariable</span></span> <code>i</code> beginnt bei <span class="luecke" style="--b:18mm"><span class="loes">anfang</span></span> und wird nach jedem Durchlauf um <span class="luecke" style="--b:10mm"><span class="loes">1</span></span> erhöht. Den Wert <span class="luecke" style="--b:16mm"><span class="loes">ende</span></span> erreicht sie nie. <code>range(n)</code> zählt von <span class="luecke" style="--b:10mm"><span class="loes">0</span></span> bis <span class="luecke" style="--b:18mm"><span class="loes">n − 1</span></span>. Eine dritte Zahl ist die <span class="luecke" style="--b:28mm"><span class="loes">Schrittweite</span></span>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Eine Zählschleife verfolgen</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="spalten" style="grid-template-columns: 230px 1fr">
+<pre class="code"><span class="k">for</span> i <span class="k">in</span> range(<span class="z">1</span>, <span class="z">10</span>):
+    t.write(i)
+    t.forward(<span class="z">10</span>)
+t.forward(<span class="z">10</span>)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib an</b>, welche Zahlen Tobi schreibt und wie oft der Block läuft. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">1, 2, 3, …, 9; der Block läuft 9-mal.</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum die letzte Zeile nur einmal ausgeführt wird. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">Sie ist nicht eingerückt, gehört also nicht mehr zur Schleife.</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Schreibe</b> den Schleifenkopf so um, dass nur eine Zahl in <code>range()</code> steht. <b class="op">Beschreibe</b>, was sich an der Ausgabe ändert. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">for i in range(9): weiter 9 Durchläufe, aber Tobi schreibt 0 bis 8 statt 1 bis 9.</span></div>
+      <p class="teil"><span class="tb">d)</span><b class="op">Vergleicht</b> eure Antworten zu zweit. <b class="op">Begründet</b>, wann man <code>range(n)</code> und wann <code>range(anfang, ende)</code> nutzt. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">range(n) reicht, wenn nur die Anzahl der Wiederholungen zählt (z. B. Formen zeichnen). range(anfang, ende) braucht man, wenn i bestimmte Werte haben soll, z. B. ab 1 zählen.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Geometrische Muster mit for-Schleifen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Das gleichseitige Dreieck</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 250px 1fr">
+        <div>
+<pre class="code"><span class="k">for</span> i <span class="k">in</span> range(<span class="z">3</span>):
+    t.forward(<span class="z">100</span>)
+    t.left(<span class="z">120</span>)</pre>
+          <svg width="250" height="150" viewBox="0 0 250 150" aria-label="Gleichseitiges Dreieck mit Innenwinkel 60 Grad und unbeschriftetem Drehwinkel an einer Ecke" style="margin-top:8px">
+            <defs>
+              <marker id="b4-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+            </defs>
+            <path d="M30 136 L150 136 L90 32 Z" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="2"/>
+            <line x1="150" y1="136" x2="212" y2="136" stroke="#5B6272" stroke-width="1.3" stroke-dasharray="5 3"/>
+            <path d="M136 136 A14 14 0 0 1 143 123.9" fill="none" stroke="#1E8449" stroke-width="1.5"/>
+            <text x="112" y="130" font-size="11" fill="#1E8449" font-weight="600">60°</text>
+            <path d="M176 136 A26 26 0 0 0 137 113.5" fill="none" stroke="#C77A0A" stroke-width="1.8" stroke-dasharray="4 2" marker-end="url(#b4-pf)"/>
+            <line x1="176" y1="104" x2="226" y2="104" stroke="#1F2433" stroke-width="1"/>
+            <text x="201" y="100" class="loes" font-size="12" text-anchor="middle">120°</text>
+            <path d="M24 142 L36 136 L24 130 Z" fill="#1E8449"/>
+            <text x="8" y="126" font-size="10.5" fill="#1E8449">Start</text>
+          </svg>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> in der Skizze den Winkel, um den Tobi sich an jeder Ecke dreht. <span class="afb">AFB I</span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum Tobi sich um 120° und nicht um 60° drehen muss. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Er dreht um den Außenwinkel: 180° − 60° = 120°. Drei Drehungen ergeben 360°.</span></div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Erweitere</b> das Programm: Tobi beschriftet jede Seite in ihrer Mitte mit 1, 2 und 3. <span class="afb">AFB III</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="zeilen" style="--z:5"><span class="loes">for i in range(1, 4):
+    t.forward(50)
+    t.write(i)
+    t.forward(50)
+    t.left(120)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Die Spirale</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 230px 1fr">
+<pre class="code"><span class="k">for</span> i <span class="k">in</span> range(<span class="z">50</span>):
+    t.forward(i * <span class="z">2</span>)
+    t.left(<span class="z">90</span>)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Länge der Linien in den ersten Durchläufen. <span class="afb">AFB I</span></p>
+          <table class="raster zentriert mono" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k">i</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>…</td><td>49</td></tr>
+            <tr><td class="k">Länge</td><td>0</td><td><span class="loes">2</span></td><td><span class="loes">4</span></td><td><span class="loes">6</span></td><td><span class="loes">8</span></td><td>…</td><td><span class="loes">98</span></td></tr>
+          </table>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erläutere</b>, warum eine Spirale entsteht und kein Quadrat. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Tobi dreht sich wie beim Quadrat um 90°, aber jede Linie ist 2 länger als die vorige. So wandert er immer weiter nach außen.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Muster programmieren</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten-3">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Zeichne</b> einen Stern mit 5 Zacken: 5-mal vorwärts, dann 144° nach rechts. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="zeilen" style="--z:3"><span class="loes">for i in range(5):
+    t.forward(100)
+    t.right(144)</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Zeichne</b> eine Treppe mit 6 Stufen, jede 10 hoch und 10 breit. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="zeilen" style="--z:5"><span class="loes">for i in range(6):
+    t.left(90)
+    t.forward(10)
+    t.right(90)
+    t.forward(10)</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Entwickle</b> eine Blüte aus 8 Kreisen um einen Mittelpunkt. <span class="afb">AFB III</span></p>
+          <div class="codefeld">
+            <div class="zeilen" style="--z:3"><span class="loes">for i in range(8):
+    t.circle(50)
+    t.left(45)</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">d)</span><b class="op">Tauscht</b> eure Programme <b class="op">aus</b>. <b class="op">Begründet</b>, warum bei der Blüte gerade 45° richtig sind. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">8 Kreise sollen sich gleichmäßig auf eine volle Drehung verteilen: 360° : 8 = 45°.</span></div>
+      <p class="teil"><span class="tb">e)</span><b class="op">Übertragt</b> die Idee auf ein regelmäßiges Sechseck (Seite 50) und <b class="op">notiert</b> die Schleife. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt mono" style="--z:1"><span class="loes">for i in range(6): t.forward(50); t.left(60)   (360° : 6 = 60°)</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

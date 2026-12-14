@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Primär- und Fremdschlüssel – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Daten & Informationen" data-thema="Primär- und Fremdschlüssel" data-url="https://tinfo.space/students/informatik/daten-und-informationen/datenbanken/schluessel">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Primärschlüssel: Welche Lena ist gemeint?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Primär- und Fremdschlüssel erklären, passende Schlüssel auswählen und Beziehungen in Tabellen umsetzen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="116" viewBox="0 0 236 116" aria-label="Zwei Schülerausweise mit dem gleichen Namen Lena Schmidt, dazwischen ein Fragezeichen">
+          <g fill="#fff" stroke="#1F2433" stroke-width="1.4">
+            <rect x="6" y="20" width="96" height="62" rx="6"/><rect x="134" y="20" width="96" height="62" rx="6"/>
+          </g>
+          <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.2"><circle cx="26" cy="42" r="10"/><circle cx="154" cy="42" r="10"/></g>
+          <g font-size="11" fill="#1F2433">
+            <text x="42" y="40" font-weight="700">Lena</text><text x="42" y="54" font-weight="700">Schmidt</text><text x="16" y="72" fill="#5B6272">Klasse 9b</text>
+            <text x="170" y="40" font-weight="700">Lena</text><text x="170" y="54" font-weight="700">Schmidt</text><text x="144" y="72" fill="#5B6272">Klasse 7a</text>
+          </g>
+          <text x="118" y="60" text-anchor="middle" font-size="22" font-weight="700" fill="#C77A0A">?</text>
+          <text x="118" y="106" text-anchor="middle" font-size="11" fill="#5B6272">Note in Mathe: 1 … aber für wen?</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Zwei Lenas <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>An unserer Schule gibt es zwei Schülerinnen mit dem Namen <b>Lena Schmidt</b>. Die Datenbank soll eine Note eintragen.</p>
+        <p><b class="op">Notiere</b> einen Vorschlag, wie die Datenbank die beiden sicher unterscheiden kann.</p>
+        <div class="linien" style="--z:1"><span class="loes">Jede bekommt eine eigene, eindeutige Nummer (Schülernummer).</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Wichtige Begriffe</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die Abbildung mit den Begriffen <b>Tabelle</b>, <b>Datensatz</b>, <b>Attribut</b> und <b>Attributwert</b>. <span class="afb">AFB I</span></p>
+      <svg width="660" height="172" viewBox="0 0 660 172" aria-label="Tabelle schueler mit markierter Spalte, Zeile und Zelle und vier leeren Beschriftungslinien">
+        <text x="150" y="26" font-size="11.5" class="mono" fill="#1F2433" font-weight="700">schueler</text>
+        <!-- Tabelle -->
+        <rect x="150" y="34" width="340" height="24" fill="#F3F4F7"/>
+        <g stroke="#A3A9B5" stroke-width="1">
+          <rect x="150" y="34" width="340" height="96" fill="none"/>
+          <line x1="150" y1="58" x2="490" y2="58"/><line x1="150" y1="82" x2="490" y2="82"/><line x1="150" y1="106" x2="490" y2="106"/>
+          <line x1="240" y1="34" x2="240" y2="130"/><line x1="330" y1="34" x2="330" y2="130"/><line x1="420" y1="34" x2="420" y2="130"/>
+        </g>
+        <g font-size="11" fill="#1F2433">
+          <text x="158" y="50" class="mono" font-weight="700" text-decoration="underline">schueler_id</text><text x="248" y="50" class="mono" font-weight="700">vorname</text><text x="338" y="50" class="mono" font-weight="700">nachname</text><text x="428" y="50" class="mono" font-weight="700">klasse</text>
+          <text x="158" y="74">1041</text><text x="248" y="74">Lena</text><text x="338" y="74">Schmidt</text><text x="428" y="74">9b</text>
+          <text x="158" y="98">1187</text><text x="248" y="98">Lena</text><text x="338" y="98">Schmidt</text><text x="428" y="98">7a</text>
+          <text x="158" y="122">1203</text><text x="248" y="122">Jonas</text><text x="338" y="122">Weber</text><text x="428" y="122">9b</text>
+        </g>
+        <!-- Markierungen -->
+        <rect x="241" y="35" width="88" height="94" fill="none" stroke="#3F8CF0" stroke-width="2.2"/>
+        <rect x="151" y="83" width="338" height="22" fill="none" stroke="#F2A12E" stroke-width="2.2" stroke-dasharray="6 3"/>
+        <rect x="422" y="108" width="66" height="20" fill="none" stroke="#1E8449" stroke-width="2.4" stroke-dasharray="1.5 2.5"/>
+        <!-- Verbinder -->
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="285" y1="35" x2="285" y2="20"/>
+          <line x1="128" y1="94" x2="151" y2="94"/>
+          <line x1="488" y1="118" x2="532" y2="118"/>
+          <path d="M150 136 L150 142 L490 142 L490 136" fill="none"/><line x1="320" y1="142" x2="320" y2="150"/>
+        </g>
+        <!-- Schreiblinien -->
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="236" y1="18" x2="336" y2="18"/>
+          <line x1="10" y1="100" x2="126" y2="100"/>
+          <line x1="536" y1="124" x2="656" y2="124"/>
+          <line x1="264" y1="168" x2="376" y2="168"/>
+        </g>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="286" y="14">Attribut</text>
+          <text x="68" y="96">Datensatz</text>
+          <text x="596" y="120">Attributwert</text>
+          <text x="320" y="164">Tabelle (Relation)</text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Primärschlüssel</div>
+      <p class="lueckentext">Ein <b>Primärschlüssel</b> ist ein Attribut (oder eine Kombination von Attributen), dessen Wert jeden <span class="luecke" style="--b:26mm"><span class="loes">Datensatz</span></span> <span class="luecke" style="--b:24mm"><span class="loes">eindeutig</span></span> identifiziert. Er darf nie <span class="luecke" style="--b:20mm"><span class="loes">doppelt</span></span> vorkommen und nie <span class="luecke" style="--b:18mm"><span class="loes">leer</span></span> sein. Namen sind schlechte Schlüssel: Sie sind nicht eindeutig und können sich <span class="luecke" style="--b:22mm"><span class="loes">ändern</span></span>, z. B. durch Heirat.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Arten von Schlüsseln</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="mb klein">natürlicher Schlüssel (n): existiert ohnehin eindeutig · künstlicher Schlüssel (k): eigens vergebene Nummer, oft <code>id</code> · zusammengesetzter Schlüssel (z): erst mehrere Attribute zusammen sind eindeutig</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordnet</b> jedem Schlüssel seine Art <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="spalten" style="margin-left:19px">
+        <table class="raster">
+          <tr><th>Schlüssel</th><th class="kreuz">n</th><th class="kreuz">k</th><th class="kreuz">z</th></tr>
+          <tr><td>ISBN eines Buchs</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="kreuz"></td></tr>
+          <tr><td>Kundennummer</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+          <tr><td>Kfz-Kennzeichen</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="kreuz"></td></tr>
+        </table>
+        <table class="raster">
+          <tr><th>Schlüssel</th><th class="kreuz">n</th><th class="kreuz">k</th><th class="kreuz">z</th></tr>
+          <tr><td>Bestellnummer</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+          <tr><td>Raum + Wochentag + Stunde</td><td class="kreuz"></td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+          <tr><td>Schülernummer</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        </table>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Schlagt</b> für jede Tabelle einen geeigneten Primärschlüssel <b class="op">vor</b> und <b class="op">nennt</b> seine Art. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:30%">Tabelle</th><th>Vorschlag für den Primärschlüssel</th><th style="width:16%">Art</th></tr>
+        <tr><td class="k">Gerichte der Schulmensa</td><td><span class="loes">gericht_id (fortlaufende Nummer)</span></td><td><span class="loes">künstlich</span></td></tr>
+        <tr><td class="k">Sitzplätze im Kinosaal</td><td><span class="loes">Reihe + Platznummer</span></td><td><span class="loes">zusammenges.</span></td></tr>
+        <tr><td class="k">Spielstände im Onlinespiel</td><td><span class="loes">spielstand_id</span></td><td><span class="loes">künstlich</span></td></tr>
+        <tr><td class="k">Parkplätze eines Parkhauses</td><td><span class="loes">Etage + Stellplatznummer</span></td><td><span class="loes">zusammenges.</span></td></tr>
+        <tr><td class="k">Einträge im Klassenbuch</td><td><span class="loes">Klasse + Datum + Stunde (oder eintrag_id)</span></td><td><span class="loes">zusammenges.</span></td></tr>
+      </table>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Fremdschlüssel: Tabellen verknüpfen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- Merke FK -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Fremdschlüssel</div>
+      <p class="lueckentext">Ein <b>Fremdschlüssel</b> ist ein Attribut in einer Tabelle, das auf den <span class="luecke" style="--b:34mm"><span class="loes">Primärschlüssel</span></span> einer <span class="luecke" style="--b:22mm"><span class="loes">anderen</span></span> Tabelle verweist. So werden Tabellen miteinander <span class="luecke" style="--b:26mm"><span class="loes">verknüpft</span></span>. Name nach der Konvention <code>tabelle_primaerschluessel</code>, z. B. <span class="luecke" style="--b:26mm"><span class="loes"><code>klasse_id</code></span></span>.</p>
+    </div>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>1 : n umsetzen: Klasse und Schüler:in</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Eine Klasse hat viele Schüler:innen. Lena (1041) und Jonas (1203) gehen in die 9b, die andere Lena (1187) in die 7a. Fremdschlüssel sind <i>kursiv</i> gesetzt (Beispielwerte).</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Fremdschlüssel in der Tabelle <code>schueler</code>. <span class="afb">AFB I</span></p>
+      <div class="spalten" style="margin-left:19px">
+        <div>
+          <p class="mono"><b>klasse</b></p>
+          <table class="raster">
+            <tr><th><u>klasse_id</u></th><th>bezeichnung</th><th>raum</th></tr>
+            <tr><td>4</td><td>7a</td><td>112</td></tr>
+            <tr><td>7</td><td>9b</td><td>204</td></tr>
+          </table>
+        </div>
+        <div>
+          <p class="mono"><b>schueler</b></p>
+          <table class="raster">
+            <tr><th><u>schueler_id</u></th><th>vorname</th><th><i>klasse_id</i></th></tr>
+            <tr><td>1041</td><td>Lena</td><td><span class="loes"><i>7</i></span></td></tr>
+            <tr><td>1187</td><td>Lena</td><td><span class="loes"><i>4</i></span></td></tr>
+            <tr><td>1203</td><td>Jonas</td><td><span class="loes"><i>7</i></span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b>, warum der Fremdschlüssel in <code>schueler</code> steht und nicht in <code>klasse</code>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Jede Schülerin hat genau eine Klasse, also passt ein Wert. Bei der Klasse müsste eine ganze Liste von Schüler:innen in einem Feld stehen, das geht nicht.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>n : m umsetzen: die Verbindungstabelle</h2><span class="zusatz">a), b) allein, c) zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="mb">Lena (1041) meldet sich am 1. 9. für Kurs 3 und am 2. 9. für Kurs 5 an, Jonas (1203) am 1. 9. für Kurs 3 (Beispielwerte, Jahr 2025).</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Trage</b> die Anmeldungen in die Tabelle <code>teilnahme</code> <b class="op">ein</b>. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(70% - 19px)">
+        <tr><th><u><i>schueler_id</i></u></th><th><u><i>kurs_id</i></u></th><th>angemeldet_am</th></tr>
+        <tr><td><span class="loes">1041</span></td><td><span class="loes">3</span></td><td><span class="loes">2025-09-01</span></td></tr>
+        <tr><td><span class="loes">1041</span></td><td><span class="loes">5</span></td><td><span class="loes">2025-09-02</span></td></tr>
+        <tr><td><span class="loes">1203</span></td><td><span class="loes">3</span></td><td><span class="loes">2025-09-01</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b>, warum die beiden Fremdschlüssel nur zusammen ein Primärschlüssel sein können. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Jeder Wert allein kommt mehrfach vor (1041 zweimal, Kurs 3 zweimal), das Paar nur einmal.</span></div>
+      <p class="teil"><span class="tb">c)</span>Die Bibliothek nutzt die Tabelle <code>ausleihe(ausweis_nr, buch_id, ausleihdatum)</code> mit dem Schlüssel aus <code>ausweis_nr</code> und <code>buch_id</code>. <b class="op">Beurteilt</b> diesen Schlüssel. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Problem: Leiht dieselbe Person dasselbe Buch später noch einmal aus, entsteht ein doppelter Schlüssel. Besser: ausleihdatum mit in den Schlüssel nehmen oder eine ausleihe_id.</span></div>
+    </section>
+
+    <!-- Merke Umsetzen -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Beziehungen in Tabellen umsetzen</div>
+      <p class="lueckentext"><b>1 : n</b> → Fremdschlüssel auf die <span class="luecke" style="--b:16mm"><span class="loes">n</span></span>-Seite. <b>1 : 1</b> → Fremdschlüssel auf <span class="luecke" style="--b:22mm"><span class="loes">einer</span></span> der beiden Seiten, z. B. <code>schueler_id</code> in <code>schliessfach</code>. <b>n : m</b> → eigene <span class="luecke" style="--b:36mm"><span class="loes">Verbindungstabelle</span></span> mit zwei <span class="luecke" style="--b:34mm"><span class="loes">Fremdschlüsseln</span></span>, die zusammen den Primärschlüssel bilden.</p>
+    </div>
+  </main>
+</section>
+
+</body>
+</html>

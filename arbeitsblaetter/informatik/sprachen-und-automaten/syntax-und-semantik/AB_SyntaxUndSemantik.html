@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Syntax &amp; Semantik – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Sprachen &amp; Automaten" data-thema="Syntax &amp; Semantik" data-url="https://tinfo.space/students/informatik/sprachen-und-automaten/syntax-und-semantik">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Syntax &amp; Semantik: Form und Bedeutung</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Syntax und Semantik definieren, Fehler in Tabellenformeln als Syntax- oder Semantikfehler einordnen und Formeln korrekt schreiben.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="124" viewBox="0 0 250 124" aria-label="Drei Sätze: ein korrekter, einer mit falscher Wortstellung, einer ohne sinnvolle Bedeutung">
+          <g fill="#fff" stroke="#1F2433" stroke-width="1.3">
+            <rect x="2" y="4" width="246" height="34" rx="6"/>
+            <rect x="2" y="45" width="246" height="34" rx="6" stroke-dasharray="5 3"/>
+            <rect x="2" y="86" width="246" height="34" rx="6" stroke-dasharray="1.5 3"/>
+          </g>
+          <g font-size="12" font-weight="700" fill="#1F2433"><text x="12" y="26">1</text><text x="12" y="67">2</text><text x="12" y="108">3</text></g>
+          <g font-size="11.5" fill="#1F2433">
+            <text x="28" y="26">Der Hund beißt den Briefträger.</text>
+            <text x="28" y="67">Hund Briefträger den beißt der.</text>
+            <text x="28" y="108">Der Briefträger trinkt den Montag.</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Was stimmt hier nicht? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Satz 1 ist ein ganz normaler Satz. Mit Satz 2 und Satz 3 stimmt jeweils etwas nicht, aber nicht dasselbe.</p>
+        <p><b class="op">Beschreibe</b> den Fehler in Satz 2 und in Satz 3.</p>
+        <div class="linien" style="--z:2"><span class="loes">Satz 2: falsche Wortstellung, gegen die Grammatik. Satz 3: grammatisch richtig, aber ohne sinnvolle Bedeutung.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Syntax und Semantik</div>
+      <p class="lueckentext">Unter <b>Syntax</b> verstehen wir die <span class="luecke" style="--b:22mm"><span class="loes">Regeln</span></span>, nach denen Texte oder Befehle <span class="luecke" style="--b:30mm"><span class="loes">strukturiert</span></span> werden (Grammatik). Unter <b>Semantik</b> verstehen wir die Zuordnung von <span class="luecke" style="--b:28mm"><span class="loes">Bedeutung</span></span> zu Texten oder Befehlen. Bei einem <b>Syntaxfehler</b> kann der Computer den Befehl <span class="luecke" style="--b:34mm"><span class="loes">nicht ausführen</span></span> und meldet einen Fehler. Bei einem <b>Semantikfehler</b> ist der Befehl richtig geschrieben, bedeutet aber <span class="luecke" style="--b:40mm"><span class="loes">etwas anderes als gewollt</span></span>.</p>
+    </div>
+
+    <!-- A1 Fehler finden -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A1</span><h2>Fehler in Formeln finden</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="spalten" style="grid-template-columns: 250px 1fr; align-items:start">
+        <table class="raster zentriert">
+          <tr><th style="width:14%"></th><th>A</th><th>B</th><th>C</th></tr>
+          <tr><td class="k">1</td><td>Name</td><td>Test 1</td><td>Test 2</td></tr>
+          <tr><td class="k">2</td><td>Anna</td><td>12</td><td>14</td></tr>
+          <tr><td class="k">3</td><td>Ben</td><td>9</td><td>11</td></tr>
+          <tr><td class="k">4</td><td>Clara</td><td>15</td><td>13</td></tr>
+        </table>
+        <div>
+          <p class="klein mb">Wir nutzen die deutschen Funktionsnamen, z. B. <span class="mono">SUMME</span>, <span class="mono">MITTELWERT</span>, <span class="mono">MAX</span> (englische Programmversion: <span class="mono">SUM</span>, <span class="mono">AVERAGE</span>, <span class="mono">MAX</span>). Ein Bereich von B2 bis B4 wird mit Doppelpunkt geschrieben: <span class="mono">B2:B4</span>.</p>
+          <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> die Fehlerart <b class="op">an</b>: Sy = Syntax, Se = Semantik, – = kein Fehler. <span class="afb">AFB II</span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Korrigiere</b> die fehlerhaften Formeln. <span class="afb">AFB II</span></p>
+          <p class="teil"><span class="tb">c)</span><b class="op">Vergleicht</b> eure Lösungen zu zweit und <b class="op">klärt</b> Unterschiede. <span class="afb">AFB II</span></p>
+        </div>
+      </div>
+      <table class="raster mt">
+        <tr><th style="width:4%">Nr.</th><th style="width:22%">Ziel</th><th style="width:25%">Formel</th><th class="kreuz">Sy</th><th class="kreuz">Se</th><th class="kreuz">–</th><th>Korrektur</th></tr>
+        <tr><td class="k">1</td><td>Summe von Test 1</td><td class="mono">=SUMME(B2;B4)</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="mono"><span class="loes">=SUMME(B2:B4)</span></td></tr>
+        <tr><td class="k">2</td><td>Summe von Test 2</td><td class="mono">=SUMM(C2:C4)</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="kreuz"></td><td class="mono"><span class="loes">=SUMME(C2:C4)</span></td></tr>
+        <tr><td class="k">3</td><td>Summe von Test 1</td><td class="mono">=SUMME(B2-B4)</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="mono"><span class="loes">=SUMME(B2:B4)</span></td></tr>
+        <tr><td class="k">4</td><td>Punkte von Anna</td><td class="mono">=A2+B2+C2</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="mono"><span class="loes">=B2+C2</span></td></tr>
+        <tr><td class="k">5</td><td>Durchschnitt Test 1</td><td class="mono">=MITTELWERT(B2:B4</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="kreuz"></td><td class="mono"><span class="loes">=MITTELWERT(B2:B4)</span></td></tr>
+        <tr><td class="k">6</td><td>Höchstwert Test 2</td><td class="mono">=MAX(C2:C4)</td><td class="kreuz"></td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td></td></tr>
+        <tr><td class="k">7</td><td>Durchschnitt von Ben</td><td class="mono">=SUMME(B3:C3)/3</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="mono"><span class="loes">=MITTELWERT(B3:C3)</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">d)</span><b class="op">Erläutere</b> an Formel 1, woran man einen Semantikfehler von einem Syntaxfehler unterscheidet. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Formel 1 ist richtig geschrieben und wird ausgeführt, es gibt keine Fehlermeldung. Sie bedeutet aber „B2 und B4“ statt „B2 bis B4“, das Ergebnis ist falsch.</span></div>
+      <p class="teil"><span class="tb">e)</span>Formel 2 erzeugt eine Fehlermeldung. <b class="op">Begründe</b>, warum das Programm sie nicht ausführen kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Eine Funktion „SUMM“ gibt es nicht; der Name verstößt gegen die Syntax (Meldung #NAME?).</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Semantikfehler erkennen und Formeln schreiben</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 Ergebnisse -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Falsch, aber ohne Fehlermeldung</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Berechne</b>, welches Ergebnis die Formeln 1 und 3 aus A1 anzeigen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Formel 1: 12 + 15 = 27 (statt 36). Formel 3: 12 − 15 = −3.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum Formel 4 nicht verrechnet werden kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">In A2 steht der Text „Anna“; Text kann man nicht addieren (Fehler #WERT!).</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Beurteile</b>, ob Syntaxfehler oder Semantikfehler in einer Tabelle gefährlicher sind. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Semantikfehler: Syntaxfehler fallen sofort durch eine Fehlermeldung auf. Ein Semantikfehler liefert eine Zahl, die richtig aussieht (z. B. 27), und wird leicht übersehen. Ergebnisse überschlagen.</span></div>
+    </section>
+
+    <!-- A3 Formeln schreiben -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Formeln selbst schreiben</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 236px 1fr; align-items:start">
+        <table class="raster zentriert">
+          <tr><th style="width:14%"></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+          <tr><td class="k">1</td><td>Name</td><td>Test 1</td><td>Test 2</td><td>Test 3</td></tr>
+          <tr><td class="k">2</td><td>Anna</td><td>12</td><td>14</td><td>15</td></tr>
+          <tr><td class="k">3</td><td>Ben</td><td>9</td><td>11</td><td>10</td></tr>
+          <tr><td class="k">4</td><td>Clara</td><td>15</td><td>13</td><td>14</td></tr>
+          <tr><td class="k">5</td><td>David</td><td>8</td><td>10</td><td>9</td></tr>
+          <tr><td class="k">6</td><td>Emma</td><td>14</td><td>15</td><td>13</td></tr>
+          <tr><td class="k">7</td><td>Farid</td><td>11</td><td>12</td><td>10</td></tr>
+          <tr><td class="k">8</td><td>Greta</td><td>13</td><td>14</td><td>15</td></tr>
+        </table>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Schreibe</b> zu jeder Frage eine passende Formel und <b class="op">bestimme</b> das Ergebnis. <span class="afb">AFB II</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th style="width:42%">Frage</th><th>Formel</th><th style="width:14%">Ergebnis</th></tr>
+            <tr><td>Gesamtpunkte von Anna</td><td class="mono"><span class="loes">=SUMME(B2:D2)</span></td><td class="mitte"><span class="loes">41</span></td></tr>
+            <tr><td>Durchschnitt von Ben</td><td class="mono"><span class="loes">=MITTELWERT(B3:D3)</span></td><td class="mitte"><span class="loes">10</span></td></tr>
+            <tr><td>niedrigste Punkte Test 1</td><td class="mono"><span class="loes">=MIN(B2:B8)</span></td><td class="mitte"><span class="loes">8</span></td></tr>
+            <tr><td>höchste Punkte Test 3</td><td class="mono"><span class="loes">=MAX(D2:D8)</span></td><td class="mitte"><span class="loes">15</span></td></tr>
+            <tr><td>Anzahl Werte Test 2</td><td class="mono"><span class="loes">=ANZAHL(C2:C8)</span></td><td class="mitte"><span class="loes">7</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- A4 Transfer -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Syntax und Semantik überall</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Entwickle</b> je ein eigenes Beispiel für einen Syntaxfehler und einen Semantikfehler, z. B. aus einer Programmiersprache oder einer Fremdsprache. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Syntax: print("Hallo" (Klammer fehlt) oder „He go to school.“ Semantik: flaeche = laenge + breite (statt ·) oder „Ich habe Hunger, also gehe ich schlafen.“</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Tauscht</b> eure Beispiele <b class="op">aus</b>. <b class="op">Ordnet</b> die Beispiele der Partnerin oder des Partners <b class="op">zu</b> und <b class="op">begründet</b>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Begründung über die Definition: Verstößt das Beispiel gegen eine Schreibregel (Syntax) oder stimmt die Bedeutung nicht (Semantik)?</span></div>
+    </section>
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… Syntax und Semantik definieren und an Beispielen unterscheiden.</td><td></td><td></td><td></td></tr>
+        <tr><td>… Formeln mit SUMME, MITTELWERT, MIN, MAX und ANZAHL schreiben.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Notiere</b>, welchen Fehler du selbst am ehesten machst. <span class="satzanfang">Am ehesten passiert mir …</span></p>
+      <div class="linien" style="--z:1"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

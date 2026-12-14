@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Quicksort &amp; Mergesort – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Quicksort &amp; Mergesort" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/fortgeschritten/sortieren-schnell">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Teile und herrsche: Quicksort</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann das Prinzip „Teile und herrsche“ erklären, Quicksort und Mergesort an Beispielen nachvollziehen und implementieren, O(n log n) mit O(n²) vergleichen und erklären, was eine stabile Sortierung ist.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="266" height="124" viewBox="0 0 266 124" aria-label="Eine Liste mit acht Zahlen wird dreimal halbiert, bis nur einzelne Elemente übrig sind">
+          <g font-size="11.5" font-weight="700" fill="#1F2433" text-anchor="middle">
+<g transform="translate(57 0)">
+  <rect x="4" y="6" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="13" y="20.5">5</text>
+  <rect x="22" y="6" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="31" y="20.5">2</text>
+  <rect x="40" y="6" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="49" y="20.5">9</text>
+  <rect x="58" y="6" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="67" y="20.5">1</text>
+  <rect x="76" y="6" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="85" y="20.5">7</text>
+  <rect x="94" y="6" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="103" y="20.5">3</text>
+  <rect x="112" y="6" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="121" y="20.5">8</text>
+  <rect x="130" y="6" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="139" y="20.5">4</text>
+</g>
+<g transform="translate(46 0)">
+  <rect x="4" y="36" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="13" y="50.5">5</text>
+  <rect x="22" y="36" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="31" y="50.5">2</text>
+  <rect x="40" y="36" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="49" y="50.5">9</text>
+  <rect x="58" y="36" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="67" y="50.5">1</text>
+  <rect x="98" y="36" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="107" y="50.5">7</text>
+  <rect x="116" y="36" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="125" y="50.5">3</text>
+  <rect x="134" y="36" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="143" y="50.5">8</text>
+  <rect x="152" y="36" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="161" y="50.5">4</text>
+</g>
+<g transform="translate(28 0)">
+  <rect x="4" y="66" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="13" y="80.5">5</text>
+  <rect x="22" y="66" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="31" y="80.5">2</text>
+  <rect x="52" y="66" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="61" y="80.5">9</text>
+  <rect x="70" y="66" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="79" y="80.5">1</text>
+  <rect x="122" y="66" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="131" y="80.5">7</text>
+  <rect x="140" y="66" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="149" y="80.5">3</text>
+  <rect x="170" y="66" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="179" y="80.5">8</text>
+  <rect x="188" y="66" width="18" height="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/><text x="197" y="80.5">4</text>
+</g>
+<g transform="translate(0 0)">
+  <rect x="4" y="96" width="18" height="20" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.1"/><text x="13" y="110.5">5</text>
+  <rect x="30" y="96" width="18" height="20" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.1"/><text x="39" y="110.5">2</text>
+  <rect x="68" y="96" width="18" height="20" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.1"/><text x="77" y="110.5">9</text>
+  <rect x="94" y="96" width="18" height="20" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.1"/><text x="103" y="110.5">1</text>
+  <rect x="154" y="96" width="18" height="20" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.1"/><text x="163" y="110.5">7</text>
+  <rect x="180" y="96" width="18" height="20" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.1"/><text x="189" y="110.5">3</text>
+  <rect x="218" y="96" width="18" height="20" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.1"/><text x="227" y="110.5">8</text>
+  <rect x="244" y="96" width="18" height="20" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.1"/><text x="253" y="110.5">4</text>
+</g>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Arbeit aufteilen <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Bubblesort braucht bei 10 000 Elementen rund 50 Millionen Vergleiche. Die Abbildung zeigt eine andere Idee.</p>
+        <p><b class="op">Beschreibe</b>, wie man mit dieser Zerlegung schneller zum Ziel kommen könnte.</p>
+        <div class="linien" style="--z:2"><span class="loes">Teilen bis zu Einzelelementen (schon sortiert), dann die sortierten Teile zusammensetzen.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Teile und herrsche (divide and conquer)</div>
+      <p class="lueckentext">Beim <b>Teilen</b> zerlegt man das Problem in kleinere <span class="luecke" style="--b:30mm"><span class="loes">Teilprobleme</span></span>. Beim <b>Herrschen</b> löst man sie, meist <span class="luecke" style="--b:24mm"><span class="loes">rekursiv</span></span> mit demselben Verfahren. Beim <b>Zusammensetzen</b> baut man aus den Teillösungen die <span class="luecke" style="--b:30mm"><span class="loes">Gesamtlösung</span></span>. Eine Liste mit <span class="luecke" style="--b:20mm"><span class="loes">0 oder 1</span></span> Element ist schon sortiert: Das ist der <span class="luecke" style="--b:34mm"><span class="loes">Rekursionsanker</span></span>.</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A1</span><h2>Quicksort verfolgen und verändern</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 345px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">quicksort</span>(liste):
+    <span class="k">if</span> len(liste) &lt;= <span class="z">1</span>:
+        <span class="k">return</span> liste
+    pivot = liste[<span class="z">0</span>]
+    kleiner = [x <span class="k">for</span> x <span class="k">in</span> liste <span class="k">if</span> x &lt; pivot]
+    gleich = [x <span class="k">for</span> x <span class="k">in</span> liste <span class="k">if</span> x == pivot]
+    groesser = [x <span class="k">for</span> x <span class="k">in</span> liste <span class="k">if</span> x &gt; pivot]
+    <span class="k">return</span> (quicksort(kleiner) + gleich
+            + quicksort(groesser))</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Beschreibe</b> die Rolle des Pivots in einem Satz. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Nach ihm werden alle Elemente auf kleiner, gleich und größer verteilt.</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Ändere</b> die <code>return</code>-Zeile so, dass absteigend sortiert wird. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="zeilen" style="--z:2"><span class="loes">return (quicksort(groesser) + gleich
+        + quicksort(kleiner))</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt"><span class="tb">c)</span><b class="op">Verfolge</b> den Aufruf <code>quicksort([5, 2, 9, 1, 7, 3, 5])</code>. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:30%">Aufruf mit</th><th style="width:10%">pivot</th><th>kleiner</th><th>gleich</th><th>groesser</th></tr>
+        <tr><td class="k mono">[5, 2, 9, 1, 7, 3, 5]</td><td><span class="loes">5</span></td><td class="mono"><span class="loes">[2, 1, 3]</span></td><td class="mono"><span class="loes">[5, 5]</span></td><td class="mono"><span class="loes">[9, 7]</span></td></tr>
+        <tr><td class="k mono"><span class="loes">[2, 1, 3]</span></td><td><span class="loes">2</span></td><td class="mono"><span class="loes">[1]</span></td><td class="mono"><span class="loes">[2]</span></td><td class="mono"><span class="loes">[3]</span></td></tr>
+        <tr><td class="k mono"><span class="loes">[9, 7]</span></td><td><span class="loes">9</span></td><td class="mono"><span class="loes">[7]</span></td><td class="mono"><span class="loes">[9]</span></td><td class="mono"><span class="loes">[ ]</span></td></tr>
+      </table>
+      <p class="mt-s" style="margin-left:19px">Ergebnis: <span class="luecke" style="--b:56mm"><span class="loes">[1, 2, 3, 5, 5, 7, 9]</span></span></p>
+      <p class="teil mt"><span class="tb">d)</span>Quicksort wird mit der schon sortierten Liste <code>list(range(2000))</code> aufgerufen und bricht mit einem <code>RecursionError</code> ab. <b class="op">Erkläre</b> die Ursache und <b class="op">beurteile</b> die Abhilfe <code>pivot = random.choice(liste)</code>. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Erstes Element = kleinstes: „kleiner“ bleibt leer, die Liste schrumpft nur um 1 → 2000 Ebenen, O(n²), Rekursionsgrenze überschritten. Zufälliges Pivot teilt im Schnitt gut: ca. log₂ n Ebenen, O(n log n); ein schlechter Fall bleibt möglich, ist aber sehr unwahrscheinlich.</span></div>
+      <p class="teil"><span class="tb">e)</span>Bubblesort braucht bei n = 1000 genau 499 500 Vergleiche. <b class="op">Berechne</b> den Wert für n = 2000 und <b class="op">gib</b> den Faktor <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">2000 · 1999 / 2 = 1 999 000, etwa viermal so viele (O(n²))</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Mergesort, Laufzeiten und stabile Sortierung</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Merge von Hand</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">merge</span>(links, rechts):
+    ergebnis = []
+    i = j = <span class="z">0</span>
+    <span class="k">while</span> i &lt; len(links) <span class="k">and</span> \
+          j &lt; len(rechts):
+        <span class="k">if</span> links[i] &lt;= rechts[j]:
+            ergebnis.append(links[i])
+            i += <span class="z">1</span>
+        <span class="k">else</span>:
+            ergebnis.append(rechts[j])
+            j += <span class="z">1</span>
+    ergebnis += links[i:]
+    ergebnis += rechts[j:]
+    <span class="k">return</span> ergebnis</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Führe</b> <code>merge([2, 5, 6], [1, 3, 7, 8])</code> <b class="op">aus</b>. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert">
+            <tr><th style="width:26%">Vergleich</th><th style="width:11%">i</th><th style="width:11%">j</th><th>ergebnis</th></tr>
+            <tr><td class="k">Start</td><td>0</td><td>0</td><td class="mono">[ ]</td></tr>
+            <tr><td class="k"><span class="loes">2 ≤ 1? nein</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td class="mono"><span class="loes">[1]</span></td></tr>
+            <tr><td class="k"><span class="loes">2 ≤ 3? ja</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td class="mono"><span class="loes">[1, 2]</span></td></tr>
+            <tr><td class="k"><span class="loes">5 ≤ 3? nein</span></td><td><span class="loes">1</span></td><td><span class="loes">2</span></td><td class="mono"><span class="loes">[1, 2, 3]</span></td></tr>
+            <tr><td class="k"><span class="loes">5 ≤ 7? ja</span></td><td><span class="loes">2</span></td><td><span class="loes">2</span></td><td class="mono"><span class="loes">[1, 2, 3, 5]</span></td></tr>
+            <tr><td class="k"><span class="loes">6 ≤ 7? ja</span></td><td><span class="loes">3</span></td><td><span class="loes">2</span></td><td class="mono"><span class="loes">[1, 2, 3, 5, 6]</span></td></tr>
+            <tr><td class="k">Rest</td><td></td><td></td><td class="mono"><span class="loes">[1, 2, 3, 5, 6, 7, 8]</span></td></tr>
+          </table>
+          <p class="teil mt-s"><span class="tb">b)</span><b class="op">Gib</b> die Zahl der Vergleiche <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">5 Vergleiche; [7, 8] wird ohne Vergleich angehängt.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Mergesort implementieren</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> Mergesort mithilfe von <code>merge</code>. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"><span class="k">def</span> mergesort(liste):</div>
+            <div class="zeilen" style="--z:5"><span class="loes">    if len(liste) &lt;= 1:
+        return liste
+    mitte = len(liste) // 2
+    return merge(mergesort(liste[:mitte]),
+                 mergesort(liste[mitte:]))</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Begründe</b>, warum Mergesort immer O(n log n) Schritte braucht. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:5"><span class="loes">Die Liste wird halbiert, bis nur Einzelelemente übrig sind: etwa log₂ n Ebenen. Auf jeder Ebene fasst merge insgesamt n Elemente an. Zusammen n · log₂ n – ohne schlechten Fall, weil immer genau in der Mitte geteilt wird.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Verfahren vergleichen und Stabilität</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:27%">Kriterium</th><th>Bubblesort</th><th>Quicksort (diese Version)</th><th>Mergesort</th></tr>
+        <tr><td class="k">Laufzeit (Durchschnitt)</td><td><span class="loes">O(n²)</span></td><td><span class="loes">O(n log n)</span></td><td><span class="loes">O(n log n)</span></td></tr>
+        <tr><td class="k">Laufzeit (Worst Case)</td><td><span class="loes">O(n²)</span></td><td><span class="loes">O(n²)</span></td><td><span class="loes">O(n log n)</span></td></tr>
+        <tr><td class="k">zusätzlicher Speicher</td><td><span class="loes">keiner (in-place)</span></td><td><span class="loes">neue Listen</span></td><td><span class="loes">neue Listen</span></td></tr>
+        <tr><td class="k">stabil?</td><td><span class="loes">ja</span></td><td><span class="loes">ja</span></td><td><span class="loes">ja</span></td></tr>
+      </table>
+      <div class="info mt-s" style="margin-left:19px"><code>schueler = [("Ada", 2), ("Alan", 1), ("Grace", 2), ("Linus", 1)]</code> wird mit <code>sorted(schueler, key=lambda s: s[1])</code> nach der Note sortiert.</div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Gib</b> das Ergebnis <b class="op">an</b>. <b class="op">Erklärt</b> euch gegenseitig, was „stabil“ bedeutet. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">[("Alan", 1), ("Linus", 1), ("Ada", 2), ("Grace", 2)]. Stabil: Gleich große Elemente behalten ihre ursprüngliche Reihenfolge (Alan vor Linus, Ada vor Grace).</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Begründet</b> am Code von <code>merge</code>, warum Mergesort stabil ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Wegen <code>&lt;=</code>: Bei Gleichheit wird das Element aus der linken Hälfte zuerst genommen, es stand auch vorher weiter vorn. Mit <code>&lt;</code> wäre die Sortierung nicht stabil.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

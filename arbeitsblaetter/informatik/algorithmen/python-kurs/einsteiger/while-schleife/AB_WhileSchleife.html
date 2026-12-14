@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>while-Schleife – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="while-Schleife" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/einsteiger/while-schleife">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Die while-Schleife: Wiederholen, solange …</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann <code>while</code>-Schleifen lesen und schreiben, eine Zählvariable korrekt hoch- und runterzählen und Endlosschleifen erkennen und vermeiden.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="160" viewBox="0 0 250 160" aria-label="Ablaufdiagramm einer while-Schleife: i = 1, Prüfung i kleiner gleich 5, bei ja Ausgabe und Erhöhen, dann zurück zur Prüfung, bei nein fertig">
+          <defs>
+            <marker id="whi-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+            <marker id="whi-pfo" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#C77A0A"/></marker>
+          </defs>
+          <rect x="55" y="4" width="70" height="22" rx="6" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="90" y="19" text-anchor="middle" class="mono" font-size="12" fill="#1F2433">i = 1</text>
+          <line x1="90" y1="26" x2="90" y2="34" stroke="#1F2433" stroke-width="2" marker-end="url(#whi-pf)"/>
+          <path d="M90 37 L148 59 L90 81 L32 59 Z" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <text x="90" y="63" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1F2433">i &lt;= 5 ?</text>
+          <line x1="90" y1="81" x2="90" y2="94" stroke="#1F2433" stroke-width="2" marker-end="url(#whi-pf)"/>
+          <text x="97" y="92" font-size="11" font-weight="600" fill="#1E8449">ja</text>
+          <rect x="45" y="97" width="90" height="22" rx="6" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.3"/>
+          <text x="90" y="112" text-anchor="middle" class="mono" font-size="12" fill="#1F2433">print(i)</text>
+          <line x1="90" y1="119" x2="90" y2="128" stroke="#1F2433" stroke-width="2" marker-end="url(#whi-pf)"/>
+          <rect x="45" y="131" width="90" height="22" rx="6" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.3"/>
+          <text x="90" y="146" text-anchor="middle" class="mono" font-size="12" fill="#1F2433">i = i + 1</text>
+          <path d="M45 142 L14 142 L14 59 L28 59" fill="none" stroke="#F2A12E" stroke-width="2.2" stroke-dasharray="6 3" marker-end="url(#whi-pfo)"/>
+          <text x="10" y="100" font-size="11" fill="#C77A0A" transform="rotate(-90 10 100)" text-anchor="middle">wiederholen</text>
+          <path d="M148 59 L196 59 L196 94" fill="none" stroke="#1F2433" stroke-width="2" marker-end="url(#whi-pf)"/>
+          <text x="156" y="53" font-size="11" font-weight="600" fill="#5B6272">nein</text>
+          <rect x="142" y="97" width="107" height="22" rx="6" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="196" y="112" text-anchor="middle" class="mono" font-size="12" fill="#1F2433">print("fertig")</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein Kreis im Ablauf <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Du sollst die Zahlen von 1 bis 100 ausgeben. Mit 100 <code>print</code>-Zeilen wäre das mühsam. Eine <b>Schleife</b> wiederholt einen Codeblock.</p>
+        <p><b class="op">Beschreibe</b> den Ablauf im Diagramm. <b class="op">Nenne</b> die Ausgabe.</p>
+        <div class="linien" style="--z:3"><span class="loes">Solange i ≤ 5 ist, wird i ausgegeben und um 1 erhöht, dann wird erneut geprüft. Bei i = 6 endet die Schleife. Ausgabe: 1, 2, 3, 4, 5, fertig.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Eine Schleife Schritt für Schritt</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 190px 1fr">
+<pre class="code">i = <span class="z">1</span>
+<span class="k">while</span> i &lt;= <span class="z">5</span>:
+    print(i)
+    i = i + <span class="z">1</span>
+print(<span class="s">"fertig"</span>)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> das Programm. <b class="op">Ergänze</b> die Tabelle. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k">Prüfung Nr.</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+            <tr><td class="k">Wert von i</td><td class="mono">1</td><td class="mono"><span class="loes">2</span></td><td class="mono"><span class="loes">3</span></td><td class="mono"><span class="loes">4</span></td><td class="mono"><span class="loes">5</span></td><td class="mono"><span class="loes">6</span></td></tr>
+            <tr><td class="k">i &lt;= 5</td><td class="mono">True</td><td class="mono"><span class="loes">True</span></td><td class="mono"><span class="loes">True</span></td><td class="mono"><span class="loes">True</span></td><td class="mono"><span class="loes">True</span></td><td class="mono"><span class="loes">False</span></td></tr>
+            <tr><td class="k">Ausgabe</td><td class="mono">1</td><td class="mono"><span class="loes">2</span></td><td class="mono"><span class="loes">3</span></td><td class="mono"><span class="loes">4</span></td><td class="mono"><span class="loes">5</span></td><td><span class="loes mono">fertig</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b>, warum die Zeile <code>i = i + 1</code> unbedingt im Block stehen muss. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Ohne sie bleibt i immer 1, die Bedingung i &lt;= 5 bleibt immer wahr und die Schleife endet nie (Endlosschleife).</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Die while-Schleife</div>
+      <p class="lueckentext">Eine <code>while</code>-Schleife wiederholt einen eingerückten Block, <span class="luecke" style="--b:22mm"><span class="loes">solange</span></span> die Bedingung <code>True</code> ist. Die Zählvariable wird <span class="luecke" style="--b:22mm"><span class="loes">vor</span></span> der Schleife angelegt. Vor <span class="luecke" style="--b:22mm"><span class="loes">jedem</span></span> Durchlauf prüft Python die Bedingung. Im Block muss die Zählvariable <span class="luecke" style="--b:28mm"><span class="loes">verändert</span></span> werden, sonst entsteht eine <span class="luecke" style="--b:36mm"><span class="loes">Endlosschleife</span></span>. Kurzformen: <code>i += 1</code> zählt hoch, <code>i -= 1</code> zählt <span class="luecke" style="--b:22mm"><span class="loes">runter</span></span>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Runterzählen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 220px 1fr">
+<pre class="code">countdown = <span class="z">10</span>
+<span class="k">while</span> countdown &gt; <span class="z">0</span>:
+    print(countdown)
+    countdown -= <span class="z">2</span>
+print(<span class="s">"Start!"</span>)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> die Ausgabe des Programms <b class="op">an</b>. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes mono">10  8  6  4  2  Start!</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Gib an</b>, was du ändern musst, damit 10, 9, 8, …, 1 erscheint. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">countdown -= 1 statt countdown -= 2</span></div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Implementiere</b> eine <code>while</code>-Schleife, die die ersten 10 Vielfachen von 7 ausgibt (7, 14, 21, …). <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:4"><span class="loes">i = 1
+while i &lt;= 10:
+    print(7 * i)
+    i += 1</span></div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Endlosschleifen vermeiden und Schleifen schreiben</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Fehleranalyse: Endlos oder nie?</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="spalten-3">
+<pre class="code fehler"><span class="c"># (1)</span>
+i = <span class="z">1</span>
+<span class="k">while</span> i &lt;= <span class="z">5</span>:
+    print(i)</pre>
+<pre class="code fehler"><span class="c"># (2)</span>
+i = <span class="z">1</span>
+<span class="k">while</span> i &lt;= <span class="z">5</span>:
+    print(i)
+    i = i - <span class="z">1</span></pre>
+<pre class="code fehler"><span class="c"># (3)</span>
+i = <span class="z">10</span>
+<span class="k">while</span> i &lt; <span class="z">5</span>:
+    print(i)
+    i += <span class="z">1</span></pre>
+      </div>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Kreuze</b> für jedes Programm <b class="op">an</b>, ob die Schleife endlos läuft oder nie startet. <b class="op">Begründe</b> kurz. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th class="kreuz" style="width:40px">Nr.</th><th class="kreuz" style="width:70px">endlos</th><th class="kreuz" style="width:70px">nie</th><th>Begründung</th></tr>
+        <tr><td class="kreuz">(1)</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td><span class="loes">i wird nie verändert, bleibt immer 1.</span></td></tr>
+        <tr><td class="kreuz">(2)</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td><span class="loes">i wird kleiner statt größer, i &lt;= 5 bleibt immer wahr.</span></td></tr>
+        <tr><td class="kreuz">(3)</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">10 &lt; 5 ist schon bei der ersten Prüfung falsch.</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Begründungen zu zweit und <b class="op">korrigiert</b> Programm (2), sodass es 1 bis 5 ausgibt. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:1"><span class="loes">    i = i + 1          # statt i = i - 1</span></div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Summe berechnen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 190px 1fr">
+<pre class="code">n = <span class="z">5</span>
+summe = <span class="z">0</span>
+i = <span class="z">1</span>
+<span class="k">while</span> i &lt;= n:
+    summe += i
+    i += <span class="z">1</span>
+print(summe)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> das Programm. <b class="op">Trage</b> die Werte nach jedem Durchlauf <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k">Durchlauf</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+            <tr><td class="k">summe</td><td class="mono">1</td><td class="mono"><span class="loes">3</span></td><td class="mono"><span class="loes">6</span></td><td class="mono"><span class="loes">10</span></td><td class="mono"><span class="loes">15</span></td></tr>
+            <tr><td class="k">i</td><td class="mono">2</td><td class="mono"><span class="loes">3</span></td><td class="mono"><span class="loes">4</span></td><td class="mono"><span class="loes">5</span></td><td class="mono"><span class="loes">6</span></td></tr>
+          </table>
+          <p class="teil mt-s"><span class="tb">b)</span><b class="op">Begründe</b>, warum <code>summe</code> mit 0 startet, ein Produkt aber mit 1. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">0 ändert eine Summe nicht. Beim Multiplizieren wäre mit 0 alles 0, deshalb startet ein Produkt mit 1.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Selbst programmieren</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> „1 Würfel“, „2 Würfel“, … bis <code>gewuenscht</code>, dann „fertig gesüßt“. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="kopfzeile">gewuenscht = 4</div>
+            <div class="zeilen" style="--z:5"><span class="loes">anzahl = 0
+while anzahl &lt; gewuenscht:
+    anzahl += 1
+    print(anzahl, "Würfel")
+print("fertig gesüßt")</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span>Die Fakultät von <code>n</code> ist <code>1 * 2 * … * n</code>. <b class="op">Entwickle</b> eine Schleife, die sie berechnet. <span class="afb">AFB III</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="kopfzeile">n = 6</div>
+            <div class="zeilen" style="--z:5"><span class="loes">ergebnis = 1
+i = 1
+while i &lt;= n:
+    ergebnis *= i
+    i += 1         # 720</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span>Mathematisch gilt <code>0! = 1</code>. <b class="op">Prüfe</b>, ob deine Lösung aus b) für <code>n = 0</code> das richtige Ergebnis liefert. <b class="op">Begründe</b>. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Ja: 1 &lt;= 0 ist sofort falsch, der Block läuft nie. ergebnis bleibt 1 – genau deshalb muss es mit 1 starten.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

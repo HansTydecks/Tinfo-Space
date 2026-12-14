@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kardinalitäten – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Daten & Informationen" data-thema="Kardinalitäten" data-url="https://tinfo.space/students/informatik/daten-und-informationen/datenbanken/kardinalitaeten">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Kardinalitäten: Wie viele gehören zusammen?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Kardinalitäten erklären und mit der Zwei-Richtungen-Methode bestimmen und begründen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="120" viewBox="0 0 236 120" aria-label="Ein Buch mit Linien zu vielen Personen, daneben die Frage 100?">
+          <defs>
+            <g id="ka-person"><circle cx="0" cy="-8" r="5" fill="#fff" stroke="#1F2433" stroke-width="1.3"/><path d="M-8 8 C-8 -1 8 -1 8 8 Z" fill="#fff" stroke="#1F2433" stroke-width="1.3"/></g>
+          </defs>
+          <!-- Buch -->
+          <rect x="10" y="38" width="52" height="66" rx="3" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <line x1="18" y1="38" x2="18" y2="104" stroke="#3F8CF0" stroke-width="1.2"/>
+          <text x="40" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#1F63C6">Buch</text>
+          <!-- Linien -->
+          <g stroke="#1F2433" stroke-width="1.2">
+            <line x1="62" y1="71" x2="138" y2="18"/><line x1="62" y1="71" x2="166" y2="44"/><line x1="62" y1="71" x2="138" y2="70"/>
+            <line x1="62" y1="71" x2="166" y2="96"/>
+          </g>
+          <use href="#ka-person" transform="translate(150 20)"/>
+          <use href="#ka-person" transform="translate(178 46)"/>
+          <use href="#ka-person" transform="translate(150 72)"/>
+          <use href="#ka-person" transform="translate(178 98)"/>
+          <text x="212" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#C77A0A">100 ?</text>
+          <text x="214" y="80" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2433">…</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein Buch für alle? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Wir planen die Bibliotheksdatenbank mit <b>Leser:innen</b> und <b>Büchern</b>. Darf ein Buch gleichzeitig an 100 Personen verliehen werden?</p>
+        <p><b class="op">Begründe</b>, an wie viele Personen ein Buch gleichzeitig verliehen sein kann.</p>
+        <div class="linien" style="--z:1"><span class="loes">An eine: Ein Exemplar kann nur eine Person zu Hause haben.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Zuordnungen erkennen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Linien verbinden Elemente, die in Beziehung stehen. <b class="op">Notiere</b> jeweils den Typ. <span class="afb">AFB I</span></p>
+      <svg width="660" height="168" viewBox="0 0 660 168" aria-label="Drei Zuordnungsbilder: Schüler:in zu Schließfach, Klasse zu Schüler:in, Schüler:in zu Wahlkurs">
+        <!-- Mengen -->
+        <g fill="#F3F4F7" stroke="#1F2433" stroke-width="1.2">
+          <ellipse cx="50" cy="78" rx="30" ry="54"/><ellipse cx="170" cy="78" rx="30" ry="54"/>
+          <ellipse cx="275" cy="78" rx="30" ry="54"/><ellipse cx="395" cy="78" rx="30" ry="54"/>
+          <ellipse cx="500" cy="78" rx="30" ry="54"/><ellipse cx="620" cy="78" rx="30" ry="54"/>
+        </g>
+        <g font-size="11.5" font-weight="600" fill="#1F2433" text-anchor="middle">
+          <text x="50" y="14">Schüler:in</text><text x="170" y="14">Schließfach</text>
+          <text x="275" y="14">Klasse</text><text x="395" y="14">Schüler:in</text>
+          <text x="500" y="14">Schüler:in</text><text x="620" y="14">Wahlkurs</text>
+        </g>
+        <!-- Linien -->
+        <g stroke="#3F8CF0" stroke-width="1.8">
+          <line x1="50" y1="50" x2="170" y2="50"/><line x1="50" y1="78" x2="170" y2="78"/><line x1="50" y1="106" x2="170" y2="106"/>
+          <line x1="275" y1="60" x2="395" y2="38"/><line x1="275" y1="60" x2="395" y2="64"/>
+          <line x1="275" y1="96" x2="395" y2="90"/><line x1="275" y1="96" x2="395" y2="116"/>
+          <line x1="500" y1="50" x2="620" y2="50"/><line x1="500" y1="50" x2="620" y2="78"/>
+          <line x1="500" y1="78" x2="620" y2="78"/>
+          <line x1="500" y1="106" x2="620" y2="50"/><line x1="500" y1="106" x2="620" y2="106"/>
+        </g>
+        <!-- Punkte -->
+        <g fill="#1F2433">
+          <circle cx="50" cy="50" r="4"/><circle cx="50" cy="78" r="4"/><circle cx="50" cy="106" r="4"/>
+          <circle cx="170" cy="50" r="4"/><circle cx="170" cy="78" r="4"/><circle cx="170" cy="106" r="4"/>
+          <circle cx="275" cy="60" r="4"/><circle cx="275" cy="96" r="4"/>
+          <circle cx="395" cy="38" r="4"/><circle cx="395" cy="64" r="4"/><circle cx="395" cy="90" r="4"/><circle cx="395" cy="116" r="4"/>
+          <circle cx="500" cy="50" r="4"/><circle cx="500" cy="78" r="4"/><circle cx="500" cy="106" r="4"/>
+          <circle cx="620" cy="50" r="4"/><circle cx="620" cy="78" r="4"/><circle cx="620" cy="106" r="4"/>
+        </g>
+        <!-- Schreiblinien -->
+        <g font-size="12" fill="#1F2433"><text x="58" y="160">Typ:</text><text x="283" y="160">Typ:</text><text x="508" y="160">Typ:</text></g>
+        <g stroke="#1F2433" stroke-width="1.1"><line x1="88" y1="162" x2="168" y2="162"/><line x1="313" y1="162" x2="393" y2="162"/><line x1="538" y1="162" x2="618" y2="162"/></g>
+        <g class="loes" font-size="13" text-anchor="middle"><text x="128" y="158">1 : 1</text><text x="353" y="158">1 : n</text><text x="578" y="158">n : m</text></g>
+      </svg>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b> am mittleren Bild, warum es nicht n : m ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Jede Schülerin ist nur mit genau einer Klasse verbunden. Nur auf der Klassenseite gibt es viele.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Kardinalität</div>
+      <p class="lueckentext mb">Die <b>Kardinalität</b> gibt an, mit <span class="luecke" style="--b:30mm"><span class="loes">wie vielen</span></span> Entitäten auf der anderen Seite eine Entität in <span class="luecke" style="--b:28mm"><span class="loes">Beziehung</span></span> stehen kann.</p>
+      <table class="raster">
+        <tr><th style="width:12%">Typ</th><th style="width:20%">gelesen</th><th>Bedeutung</th></tr>
+        <tr><td class="k">1 : 1</td><td><span class="loes">eins zu eins</span></td><td>jedem Element links ist <span class="luecke" style="--b:24mm"><span class="loes">genau eins</span></span> rechts zugeordnet und umgekehrt</td></tr>
+        <tr><td class="k">1 : n</td><td><span class="loes">eins zu viele</span></td><td>einem Element links sind <span class="luecke" style="--b:18mm"><span class="loes">viele</span></span> rechts zugeordnet, jedem rechts aber nur <span class="luecke" style="--b:16mm"><span class="loes">eins</span></span> links</td></tr>
+        <tr><td class="k">n : m</td><td><span class="loes">viele zu viele</span></td><td>auf <span class="luecke" style="--b:28mm"><span class="loes">beiden Seiten</span></span> sind mehrere Zuordnungen möglich</td></tr>
+      </table>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Die Zwei-Richtungen-Methode</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Frage <b>immer in beide Richtungen</b>. <b class="op">Vervollständige</b> die Tabelle nach dem Beispiel in der ersten Zeile. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:21%">Paar</th><th>Richtung 1 →</th><th>← Richtung 2</th><th style="width:11%">Typ</th></tr>
+        <tr><td class="k">Klasse – Schüler:in</td><td>Eine Klasse hat <b>viele</b> Schüler:innen.</td><td>Eine Schülerin ist in <b>genau einer</b> Klasse.</td><td class="mitte"><b>1 : n</b></td></tr>
+        <tr><td class="k">Schüler:in – Wahlkurs</td><td><span class="loes">Eine Schülerin besucht mehrere Wahlkurse.</span></td><td><span class="loes">Ein Wahlkurs hat mehrere Teilnehmer:innen.</span></td><td class="mitte"><span class="loes">n : m</span></td></tr>
+        <tr><td class="k">Schüler:in – Schließfach</td><td><span class="loes">Ein Schüler hat genau ein Schließfach.</span></td><td><span class="loes">Ein Schließfach gehört genau einem Schüler.</span></td><td class="mitte"><span class="loes">1 : 1</span></td></tr>
+      </table>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Kardinalitäten bestimmen und begründen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Übung: Beziehungen aus dem Alltag</h2><span class="zusatz">a), b) allein, c) zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> für jedes Paar die passende Kardinalität <b class="op">an</b>. <span class="afb">AFB I</span></p>
+      <div class="spalten" style="margin-left:19px">
+        <table class="raster">
+          <tr><th>Paar</th><th class="kreuz">1:1</th><th class="kreuz">1:n</th><th class="kreuz">n:m</th></tr>
+          <tr><td>Fußballverein – Mannschaft</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+          <tr><td>Buslinie – Haltestelle</td><td class="kreuz"></td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+          <tr><td>Mensch – gültiger Personalausweis</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="kreuz"></td></tr>
+          <tr><td>Rezept – Zutat</td><td class="kreuz"></td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        </table>
+        <table class="raster">
+          <tr><th>Paar</th><th class="kreuz">1:1</th><th class="kreuz">1:n</th><th class="kreuz">n:m</th></tr>
+          <tr><td>YouTube-Kanal – Video</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+          <tr><td>Kinovorstellung – Sitzplatzbuchung</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+          <tr><td>Bestellung – Artikel</td><td class="kreuz"></td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+          <tr><td>Mannschaft – Spieler:in (eine Saison)</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        </table>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Begründe</b> deine Kreuze bei „Buslinie – Haltestelle“ und „Kinovorstellung – Sitzplatzbuchung“ mit der Zwei-Richtungen-Methode. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Eine Linie hält an vielen Haltestellen, an einer Haltestelle halten viele Linien: n : m. Eine Vorstellung hat viele Buchungen, jede Buchung gilt für genau eine Vorstellung: 1 : n.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Vergleicht</b> eure Kreuze und <b class="op">korrigiert</b> Abweichungen mit Begründung. <span class="afb">AFB II</span></p>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Es kommt auf die Situation an</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="info mb">Kardinalitäten hängen davon ab, <b>was die Datenbank abbilden soll</b>. Überlegt also immer, welcher <b>Zeitpunkt</b> oder <b>Zeitraum</b> gemeint ist.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Bestimmt</b> die Kardinalität für beide Fälle. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:23%">Paar</th><th style="width:27%">Fall</th><th style="width:9%">Typ</th><th>kurze Begründung</th></tr>
+        <tr><td class="k" rowspan="2">Buch-Exemplar – Leser:in</td><td>zu einem Zeitpunkt</td><td class="mitte"><span class="loes">1 : n</span></td><td><span class="loes">Ein Exemplar ist nur an eine Person verliehen.</span></td></tr>
+        <tr><td>Ausleihgeschichte über Jahre</td><td class="mitte"><span class="loes">n : m</span></td><td><span class="loes">Ein Buch hatte viele Leser:innen.</span></td></tr>
+        <tr><td class="k" rowspan="2">Mannschaft – Spieler:in</td><td>eine Saison</td><td class="mitte"><span class="loes">1 : n</span></td><td><span class="loes">pro Saison nur in einer Mannschaft</span></td></tr>
+        <tr><td>mehrere Jahre</td><td class="mitte"><span class="loes">n : m</span></td><td><span class="loes">Spieler:innen wechseln die Mannschaft.</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span>Jemand behauptet: „Lehrkraft – Klassenleitung ist immer 1 : 1.“ <b class="op">Beurteilt</b> die Aussage. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Stimmt nur, wenn jede Klasse genau eine Klassenleitung hat und jede Lehrkraft höchstens eine Klasse leitet. Bei zwei Klassenleitungen gilt 1 : 1 nicht.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Kardinalitäten im ER-Diagramm</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Im ER-Diagramm stehen die Kardinalitäten an den Linien. <b class="op">Trage</b> sie in die beiden Diagramme <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+      <svg width="660" height="66" viewBox="0 0 660 66" aria-label="Zwei kleine ER-Diagramme mit leeren Feldern für die Kardinalitäten">
+        <g stroke="#1F2433" stroke-width="1.2">
+          <line x1="96" y1="36" x2="120" y2="36"/><line x1="200" y1="36" x2="226" y2="36"/>
+          <line x1="430" y1="36" x2="454" y2="36"/><line x1="534" y1="36" x2="560" y2="36"/>
+        </g>
+        <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.6">
+          <rect x="4" y="20" width="92" height="32"/><rect x="226" y="20" width="92" height="32"/>
+          <rect x="338" y="20" width="92" height="32"/><rect x="560" y="20" width="96" height="32"/>
+        </g>
+        <g fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.6">
+          <polygon points="120,36 160,14 200,36 160,58"/><polygon points="454,36 494,14 534,36 494,58"/>
+        </g>
+        <g font-size="11.5" text-anchor="middle" fill="#1F2433">
+          <text x="50" y="40" font-weight="700">Kanal</text><text x="160" y="40">lädt hoch</text><text x="272" y="40" font-weight="700">Video</text>
+          <text x="384" y="40" font-weight="700">Rezept</text><text x="494" y="40">enthält</text><text x="608" y="40" font-weight="700">Zutat</text>
+        </g>
+        <g fill="#fff" stroke="#1F2433" stroke-width="1"><rect x="98" y="6" width="20" height="20" rx="3"/><rect x="204" y="6" width="20" height="20" rx="3"/><rect x="432" y="6" width="20" height="20" rx="3"/><rect x="538" y="6" width="20" height="20" rx="3"/></g>
+        <g class="loes" font-size="12" text-anchor="middle"><text x="108" y="21">1</text><text x="214" y="21">n</text><text x="442" y="21">n</text><text x="548" y="21">m</text></g>
+      </svg>
+      <p class="teil"><span class="tb">b)</span><b class="op">Entwirf</b> selbst ein Paar mit der Kardinalität 1 : 1 und <b class="op">begründe</b> es. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">z. B. Schüler:in – Schülerausweis: Jede hat genau einen Ausweis, jeder Ausweis gehört genau einer Person.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

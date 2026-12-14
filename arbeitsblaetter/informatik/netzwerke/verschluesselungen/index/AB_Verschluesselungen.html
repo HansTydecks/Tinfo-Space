@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Verschlüsselungen – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Netzwerke" data-thema="Verschlüsselungen" data-url="https://tinfo.space/students/informatik/netzwerke/verschluesselungen/">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Verschlüsselungen: Wie schütze ich Nachrichten vor dem Mitlesen?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann erklären, wo Nachrichten abgefangen werden können, die Begriffe Klartext, Geheimtext und Schlüssel anwenden und Substitution von Transposition unterscheiden.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="140" viewBox="0 0 236 140" aria-label="Alice schickt Bob eine Nachricht, Eve hört heimlich mit; unter jedem Namen eine Schreiblinie">
+          <defs>
+            <marker id="vs-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Alice -->
+          <circle cx="40" cy="20" r="10" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <path d="M22 54 C22 34 58 34 58 54 Z" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <text x="40" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">Alice</text>
+          <!-- Bob -->
+          <circle cx="196" cy="20" r="10" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.5"/>
+          <path d="M178 54 C178 34 214 34 214 54 Z" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.5"/>
+          <text x="196" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">Bob</text>
+          <!-- Nachricht -->
+          <line x1="64" y1="34" x2="170" y2="34" stroke="#1F2433" stroke-width="1.8" marker-end="url(#vs-pf)"/>
+          <rect x="106" y="25" width="24" height="17" rx="2" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <path d="M106 26 L118 35 L130 26" fill="none" stroke="#1F2433" stroke-width="1.1"/>
+          <!-- Eve -->
+          <line x1="118" y1="45" x2="118" y2="62" stroke="#D64545" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+          <circle cx="118" cy="74" r="9" fill="#FBEAEA" stroke="#D64545" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <path d="M102 102 C102 84 134 84 134 102 Z" fill="#FBEAEA" stroke="#D64545" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <text x="118" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">Eve</text>
+          <!-- Schreiblinien -->
+          <g stroke="#1F2433" stroke-width="1.1">
+            <line x1="0" y1="92" x2="84" y2="92"/>
+            <line x1="152" y1="92" x2="236" y2="92"/>
+            <line x1="72" y1="136" x2="164" y2="136"/>
+          </g>
+          <g class="loes" font-size="11.5" text-anchor="middle">
+            <text x="42" y="88">schickt</text>
+            <text x="194" y="88">empfängt</text>
+            <text x="118" y="132">hört heimlich mit</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Alice, Bob und Eve <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>In der Kryptologie heißen die Beteiligten meist <b>Alice</b>, <b>Bob</b> und <b>Eve</b>. Eve kommt vom englischen <i>eavesdropper</i> (Lauscher).</p>
+        <p><b class="op">Beschrifte</b> die Linien unter den Namen mit der passenden Rolle: <i>schickt</i>, <i>empfängt</i>, <i>hört heimlich mit</i>.</p>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Der Weg einer Nachricht</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Deine Nachricht reist nicht direkt zu deiner Freundin. <b class="op">Ergänze</b> drei Stationen, über die sie läuft. <span class="afb">AFB I</span></p>
+      <svg width="620" height="150" viewBox="0 0 620 150" aria-label="Weg einer Nachricht vom eigenen Handy über drei leere Stationen zum Handy der Freundin; Eve kann an jeder Station mitlesen" style="margin-left:19px">
+        <defs>
+          <marker id="vs-pf2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+        </defs>
+        <!-- Handys -->
+        <rect x="2" y="22" width="28" height="48" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+        <line x1="10" y1="64" x2="22" y2="64" stroke="#1F2433" stroke-width="1.2"/>
+        <text x="16" y="88" text-anchor="middle" font-size="11" fill="#1F2433">du</text>
+        <rect x="566" y="22" width="28" height="48" rx="5" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4"/>
+        <line x1="574" y1="64" x2="586" y2="64" stroke="#1F2433" stroke-width="1.2"/>
+        <text x="580" y="88" text-anchor="middle" font-size="11" fill="#1F2433">Freundin</text>
+        <!-- Stationen -->
+        <g fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3">
+          <rect x="48" y="18" width="150" height="56" rx="6"/>
+          <rect x="223" y="18" width="150" height="56" rx="6"/>
+          <rect x="398" y="18" width="150" height="56" rx="6"/>
+        </g>
+        <g font-size="10.5" fill="#5B6272"><text x="56" y="32">Station 1</text><text x="231" y="32">Station 2</text><text x="406" y="32">Station 3</text></g>
+        <g stroke="#1F2433" stroke-width="1.1"><line x1="56" y1="62" x2="190" y2="62"/><line x1="231" y1="62" x2="365" y2="62"/><line x1="406" y1="62" x2="540" y2="62"/></g>
+        <g class="loes" font-size="12" text-anchor="middle"><text x="123" y="58">WLAN-Router</text><text x="298" y="58">Internetanbieter</text><text x="473" y="58">weitere Rechner</text></g>
+        <!-- Pfeile -->
+        <g stroke="#1F2433" stroke-width="1.8">
+          <line x1="32" y1="46" x2="42" y2="46" marker-end="url(#vs-pf2)"/>
+          <line x1="200" y1="46" x2="217" y2="46" marker-end="url(#vs-pf2)"/>
+          <line x1="375" y1="46" x2="392" y2="46" marker-end="url(#vs-pf2)"/>
+          <line x1="550" y1="46" x2="560" y2="46" marker-end="url(#vs-pf2)"/>
+        </g>
+        <!-- Eve -->
+        <g stroke="#D64545" stroke-width="1.4" stroke-dasharray="3 2.5" fill="none">
+          <line x1="284" y1="104" x2="123" y2="76"/><line x1="298" y1="100" x2="298" y2="76"/><line x1="312" y1="104" x2="473" y2="76"/>
+        </g>
+        <circle cx="298" cy="112" r="9" fill="#FBEAEA" stroke="#D64545" stroke-width="1.5" stroke-dasharray="4 2"/>
+        <path d="M282 142 C282 124 314 124 314 142 Z" fill="#FBEAEA" stroke="#D64545" stroke-width="1.5" stroke-dasharray="4 2"/>
+        <text x="324" y="138" font-size="12" font-weight="700" fill="#1F2433">Eve</text>
+      </svg>
+      <p class="teil mt-s"><span class="tb">b)</span>Das Abfangen kann man im Internet kaum verhindern. <b class="op">Erkläre</b>, wie Alice ihre Nachricht trotzdem schützen kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Sie verschlüsselt die Nachricht. Eve kann die Datenpakete zwar abfangen, aber ohne Schlüssel nichts damit anfangen.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Verschlüsselung</div>
+      <p class="lueckentext">Der <b>Klartext</b> ist die <span class="luecke" style="--b:24mm"><span class="loes">lesbare</span></span> Nachricht, z. B. <code>treffen um acht</code>. Der <b>Geheimtext</b> ist die <span class="luecke" style="--b:30mm"><span class="loes">verschlüsselte</span></span> Nachricht, z. B. <code>WUHIIHQ XP DFKW</code>. Der <b>Schlüssel</b> ist das Geheimnis, mit dem Alice <span class="luecke" style="--b:30mm"><span class="loes">verschlüsselt</span></span> und Bob <span class="luecke" style="--b:30mm"><span class="loes">entschlüsselt</span></span>. Eve darf das <span class="luecke" style="--b:26mm"><span class="loes">Verfahren</span></span> kennen. Solange sie den <span class="luecke" style="--b:24mm"><span class="loes">Schlüssel</span></span> nicht kennt, kann sie die Nachricht nicht lesen. Klartext schreiben wir <span class="luecke" style="--b:18mm"><span class="loes">klein</span></span>, Geheimtext <span class="luecke" style="--b:18mm"><span class="loes">GROSS</span></span>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Richtig oder falsch?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><b class="op">Kreuze an</b>, ob die Aussage richtig (R) oder falsch (F) ist. <b class="op">Berichtige</b> die falschen Aussagen. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:44%">Aussage</th><th class="kreuz" style="width:6%">R</th><th class="kreuz" style="width:6%">F</th><th>Berichtigung</th></tr>
+        <tr><td>Eve darf das Verfahren nicht kennen, sonst ist alles unsicher.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">Eve darf das Verfahren kennen, nur nicht den Schlüssel.</span></td></tr>
+        <tr><td>Alice und Bob müssen beide den Schlüssel kennen.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td></td></tr>
+        <tr><td>Verschlüsselung verhindert, dass Eve die Datenpakete abfängt.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">Eve kann sie abfangen, aber nicht lesen.</span></td></tr>
+        <tr><td><code>KDOOR</code> ist ein Klartext.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">Großbuchstaben: Es ist ein Geheimtext.</span></td></tr>
+      </table>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Zwei Familien von Verfahren: Substitution und Transposition</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Ersetzen oder umstellen?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vergleiche</b> die beiden Beispiele Buchstabe für Buchstabe. <b class="op">Ergänze</b> die leeren Zellen der Tabelle. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:26%"></th><th style="width:37%">Substitutionsverfahren</th><th>Transpositionsverfahren</th></tr>
+        <tr><td class="k">Beispiel</td><td class="mono">hallo → KDOOR</td><td class="mono">hallo → HLAOL</td></tr>
+        <tr><td class="k">lateinischer Name</td><td><i>substituere</i> = <span class="loes">ersetzen</span></td><td><i>transponere</i> = <span class="loes">versetzen, umstellen</span></td></tr>
+        <tr><td class="k">Buchstaben im Geheimtext</td><td><span class="loes">andere als im Klartext</span></td><td><span class="loes">dieselben wie im Klartext</span></td></tr>
+        <tr><td class="k">Position / Reihenfolge</td><td><span class="loes">bleibt gleich</span></td><td><span class="loes">wird durcheinandergebracht</span></td></tr>
+        <tr><td class="k">Verfahren</td><td>Cäsar, Vigenère</td><td>Skytale</td></tr>
+      </table>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> So erkennst du die Familie</div>
+      <p class="lueckentext">Zähle die Buchstaben im Geheimtext. Kommen <span class="luecke" style="--b:34mm"><span class="loes">genau dieselben</span></span> Buchstaben wie im Klartext vor, nur an anderer Stelle? Dann ist es eine <span class="luecke" style="--b:32mm"><span class="loes">Transposition</span></span>. Stehen dort <span class="luecke" style="--b:28mm"><span class="loes">andere</span></span> Buchstaben? Dann ist es eine <span class="luecke" style="--b:32mm"><span class="loes">Substitution</span></span>.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Substitution oder Transposition?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><b class="op">Entscheide</b> für jedes Paar, zu welcher Familie das Verfahren gehört. <b class="op">Begründe</b> kurz. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:34%">Klartext → Geheimtext</th><th class="kreuz" style="width:8%">Subst.</th><th class="kreuz" style="width:8%">Transp.</th><th>Begründung</th></tr>
+        <tr><td class="mono">informatik → KPHQTOCVKM</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td><span class="loes">andere Buchstaben (je 2 Stellen verschoben)</span></td></tr>
+        <tr><td class="mono">informatik → IMNAFTOIRK</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">dieselben Buchstaben, andere Reihenfolge</span></td></tr>
+        <tr><td class="mono">netz → NTEZ</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">n, e, t, z kommen genau so wieder vor</span></td></tr>
+        <tr><td class="mono">geheim → HSIFWN</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td><span class="loes">S, W, N kommen im Klartext nicht vor</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Und heute?</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="info mb">Die Verfahren aus diesem Kapitel knackt ein Computer in Sekundenbruchteilen. Auch AES, mit dem dein Browser Webseiten verschlüsselt, <b>ersetzt</b> und <b>vertauscht</b> Daten, aber in vielen Runden hintereinander und mit riesigen Schlüsseln.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Nennt</b>, was das Schloss-Symbol neben <code>https://</code> in der Adresszeile zeigt. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Die Verbindung zur Webseite ist verschlüsselt.</span></div>
+      <p class="teil"><span class="tb">b)</span>Ein Messenger nutzt <b>Ende-zu-Ende-Verschlüsselung</b>. <b class="op">Erklärt</b>, warum der Server dazwischen die Nachricht nicht lesen kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Die Nachricht wird schon auf dem Handy der Absenderin verschlüsselt. Nur das Handy der Empfängerin kann sie entschlüsseln, der Server sieht nur Geheimtext.</span></div>
+      <p class="teil"><span class="tb">c)</span>Tim sagt: „Für meine Chats reicht die Cäsar-Verschlüsselung.“ <b class="op">Beurteilt</b> diese Aussage. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Falsch: Ein Computer knackt Cäsar in Sekundenbruchteilen. Sicher sind nur moderne Verfahren wie AES mit vielen Runden und riesigen Schlüsseln.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

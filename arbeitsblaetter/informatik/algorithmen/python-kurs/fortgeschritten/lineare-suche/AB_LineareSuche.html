@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Lineare Suche, Max/Min, Mittelwert – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Lineare Suche, Max/Min, Mittelwert" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/fortgeschritten/lineare-suche">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Lineare Suche: Element für Element vergleichen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die lineare Suche nachvollziehen und ihren Aufwand angeben sowie Maximum, Minimum und Mittelwert mit dem Akkumulator-Muster in einem Durchlauf bestimmen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="262" height="104" viewBox="0 0 262 104" aria-label="Liste mit sechs Zahlen, ein Pfeil zeigt die Suchrichtung von vorn nach hinten">
+          <defs>
+            <marker id="ls-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1E8449"/></marker>
+          </defs>
+          <text x="4" y="14" font-size="11.5" fill="#1E8449" font-weight="600">von vorn nach hinten</text>
+          <line x1="8" y1="26" x2="250" y2="26" stroke="#1E8449" stroke-width="2" marker-end="url(#ls-pf)"/>
+          <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3">
+            <rect x="4" y="38" width="38" height="34" rx="5"/><rect x="46" y="38" width="38" height="34" rx="5"/><rect x="88" y="38" width="38" height="34" rx="5"/>
+            <rect x="130" y="38" width="38" height="34" rx="5"/><rect x="172" y="38" width="38" height="34" rx="5"/><rect x="214" y="38" width="38" height="34" rx="5"/>
+          </g>
+          <g font-size="13" font-weight="700" fill="#1F2433" text-anchor="middle">
+            <text x="23" y="60">7</text><text x="65" y="60">3</text><text x="107" y="60">9</text><text x="149" y="60">42</text><text x="191" y="60">1</text><text x="233" y="60">18</text>
+          </g>
+          <g font-size="10.5" fill="#5B6272" text-anchor="middle" class="mono">
+            <text x="23" y="88">0</text><text x="65" y="88">1</text><text x="107" y="88">2</text><text x="149" y="88">3</text><text x="191" y="88">4</text><text x="233" y="88">5</text>
+          </g>
+          <text x="131" y="102" font-size="10.5" fill="#5B6272" text-anchor="middle">Index</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Wo steckt die Zahl? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Du darfst immer nur ein Kästchen aufdecken und mit dem gesuchten Wert vergleichen.</p>
+        <p><b class="op">Gib</b> jeweils <b class="op">an</b>, wie viele Vergleiche du brauchst, wenn du 18 bzw. 5 suchst.</p>
+        <div class="linien" style="--z:2"><span class="loes">18: 6 Vergleiche (steht ganz hinten). 5: ebenfalls 6 Vergleiche, dann steht fest: nicht enthalten.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Die lineare Suche verfolgen und bewerten</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 335px 1fr">
+<pre class="code">zahlen = [<span class="z">7</span>, <span class="z">3</span>, <span class="z">9</span>, <span class="z">42</span>, <span class="z">1</span>, <span class="z">18</span>]
+gesucht = <span class="z">42</span>
+position = -<span class="z">1</span>
+<span class="k">for</span> i <span class="k">in</span> range(len(zahlen)):
+    <span class="k">if</span> zahlen[i] == gesucht:
+        position = i
+        <span class="k">break</span>
+<span class="k">if</span> position == -<span class="z">1</span>:
+    print(<span class="s">"nicht gefunden"</span>)
+<span class="k">else</span>:
+    print(<span class="s">"gefunden an Position"</span>, position)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> das Programm in der Tracetabelle. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert">
+            <tr><th style="width:16%">i</th><th>zahlen[i]</th><th>== gesucht?</th><th>position</th></tr>
+            <tr><td class="k">0</td><td><span class="loes">7</span></td><td><span class="loes">nein</span></td><td><span class="loes">−1</span></td></tr>
+            <tr><td class="k">1</td><td><span class="loes">3</span></td><td><span class="loes">nein</span></td><td><span class="loes">−1</span></td></tr>
+            <tr><td class="k">2</td><td><span class="loes">9</span></td><td><span class="loes">nein</span></td><td><span class="loes">−1</span></td></tr>
+            <tr><td class="k">3</td><td><span class="loes">42</span></td><td><span class="loes">ja → break</span></td><td><span class="loes">3</span></td></tr>
+          </table>
+          <p class="mt-s">Ausgabe: <span class="luecke" style="--b:52mm"><span class="loes">gefunden an Position 3</span></span></p>
+        </div>
+      </div>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Erkläre</b> die Aufgaben von <code>position = -1</code> und <code>break</code>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">−1 ist ein Startwert, der keine gültige Position ist: Bleibt er erhalten, wurde nichts gefunden. break beendet die Schleife beim ersten Treffer, sodass keine unnötigen Vergleiche folgen.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Ergänze</b> die Tabelle für eine Liste mit <em>n</em> Elementen. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:18%">Fall</th><th>Wann tritt er ein?</th><th style="width:16%">Vergleiche</th><th style="width:15%">O-Notation</th></tr>
+        <tr><td class="k">Best Case</td><td><span class="loes">gesuchtes Element steht ganz vorn</span></td><td class="mitte"><span class="loes">1</span></td><td class="mitte"><span class="loes">O(1)</span></td></tr>
+        <tr><td class="k">Worst Case</td><td><span class="loes">Element steht ganz hinten oder fehlt</span></td><td class="mitte"><span class="loes">n</span></td><td class="mitte"><span class="loes">O(n)</span></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">d)</span><b class="op">Begründe</b>, warum es für unsortierte Listen kein schnelleres Suchverfahren gibt. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Ohne Ordnung verrät ein Element nichts über die anderen. Jedes nicht angeschaute Element könnte das gesuchte sein, also muss man im Worst Case alle n Elemente prüfen.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Lineare Suche und Akkumulator-Muster</div>
+      <p class="lueckentext">Die <b>lineare Suche</b> geht die Liste von <span class="luecke" style="--b:34mm"><span class="loes">vorn nach hinten</span></span> durch und vergleicht jedes Element mit dem gesuchten Wert. Ihr Aufwand ist im Worst Case <span class="luecke" style="--b:16mm"><span class="loes">O(n)</span></span>. Viele Listen-Auswertungen folgen dem <b>Akkumulator-Muster</b>: Zuerst merkt man sich einen <span class="luecke" style="--b:24mm"><span class="loes">Startwert</span></span> in einer Variablen. Dann durchläuft man die Liste <span class="luecke" style="--b:18mm"><span class="loes">einmal</span></span> und <span class="luecke" style="--b:28mm"><span class="loes">aktualisiert</span></span> den Merkwert für jedes Element.</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Akkumulator: Maximum, Minimum, Mittelwert</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Fehleranalyse: der falsche Startwert</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 270px 1fr">
+<pre class="code fehler">werte = [-<span class="z">5</span>, -<span class="z">2</span>, -<span class="z">9</span>, -<span class="z">4</span>]
+groesstes = <span class="z">0</span>
+<span class="k">for</span> w <span class="k">in</span> werte:
+    <span class="k">if</span> w &gt; groesstes:
+        groesstes = w
+print(<span class="s">"max:"</span>, groesstes)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> die Ausgabe <b class="op">an</b> und <b class="op">erkläre</b> den Fehler. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">Ausgabe: max: 0. Kein Wert ist größer als 0, also wird groesstes nie aktualisiert. 0 steht gar nicht in der Liste.</span></div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Korrigiere</b> die fehlerhafte Zeile und <b class="op">begründe</b>, warum die Korrektur für jede nichtleere Liste funktioniert. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">groesstes = werte[0]. Der Startwert ist dann selbst ein Listenelement, also kann das Ergebnis nie ein Wert außerhalb der Liste sein.</span></div>
+    </section>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Alles in einem Durchlauf</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 290px 1fr">
+<pre class="code">messungen = [<span class="z">19.5</span>, <span class="z">21.0</span>, <span class="z">18.2</span>,
+             <span class="z">24.7</span>, <span class="z">20.1</span>]
+groesste = messungen[<span class="z">0</span>]
+kleinste = messungen[<span class="z">0</span>]
+summe = <span class="z">0</span>
+<span class="k">for</span> m <span class="k">in</span> messungen:
+    summe += m
+    <span class="k">if</span> m &gt; groesste:
+        groesste = m
+    <span class="k">if</span> m &lt; kleinste:
+        kleinste = m</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tracetabelle (Beispielwerte in °C). <span class="afb">AFB II</span></p>
+          <table class="raster zentriert">
+            <tr><th style="width:22%">m</th><th>summe</th><th>groesste</th><th>kleinste</th></tr>
+            <tr><td class="k">Start</td><td>0</td><td>19.5</td><td>19.5</td></tr>
+            <tr><td class="k">19.5</td><td><span class="loes">19.5</span></td><td><span class="loes">19.5</span></td><td><span class="loes">19.5</span></td></tr>
+            <tr><td class="k">21.0</td><td><span class="loes">40.5</span></td><td><span class="loes">21.0</span></td><td><span class="loes">19.5</span></td></tr>
+            <tr><td class="k">18.2</td><td><span class="loes">58.7</span></td><td><span class="loes">21.0</span></td><td><span class="loes">18.2</span></td></tr>
+            <tr><td class="k">24.7</td><td><span class="loes">83.4</span></td><td><span class="loes">24.7</span></td><td><span class="loes">18.2</span></td></tr>
+            <tr><td class="k">20.1</td><td><span class="loes">103.5</span></td><td><span class="loes">24.7</span></td><td><span class="loes">18.2</span></td></tr>
+          </table>
+          <p class="teil mt-s"><span class="tb">b)</span><b class="op">Berechne</b> den Mittelwert. <span class="afb">AFB I</span></p>
+          <p style="margin-left:19px">Mittelwert = <span class="luecke" style="--b:44mm"><span class="loes">103.5 / 5 = 20.7</span></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Die lineare Suche erweitern</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> eine Suche, die <b>alle</b> Positionen von <code>gesucht</code> ausgibt (ohne <code>break</code>). <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile">zahlen = [4, 1, 4, 2, 4, 7]
+gesucht = 4</div>
+            <div class="zeilen" style="--z:3"><span class="loes">for i in range(len(zahlen)):
+    if zahlen[i] == gesucht:
+        print(i)        # 0, 2, 4</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Entwickle</b> ein Programm, das ausgibt, <b>an welcher Position</b> der größte Wert steht. <span class="afb">AFB III</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile">werte = [17, 4, 23, 8, 42, 15]
+max_index = 0</div>
+            <div class="zeilen" style="--z:3"><span class="loes">for i in range(len(werte)):
+    if werte[i] &gt; werte[max_index]:
+        max_index = i        # → 4</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt"><span class="tb">c)</span>Gegeben ist <code>punkte = [55, 90, 42, 78, 63, 88, 30]</code>. <b class="op">Bestimmt</b> zu zweit ohne Computer den Mittelwert und alle Werte <b>über</b> dem Schnitt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Summe 446, Schnitt 446 / 7 ≈ 63,7. Über dem Schnitt: 90, 78, 88 (63 liegt knapp darunter). Dafür braucht man zwei Durchläufe.</span></div>
+      <p class="teil"><span class="tb">d)</span><b class="op">Tauscht</b> eure Programme aus a) und b) und <b class="op">prüft</b> sie mit einer Liste, in der der gesuchte Wert bzw. das Maximum ganz hinten steht. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">z. B. [3, 1, 9]: a) mit gesucht = 9 → 2; b) → Position 2. Fehlerquelle: range(len(…) − 1).</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

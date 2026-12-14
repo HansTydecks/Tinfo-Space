@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Datenbanken – Daten in der Schule – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Daten &amp; Informationen" data-thema="Datenbanken – Daten in der Schule" data-url="https://tinfo.space/students/informatik/daten-und-informationen/datenbanken/">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Datenbanken: Wie verwaltet eine Schule ihre Daten?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann analoge und digitale Datenspeicherung vergleichen, den Aufbau eines Datenbanksystems beschreiben und die Aufgaben eines DBMS an Beispielen aus der Schule erklären.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="122" viewBox="0 0 236 122" aria-label="Links ein Aktenschrank mit drei Schubladen, rechts ein Laptop mit einem Datenbanksymbol">
+          <!-- Aktenschrank -->
+          <rect x="14" y="10" width="72" height="92" rx="3" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.4"/>
+          <g fill="#fff" stroke="#1F2433" stroke-width="1.2">
+            <rect x="22" y="17" width="56" height="24" rx="2"/><rect x="22" y="45" width="56" height="24" rx="2"/><rect x="22" y="73" width="56" height="24" rx="2"/>
+          </g>
+          <g stroke="#1F2433" stroke-width="2"><line x1="42" y1="29" x2="58" y2="29"/><line x1="42" y1="57" x2="58" y2="57"/><line x1="42" y1="85" x2="58" y2="85"/></g>
+          <text x="50" y="117" font-size="11" text-anchor="middle" fill="#5B6272">analog</text>
+          <!-- Laptop -->
+          <rect x="140" y="22" width="80" height="54" rx="4" fill="#EAF2FD" stroke="#1F2433" stroke-width="1.4"/>
+          <path d="M128 82 L232 82 L224 92 L136 92 Z" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3"/>
+          <g fill="#fff" stroke="#1F63C6" stroke-width="1.3">
+            <path d="M166 36 L166 62 A14 5 0 0 0 194 62 L194 36"/>
+            <ellipse cx="180" cy="36" rx="14" ry="5"/>
+            <path d="M166 45 A14 5 0 0 0 194 45 M166 54 A14 5 0 0 0 194 54" fill="none"/>
+          </g>
+          <text x="180" y="117" font-size="11" text-anchor="middle" fill="#5B6272">digital</text>
+          <text x="113" y="60" font-size="12" font-weight="700" text-anchor="middle" fill="#5B6272">oder</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Daten über dich <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>An unserer Schule gibt es Daten über hunderte Schüler:innen, ihre Eltern und die Lehrkräfte.</p>
+        <p><b class="op">Nenne</b> fünf Arten von Daten, die die Schule über dich festhält.</p>
+        <div class="linien" style="--z:2"><span class="loes">Name, Adresse, Klasse, Kurse, Noten, Allergien, Notfallnummer der Eltern</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Analog oder digital?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> für jede Aussage <b class="op">an</b>, ob sie zur analogen Ablage (Papier, Aktenordner) oder zur digitalen Speicherung (Datenbank) gehört. <b class="op">Notiere</b>, ob es ein Vorteil (+) oder ein Nachteil (−) ist. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th>Aussage</th><th class="kreuz">analog</th><th class="kreuz">digital</th><th class="kreuz" style="white-space:nowrap">+/−</th></tr>
+        <tr><td>Ohne Strom und Geräte lesbar.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="kreuz"><span class="loes">+</span></td></tr>
+        <tr><td>Schnelle, automatische Suche.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"><span class="loes">+</span></td></tr>
+        <tr><td>Braucht viel Platz und Papier.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="kreuz"><span class="loes">−</span></td></tr>
+        <tr><td>Von mehreren Orten aus abrufbar.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"><span class="loes">+</span></td></tr>
+        <tr><td>Was schnell erstellt ist, ist auch schnell gelöscht; Angriffe und Abstürze drohen.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"><span class="loes">−</span></td></tr>
+        <tr><td>Unterschriften liegen im Original vor.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="kreuz"><span class="loes">+</span></td></tr>
+        <tr><td>Suchen dauert lange, die Akte ist nur an einem Ort.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="kreuz"><span class="loes">−</span></td></tr>
+        <tr><td>Zugriff hat, wer Benutzername und Passwort mit passenden Rechten hat.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"><span class="loes">+</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span>Ein Kunstprojekt hat die englischsprachige Wikipedia als Buchreihe mit über 7 000 Bänden gestaltet. Nimm an, ein Band ist 5 cm dick. <b class="op">Berechne</b>, wie viele Regalmeter man braucht. <b class="op">Vergleiche</b> die Suche nach „Datenbank“ darin mit der Suche am Computer. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">7 000 · 5 cm = 35 000 cm = 350 m Regal. Im Regal sucht man Minuten bis Stunden, digital findet man den Artikel in Sekunden.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Beurteile</b>, ob eine Schule Zeugnisse nur noch digital aufbewahren sollte. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Digital: schnell zu finden, wenig Platz. Aber: Unterschriften im Original fehlen, Daten können durch Angriffe oder Abstürze verloren gehen. Sinnvoll: digital nutzen, wichtige Originale zusätzlich auf Papier aufbewahren.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Datenbanksystem</div>
+      <p class="lueckentext">Die <b>Datenbasis</b> sind die eigentlichen, <span class="luecke" style="--b:30mm"><span class="loes">gespeicherten</span></span> Daten. Das <b>Datenbankmanagementsystem (DBMS)</b> ist die <span class="luecke" style="--b:24mm"><span class="loes">Software</span></span>, die die Datenbasis verwaltet und den <span class="luecke" style="--b:24mm"><span class="loes">Zugriff</span></span> regelt. Es gilt: Datenbanksystem = <span class="luecke" style="--b:26mm"><span class="loes">Datenbasis</span></span> + <span class="luecke" style="--b:18mm"><span class="loes">DBMS</span></span>. Ein Datenbanksystem ist ein Informationssystem zum Speichern, Wiederfinden, Bearbeiten und <span class="luecke" style="--b:26mm"><span class="loes">Auswerten</span></span> großer Datenmengen.</p>
+      <p class="lueckentext mt-s">Ein DBMS kümmert sich um <b>Mehrbenutzerbetrieb</b>, <b>Zugriffsrechte</b>, <b>Konsistenz</b> (Regeln werden eingehalten), <b>Datensicherheit</b> und <span class="luecke" style="--b:26mm"><span class="loes">Abfragen</span></span> (Daten schnell suchen, sortieren und auswerten).</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Wozu braucht man ein DBMS?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Aufbau eines Datenbanksystems</h2>
+        <div class="rechts"><span class="afb">AFB I</span><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb"><b class="op">Beschrifte</b> die Grafik mit den Begriffen <b>Datenbasis</b>, <b>DBMS</b> und <b>Datenbanksystem</b>.</p>
+      <svg width="640" height="168" viewBox="0 0 640 168" aria-label="Drei Personen greifen über das DBMS auf die Datenbasis zu; beides zusammen ist umrahmt" style="margin-left:19px">
+        <defs>
+          <marker id="db-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          <g id="db-person"><circle cx="0" cy="-10" r="6" fill="#fff" stroke="#1F2433" stroke-width="1.3"/><path d="M-10 10 Q-10 -2 0 -2 Q10 -2 10 10 Z" fill="#fff" stroke="#1F2433" stroke-width="1.3"/></g>
+        </defs>
+        <!-- Personen -->
+        <use href="#db-person" transform="translate(16 38)"/>
+        <use href="#db-person" transform="translate(16 92)"/>
+        <use href="#db-person" transform="translate(16 146)"/>
+        <g font-size="11.5" fill="#1F2433">
+          <text x="32" y="44">Sekretariat</text><text x="32" y="98">Lehrkraft</text><text x="32" y="152">Schüler:in</text>
+        </g>
+        <g stroke="#1F2433" stroke-width="1.8" fill="none">
+          <line x1="104" y1="40" x2="244" y2="66" marker-start="url(#db-pf)" marker-end="url(#db-pf)"/>
+          <line x1="104" y1="94" x2="244" y2="84" marker-start="url(#db-pf)" marker-end="url(#db-pf)"/>
+          <line x1="104" y1="148" x2="244" y2="102" marker-start="url(#db-pf)" marker-end="url(#db-pf)"/>
+        </g>
+        <!-- Rahmen Datenbanksystem -->
+        <rect x="232" y="6" width="404" height="158" rx="10" fill="none" stroke="#5B6272" stroke-width="1.3" stroke-dasharray="6 4"/>
+        <!-- DBMS -->
+        <rect x="252" y="46" width="150" height="74" rx="8" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+        <text x="327" y="66" font-size="10.5" text-anchor="middle" fill="#1F63C6">Software</text>
+        <!-- Pfeil DBMS – Datenbasis -->
+        <line x1="408" y1="83" x2="464" y2="83" stroke="#1F2433" stroke-width="1.8" marker-start="url(#db-pf)" marker-end="url(#db-pf)"/>
+        <!-- Datenbasis (Zylinder) -->
+        <path d="M474 44 L474 112 A62 13 0 0 0 598 112 L598 44" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+        <ellipse cx="536" cy="44" rx="62" ry="13" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+        <text x="536" y="70" font-size="10.5" text-anchor="middle" fill="#C77A0A">Daten</text>
+        <!-- Schreiblinien -->
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="267" y1="100" x2="387" y2="100"/>
+          <line x1="482" y1="100" x2="590" y2="100"/>
+          <line x1="352" y1="152" x2="522" y2="152"/>
+        </g>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="327" y="95">DBMS</text><text x="536" y="95">Datenbasis</text><text x="437" y="147">Datenbanksystem</text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Die Aufgaben eines DBMS</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jeder Situation die Aufgabe des DBMS <b class="op">zu</b>. <span class="afb">AFB II</span></p>
+      <div class="zuordnen" style="margin-left:19px; grid-template-columns: 1fr 190px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 1 Jemand will die Note 7 eintragen. Das System lehnt ab.</div>
+        <div class="eintrag"><b>A</b> Mehrbenutzerbetrieb</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 2 Eine Fachlehrkraft sieht nur die Noten ihrer eigenen Kurse.</div>
+        <div class="eintrag"><b>B</b> Zugriffsrechte</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 3 Die Schulleitung lässt sich alle Schüler:innen der 9b sortiert anzeigen.</div>
+        <div class="eintrag"><b>C</b> Konsistenz</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 4 Viele Lehrkräfte tragen gleichzeitig Noten ein, nichts geht verloren.</div>
+        <div class="eintrag"><b>D</b> Datensicherheit</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 5 Nach einem Stromausfall ist der letzte gültige Stand noch da.</div>
+        <div class="eintrag"><b>E</b> Abfragen</div>
+      </div>
+      <p class="teil"><span class="tb">b)</span>Zwei Personen buchen gleichzeitig online den letzten freien Platz im Theaterkurs. Die Daten liegen nur in einer einfachen Tabellendatei. <b class="op">Erkläre</b>, was dabei schiefgehen kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Beide sehen „1 Platz frei“ und buchen. Der Kurs ist überbucht, oder eine Änderung überschreibt die andere. Ein DBMS regelt den Mehrbenutzerbetrieb.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Entwickle</b> zwei weitere Konsistenzregeln für die Schuldatenbank. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Jede Schülernummer kommt nur einmal vor. Das Geburtsdatum liegt in der Vergangenheit. (Auch: Jeder Kurs hat genau eine Lehrkraft.)</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Zugriffsrechte festlegen</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Lege</b> für jede Rolle <b class="op">fest</b>, was sie darf: <b>L</b> = lesen, <b>Ä</b> = lesen und ändern, <b>–</b> = kein Zugriff. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:28%">Daten</th><th style="width:24%">Sekretariat</th><th style="width:24%">Fachlehrkraft</th><th>Schüler:in</th></tr>
+        <tr><td>Adressen</td><td><span class="loes">Ä</span></td><td><span class="loes">–</span></td><td><span class="loes">–</span></td></tr>
+        <tr><td>Noten eines Kurses</td><td><span class="loes">L</span></td><td><span class="loes">Ä (nur eigene Kurse)</span></td><td><span class="loes">–</span></td></tr>
+        <tr><td>Notfallnummern</td><td><span class="loes">Ä</span></td><td><span class="loes">L</span></td><td><span class="loes">–</span></td></tr>
+        <tr><td>Stundenplan</td><td><span class="loes">Ä</span></td><td><span class="loes">L</span></td><td><span class="loes">L</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Tabellen. <b class="op">Begründet</b> eine Entscheidung, bei der ihr verschieden gewählt habt. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">z. B. Adressen: Eine Fachlehrkraft braucht sie für den Unterricht nicht. Je weniger Personen Zugriff haben, desto besser sind die Daten geschützt.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Darstellungsformen von Algorithmen – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Darstellungsformen von Algorithmen" data-url="https://tinfo.space/students/informatik/algorithmen/darstellungsformen">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Darstellungsformen: Algorithmen aufschreiben</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann fünf Darstellungsformen von Algorithmen nennen, die Symbole eines Flussdiagramms erklären und einen Ablauf als Flussdiagramm und als Struktogramm darstellen.</p>
+
+    <!-- Einstieg: Handy entsperren -->
+    <div class="einstieg">
+      <figure>
+        <svg width="210" height="130" viewBox="0 0 210 130" aria-label="Handy mit Sperrbildschirm, Codeeingabe und Tastenfeld">
+          <rect x="62" y="4" width="86" height="122" rx="12" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <rect x="70" y="16" width="70" height="98" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.2"/>
+          <text x="105" y="32" text-anchor="middle" font-size="10.5" fill="#1F2433">Code:</text>
+          <g fill="#1F2433"><circle cx="90" cy="42" r="2.6"/><circle cx="100" cy="42" r="2.6"/><circle cx="110" cy="42" r="2.6"/><circle cx="120" cy="42" r="2.6"/></g>
+          <g fill="#fff" stroke="#1F2433" stroke-width="1">
+            <circle cx="87" cy="60" r="6"/><circle cx="105" cy="60" r="6"/><circle cx="123" cy="60" r="6"/>
+            <circle cx="87" cy="78" r="6"/><circle cx="105" cy="78" r="6"/><circle cx="123" cy="78" r="6"/>
+            <circle cx="87" cy="96" r="6"/><circle cx="105" cy="96" r="6"/><circle cx="123" cy="96" r="6"/>
+          </g>
+          <!-- Sprechblase -->
+          <rect x="150" y="30" width="56" height="34" rx="6" fill="#FBEAEA" stroke="#D64545" stroke-width="1.3" stroke-dasharray="4 2"/>
+          <text x="178" y="44" text-anchor="middle" font-size="10.5" fill="#1F2433">Falscher</text>
+          <text x="178" y="57" text-anchor="middle" font-size="10.5" fill="#1F2433">Code</text>
+          <path d="M150 50 L140 56 L150 56" fill="#FBEAEA" stroke="#D64545" stroke-width="1.3"/>
+          <rect x="4" y="30" width="50" height="34" rx="6" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.3"/>
+          <text x="29" y="44" text-anchor="middle" font-size="10.5" fill="#1F2433">Ent-</text>
+          <text x="29" y="57" text-anchor="middle" font-size="10.5" fill="#1F2433">sperrt</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Handy entsperren <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Du tippst am Handy deinen Code ein. Ist er falsch, erscheint „Falscher Code“. Ist er richtig, wird das Handy entsperrt.</p>
+        <p><b class="op">Beschreibe</b> in ganzen Sätzen, wie das Handy beim Entsperren vorgeht.</p>
+        <div class="linien" style="--z:2"><span class="loes">Es liest den Code ein. Solange der Code falsch ist, zeigt es „Falscher Code“ an und liest ihn erneut ein. Dann entsperrt es sich.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 Flussdiagramm -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Ein Flussdiagramm lesen und ergänzen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 400px 1fr">
+        <figure>
+          <svg width="400" height="326" viewBox="0 0 400 326" aria-label="Flussdiagramm Handy entsperren mit fünf leeren Stellen">
+            <defs>
+              <marker id="df-pf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+            </defs>
+            <!-- Start -->
+            <ellipse cx="140" cy="20" rx="50" ry="16" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.5"/>
+            <text x="140" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2433">Start</text>
+            <line x1="140" y1="36" x2="140" y2="58" stroke="#1F2433" stroke-width="1.6" marker-end="url(#df-pf)"/>
+            <!-- Eingabe -->
+            <polygon points="72,60 228,60 208,94 52,94" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+            <text x="140" y="81" text-anchor="middle" font-size="12" fill="#1F2433">Code einlesen</text>
+            <line x1="140" y1="94" x2="140" y2="116" stroke="#1F2433" stroke-width="1.6" marker-end="url(#df-pf)"/>
+            <!-- Verzweigung -->
+            <polygon points="140,118 245,162 140,206 35,162" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+            <line x1="78" y1="170" x2="202" y2="170" stroke="#1F2433" stroke-width="1"/>
+            <!-- nein-Zweig: Ausgabe -->
+            <line x1="245" y1="162" x2="262" y2="162" stroke="#1F2433" stroke-width="1.6" marker-end="url(#df-pf)"/>
+            <polygon points="282,145 398,145 382,179 266,179" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5"/>
+            <text x="332" y="166" text-anchor="middle" font-size="11.5" fill="#1F2433">„Falscher Code“</text>
+            <polyline points="332,145 332,106 143,106" fill="none" stroke="#1F2433" stroke-width="1.6" marker-end="url(#df-pf)"/>
+            <line x1="248" y1="138" x2="290" y2="138" stroke="#1F2433" stroke-width="1"/>
+            <!-- ja-Zweig -->
+            <line x1="140" y1="206" x2="140" y2="232" stroke="#1F2433" stroke-width="1.6" marker-end="url(#df-pf)"/>
+            <line x1="150" y1="222" x2="190" y2="222" stroke="#1F2433" stroke-width="1"/>
+            <rect x="60" y="234" width="160" height="34" rx="3" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+            <line x1="72" y1="258" x2="208" y2="258" stroke="#1F2433" stroke-width="1"/>
+            <line x1="140" y1="268" x2="140" y2="286" stroke="#1F2433" stroke-width="1.6" marker-end="url(#df-pf)"/>
+            <!-- Ende -->
+            <ellipse cx="140" cy="305" rx="50" ry="16" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.5"/>
+            <line x1="104" y1="311" x2="176" y2="311" stroke="#1F2433" stroke-width="1"/>
+            <g class="loes" font-size="12" text-anchor="middle">
+              <text x="140" y="166">Code richtig?</text>
+              <text x="269" y="134">nein</text>
+              <text x="170" y="218">ja</text>
+              <text x="140" y="254">Handy entsperren</text>
+              <text x="140" y="307">Ende</text>
+            </g>
+          </svg>
+        </figure>
+        <div>
+          <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>ja</span><span>nein</span><span>Ende</span><span>Code richtig?</span><span>Handy entsperren</span><span>Akku laden</span></div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die fünf Lücken mit Begriffen aus dem Wortspeicher. <span class="afb">AFB I</span></p>
+          <p class="teil"><span class="tb">b)</span>Der richtige Code ist 4711. Jemand tippt erst 1234, dann 4711. <b class="op">Beschreibe</b>, was das Handy tut. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:4"><span class="loes">1234: Antwort „nein“, es zeigt „Falscher Code“ und liest neu ein. 4711: Antwort „ja“, das Handy wird entsperrt.</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erkläre</b>, warum „Code einlesen“ und „Falscher Code“ als Parallelogramm gezeichnet sind. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Das Parallelogramm steht für Ein- oder Ausgabe: Der Code wird eingegeben, „Falscher Code“ wird auf dem Display ausgegeben.</span></div>
+    </section>
+
+    <!-- Merke: Symbole -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Symbole im Flussdiagramm</div>
+      <p class="lueckentext mb">Damit alle einen Algorithmus verstehen, nutzen wir <span class="luecke" style="--b:34mm"><span class="loes">einheitliche</span></span> Darstellungen: Gleiche Elemente sehen immer <span class="luecke" style="--b:24mm"><span class="loes">gleich</span></span> aus. Ein Flussdiagramm heißt auch <span class="luecke" style="--b:44mm"><span class="loes">Programmablaufplan</span></span>.</p>
+      <table class="raster">
+        <tr><th style="width:16%">Symbol</th><th style="width:22%">Name</th><th>Bedeutung</th></tr>
+        <tr><td class="mitte"><svg class="inline" width="54" height="20" viewBox="0 0 54 20" aria-label="Oval"><ellipse cx="27" cy="10" rx="25" ry="8.5" fill="#fff" stroke="#1F2433" stroke-width="1.3"/></svg></td><td>Oval</td><td><span class="loes">Start und Ende</span></td></tr>
+        <tr><td class="mitte"><svg class="inline" width="54" height="20" viewBox="0 0 54 20" aria-label="Rechteck"><rect x="3" y="2" width="48" height="16" rx="1.5" fill="#fff" stroke="#1F2433" stroke-width="1.3"/></svg></td><td>Rechteck</td><td><span class="loes">Anweisung (Aktion)</span></td></tr>
+        <tr><td class="mitte"><svg class="inline" width="54" height="20" viewBox="0 0 54 20" aria-label="Raute"><polygon points="27,1 52,10 27,19 2,10" fill="#fff" stroke="#1F2433" stroke-width="1.3"/></svg></td><td>Raute</td><td><span class="loes">Verzweigung (Ja/Nein-Frage)</span></td></tr>
+        <tr><td class="mitte"><svg class="inline" width="54" height="20" viewBox="0 0 54 20" aria-label="Parallelogramm"><polygon points="12,2 52,2 42,18 2,18" fill="#fff" stroke="#1F2433" stroke-width="1.3"/></svg></td><td>Parallelogramm</td><td><span class="loes">Ein- oder Ausgabe</span></td></tr>
+        <tr><td class="mitte"><svg class="inline" width="54" height="20" viewBox="0 0 54 20" aria-label="Pfeil"><line x1="4" y1="10" x2="44" y2="10" stroke="#1F2433" stroke-width="1.6"/><path d="M42 5 L52 10 L42 15 Z" fill="#1F2433"/></svg></td><td>Pfeil</td><td><span class="loes">Ablaufrichtung</span></td></tr>
+      </table>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Ein Algorithmus, viele Formen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 Zuordnen -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Fünf Darstellungsformen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><b class="op">Ordne</b> jeder Darstellungsform die passende Beschreibung <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 1 verbale Beschreibung</div>
+        <div class="eintrag"><b>A</b> farbige Puzzleteile, die man ineinandersteckt</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 2 Flussdiagramm</div>
+        <div class="eintrag"><b>B</b> ineinander geschachtelte Rechtecke ohne Pfeile</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 3 Struktogramm</div>
+        <div class="eintrag"><b>C</b> Text in einer Programmiersprache wie Python</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 4 Blöcke (MakeCode, Scratch)</div>
+        <div class="eintrag"><b>D</b> Symbole, die mit Pfeilen verbunden sind</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 5 Programmcode</div>
+        <div class="eintrag"><b>E</b> der Ablauf in ganzen Sätzen der Alltagssprache</div>
+      </div>
+    </section>
+
+    <!-- A3 Struktogramm aus Code -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Vom Python-Code zum Struktogramm</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 1fr 330px">
+        <div>
+          <pre class="code">code = <span class="f">input</span>(<span class="s">"Code: "</span>)
+<span class="k">while</span> code != <span class="s">"4711"</span>:
+    <span class="f">print</span>(<span class="s">"Falscher Code"</span>)
+    code = <span class="f">input</span>(<span class="s">"Code: "</span>)
+<span class="f">print</span>(<span class="s">"Entsperrt!"</span>)</pre>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> das Struktogramm rechts passend zum Code. Die erste Zeile ist vorgegeben. <span class="afb">AFB II</span></p>
+        </div>
+        <figure>
+          <svg width="330" height="180" viewBox="0 0 330 180" aria-label="Leeres Struktogramm mit Schleife">
+            <g fill="#fff" stroke="#1F2433" stroke-width="1.4">
+              <rect x="2" y="2" width="326" height="34"/>
+              <rect x="2" y="36" width="326" height="34" fill="#EAF2FD"/>
+              <rect x="2" y="70" width="34" height="68" fill="#EAF2FD"/>
+              <rect x="36" y="70" width="292" height="34"/>
+              <rect x="36" y="104" width="292" height="34"/>
+              <rect x="2" y="138" width="326" height="34"/>
+            </g>
+            <text x="12" y="24" font-size="12" fill="#1F2433">Code einlesen</text>
+            <g stroke="#1F2433" stroke-width="1">
+              <line x1="12" y1="62" x2="318" y2="62"/>
+              <line x1="46" y1="96" x2="318" y2="96"/>
+              <line x1="46" y1="130" x2="318" y2="130"/>
+              <line x1="12" y1="164" x2="318" y2="164"/>
+            </g>
+            <g class="loes" font-size="12">
+              <text x="14" y="58">solange Code falsch (nicht 4711)</text>
+              <text x="48" y="92">„Falscher Code“ anzeigen</text>
+              <text x="48" y="126">Code einlesen</text>
+              <text x="14" y="160">Handy entsperren („Entsperrt!“)</text>
+            </g>
+          </svg>
+        </figure>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Vergleiche</b> Flussdiagramm und Struktogramm. <b class="op">Nenne</b> einen Unterschied. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Das Flussdiagramm verbindet Symbole mit Pfeilen. Das Struktogramm hat keine Pfeile, nur geschachtelte Rechtecke; das zwingt zu einer sauberen Struktur.</span></div>
+    </section>
+
+    <!-- A4 Fußgängerampel -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Die Fußgängerampel</h2><span class="zusatz">zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="info mb">Autos haben normalerweise Grün. Drückt jemand den Knopf, schaltet die Autoampel auf Gelb, dann auf Rot, und die Fußgänger bekommen Grün. Danach geht alles von vorn los, den ganzen Tag.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Teilt</b> euch <b class="op">auf</b>: Eine Person zeichnet den Ablauf als Flussdiagramm, die andere als Struktogramm. <span class="afb">AFB III</span></p>
+      <div class="spalten" style="margin-left:19px">
+        <div><p class="klein">Flussdiagramm</p><div class="feld kariert" style="--h:50mm"><span class="loes">Start → Autos Grün → Raute „Knopf gedrückt?“ (nein: zurück zur Raute) → ja: Autos Gelb → Autos Rot, Fußgänger Grün → Pfeil zurück zu „Autos Grün“. Kein Ende, weil es den ganzen Tag läuft.</span></div></div>
+        <div><p class="klein">Struktogramm</p><div class="feld kariert" style="--h:50mm"><svg width="290" height="150" viewBox="0 0 290 150" aria-label="Lösung: Struktogramm der Fußgängerampel" style="margin:6px 0 0 6px"><g class="loes" font-size="11">
+  <g fill="none" stroke="#C0262D" stroke-width="1.2">
+    <rect x="1" y="1" width="286" height="146"/>
+    <line x1="1" y1="21" x2="287" y2="21"/><line x1="21" y1="21" x2="21" y2="147"/>
+    <line x1="21" y1="41" x2="287" y2="41"/><line x1="21" y1="61" x2="287" y2="61"/>
+    <line x1="41" y1="61" x2="41" y2="81"/><line x1="21" y1="81" x2="287" y2="81"/>
+    <line x1="21" y1="101" x2="287" y2="101"/><line x1="21" y1="121" x2="287" y2="121"/>
+  </g>
+  <text x="7" y="15">wiederhole dauerhaft</text>
+  <text x="27" y="35">Autoampel Grün</text>
+  <text x="27" y="55">solange Knopf nicht gedrückt</text>
+  <text x="47" y="75">warten</text>
+  <text x="27" y="95">Autoampel Gelb</text>
+  <text x="27" y="115">Autoampel Rot, Fußgänger Grün</text>
+  <text x="27" y="135">Fußgänger Rot (nach einer Weile)</text>
+</g></svg></div></div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erklärt</b> euch gegenseitig eure Zeichnung. <b class="op">Beurteilt</b>, welche Form für die Ampel übersichtlicher ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Z. B. Struktogramm: Die Dauerschleife und die Reihenfolge sind klar zu sehen. Das Flussdiagramm zeigt den Rücksprung anschaulich, wird aber schnell unübersichtlich.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

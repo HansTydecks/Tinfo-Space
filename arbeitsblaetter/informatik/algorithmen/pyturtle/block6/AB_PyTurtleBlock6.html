@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PyTurtle: Komplexe Übungen und Projektarbeit – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="PyTurtle: Komplexe Übungen und Projektarbeit" data-url="https://tinfo.space/students/informatik/algorithmen/pyturtle/block6">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Projektarbeit: Alle Konzepte des Kurses kombinieren</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die Konzepte des Python-Kurses benennen, sie in größeren Programmen kombinieren, Turtle-Muster mit Schleifen und Funktionen planen und eine rekursive Funktion nachvollziehen.</p>
+
+    <!-- Einstieg: Zahlenratespiel -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="132" viewBox="0 0 250 132" aria-label="Konsolenfenster eines Zahlenratespiels mit drei Tipps">
+          <rect x="4" y="4" width="242" height="124" rx="7" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+          <line x1="4" y1="22" x2="246" y2="22" stroke="#1F2433" stroke-width="1.2"/>
+          <circle cx="16" cy="13" r="3.2" fill="#fff" stroke="#1F2433"/><circle cx="27" cy="13" r="3.2" fill="#fff" stroke="#1F2433"/><circle cx="38" cy="13" r="3.2" fill="#fff" stroke="#1F2433"/>
+          <text x="125" y="17" text-anchor="middle" font-size="10.5" fill="#5B6272">Konsole</text>
+          <g class="mono" font-size="10.5" fill="#1F2433">
+            <text x="14" y="40">Ich denke an eine Zahl (1–100).</text>
+            <text x="14" y="58">Dein Tipp: <tspan fill="#1F63C6" font-weight="700">50</tspan></text>
+            <text x="150" y="58" fill="#C77A0A">zu hoch</text>
+            <text x="14" y="76">Dein Tipp: <tspan fill="#1F63C6" font-weight="700">25</tspan></text>
+            <text x="150" y="76" fill="#C77A0A">zu niedrig</text>
+            <text x="14" y="94">Dein Tipp: <tspan fill="#1F63C6" font-weight="700">37</tspan></text>
+            <text x="150" y="94" fill="#1E8449" font-weight="700">Richtig!</text>
+            <text x="14" y="116">Versuche: 3</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein Zahlenratespiel <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Der Computer wählt eine zufällige Zahl zwischen 1 und 100. Nach jedem Tipp gibt er einen Hinweis und zählt die Versuche.</p>
+        <p><b class="op">Nenne</b> vier Konzepte aus dem Kurs, die du für dieses Spiel brauchst.</p>
+        <div class="linien" style="--z:2"><span class="loes">Zufallszahl (random), Eingabe mit input(), Schleife, Bedingungen für die Hinweise, Variable als Zähler.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Der Werkzeugkasten des Kurses</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jedem Konzept den passenden Python-Code <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 1 Variable</div>
+        <div class="eintrag"><b>A</b> <code>while weiter == "j":</code></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 2 Bedingung</div>
+        <div class="eintrag"><b>B</b> <code>zahl = int(input("Zahl: "))</code></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 3 Schleife</div>
+        <div class="eintrag"><b>C</b> <code>import random</code></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">F</span></span> 4 Funktion</div>
+        <div class="eintrag"><b>D</b> <code>versuche = 0</code></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 5 Bibliothek</div>
+        <div class="eintrag"><b>E</b> <code>if tipp &gt; zahl:</code></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 6 Benutzereingabe</div>
+        <div class="eintrag"><b>F</b> <code>def mandala(groesse, details):</code></div>
+      </div>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Begründe</b>, warum das Ratespiel eine <code>while</code>-Schleife und keine <code>for</code>-Schleife mit <code>range()</code> braucht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Die Zahl der Tipps steht vorher nicht fest; while läuft, bis richtig geraten ist.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Bausteine komplexer Programme</div>
+      <p class="lueckentext">In <span class="luecke" style="--b:26mm"><span class="loes">Variablen</span></span> speichert ein Programm Daten, z. B. Zahlen oder Texte. Mit <span class="luecke" style="--b:28mm"><span class="loes">Bedingungen</span></span> (<code>if</code>, <code>elif</code>, <code>else</code>) trifft es Entscheidungen, mit <span class="luecke" style="--b:26mm"><span class="loes">Schleifen</span></span> wiederholt es Code. <span class="luecke" style="--b:26mm"><span class="loes">Funktionen</span></span> (<code>def</code>) strukturieren den Code und machen ihn wiederverwendbar. <span class="luecke" style="--b:28mm"><span class="loes">Bibliotheken</span></span> wie <code>random</code> oder <code>math</code> liefern fertige Funktionen. <code>input()</code> liefert immer einen <span class="luecke" style="--b:22mm"><span class="loes">Text</span></span>; zum Rechnen wandelt man ihn mit <code>int()</code> oder <span class="luecke" style="--b:22mm"><span class="loes">float()</span></span> um.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Mustergenerator: Mandala und Stern-Explosion</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+<pre class="code"><span class="k">def</span> <span class="f">mandala</span>(groesse, details):
+    <span class="k">for</span> i <span class="k">in</span> range(details):
+        t.circle(groesse)
+        t.right(<span class="z">360</span> / details)
+mandala(<span class="z">40</span>, <span class="z">8</span>)</pre>
+          <p class="teil mt"><span class="tb">a)</span><b class="op">Bestimme</b> für <code>mandala(40, 8)</code> die Zahl der Kreise und den Drehwinkel. <span class="afb">AFB I</span></p>
+          <p class="lueckentext" style="margin-left:19px">Kreise: <span class="luecke" style="--b:16mm"><span class="loes">8</span></span> Drehwinkel: <span class="luecke" style="--b:16mm"><span class="loes">45°</span></span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum sich die Turtle insgesamt immer genau einmal ganz herumdreht. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">details · (360 / details) = 360°</span></div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">c)</span>Die Stern-Explosion zeichnet 20 Linien vom Mittelpunkt nach außen. <b class="op">Implementiere</b> die Funktion so, dass die Turtle nach jeder Linie zum Mittelpunkt zurückkehrt. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="kopfzeile"><span class="k">def</span> stern_explosion(laenge):</div>
+            <div class="zeilen" style="--z:4"><span class="loes">    for i in range(20):
+        t.forward(laenge)
+        t.backward(laenge)
+        t.right(360 / 20)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Programme ergänzen, verfolgen und planen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Lückencode: Interaktiver Taschenrechner</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten-60-40">
+        <div>
+<pre class="code" style="line-height:1.6"><span class="k">def</span> <span class="f">addiere</span>(a, b):
+    <span class="k">return</span> a + b
+<span class="k">def</span> <span class="f">dividiere</span>(a, b):
+    <span class="k">if</span> b == <span class="luecke" style="--b:10mm"><span class="loes">0</span></span>:
+        <span class="k">return</span> <span class="s">"Fehler: Division durch 0"</span>
+    <span class="k">return</span> a / b
+weiter = <span class="s">"j"</span>
+<span class="k">while</span> weiter <span class="luecke" style="--b:10mm"><span class="loes">==</span></span> <span class="s">"j"</span>:
+    a = <span class="luecke" style="--b:16mm"><span class="loes">float</span></span>(input(<span class="s">"Erste Zahl: "</span>))
+    b = float(input(<span class="s">"Zweite Zahl: "</span>))
+    op = input(<span class="s">"Operation (+ oder /): "</span>)
+    <span class="k">if</span> op == <span class="s">"+"</span>:
+        print(addiere(a, b))
+    <span class="k">elif</span> op == <span class="s">"/"</span>:
+        print(<span class="luecke" style="--b:30mm"><span class="loes">dividiere(a, b)</span></span>)
+    weiter = <span class="luecke" style="--b:16mm"><span class="loes">input</span></span>(<span class="s">"Weiter? (j/n) "</span>)</pre>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die fünf Lücken im Code. <span class="afb">AFB I</span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Implementiere</b> eine Funktion für die Potenz <i>a</i><sup><i>b</i></sup>. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="kopfzeile"><span class="k">def</span> potenz(a, b):</div>
+            <div class="zeilen" style="--z:1"><span class="loes">    return a ** b</span></div>
+          </div>
+          <p class="teil mt"><span class="tb">c)</span><b class="op">Entwickle</b> eine verknüpfte Bedingung, die eine ungültige Operation erkennt. <span class="afb">AFB III</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="zeilen" style="--z:2"><span class="loes">if op != "+" and op != "/":
+    print("Ungültig")</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Turtle-Kunstgalerie: Der Fraktal-Baum</h2><span class="zusatz">a)–c) allein, d) zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="spalten">
+        <div>
+<pre class="code"><span class="k">def</span> <span class="f">fraktal_baum</span>(laenge, winkel, tiefe):
+    <span class="k">if</span> tiefe == <span class="z">0</span>:
+        <span class="k">return</span>
+    t.forward(laenge)
+    t.left(winkel)
+    fraktal_baum(laenge * <span class="z">0.7</span>, winkel, tiefe - <span class="z">1</span>)
+    t.right(<span class="z">2</span> * winkel)
+    fraktal_baum(laenge * <span class="z">0.7</span>, winkel, tiefe - <span class="z">1</span>)
+    t.left(winkel)
+    t.backward(laenge)</pre>
+          <p class="teil mt"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th style="width:52%">Tiefe (Aufruf mit 100, 30)</th><th>n = 1</th><th>n = 2</th><th>n = 3</th></tr>
+            <tr><td class="k">gezeichnete Äste</td><td><span class="loes">1</span></td><td><span class="loes">3</span></td><td><span class="loes">7</span></td></tr>
+            <tr><td class="k">Länge der kürzesten Äste</td><td><span class="loes">100</span></td><td><span class="loes">70</span></td><td><span class="loes">49</span></td></tr>
+          </table>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Skizziere</b> das Bild für <code>fraktal_baum(100, 30, 2)</code>. <span class="afb">AFB II</span></p>
+          <svg width="250" height="118" viewBox="0 0 270 128" aria-label="Kariertes Feld mit Startpunkt der Turtle für die Skizze" style="margin-left:19px">
+            <defs>
+              <pattern id="pt6-gitter" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0 L0 0 0 12" fill="none" stroke="#E3E6EC" stroke-width="1"/></pattern>
+            </defs>
+            <rect x="1" y="1" width="268" height="126" rx="4" fill="url(#pt6-gitter)" stroke="#A3A9B5"/>
+            <path d="M135 112 l-6 10 h12 z" fill="#1E8449"/>
+            <text x="146" y="122" font-size="10.5" fill="#1E8449">Start (Blick nach oben)</text>
+            <g class="loes" stroke="#C0262D" stroke-width="2" fill="none">
+              <line x1="135" y1="112" x2="135" y2="56"/>
+              <line x1="135" y1="56" x2="115.4" y2="22.1"/>
+              <line x1="135" y1="56" x2="154.6" y2="22.1"/>
+            </g>
+          </svg>
+          <p class="teil mt"><span class="tb">c)</span><b class="op">Erkläre</b>, warum die Funktion mit <code>t.backward(laenge)</code> endet. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Die Turtle muss zum Astanfang zurück, damit der nächste Ast dort beginnt.</span></div>
+          <p class="teil"><span class="tb">d)</span><b class="op">Vergleicht</b> eure Tabellen und <b class="op">leitet</b> eine Regel für die Zahl der Äste <b class="op">her</b>. <span class="afb">AFB III</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">Äste = 2<sup>n</sup> − 1 (Tiefe 10: 1023 Äste)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion: Mein Projekt</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… Bedingungen, Schleifen und Funktionen kombinieren.</td><td></td><td></td><td></td></tr>
+        <tr><td>… eine rekursive Turtle-Funktion Schritt für Schritt verfolgen.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Notiere</b>, welches Bewertungskriterium (Funktionalität, Code-Qualität, Konzepte, Kreativität, Problemlösung) du noch üben willst. <span class="satzanfang">Ich wähle …, weil …</span></p>
+      <div class="linien" style="--z:1"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

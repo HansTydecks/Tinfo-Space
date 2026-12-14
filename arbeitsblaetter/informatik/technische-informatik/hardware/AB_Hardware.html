@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Hardware – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Technische Informatik" data-thema="Hardware" data-url="https://tinfo.space/students/informatik/technische-informatik/hardware">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Hardware: Woraus besteht ein Computer?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann wichtige Bauteile eines Computers benennen, ihre Aufgaben beschreiben und Ein- und Ausgabegeräte unterscheiden.</p>
+
+    <!-- Einstieg: Akku leer -->
+    <div class="einstieg">
+      <figure>
+        <svg width="240" height="130" viewBox="0 0 240 130" aria-label="Smartphone mit leerem Akku: Spielstand weg, Fotos noch da">
+          <rect x="88" y="8" width="64" height="112" rx="10" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.5"/>
+          <rect x="96" y="22" width="48" height="84" rx="3" fill="#fff" stroke="#1F2433" stroke-width="1.1"/>
+          <!-- leere Batterie -->
+          <rect x="105" y="54" width="26" height="14" rx="2" fill="none" stroke="#1F2433" stroke-width="1.4"/>
+          <rect x="131" y="58" width="3" height="6" fill="#1F2433"/>
+          <rect x="107" y="56" width="3" height="10" fill="#D64545"/>
+          <text x="120" y="86" text-anchor="middle" font-size="10.5" fill="#1F2433">0 %</text>
+          <!-- links: Spielstand weg (gestrichelt) -->
+          <rect x="4" y="30" width="74" height="40" rx="6" fill="#FBEAEA" stroke="#D64545" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <text x="41" y="47" text-anchor="middle" font-size="11" fill="#1F2433">Spielstand</text>
+          <text x="41" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2433">weg</text>
+          <!-- rechts: Fotos da (durchgezogen) -->
+          <rect x="162" y="30" width="74" height="40" rx="6" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.3"/>
+          <text x="199" y="47" text-anchor="middle" font-size="11" fill="#1F2433">Fotos</text>
+          <text x="199" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2433">noch da</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Akku leer <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Max spielt auf dem Handy und hat noch nicht gespeichert. Plötzlich ist der Akku leer. Nach dem Aufladen ist sein Spielstand weg, seine Fotos sind aber noch da.</p>
+        <p><b class="op">Notiere</b> eine Vermutung, woran das liegt.</p>
+        <div class="linien" style="--z:1"><span class="loes">Spielstand nur kurz abgelegt, Fotos dauerhaft gespeichert.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Bauteile im Computer</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>Prozessor</span><span>Arbeitsspeicher</span><span>Speicher (SSD)</span><span>Mainboard</span><span>Netzteil</span><span>Bildschirm</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die Bauteile in der vereinfachten Skizze mit Begriffen aus dem Wortspeicher. <span class="afb">AFB I</span></p>
+      <svg width="600" height="195" viewBox="0 0 660 214" aria-label="Vereinfachte Skizze eines Computers: Netzteil, Hauptplatine mit Speicher, Arbeitsspeicher und Prozessor, fünf Schreiblinien" style="margin-left:19px; margin-top:4px">
+        <!-- Netzteil -->
+        <rect x="10" y="60" width="80" height="70" rx="5" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+        <path d="M54 72 L42 97 L52 97 L46 118 L62 90 L52 90 Z" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.2"/>
+        <path d="M90 95 C108 95 110 95 130 95" fill="none" stroke="#1F2433" stroke-width="3"/>
+        <!-- Mainboard -->
+        <rect x="130" y="14" width="300" height="180" rx="6" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.5"/>
+        <g stroke="#1E8449" stroke-width="1" fill="none" opacity="0.7">
+          <path d="M140 40 L240 40 M140 130 L240 130 L240 150 M300 160 L420 160 M410 40 L410 60 M300 60 L320 60 M300 120 L320 120 M190 120 L250 120"/>
+        </g>
+        <!-- Speicher (SSD) -->
+        <rect x="150" y="150" width="80" height="24" rx="3" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+        <g fill="#fff" stroke="#C77A0A" stroke-width="0.9"><rect x="158" y="155" width="18" height="14"/><rect x="182" y="155" width="18" height="14"/></g>
+        <!-- Arbeitsspeicher -->
+        <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4">
+          <rect x="250" y="36" width="16" height="104" rx="2"/>
+          <rect x="276" y="36" width="16" height="104" rx="2"/>
+        </g>
+        <g fill="#fff" stroke="#1F63C6" stroke-width="0.8">
+          <rect x="253" y="46" width="10" height="16"/><rect x="253" y="70" width="10" height="16"/><rect x="253" y="94" width="10" height="16"/><rect x="253" y="118" width="10" height="16"/>
+          <rect x="279" y="46" width="10" height="16"/><rect x="279" y="70" width="10" height="16"/><rect x="279" y="94" width="10" height="16"/><rect x="279" y="118" width="10" height="16"/>
+        </g>
+        <!-- Prozessor -->
+        <g stroke="#1F2433" stroke-width="1.2">
+          <path d="M330 56 V50 M345 56 V50 M360 56 V50 M375 56 V50 M390 56 V50 M330 144 V150 M345 144 V150 M360 144 V150 M375 144 V150 M390 144 V150 M320 70 H314 M320 85 H314 M320 100 H314 M320 115 H314 M320 130 H314 M400 70 H406 M400 85 H406 M400 100 H406 M400 115 H406 M400 130 H406"/>
+        </g>
+        <rect x="320" y="56" width="80" height="88" rx="4" fill="#fff" stroke="#1F2433" stroke-width="1.6"/>
+        <rect x="340" y="78" width="40" height="44" rx="2" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.1"/>
+        <!-- Hinweislinien -->
+        <g stroke="#5B6272" stroke-width="1" fill="none">
+          <path d="M271 36 L271 24 L466 24"/>
+          <path d="M406 100 L466 100"/>
+          <path d="M230 162 L466 162"/>
+          <path d="M424 190 L466 204"/>
+          <circle cx="271" cy="36" r="2" fill="#5B6272"/><circle cx="406" cy="100" r="2" fill="#5B6272"/><circle cx="230" cy="162" r="2" fill="#5B6272"/><circle cx="424" cy="190" r="2" fill="#5B6272"/>
+        </g>
+        <!-- Schreiblinien -->
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="470" y1="24" x2="652" y2="24"/>
+          <line x1="470" y1="100" x2="652" y2="100"/>
+          <line x1="470" y1="162" x2="652" y2="162"/>
+          <line x1="470" y1="204" x2="652" y2="204"/>
+          <line x1="4" y1="160" x2="118" y2="160"/>
+        </g>
+        <g class="loes" font-size="12.5" text-anchor="middle">
+          <text x="561" y="19">Arbeitsspeicher</text>
+          <text x="561" y="95">Prozessor</text>
+          <text x="561" y="157">Speicher (SSD)</text>
+          <text x="561" y="199">Mainboard</text>
+          <text x="61" y="155">Netzteil</text>
+        </g>
+      </svg>
+      <p class="teil"><span class="tb">b)</span><b class="op">Ordne</b> jedem Bauteil den passenden Vergleich <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 1 Prozessor (CPU)</div>
+        <div class="eintrag"><b>A</b> der Schrank</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 2 Arbeitsspeicher (RAM)</div>
+        <div class="eintrag"><b>B</b> das Straßennetz</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 3 Speicher (SSD, Festplatte)</div>
+        <div class="eintrag"><b>C</b> das „Gehirn“</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 4 Mainboard (Hauptplatine)</div>
+        <div class="eintrag"><b>D</b> der Schreibtisch</div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Hardware</div>
+      <p class="lueckentext"><b>Hardware</b> sind alle <span class="luecke" style="--b:26mm"><span class="loes">physischen</span></span> Bauteile eines Informatiksystems, also alles, was man anfassen kann. Der <b>Prozessor</b> führt Befehle aus und <span class="luecke" style="--b:24mm"><span class="loes">rechnet</span></span>. Der <b>Arbeitsspeicher</b> hält Daten, die <span class="luecke" style="--b:22mm"><span class="loes">gerade</span></span> gebraucht werden, und verliert sie ohne <span class="luecke" style="--b:20mm"><span class="loes">Strom</span></span>. Der <b>Speicher</b> bewahrt Daten <span class="luecke" style="--b:26mm"><span class="loes">dauerhaft</span></span> auf. Das <b>Mainboard</b> <span class="luecke" style="--b:26mm"><span class="loes">verbindet</span></span> alle Bauteile.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Zurück zum Einstieg</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><b class="op">Erkläre</b> mit den Begriffen aus dem Merkkasten, was im Einstieg passiert ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Der Spielstand lag nur im Arbeitsspeicher, der ohne Strom alles verliert. Die Fotos liegen dauerhaft im Speicher.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Ein- und Ausgabe, drei Informatiksysteme</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Eingabe, Ausgabe oder beides?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> für jedes Gerät <b class="op">an</b>, ob es ein Eingabegerät, ein Ausgabegerät oder beides ist. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:34%">Gerät</th><th class="kreuz" style="width:22%">Eingabe</th><th class="kreuz" style="width:22%">Ausgabe</th><th class="kreuz">beides</th></tr>
+        <tr><td>Mikrofon</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="kreuz"></td></tr>
+        <tr><td>Beamer</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>MIDI-Keyboard</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="kreuz"></td></tr>
+        <tr><td>Motor</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>Touchscreen</td><td class="kreuz"></td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>Sensor (z. B. Lagesensor)</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="kreuz"></td></tr>
+        <tr><td>Drucker</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Begründe</b>, warum der Touchscreen in die Spalte „beides“ gehört. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Er zeigt Bilder und Text an (Ausgabe) und erkennt, wo man ihn berührt (Eingabe).</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>PC, Smartphone, Calliope mini</h2><span class="zusatz">a), b) allein, c) zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 250px 1fr">
+        <figure>
+          <svg width="250" height="107" viewBox="0 0 300 128" aria-label="Drei Informatiksysteme: PC mit einzelnen Bauteilen, schmales Smartphone, Calliope mini als eine Platine mit LED-Matrix und zwei Knöpfen">
+            <!-- PC -->
+            <rect x="8" y="10" width="70" height="96" rx="4" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+            <rect x="16" y="18" width="54" height="22" rx="2" fill="#F3F4F7" stroke="#1F2433" stroke-width="1"/>
+            <rect x="16" y="46" width="24" height="24" rx="2" fill="#F3F4F7" stroke="#1F2433" stroke-width="1"/>
+            <rect x="46" y="46" width="24" height="24" rx="2" fill="#F3F4F7" stroke="#1F2433" stroke-width="1"/>
+            <rect x="16" y="76" width="54" height="22" rx="2" fill="#F3F4F7" stroke="#1F2433" stroke-width="1"/>
+            <text x="43" y="122" text-anchor="middle" font-size="13" fill="#5B6272">PC</text>
+            <!-- Smartphone -->
+            <rect x="118" y="14" width="48" height="90" rx="8" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.5"/>
+            <rect x="124" y="24" width="36" height="68" rx="2" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/>
+            <text x="142" y="122" text-anchor="middle" font-size="13" fill="#5B6272">Smartphone</text>
+            <!-- Calliope mini -->
+            <rect x="196" y="20" width="98" height="80" rx="16" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.5"/>
+            <g fill="#fff" stroke="#1F2433" stroke-width="0.9">
+              <rect x="226" y="36" width="6" height="6"/><rect x="234" y="36" width="6" height="6"/><rect x="242" y="36" width="6" height="6"/><rect x="250" y="36" width="6" height="6"/><rect x="258" y="36" width="6" height="6"/>
+              <rect x="226" y="44" width="6" height="6"/><rect x="234" y="44" width="6" height="6"/><rect x="242" y="44" width="6" height="6"/><rect x="250" y="44" width="6" height="6"/><rect x="258" y="44" width="6" height="6"/>
+              <rect x="226" y="52" width="6" height="6"/><rect x="234" y="52" width="6" height="6"/><rect x="242" y="52" width="6" height="6"/><rect x="250" y="52" width="6" height="6"/><rect x="258" y="52" width="6" height="6"/>
+              <rect x="226" y="60" width="6" height="6"/><rect x="234" y="60" width="6" height="6"/><rect x="242" y="60" width="6" height="6"/><rect x="250" y="60" width="6" height="6"/><rect x="258" y="60" width="6" height="6"/>
+              <rect x="226" y="68" width="6" height="6"/><rect x="234" y="68" width="6" height="6"/><rect x="242" y="68" width="6" height="6"/><rect x="250" y="68" width="6" height="6"/><rect x="258" y="68" width="6" height="6"/>
+            </g>
+            <circle cx="211" cy="55" r="7" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+            <circle cx="279" cy="55" r="7" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+            <text x="211" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2433">A</text>
+            <text x="279" y="77" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2433">B</text>
+            <text x="245" y="122" text-anchor="middle" font-size="13" fill="#5B6272">Calliope mini</text>
+          </svg>
+        </figure>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jedem System die passende Beschreibung <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+          <div class="zuordnen" style="margin-left:19px; grid-template-columns: 150px 1fr">
+            <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 1 PC</div>
+            <div class="eintrag"><b>A</b> alle Bauteile auf einer Platine</div>
+            <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 2 Smartphone</div>
+            <div class="eintrag"><b>B</b> Bauteile oft einzeln austauschbar</div>
+            <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 3 Calliope</div>
+            <div class="eintrag"><b>C</b> eng gebaut, kaum austauschbar</div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span>Der Calliope mini hat Knöpfe, eine LED-Matrix, ein Mikrofon, einen Lautsprecher und einen Lagesensor. <b class="op">Ordne</b> diese Bauteile nach Eingabe und Ausgabe. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Eingabe: Knöpfe, Mikrofon, Lagesensor<br>Ausgabe: LED-Matrix, Lautsprecher</span></div>
+      <p class="teil"><span class="tb">c)</span>Bei einem PC und bei einem Smartphone ist der Speicher voll. <b class="op">Beurteilt</b>, bei welchem Gerät man leichter mehr Speicher einbauen kann. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Beim PC: Seine Bauteile sind oft einzeln austauschbar, man kann eine größere SSD einbauen. Im Smartphone ist alles eng verbaut.</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… Prozessor, Arbeitsspeicher, Speicher und Mainboard erklären.</td><td></td><td></td><td></td></tr>
+        <tr><td>… Ein- und Ausgabegeräte unterscheiden.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Notiere</b> eine Frage zur Hardware. <span class="satzanfang">Ich möchte noch wissen, …</span></p>
+      <div class="linien" style="--z:3"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

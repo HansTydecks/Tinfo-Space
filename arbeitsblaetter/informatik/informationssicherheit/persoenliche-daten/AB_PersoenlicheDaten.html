@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Persönliche Daten – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Informationssicherheit" data-thema="Persönliche Daten" data-url="https://tinfo.space/students/informatik/informationssicherheit/persoenliche-daten">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Persönliche Daten: Was verrate ich von mir?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann personenbezogene Daten erkennen, meine Daten nach ihrer Sichtbarkeit ordnen, App-Berechtigungen prüfen und erklären, was Metadaten über mich verraten.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="230" height="136" viewBox="0 0 230 136" aria-label="Smartphone, von dem Daten wie Foto, Standort und Nachricht ausgehen">
+          <defs>
+            <marker id="pd-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Handy -->
+          <rect x="16" y="10" width="66" height="118" rx="10" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <rect x="24" y="24" width="50" height="86" rx="3" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.2"/>
+          <circle cx="49" cy="119" r="4" fill="none" stroke="#1F2433" stroke-width="1.2"/>
+          <!-- Person auf dem Display -->
+          <circle cx="49" cy="52" r="10" fill="#fff" stroke="#1F63C6" stroke-width="1.3"/>
+          <path d="M33 90 C33 72 65 72 65 90 Z" fill="#fff" stroke="#1F63C6" stroke-width="1.3"/>
+          <!-- Pfeile nach außen -->
+          <line x1="88" y1="34" x2="124" y2="24" stroke="#1F2433" stroke-width="1.6" marker-end="url(#pd-pf)"/>
+          <line x1="88" y1="68" x2="124" y2="68" stroke="#1F2433" stroke-width="1.6" marker-end="url(#pd-pf)"/>
+          <line x1="88" y1="102" x2="124" y2="112" stroke="#1F2433" stroke-width="1.6" marker-end="url(#pd-pf)"/>
+          <!-- Datenkarten -->
+          <rect x="130" y="10" width="96" height="26" rx="5" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.3"/>
+          <text x="178" y="27" text-anchor="middle" font-size="11" fill="#1F2433">Foto</text>
+          <rect x="130" y="55" width="96" height="26" rx="5" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.3" stroke-dasharray="5 3"/>
+          <text x="178" y="72" text-anchor="middle" font-size="11" fill="#1F2433">Standort</text>
+          <rect x="130" y="100" width="96" height="26" rx="5" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3" stroke-dasharray="1.5 3"/>
+          <text x="178" y="117" text-anchor="middle" font-size="11" fill="#1F2433">Nachricht</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Mein Tag in Daten <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Jedes Mal, wenn du ein Foto postest, eine App öffnest oder eine Nachricht schreibst, gibst du Daten preis, oft mehr, als dir bewusst ist.</p>
+        <p><b class="op">Nenne</b> drei Daten, die du heute schon von dir preisgegeben hast.</p>
+        <div class="linien" style="--z:1"><span class="loes">z. B. Standort (Wetter-App), Chat mit Freundin, Likes</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Personenbezogene Daten</div>
+      <p class="lueckentext">Laut <b>Datenschutz-Grundverordnung</b> (<span class="luecke" style="--b:22mm"><span class="loes">DSGVO</span></span>) sind <b>personenbezogene Daten</b> alle Informationen, die sich auf eine <span class="luecke" style="--b:34mm"><span class="loes">identifizierte</span></span> oder identifizierbare <span class="luecke" style="--b:22mm"><span class="loes">Person</span></span> beziehen, z. B. Name, Adresse, Telefonnummer, Standort, Fotos oder auch die <span class="luecke" style="--b:30mm"><span class="loes">IP-Adresse</span></span>.</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Mein digitales Ich</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>Profilbild</span><span>Passwörter</span><span>Standort für Freunde</span><span>öffentliche Posts</span><span>Chatverläufe</span><span>Urlaubsfotos im privaten Account</span><span>Vorname</span><span>Kontodaten</span><span>Likes</span><span>Gesundheitsdaten</span><span>Kommentare</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> die Daten aus dem Wortspeicher in die Tabelle <b class="op">ein</b>. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:33%">öffentlich sichtbar</th><th style="width:34%">nur manchmal sichtbar</th><th>privat / vertraulich</th></tr>
+        <tr><td><span class="loes">Profilbild</span></td><td><span class="loes">Urlaubsfotos im privaten Account</span></td><td><span class="loes">Passwörter</span></td></tr>
+        <tr><td><span class="loes">Vorname</span></td><td><span class="loes">Standort für Freunde</span></td><td><span class="loes">Kontodaten</span></td></tr>
+        <tr><td><span class="loes">öffentliche Posts</span></td><td><span class="loes">Likes (Interessen)</span></td><td><span class="loes">Chatverläufe</span></td></tr>
+        <tr><td><span class="loes">Kommentare</span></td><td></td><td><span class="loes">Gesundheitsdaten</span></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Kreuze</b> alle personenbezogenen Daten <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <div class="ankreuzen nebeneinander" style="margin-left:19px">
+        <span class="richtig">die IP-Adresse deines Handys</span>
+        <span>die Temperatur in Dresden heute</span>
+        <span class="richtig">ein Foto von dir</span>
+        <span class="richtig">deine E-Mail-Adresse</span>
+        <span>die Einwohnerzahl von Sachsen</span>
+      </div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>App-Berechtigungen prüfen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Entscheide</b>, ob die App die Berechtigung wirklich braucht, und <b class="op">begründe</b> kurz. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:22%">App</th><th style="width:16%">Berechtigung</th><th style="width:12%">nötig?</th><th>Begründung</th></tr>
+        <tr><td>Taschenlampe</td><td>Standort</td><td class="mitte"><span class="loes">nein</span></td><td><span class="loes">Licht anmachen geht ohne Standort.</span></td></tr>
+        <tr><td>Navigation</td><td>Standort</td><td class="mitte"><span class="loes">ja</span></td><td><span class="loes">Sie muss wissen, wo ich bin, um den Weg zu zeigen.</span></td></tr>
+        <tr><td>Messenger</td><td>Mikrofon</td><td class="mitte"><span class="loes">ja</span></td><td><span class="loes">für Sprachnachrichten und Anrufe</span></td></tr>
+        <tr><td>Wecker</td><td>Kontakte</td><td class="mitte"><span class="loes">nein</span></td><td><span class="loes">Wecken hat nichts mit Kontakten zu tun.</span></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Prüfe</b> zu Hause eine App. <b class="op">Notiere</b> eine Berechtigung, die sie nicht braucht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">individuell, z. B. Spiele-App hat Zugriff auf Kontakte</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Metadaten und Risiken: Wer weiß was über mich?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Metadaten: Daten über Daten</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+        <div class="info">
+          <b>Foto „Sonnenaufgang.jpg“</b> (Beispielwerte)<br>
+          Aufnahme: Mo, 14.09., 07:12 Uhr<br>
+          Gerät: Smartphone<br>
+          GPS: 51,05° N · 13,74° O (Dresden)
+        </div>
+        <div class="info">
+          <b>Chat ohne Inhalt</b> (Beispielwerte)<br>
+          Lea → Ben: 23:47 Uhr, 23:52 Uhr<br>
+          Ben → Lea: 23:49 Uhr, 00:15 Uhr<br>
+          Lea → Ben: 00:16 Uhr
+        </div>
+      </div>
+      <p class="teil mt"><span class="tb">a)</span><b class="op">Erkläre</b> den Begriff Metadaten mit eigenen Worten. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Daten über Daten: z. B. wann, wo und womit ein Foto gemacht wurde.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erläutere</b>, was ein Fremder aus den Metadaten des Fotos und des Chats erfahren kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Foto: wo die Person montags um 7 Uhr ist, vielleicht ihr Wohnort oder Schulweg. Chat: Lea und Ben schreiben sich spät nachts, sie haben also engen Kontakt; das verrät man auch ohne Text.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Metadaten</div>
+      <p class="lueckentext">Auch wenn der Inhalt harmlos ist, verraten <b>Metadaten</b> viel. Ein Foto enthält oft <span class="luecke" style="--b:34mm"><span class="loes">Aufnahmezeit</span></span>, Gerät und <span class="luecke" style="--b:40mm"><span class="loes">GPS-Koordinaten</span></span>. Eine Chatnachricht verrät, <span class="luecke" style="--b:44mm"><span class="loes">wer wann mit wem</span></span> geschrieben hat, auch ohne den Text.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Wie gefährlich ist das Speichern?</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <p class="teil">Wählt einen Dienst, z. B. eine Fitness-App oder ein soziales Netzwerk. <b class="op">Untersucht</b> ihn mit den drei Leitfragen. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:40%">Leitfrage</th><th>unser Dienst: <span class="loes">Fitness-App (Beispiel)</span></th></tr>
+        <tr><td><b>Welche</b> Daten werden gespeichert?</td><td><span class="loes">Name, Gewicht, Laufstrecken mit GPS, Schlafzeiten</span></td></tr>
+        <tr><td><b>Wer</b> könnte darauf zugreifen?</td><td><span class="loes">die Firma, Werbepartner, Hacker, Behörden</span></td></tr>
+        <tr><td><b>Welche Risiken</b> entstehen für mich?</td><td><span class="loes">Laufstrecke verrät Wohnort; Gesundheitsdaten an Werbung verkauft; Erpressung</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe">
+      <header><span class="badge">A5</span><h2>Ratschläge geben</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil">Jonas sperrt sein Handy mit dem Code 1234. Allen Apps erlaubt er jeden Zugriff, Updates installiert er nie. <b class="op">Beurteile</b> sein Verhalten und <b class="op">gib</b> ihm drei begründete Ratschläge. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Sehr unsicher. Ratschläge: starken Code oder Fingerabdruck/Gesichtserkennung statt 1234, weil 1234 leicht zu erraten ist; Berechtigungen sparsam vergeben, damit Apps nicht unnötig Daten sammeln; Updates installieren, weil sie Sicherheitslücken schließen.</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… personenbezogene Daten erkennen und nach Sichtbarkeit ordnen.</td><td></td><td></td><td></td></tr>
+        <tr><td>… App-Berechtigungen prüfen und erklären, was Metadaten verraten.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Nenne</b> jemandem eine Sache, die du an deinem Handy ändern willst.</p>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

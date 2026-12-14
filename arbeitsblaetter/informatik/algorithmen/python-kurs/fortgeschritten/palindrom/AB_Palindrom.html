@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Palindrome – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Palindrome" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/fortgeschritten/palindrom">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Palindrome: vorwärts wie rückwärts gleich?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Strings mit Slicing umkehren, vor dem Vergleich aufräumen und einen Palindromtest mit und ohne Slicing implementieren.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="252" height="118" viewBox="0 0 252 118" aria-label="Das Wort RENTNER in Buchstabenkästchen; Bögen verbinden jeweils den äußeren linken mit dem äußeren rechten Buchstaben">
+          <!-- Bögen -->
+          <path d="M24 56 C24 6 228 6 228 56" fill="none" stroke="#3F8CF0" stroke-width="1.8"/>
+          <path d="M58 56 C58 22 194 22 194 56" fill="none" stroke="#1E8449" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <path d="M92 56 C92 38 160 38 160 56" fill="none" stroke="#F2A12E" stroke-width="2" stroke-dasharray="1.5 3"/>
+          <!-- Buchstaben -->
+          <g font-size="15" font-weight="700" text-anchor="middle" fill="#1F2433" class="mono">
+            <rect x="10" y="58" width="28" height="30" rx="4" fill="#fff" stroke="#1F2433" stroke-width="1.3"/><text x="24" y="78">R</text>
+            <rect x="44" y="58" width="28" height="30" rx="4" fill="#fff" stroke="#1F2433" stroke-width="1.3"/><text x="58" y="78">E</text>
+            <rect x="78" y="58" width="28" height="30" rx="4" fill="#fff" stroke="#1F2433" stroke-width="1.3"/><text x="92" y="78">N</text>
+            <rect x="112" y="58" width="28" height="30" rx="4" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3" stroke-dasharray="3 2"/><text x="126" y="78">T</text>
+            <rect x="146" y="58" width="28" height="30" rx="4" fill="#fff" stroke="#1F2433" stroke-width="1.3"/><text x="160" y="78">N</text>
+            <rect x="180" y="58" width="28" height="30" rx="4" fill="#fff" stroke="#1F2433" stroke-width="1.3"/><text x="194" y="78">E</text>
+            <rect x="214" y="58" width="28" height="30" rx="4" fill="#fff" stroke="#1F2433" stroke-width="1.3"/><text x="228" y="78">R</text>
+          </g>
+          <g font-size="10.5" fill="#5B6272" text-anchor="middle">
+            <text x="24" y="102" class="mono">0</text><text x="58" y="102" class="mono">1</text><text x="92" y="102" class="mono">2</text><text x="126" y="102" class="mono">3</text>
+            <text x="160" y="102" class="mono">4</text><text x="194" y="102" class="mono">5</text><text x="228" y="102" class="mono">6</text>
+            <text x="126" y="115">Mitte</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Rentner, Otto, Reliefpfeiler <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Manche Wörter bleiben gleich, wenn man sie rückwärts liest. Solche Wörter heißen <b>Palindrome</b>. Unter den Kästchen stehen die Indizes.</p>
+        <p><b class="op">Beschreibe</b>, welche Buchstaben bei einem Palindrom übereinstimmen müssen. <b class="op">Nenne</b> zwei weitere Palindrome.</p>
+        <div class="linien" style="--z:2"><span class="loes">1. und letzter, 2. und vorletzter … Buchstabe sind gleich; die Mitte bleibt allein. Beispiele: Anna, Reittier.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Strings umkehren und aufräumen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> jeweils, was Python als Ergebnis liefert. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:50%">Ausdruck</th><th>Ergebnis</th></tr>
+        <tr><td class="mono">"Informatik"[::-1]</td><td class="mono"><span class="loes">"kitamrofnI"</span></td></tr>
+        <tr><td class="mono">"Otto"[::-1]</td><td class="mono"><span class="loes">"ottO"</span></td></tr>
+        <tr><td class="mono">"Otto".lower()</td><td class="mono"><span class="loes">"otto"</span></td></tr>
+        <tr><td class="mono">"Ein Esel".replace(" ", "")</td><td class="mono"><span class="loes">"EinEsel"</span></td></tr>
+        <tr><td class="mono">"Otto" == "Otto"[::-1]</td><td class="mono"><span class="loes">False</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b> mithilfe der Tabelle, warum der einfache Test <code>wort == wort[::-1]</code> für „Otto“ und für „Erika feuert nur untreue Fakire“ <code>False</code> liefert. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Python unterscheidet „O“ und „o“, umgekehrt steht das große O am Ende. Im Satz stehen außerdem Leerzeichen, die rückwärts an anderen Stellen landen.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Palindromtest in Python</div>
+      <p class="lueckentext">Ein <b>Palindrom</b> ist ein Wort oder Satz, der <span class="luecke" style="--b:30mm"><span class="loes">rückwärts gelesen</span></span> gleich bleibt. Mit dem Slicing <code>text[::-1]</code> erhält man alle Zeichen mit der Schrittweite <span class="luecke" style="--b:12mm"><span class="loes">−1</span></span>, also den <span class="luecke" style="--b:34mm"><span class="loes">umgekehrten String</span></span>. Vor dem Vergleich räumt man auf: <code>.lower()</code> macht alle Buchstaben <span class="luecke" style="--b:18mm"><span class="loes">klein</span></span>, <code>.replace(" ", "")</code> entfernt alle <span class="luecke" style="--b:28mm"><span class="loes">Leerzeichen</span></span>. Der Test <code>sauber == sauber[::-1]</code> liefert einen Wahrheitswert: <span class="luecke" style="--b:14mm"><span class="loes">True</span></span> oder <span class="luecke" style="--b:14mm"><span class="loes">False</span></span>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Der Palindromtest als Funktion</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> die Funktion so, dass Groß-/Kleinschreibung und Leerzeichen keine Rolle spielen. <span class="afb">AFB II</span></p>
+      <div class="spalten">
+        <div>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="kopfzeile"><span class="k">def</span> ist_palindrom(text):</div>
+            <div class="zeilen" style="--z:3"><span class="loes">    sauber = text.lower()
+    sauber = sauber.replace(" ", "")
+    return sauber == sauber[::-1]</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Kreuze</b> alle Aufrufe <b class="op">an</b>, die <code>True</code> liefern. <span class="afb">AFB II</span></p>
+          <div class="ankreuzen">
+            <span class="richtig"><code>ist_palindrom("Rentner")</code></span>
+            <span><code>ist_palindrom("Haus")</code></span>
+            <span class="richtig"><code>ist_palindrom("Ein Esel lese nie")</code></span>
+            <span><code>ist_palindrom("Eine güldne, gute Tugend: Lüge nie!")</code></span>
+          </div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Begründe</b> dein Ergebnis für den letzten Satz. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Komma, Doppelpunkt und Ausrufezeichen bleiben stehen und stören den Vergleich.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Palindrome zu Fuß prüfen und anwenden</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Ohne Slicing: von außen nach innen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 290px 1fr">
+<pre class="code"><span class="k">def</span> <span class="f">ist_palindrom</span>(wort):
+    links = <span class="z">0</span>
+    rechts = len(wort) - <span class="z">1</span>
+    <span class="k">while</span> links &lt; rechts:
+        <span class="k">if</span> wort[links] != wort[rechts]:
+            <span class="k">return</span> <span class="k">False</span>
+        links += <span class="z">1</span>
+        rechts -= <span class="z">1</span>
+    <span class="k">return</span> <span class="k">True</span></pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> den Aufruf <code>ist_palindrom("rentner")</code> in der Tracetabelle. <span class="afb">AFB I</span></p>
+          <table class="raster zentriert">
+            <tr><th>links</th><th>rechts</th><th>wort[links]</th><th>wort[rechts]</th></tr>
+            <tr><td class="mono">0</td><td class="mono">6</td><td class="mono"><span class="loes">r</span></td><td class="mono"><span class="loes">r</span></td></tr>
+            <tr><td class="mono"><span class="loes">1</span></td><td class="mono"><span class="loes">5</span></td><td class="mono"><span class="loes">e</span></td><td class="mono"><span class="loes">e</span></td></tr>
+            <tr><td class="mono"><span class="loes">2</span></td><td class="mono"><span class="loes">4</span></td><td class="mono"><span class="loes">n</span></td><td class="mono"><span class="loes">n</span></td></tr>
+            <tr><td class="mono"><span class="loes">3</span></td><td class="mono"><span class="loes">3</span></td><td colspan="2"><span class="loes">Schleife endet → True</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Gib an</b>, nach wie vielen Vergleichen der Aufruf <code>ist_palindrom("rennen")</code> endet und was er zurückgibt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Nach einem Vergleich: „r“ ≠ „n“, also sofort return False.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erläutere</b>, warum die Bedingung <code>links &lt; rechts</code> genügt und der mittlere Buchstabe nie verglichen werden muss. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Treffen sich beide Zeiger in der Mitte (links == rechts), steht dort nur ein Buchstabe. Er wäre mit sich selbst gleich; alle Paare wurden schon geprüft.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Auch Satzzeichen ignorieren</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Funktion so, dass sie Leerzeichen, Komma, Punkt, Frage- und Ausrufezeichen entfernt. Nutze eine Schleife. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="kopfzeile"><span class="k">def</span> ist_palindrom(text):
+    sauber = text.lower()</div>
+            <div class="zeilen" style="--z:3"><span class="loes">    for zeichen in " ,.?!":
+        sauber = sauber.replace(zeichen, "")
+    return sauber == sauber[::-1]</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Prüft</b> gemeinsam, ob eure Funktion den Satz „Eine güldne, gute Tugend: Lüge nie!“ erkennt. <b class="op">Verbessert</b> sie, falls nötig. <span class="afb">AFB III</span></p>
+          <div class="linien eingerueckt" style="--z:4"><span class="loes">Nein: Der Doppelpunkt bleibt stehen, daher liefert sie False. Verbesserung: ":" ergänzen, also for zeichen in " ,.?!:". Dann ergibt sich True.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Palindrome in einer Wortliste</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <pre class="code mb">woerter = [<span class="s">"otto"</span>, <span class="s">"rentner"</span>, <span class="s">"haus"</span>, <span class="s">"reliefpfeiler"</span>, <span class="s">"anna"</span>]</pre>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> eine Schleife, die nur die Palindrome der Liste ausgibt. Nutze <code>ist_palindrom</code>. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="zeilen" style="--z:3"><span class="loes">for w in woerter:
+    if ist_palindrom(w):
+        print(w)</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Entwickle</b> ein Programm, das das <b>längste</b> Palindrom der Liste ausgibt. <span class="afb">AFB III</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="kopfzeile">bestes = ""</div>
+            <div class="zeilen" style="--z:4"><span class="loes">for w in woerter:
+    if ist_palindrom(w) and len(w) &gt; len(bestes):
+        bestes = w
+print(bestes)   # reliefpfeiler</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tipp mt"><b>Tipp zu b):</b> Wie beim Maximum finden: Merke dir das beste Wort bisher. Ist ein Palindrom länger als <code>bestes</code>, ersetzt es <code>bestes</code>.</div>
+    </section>
+
+  </main>
+</section>
+
+</body>
+</html>

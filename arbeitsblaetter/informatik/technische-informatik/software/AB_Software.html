@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Software – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Technische Informatik" data-thema="Software" data-url="https://tinfo.space/students/informatik/technische-informatik/software">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Software: Programme, die die Hardware steuern</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Systemsoftware und Anwendungssoftware unterscheiden, Aufgaben des Betriebssystems nennen und Dateien sinnvoll benennen und öffnen.</p>
+
+    <!-- Einstieg: Drucken -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="116" viewBox="0 0 250 116" aria-label="Ein Programmfenster mit Drucken-Knopf, ein Fragezeichen und ein Drucker">
+          <defs>
+            <marker id="sw-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Fenster -->
+          <rect x="4" y="18" width="84" height="74" rx="5" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+          <rect x="4" y="18" width="84" height="14" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.2"/>
+          <g stroke="#A3A9B5" stroke-width="1.5"><line x1="12" y1="44" x2="78" y2="44"/><line x1="12" y1="52" x2="72" y2="52"/><line x1="12" y1="60" x2="78" y2="60"/></g>
+          <rect x="24" y="68" width="46" height="16" rx="4" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.2"/>
+          <text x="47" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1F2433">Drucken</text>
+          <text x="46" y="108" text-anchor="middle" font-size="10.5" fill="#5B6272">Textprogramm</text>
+          <!-- Fragezeichen -->
+          <line x1="94" y1="55" x2="112" y2="55" stroke="#1F2433" stroke-width="2" marker-end="url(#sw-pf)"/>
+          <circle cx="132" cy="55" r="16" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="132" y="61" text-anchor="middle" font-size="17" font-weight="700" fill="#1F2433">?</text>
+          <line x1="152" y1="55" x2="170" y2="55" stroke="#1F2433" stroke-width="2" marker-end="url(#sw-pf)"/>
+          <!-- Drucker -->
+          <rect x="190" y="26" width="40" height="18" rx="2" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <rect x="178" y="42" width="64" height="32" rx="4" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+          <rect x="190" y="66" width="40" height="22" rx="1" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="210" y="108" text-anchor="middle" font-size="10.5" fill="#5B6272">Drucker</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Wer gibt dem Drucker Bescheid? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Du klickst im Textprogramm auf „Drucken“. Kurz darauf kommt dein Text aus dem Drucker. Das Textprogramm selbst kennt deinen Drucker aber gar nicht.</p>
+        <p><b class="op">Notiere</b> eine Vermutung, wer dem Drucker Bescheid gibt.</p>
+        <div class="linien" style="--z:1"><span class="loes">Das Betriebssystem, z. B. Windows (es verwaltet den Drucker).</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Das Betriebssystem als Vermittler</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+        <figure>
+          <svg width="300" height="204" viewBox="0 0 300 204" aria-label="Schichtenmodell: oben der Mensch, darunter drei Schichten mit Schreiblinien und Beispielen">
+            <!-- Mensch -->
+            <circle cx="40" cy="10" r="7" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+            <path d="M40 17 L40 30 M30 23 L50 23 M40 30 L33 40 M40 30 L47 40" fill="none" stroke="#1F2433" stroke-width="1.4"/>
+            <text x="60" y="28" font-size="12" font-weight="600" fill="#1F2433">Mensch</text>
+            <text x="292" y="28" text-anchor="end" font-size="11" fill="#5B6272">tippt, klickt, liest</text>
+            <!-- Schichten -->
+            <rect x="4" y="46" width="292" height="48" rx="6" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+            <rect x="4" y="100" width="292" height="48" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4" stroke-dasharray="6 3"/>
+            <rect x="4" y="154" width="292" height="48" rx="6" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+            <g font-size="11" fill="#5B6272">
+              <text x="14" y="88">z. B. Browser, Spiele, Messenger</text>
+              <text x="14" y="142">z. B. Windows, Android, iOS</text>
+              <text x="14" y="196">z. B. Prozessor, Drucker, Kamera</text>
+            </g>
+            <!-- Schreiblinien -->
+            <g stroke="#1F2433" stroke-width="1.1">
+              <line x1="14" y1="72" x2="286" y2="72"/>
+              <line x1="14" y1="126" x2="286" y2="126"/>
+              <line x1="14" y1="180" x2="286" y2="180"/>
+            </g>
+            <g class="loes" font-size="12.5" text-anchor="middle">
+              <text x="150" y="68">Anwendungssoftware</text>
+              <text x="150" y="122">Betriebssystem</text>
+              <text x="150" y="176">Hardware</text>
+            </g>
+          </svg>
+        </figure>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die drei Schichten mit <b>Hardware</b>, <b>Betriebssystem</b> und <b>Anwendungssoftware</b>. Die Beispiele helfen dir. <span class="afb">AFB I</span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b> mit dem Modell, wie dein Text aus dem Einstieg zum Drucker gelangt. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:4"><span class="loes">Das Textprogramm gibt den Druckauftrag an das Betriebssystem. Das Betriebssystem verwaltet den Drucker und schickt ihm die Daten.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Software</div>
+      <p class="lueckentext"><b>Software</b> sind <span class="luecke" style="--b:28mm"><span class="loes">Programme</span></span>, die auf der Hardware laufen und sie <span class="luecke" style="--b:24mm"><span class="loes">steuern</span></span>. Man unterscheidet <b>Systemsoftware</b>, allen voran das <span class="luecke" style="--b:34mm"><span class="loes">Betriebssystem</span></span>, und <b>Anwendungssoftware</b> (Apps, Programme), mit der wir <span class="luecke" style="--b:26mm"><span class="loes">Aufgaben</span></span> erledigen. Das Betriebssystem ist der <span class="luecke" style="--b:28mm"><span class="loes">Vermittler</span></span> zwischen Hardware, Programmen und <span class="luecke" style="--b:22mm"><span class="loes">Mensch</span></span>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Systemsoftware oder Anwendungssoftware?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>Windows</span><span>Messenger</span><span>Android</span><span>Browser</span><span>Linux</span><span>Textverarbeitung</span><span>iOS</span><span>Spiele</span><span>macOS</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> die Software aus dem Wortspeicher in die Tabelle <b class="op">ein</b>. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:50%">Systemsoftware (Betriebssysteme)</th><th>Anwendungssoftware</th></tr>
+        <tr><td><span class="loes">Windows, macOS</span></td><td><span class="loes">Messenger</span></td></tr>
+        <tr><td><span class="loes">Linux</span></td><td><span class="loes">Browser, Spiele</span></td></tr>
+        <tr><td><span class="loes">Android, iOS</span></td><td><span class="loes">Textverarbeitung</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Nenne</b> zwei Geräte außer Computer und Smartphone, die ein eigenes Betriebssystem haben. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">z. B. Smartwatch, Auto, Fernseher</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Betriebssystem, Dateitypen und gute Dateinamen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Was macht das Betriebssystem gerade?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jeder Situation die passende Aufgabe des Betriebssystems <b class="op">zu</b>. <span class="afb">AFB II</span></p>
+      <div class="zuordnen" style="margin-left:19px; grid-template-columns: 250px 1fr">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 1 Hardware verwalten</div>
+        <div class="eintrag"><b>A</b> Du verschiebst ein Foto in den Ordner „Urlaub“.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 2 Programme starten und gleichzeitig laufen lassen</div>
+        <div class="eintrag"><b>B</b> Deine Schwester meldet sich mit eigenem Passwort an und sieht deine Dateien nicht.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 3 Dateien und Ordner verwalten</div>
+        <div class="eintrag"><b>C</b> Die Musik läuft weiter, während du im Browser liest.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 4 Benutzer und ihre Rechte verwalten</div>
+        <div class="eintrag"><b>D</b> Du tippst auf ein Symbol auf dem Startbildschirm.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 5 eine Benutzeroberfläche bereitstellen</div>
+        <div class="eintrag"><b>E</b> Ein Foto aus der Kamera-App wird an den Drucker geschickt.</div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Dateiendung, Dateityp, Anwendung</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Die <b>Dateiendung</b> verrät den Dateityp. <b class="op">Ergänze</b> die Tabelle. Die erste Zeile ist ein Beispiel. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:32%">Datei</th><th style="width:26%">Dateityp</th><th>typische Anwendung</th></tr>
+        <tr><td class="mono">Referat.pptx</td><td>Präsentation</td><td>Präsentationsprogramm</td></tr>
+        <tr><td class="mono">Klassenfoto.png</td><td><span class="loes">Bild</span></td><td><span class="loes">Bildbetrachter, Bildbearbeitung</span></td></tr>
+        <tr><td class="mono">Lieblingslied.mp3</td><td><span class="loes">Audio</span></td><td><span class="loes">Medienplayer</span></td></tr>
+        <tr><td class="mono">Notenliste.ods</td><td><span class="loes">Tabelle</span></td><td><span class="loes">Tabellenkalkulation</span></td></tr>
+        <tr><td class="mono">Aufsatz.docx</td><td><span class="loes">Textdokument</span></td><td><span class="loes">Textverarbeitung</span></td></tr>
+        <tr><td class="mono">Fahrplan.pdf</td><td><span class="loes">Dokument</span></td><td><span class="loes">PDF-Betrachter</span></td></tr>
+        <tr><td class="mono">Spiel.py</td><td><span class="loes">Python-Programm</span></td><td><span class="loes">Python-Entwicklungsumgebung</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Gute Datei- und Ordnernamen</h2><span class="zusatz">a) allein, b) und c) zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> alle gut benannten Dateien <b class="op">an</b>. <span class="afb">AFB I</span></p>
+      <div class="ankreuzen nebeneinander mono" style="font-size:12px">
+        <span>Neu (3).docx</span>
+        <span class="richtig">2025-03-12_Informatik_Binaerzahlen.docx</span>
+        <span>Referat FERTIG!!.pptx</span>
+        <span class="richtig">Klasse7_Deutsch_Gedicht.odt</span>
+        <span>bild kopie.jpg</span>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Begründet</b>, warum „Neu (3).docx“ ein schlechter Name ist. <b class="op">Verbessert</b> ihn. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Er sagt nichts über den Inhalt und enthält Leerzeichen und Klammern.<br>Besser: 2025-03-12_Informatik_Software.docx</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Entwerft</b> eine Ordnerstruktur für eure Schulsachen als Baum, z. B. mit <span class="mono">Schule/Informatik/Klasse7/</span>. <b class="op">Begründet</b> eure Wahl in einem Satz. <span class="afb">AFB III</span></p>
+      <div class="feld kariert" style="--h:50mm; margin-left:19px"><span class="loes">Erwartung: Ordner „Schule“, darin je ein Ordner pro Fach, darin Unterordner pro Klassenstufe oder Thema. Namen ohne Leerzeichen und Sonderzeichen. Begründung: Man findet Dateien schnell wieder.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

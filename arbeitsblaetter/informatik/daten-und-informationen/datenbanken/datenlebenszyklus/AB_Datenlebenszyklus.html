@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Der Datenlebenszyklus – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Daten &amp; Informationen" data-thema="Der Datenlebenszyklus" data-url="https://tinfo.space/students/informatik/daten-und-informationen/datenbanken/datenlebenszyklus">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Der Datenlebenszyklus: Wie leben Daten?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die vier Phasen des Datenlebenszyklus nennen, Vorgänge den Phasen zuordnen und den Zyklus auf eine App aus meinem Alltag anwenden.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="210" height="130" viewBox="0 0 210 130" aria-label="Ausgefülltes Anmeldeformular einer Schule mit den Feldern Name, Geburtsdatum, Adresse und Notfallkontakt">
+          <rect x="30" y="4" width="150" height="122" rx="4" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+          <rect x="30" y="4" width="150" height="22" rx="4" fill="#EAF2FD" stroke="#1F2433" stroke-width="1.4"/>
+          <text x="105" y="19" font-size="11" font-weight="700" text-anchor="middle" fill="#1F63C6">Anmeldung</text>
+          <g font-size="10.5" fill="#5B6272">
+            <text x="40" y="44">Name</text><text x="40" y="68">Geburtsdatum</text><text x="40" y="92">Adresse</text><text x="40" y="116">Notfallkontakt</text>
+          </g>
+          <g stroke="#A3A9B5" stroke-width="1">
+            <line x1="40" y1="50" x2="170" y2="50"/><line x1="40" y1="74" x2="170" y2="74"/><line x1="40" y1="98" x2="170" y2="98"/><line x1="40" y1="122" x2="170" y2="122"/>
+          </g>
+          <g stroke="#1F63C6" stroke-width="1.3" fill="none">
+            <path d="M80 47 q6 -8 12 0 t12 0 t12 0"/><path d="M124 71 q5 -7 10 0 t10 0 t10 0"/><path d="M90 95 q6 -8 12 0 t12 0 t12 0 t12 0"/><path d="M126 119 q5 -7 10 0 t10 0 t10 0"/>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Die Anmeldung an der Schule <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Deine Eltern haben dieses Formular ausgefüllt, als du an die Schule gekommen bist.</p>
+        <p><b class="op">Notiere</b>, was danach mit den Daten auf dem Formular passiert sein könnte.</p>
+        <div class="linien" style="--z:2"><span class="loes">Sie wurden in den Computer eingegeben, daraus entstanden Klassenlisten. Später werden sie aufbewahrt oder gelöscht.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Die vier Phasen</h2>
+        <div class="rechts"><span class="afb">AFB I</span><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb"><b class="op">Beschrifte</b> den Kreislauf mit den Phasen <b>Nutzen &amp; Teilen</b>, <b>Erfassen</b>, <b>Archivieren oder Löschen</b> und <b>Speichern &amp; Verwalten</b>. Beginne oben.</p>
+      <svg width="640" height="200" viewBox="0 0 640 200" aria-label="Kreislauf aus vier Phasen mit Pfeilen im Uhrzeigersinn, die Phasennamen fehlen" style="margin-left:19px">
+        <defs>
+          <marker id="dlz-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          <g id="dlz-box"><rect x="-90" y="-26" width="180" height="52" rx="8" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+            <line x1="-56" y1="-2" x2="82" y2="-2" stroke="#1F2433" stroke-width="1.1"/><line x1="-56" y1="20" x2="82" y2="20" stroke="#1F2433" stroke-width="1.1"/></g>
+        </defs>
+        <!-- Pfeile im Uhrzeigersinn -->
+        <g fill="none" stroke="#1F2433" stroke-width="2" marker-end="url(#dlz-pf)">
+          <path d="M412 30 Q530 30 542 68"/>
+          <path d="M542 134 Q530 172 414 172"/>
+          <path d="M228 172 Q110 172 98 134"/>
+          <path d="M98 68 Q110 30 226 30"/>
+        </g>
+        <text x="320" y="104" font-size="12" font-weight="600" text-anchor="middle" fill="#5B6272">Datenlebenszyklus</text>
+        <!-- Kästen -->
+        <use href="#dlz-box" transform="translate(320 28)"/>
+        <use href="#dlz-box" transform="translate(545 100)"/>
+        <use href="#dlz-box" transform="translate(320 172)"/>
+        <use href="#dlz-box" transform="translate(95 100)"/>
+        <!-- Nummern -->
+        <g font-size="12" font-weight="700" text-anchor="middle">
+          <circle cx="248" cy="28" r="11" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.3"/><text x="248" y="32" fill="#1E8449">1</text>
+          <circle cx="473" cy="100" r="11" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3"/><text x="473" y="104" fill="#1F63C6">2</text>
+          <circle cx="248" cy="172" r="11" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.3"/><text x="248" y="176" fill="#C77A0A">3</text>
+          <circle cx="23" cy="100" r="11" fill="#F3F4F7" stroke="#5B6272" stroke-width="1.3"/><text x="23" y="104" fill="#5B6272">4</text>
+        </g>
+        <!-- Lösungen -->
+        <g class="loes" font-size="12">
+          <text x="268" y="22">Erfassen</text>
+          <text x="493" y="94">Speichern &amp;</text><text x="493" y="116">Verwalten</text>
+          <text x="268" y="166">Nutzen &amp;</text><text x="268" y="188">Teilen</text>
+          <text x="43" y="94">Archivieren</text><text x="43" y="116">oder Löschen</text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Die vier Phasen und ihre Leitfragen</div>
+      <p class="mb">Daten sind nicht einfach „da“. Sie entstehen, werden aufbewahrt, benutzt und irgendwann nicht mehr gebraucht. Diesen Weg nennt man <b>Datenlebenszyklus</b> (<i>Data Life Cycle</i>).</p>
+      <table class="raster">
+        <tr><th style="width:30%">Phase</th><th>Leitfrage</th></tr>
+        <tr><td class="k">1 Erfassen</td><td>Wie <span class="luecke" style="--b:26mm"><span class="loes">entstehen</span></span> Daten und wie gelangen sie ins System?</td></tr>
+        <tr><td class="k">2 Speichern &amp; Verwalten</td><td>Wie werden Daten sinnvoll <span class="luecke" style="--b:30mm"><span class="loes">strukturiert</span></span> und abgelegt?</td></tr>
+        <tr><td class="k">3 Nutzen &amp; Teilen</td><td>Wie werten wir Daten <span class="luecke" style="--b:18mm"><span class="loes">aus</span></span>, und mit wem <span class="luecke" style="--b:24mm"><span class="loes">teilen</span></span> wir sie?</td></tr>
+        <tr><td class="k">4 Archivieren oder Löschen</td><td>Was passiert mit Daten, die nicht mehr <span class="luecke" style="--b:28mm"><span class="loes">gebraucht</span></span> werden?</td></tr>
+      </table>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Deine Anmeldung an der Schule</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jeden Vorgang einer Phase <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th>Vorgang</th><th class="kreuz">Phase</th></tr>
+        <tr><td>Die Schule meldet Schülerzahlen an das Landesamt.</td><td class="kreuz"><span class="loes">3</span></td></tr>
+        <tr><td>Deine Eltern füllen das Anmeldeformular aus.</td><td class="kreuz"><span class="loes">1</span></td></tr>
+        <tr><td>Du bekommst eine Schülernummer und wirst einer Klasse zugeordnet.</td><td class="kreuz"><span class="loes">2</span></td></tr>
+        <tr><td>Das Sekretariat trägt die Daten ins Schulverwaltungsprogramm ein.</td><td class="kreuz"><span class="loes">2</span></td></tr>
+        <tr><td>Nach dem Abschluss werden Notfallnummern gelöscht.</td><td class="kreuz"><span class="loes">4</span></td></tr>
+        <tr><td>Nach dem Abschluss werden Zeugnisdaten lange aufbewahrt.</td><td class="kreuz"><span class="loes">4</span></td></tr>
+      </table>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Den Datenlebenszyklus anwenden</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Aufbewahren oder löschen?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Nach dem Abschluss werden Zeugnisdaten lange aufbewahrt, Notfallnummern aber gelöscht. <b class="op">Erkläre</b> diesen Unterschied. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Ein Zeugnis braucht man noch Jahre später, z. B. als Nachweis für eine Bewerbung. Die Notfallnummer wird nach dem Abschluss nicht mehr gebraucht. Daten, die niemand mehr braucht, sollten gelöscht werden.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Eine App im Datenlebenszyklus</h2><span class="zusatz">a) allein, b) zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Wähle</b> eine App, die du täglich nutzt (Messenger, Spiel, Streaming). <b class="op">Beschreibe</b> für jede Phase, was dort mit deinen Daten passieren könnte. <span class="afb">AFB II</span></p>
+      <p class="lueckentext" style="margin-left:19px">Meine App: <span class="luecke" style="--b:60mm"><span class="loes">z. B. ein Messenger</span></span></p>
+      <table class="raster hoch" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:28%">Phase</th><th>Was passiert mit meinen Daten?</th></tr>
+        <tr><td class="k">1 Erfassen</td><td><span class="loes">Ich gebe Telefonnummer und Namen ein, schreibe Nachrichten, schicke Fotos.</span></td></tr>
+        <tr><td class="k">2 Speichern &amp; Verwalten</td><td><span class="loes">Nachrichten und Kontakte werden auf dem Handy und auf Servern gespeichert.</span></td></tr>
+        <tr><td class="k">3 Nutzen &amp; Teilen</td><td><span class="loes">Nachrichten gehen an meine Kontakte; der Anbieter wertet aus, wann ich online bin.</span></td></tr>
+        <tr><td class="k">4 Archivieren oder Löschen</td><td><span class="loes">Ein Chat-Backup wird archiviert; lösche ich mein Konto, werden die Daten gelöscht.</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Tabellen. <b class="op">Notiert</b> eine Phase, in der ihr nicht genau wisst, was mit euren Daten passiert. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">z. B. Phase 3: Wir wissen nicht, mit wem der Anbieter unsere Daten teilt. Phase 4: ob gelöschte Daten wirklich weg sind.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe">
+      <header><span class="badge">A5</span><h2>Fehleranalyse</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> für jede Aussage <b class="op">an</b>, ob sie richtig (r) oder falsch (f) ist. <b class="op">Berichtige</b> die falschen Aussagen. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:44%">Aussage</th><th class="kreuz">r</th><th class="kreuz">f</th><th>Berichtigung</th></tr>
+        <tr><td>Daten sind einfach da, sie müssen nicht erst entstehen.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">Daten entstehen und werden erfasst (Phase 1).</span></td></tr>
+        <tr><td>Wenn die Schule Klassenlisten erstellt, nutzt sie die Daten.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td></td></tr>
+        <tr><td>Daten, die niemand mehr braucht, bleiben immer gespeichert.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">Sie werden archiviert oder gelöscht.</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A6 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A6</span><h2>Transfer: Der Fitness-Tracker</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Ein Fitness-Tracker speichert seit fünf Jahren jeden Tag deine Schritte und deinen Puls. <b class="op">Entwickle</b> eine Regel, welche Daten die App nach welcher Zeit archivieren oder löschen sollte. <b class="op">Begründe</b> sie. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">z. B. Tageswerte nach einem Jahr löschen, nur Monatsdurchschnitte archivieren. Begründung: Für Trends reichen Durchschnitte; Gesundheitsdaten sind sensibel, je weniger gespeichert ist, desto weniger kann missbraucht werden.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

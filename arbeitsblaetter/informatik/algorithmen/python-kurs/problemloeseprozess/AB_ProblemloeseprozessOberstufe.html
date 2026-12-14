@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Problemlöseprozess (Oberstufe) – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+<!--
+  Oberstufen-Fassung. Roter Faden: EIN Problem (längste Hitzeperiode) durch alle Phasen.
+  Einstieg  unscharfer Auftrag -> offene Fragen formulieren (Analyse-Bewusstsein)
+  A1        Analyse: Spezifikation mit Vor-/Nachbedingung und Sonderfällen (AFB II/I)
+  A2        Entwurf: Pseudocode verstehen, Schreibtischtest (AFB II/I)
+  A3        Implementierung + Test: Äquivalenzklassen/Grenzwerte, Fehlersuche, assert (Partnerarbeit, AFB II/III)
+  Merke     Sicherung: Spezifikation, Schreibtischtest, Äquivalenzklassen, Dijkstra, Iteration
+  A4        Transfer: zweite Lösung, Laufzeit O(n) vs. O(n²), Empfehlung (Austausch, AFB II/III)
+-->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Problemlöseprozess (Oberstufe)" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/problemloeseprozess">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Vom unscharfen Auftrag zum geprüften Entwurf</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann einen Auftrag durch Vor- und Nachbedingung präzisieren, einen Entwurf per Schreibtischtest prüfen, Testfälle nach Äquivalenzklassen und Grenzwerten entwickeln und alternative Lösungen nach Korrektheit und Laufzeit beurteilen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="256" height="158" viewBox="0 0 256 158" aria-label="Säulendiagramm mit acht Tageshöchstwerten 31, 33, 29, 30, 32, 34, 27, 30 Grad; gestrichelte Linie bei 30 Grad; Säulen ab 30 Grad dunkel">
+          <text x="128" y="11" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1F2433">Tageshöchstwerte in °C</text>
+          <line x1="24" y1="134" x2="252" y2="134" stroke="#1F2433" stroke-width="1.2"/>
+          <!-- Säulen: Höhe = (Wert-24)*10, Basis y=134 -->
+          <g stroke="#1F2433" stroke-width="1">
+            <rect x="30"  y="64" width="20" height="70" fill="#1F63C6"/>
+            <rect x="58"  y="44" width="20" height="90" fill="#1F63C6"/>
+            <rect x="86"  y="84" width="20" height="50" fill="#D9DEE6"/>
+            <rect x="114" y="74" width="20" height="60" fill="#1F63C6"/>
+            <rect x="142" y="54" width="20" height="80" fill="#1F63C6"/>
+            <rect x="170" y="34" width="20" height="100" fill="#1F63C6"/>
+            <rect x="198" y="104" width="20" height="30" fill="#D9DEE6"/>
+            <rect x="226" y="74" width="20" height="60" fill="#1F63C6"/>
+          </g>
+          <line x1="24" y1="74" x2="252" y2="74" stroke="#C0262D" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <text x="22" y="77" text-anchor="end" font-size="9.5" fill="#C0262D" font-weight="600">30</text>
+          <g font-size="10" fill="#1F2433" text-anchor="middle" font-weight="600">
+            <text x="40" y="60">31</text><text x="68" y="40">33</text><text x="96" y="80">29</text><text x="124" y="70">30</text><text x="152" y="50">32</text><text x="180" y="30">34</text><text x="208" y="100">27</text><text x="236" y="70">30</text>
+          </g>
+          <g font-size="9.5" fill="#5B6272" text-anchor="middle">
+            <text x="40" y="146">T1</text><text x="68" y="146">T2</text><text x="96" y="146">T3</text><text x="124" y="146">T4</text><text x="152" y="146">T5</text><text x="180" y="146">T6</text><text x="208" y="146">T7</text><text x="236" y="146">T8</text>
+          </g>
+          <text x="128" y="157" text-anchor="middle" font-size="9" fill="#5B6272">Beispielwerte</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein Auftrag mit Lücken <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Ein Wetterdienst schreibt: „Wir brauchen ein Programm, das in einer Messreihe die längste Hitzeperiode findet.“</p>
+        <p><b class="op">Formuliere</b> drei Fragen, die geklärt sein müssen, bevor man programmieren kann.</p>
+        <div class="linien" style="--z:3"><span class="loes">Ab wann ist ein Tag heiß: ab 30 °C (≥) oder über 30 °C (&gt;)? Soll die Länge oder der Zeitraum (Start, Ende) ausgegeben werden? Was gilt bei einer leeren Messreihe oder wenn es nie heiß ist?</span></div>
+      </div>
+    </div>
+
+    <!-- A1 Analyse -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Phase 1 · Analyse: den Auftrag spezifizieren</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="klein mb">Festgelegt: Ein Tag ist heiß, wenn sein Wert mindestens <span class="mono">grenze</span> beträgt. Ausgegeben wird die Länge der Periode. Signatur: <span class="mono">def laengste_serie(werte: list[float], grenze: float) -&gt; int</span></p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Spezifikation der Funktion. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr style="height:44px"><th style="width:30%">Vorbedingung<br><span class="klein">Was muss für die Eingabe gelten?</span></th><td><span class="loes">werte ist eine (evtl. leere) Liste von Zahlen, grenze ist eine Zahl.</span></td></tr>
+        <tr style="height:44px"><th>Nachbedingung<br><span class="klein">Was gilt für das Ergebnis?</span></th><td><span class="loes">Ergebnis = größte Anzahl direkt aufeinanderfolgender Werte ≥ grenze; 0 ≤ Ergebnis ≤ len(werte).</span></td></tr>
+        <tr style="height:44px"><th>Sonderfälle<br><span class="klein">mit erwartetem Ergebnis</span></th><td><span class="loes">leere Liste → 0; kein Wert ≥ grenze → 0; alle Werte ≥ grenze → len(werte)</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Bestimme</b> das Ergebnis für die Messreihe aus dem Einstieg mit <span class="mono">grenze = 30</span>: <span class="luecke" style="--b:18mm"><span class="loes">3</span></span> <span class="afb">AFB I</span></p>
+    </section>
+
+    <!-- A2 Entwurf -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Phase 2 · Entwurf: Schreibtischtest</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten-60-40">
+        <div>
+<pre class="code neutral">maximum ← 0
+aktuell ← 0
+für jeden Wert w in werte:
+    wenn w ≥ grenze:
+        aktuell ← aktuell + 1
+        maximum ← max(maximum, aktuell)
+    sonst:
+        aktuell ← 0
+gib maximum zurück</pre>
+          <p class="teil mt-s"><span class="tb">a)</span><b class="op">Erläutere</b>, welches Teilproblem die Variable <span class="mono">aktuell</span> und welches die Variable <span class="mono">maximum</span> löst. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">aktuell zählt die laufende Serie und wird an einem kühlen Tag 0. maximum merkt sich die längste bisher gefundene Serie. So reicht ein Durchlauf.</span></div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Führe</b> den Schreibtischtest für die Messreihe <b class="op">durch</b>. <span class="afb">AFB I</span></p>
+          <table class="raster zentriert">
+            <tr><th>Tag</th><th>w</th><th>aktuell</th><th>maximum</th></tr>
+            <tr><td class="k">T1</td><td>31</td><td>1</td><td>1</td></tr>
+            <tr><td class="k">T2</td><td>33</td><td><span class="loes">2</span></td><td><span class="loes">2</span></td></tr>
+            <tr><td class="k">T3</td><td>29</td><td><span class="loes">0</span></td><td><span class="loes">2</span></td></tr>
+            <tr><td class="k">T4</td><td>30</td><td><span class="loes">1</span></td><td><span class="loes">2</span></td></tr>
+            <tr><td class="k">T5</td><td>32</td><td><span class="loes">2</span></td><td><span class="loes">2</span></td></tr>
+            <tr><td class="k">T6</td><td>34</td><td><span class="loes">3</span></td><td><span class="loes">3</span></td></tr>
+            <tr><td class="k">T7</td><td>27</td><td><span class="loes">0</span></td><td><span class="loes">3</span></td></tr>
+            <tr><td class="k">T8</td><td>30</td><td><span class="loes">1</span></td><td><span class="loes">3</span></td></tr>
+          </table>
+          <p class="teil mt-s"><span class="tb">c)</span><b class="op">Beurteile</b>, ob man die zwei Zeilen im wenn-Zweig vertauschen darf. <span class="afb">AFB III</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">Nein. Dann vergleicht maximum den alten Zählerstand: Jede Serie wird um 1 zu kurz gezählt (z. B. [31] → 0).</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Systematisch testen und Lösungen beurteilen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 Implementierung + Test -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Phase 3 und 4 · Jonas’ Implementierung im Test</h2><span class="zusatz">zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten-40-60">
+        <div>
+<pre class="code fehler"><span class="k">def</span> <span class="f">laengste_serie</span>(werte, grenze):
+    maximum = <span class="z">0</span>
+    aktuell = <span class="z">0</span>
+    <span class="k">for</span> w <span class="k">in</span> werte:
+        <span class="k">if</span> w &gt;= grenze:
+            aktuell += <span class="z">1</span>
+        <span class="k">else</span>:
+            <span class="k">if</span> aktuell &gt; maximum:
+                maximum = aktuell
+            aktuell = <span class="z">0</span>
+    <span class="k">return</span> maximum</pre>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Wählt</b> zu jeder Testidee eine Eingabe (<span class="mono">grenze = 30</span>) und <b class="op">ermittelt</b> erwartetes und tatsächliches Ergebnis. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert">
+            <tr><th>Testidee</th><th>werte</th><th>erwartet</th><th>Jonas</th></tr>
+            <tr><td class="k">leere Liste</td><td class="mono">[]</td><td>0</td><td>0 ✓</td></tr>
+            <tr><td class="k">nie heiß</td><td><span class="loes">[25, 29]</span></td><td><span class="loes">0</span></td><td><span class="loes">0 ✓</span></td></tr>
+            <tr><td class="k">genau Grenzwert</td><td><span class="loes">[30, 25]</span></td><td><span class="loes">1</span></td><td><span class="loes">1 ✓</span></td></tr>
+            <tr><td class="k">Serie am Ende</td><td><span class="loes">[25, 31, 32]</span></td><td><span class="loes">2</span></td><td><span class="loes">0 ✗</span></td></tr>
+            <tr><td class="k">alle heiß</td><td><span class="loes">[31, 32, 33]</span></td><td><span class="loes">3</span></td><td><span class="loes">0 ✗</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Analysiert</b> die Fehlerursache und <b class="op">berichtigt</b> den Code mit einer Änderung. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">maximum wird nur bei einem kühlen Tag aktualisiert. Endet die Liste mit einer Serie, wird sie nie verglichen. Korrektur: return max(maximum, aktuell)</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Formuliert</b> die zwei fehlgeschlagenen Testfälle als automatische Tests mit <span class="mono">assert</span>. <span class="afb">AFB II</span></p>
+      <div class="codefeld eingerueckt">
+        <div class="zeilen" style="--z:2"><span class="loes">assert laengste_serie([25, 31, 32], 30) == 2
+assert laengste_serie([31, 32, 33], 30) == 3</span></div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Systematisch Probleme lösen</div>
+      <p class="lueckentext">Eine Spezifikation legt mit der <span class="luecke" style="--b:32mm"><span class="loes">Vorbedingung</span></span> fest, was für die Eingabe gelten muss, und mit der <span class="luecke" style="--b:32mm"><span class="loes">Nachbedingung</span></span>, was für das Ergebnis gilt. Einen Entwurf prüft man vor dem Programmieren mit einem <span class="luecke" style="--b:38mm"><span class="loes">Schreibtischtest</span></span>. Eingaben, die das Programm gleich behandelt, bilden eine <span class="luecke" style="--b:36mm"><span class="loes">Äquivalenzklasse</span></span>. Aus jeder wählt man einen Testfall, dazu Werte an den <span class="luecke" style="--b:24mm"><span class="loes">Grenzen</span></span>. Tests zeigen nur die Anwesenheit von Fehlern, nie ihre <span class="luecke" style="--b:30mm"><span class="loes">Abwesenheit</span></span> (E. W. Dijkstra). Der Prozess ist <span class="luecke" style="--b:24mm"><span class="loes">iterativ</span></span>: Fehler führen zurück.</p>
+    </div>
+
+    <!-- A4 Transfer -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Transfer · Mias korrekte Alternative</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="spalten-40-60">
+        <div>
+<pre class="code"><span class="k">def</span> <span class="f">laengste_serie_2</span>(werte, grenze):
+    maximum = <span class="z">0</span>
+    <span class="k">for</span> s <span class="k">in</span> <span class="f">range</span>(<span class="f">len</span>(werte)):
+        l = <span class="z">0</span>
+        <span class="k">while</span> s+l &lt; <span class="f">len</span>(werte) \
+              <span class="k">and</span> werte[s+l] &gt;= grenze:
+            l += <span class="z">1</span>
+        maximum = <span class="f">max</span>(maximum, l)
+    <span class="k">return</span> maximum</pre>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Bestimme</b> die Anzahl der Wertvergleiche <span class="mono">w ≥ grenze</span> im ungünstigsten Fall (alle Werte heiß). <span class="afb">AFB II</span></p>
+          <table class="raster zentriert">
+            <tr><th>Lösung</th><th>n = 8</th><th>n = 87 600</th><th>Ordnung</th></tr>
+            <tr><td class="k">A2 (ein Durchlauf)</td><td><span class="loes">8</span></td><td><span class="loes">87 600</span></td><td><span class="loes">O(n)</span></td></tr>
+            <tr><td class="k">Mia</td><td><span class="loes">36</span></td><td><span class="loes">≈ 3,8 · 10⁹</span></td><td><span class="loes">O(n²)</span></td></tr>
+          </table>
+          <p class="klein mt-s">87 600 Stundenwerte = zehn Jahre. 1 + 2 + … + n = n(n+1)/2</p>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Beurteilt</b>, welche Lösung ihr dem Wetterdienst empfehlt. <b class="op">Bezieht</b> Laufzeit, Lesbarkeit und Testbarkeit <b class="op">ein</b>. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Beide sind korrekt, aber Mias Lösung braucht quadratisch viele Vergleiche: bei 87 600 Werten Milliarden statt Zehntausende. Die Lösung aus A2 ist kurz, gut lesbar und mit denselben Testfällen prüfbar. Empfehlung: A2.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PyTurtle Block 3 – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="PyTurtle Block 3: Verknüpfte Verzweigungen und while-Schleifen" data-url="https://tinfo.space/students/informatik/algorithmen/pyturtle/block3">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Verknüpfte Bedingungen: and, or und not</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Bedingungen mit <code>and</code>, <code>or</code> und <code>not</code> verknüpfen, ihren Wahrheitswert bestimmen und while-Schleifen nachvollziehen und programmieren.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="118" viewBox="0 0 250 118" aria-label="Thermometer mit 32 Grad im Schatten und Uhr mit 9:30 Uhr">
+          <!-- Thermometer -->
+          <rect x="28" y="8" width="16" height="76" rx="8" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+          <circle cx="36" cy="92" r="13" fill="#FBEAEA" stroke="#D64545" stroke-width="1.4"/>
+          <rect x="32" y="26" width="8" height="66" rx="4" fill="#D64545"/>
+          <g stroke="#1F2433" stroke-width="1"><line x1="44" y1="26" x2="50" y2="26"/><line x1="44" y1="46" x2="50" y2="46"/><line x1="44" y1="66" x2="50" y2="66"/></g>
+          <text x="56" y="30" font-size="11" fill="#1F2433" font-weight="600">32 °C</text>
+          <text x="56" y="44" font-size="10.5" fill="#5B6272">im Schatten</text>
+          <!-- Uhr -->
+          <circle cx="186" cy="52" r="40" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.6"/>
+          <g fill="#1F2433"><circle cx="186" cy="18" r="2"/><circle cx="220" cy="52" r="2"/><circle cx="186" cy="86" r="2"/><circle cx="152" cy="52" r="2"/></g>
+          <line x1="186" y1="52" x2="186" y2="80" stroke="#1F2433" stroke-width="2"/>
+          <line x1="186" y1="52" x2="167" y2="46" stroke="#1F2433" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="186" cy="52" r="3" fill="#1F2433"/>
+          <text x="186" y="112" text-anchor="middle" font-size="11" fill="#1F2433" font-weight="600">9:30 Uhr</text>
+          <text x="36" y="114" text-anchor="middle" font-size="10.5" fill="#5B6272">Beispielwerte</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Gibt es hitzefrei? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Mancherorts gibt es hitzefrei, wenn es im Schatten über 30 °C hat <b>und</b> es noch vor 10:00 Uhr ist.</p>
+        <p><b class="op">Formuliere</b> die Regel als Python-Bedingung mit den Variablen <code>temp</code> und <code>zeit</code>.</p>
+        <div class="linien" style="--z:1"><span class="loes mono">temp &gt; 30 and zeit &lt; 10</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Logische Operatoren</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> die Tabelle. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th class="mitte" style="width:11%">Operator</th><th style="width:21%">Name</th><th class="mitte">Beispiel-Bedingung</th><th class="mitte" style="width:17%">x für True</th><th class="mitte" style="width:17%">x für False</th></tr>
+        <tr><td class="mitte mono">and</td><td><span class="loes">Logisches UND</span></td><td class="mitte mono">x &gt; 0 and x &lt; 10</td><td class="mitte mono"><span class="loes">5</span></td><td class="mitte mono">0</td></tr>
+        <tr><td class="mitte mono"><span class="loes">or</span></td><td>Logisches ODER</td><td class="mitte mono">x &lt; 0 or x &gt; 10</td><td class="mitte mono">11</td><td class="mitte mono"><span class="loes">5</span></td></tr>
+        <tr><td class="mitte mono">not</td><td><span class="loes">Logisches NICHT</span></td><td class="mitte mono">not (x == 5)</td><td class="mitte mono"><span class="loes">3</span></td><td class="mitte mono"><span class="loes">5</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Ergänze</b> die Wahrheitstabelle für zwei Bedingungen A und B. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert mono" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th class="mitte">A</th><th class="mitte">B</th><th class="mitte">A and B</th><th class="mitte">A or B</th><th class="mitte">not A</th></tr>
+        <tr><td class="mitte">True</td><td>True</td><td><span class="loes">True</span></td><td><span class="loes">True</span></td><td><span class="loes">False</span></td></tr>
+        <tr><td class="mitte">True</td><td>False</td><td><span class="loes">False</span></td><td><span class="loes">True</span></td><td><span class="loes">False</span></td></tr>
+        <tr><td class="mitte">False</td><td>True</td><td><span class="loes">False</span></td><td><span class="loes">True</span></td><td><span class="loes">True</span></td></tr>
+        <tr><td class="mitte">False</td><td>False</td><td><span class="loes">False</span></td><td><span class="loes">False</span></td><td><span class="loes">True</span></td></tr>
+      </table>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Bedingungen verknüpfen</div>
+      <p class="lueckentext"><code>A and B</code> ist nur dann <code>True</code>, wenn <span class="luecke" style="--b:40mm"><span class="loes">beide Bedingungen</span></span> <code>True</code> sind. <code>A or B</code> ist <code>True</code>, wenn <span class="luecke" style="--b:40mm"><span class="loes">mindestens eine</span></span> Bedingung <code>True</code> ist. <code>not A</code> <span class="luecke" style="--b:30mm"><span class="loes">kehrt</span></span> den Wahrheitswert von A <span class="luecke" style="--b:12mm"><span class="loes">um</span></span>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Darf ich Achterbahn fahren?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 340px 1fr">
+<pre class="code">koerperhoehe = <span class="z">145</span>
+alter = <span class="z">12</span>
+<span class="k">if</span> koerperhoehe &gt; <span class="z">150</span> <span class="k">and</span> alter &gt; <span class="z">8</span>:
+    t.write(<span class="s">"Du darfst mitfahren"</span>)
+<span class="k">else</span>:
+    t.write(<span class="s">"Du darfst NICHT mitfahren"</span>)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> die Ausgabe <b class="op">an</b> und <b class="op">begründe</b> sie. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">„Du darfst NICHT mitfahren“: 145 &gt; 150 ist False, also ist die ganze and-Bedingung False.</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Ändere</b> die ersten beiden Zeilen so, dass die Person mitfahren darf. <span class="afb">AFB I</span></p>
+      <p class="mono" style="margin-left:19px">koerperhoehe = <span class="luecke" style="--b:18mm"><span class="loes">160</span></span>&nbsp;&nbsp;&nbsp;alter = <span class="luecke" style="--b:18mm"><span class="loes">12</span></span></p>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erkläre</b>, wie sich das Ergebnis ändert, wenn im Programm <code>or</code> statt <code>and</code> steht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Dann reicht eine erfüllte Bedingung: alter &gt; 8 ist True, also darf die Person mit 145 cm mitfahren.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Entscheiden und wiederholen: Einlass und while</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Einlass-Kontrolle im Club</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 1fr 1.25fr">
+        <div>
+          <p class="mb">Eine Person kommt nur hinein, wenn sie mindestens 18 Jahre alt ist <b>und</b> ein Ticket hat. Die Variable <code>ticket</code> ist 0 oder 1.</p>
+          <p class="teil"><span class="tb">a)</span><b class="op">Schreibe</b> die Bedingung für den Einlass auf. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt mono" style="--z:1"><span class="loes">alter &gt;= 18 and ticket == 1</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erweitere</b> das Programm: Wer älter als 16, aber jünger als 18 ist und ein Ticket hat, darf nur bis 10 Uhr bleiben. <span class="afb">AFB III</span></p>
+        </div>
+        <div class="codefeld">
+          <div class="kopfzeile">alter = int(input())
+ticket = int(input())</div>
+          <div class="zeilen" style="--z:7"><span class="loes">if alter &gt;= 18 and ticket == 1:
+    t.write("Einlass")
+else:
+    if alter &gt; 16 and ticket == 1:
+        t.write("Einlass nur bis 10 Uhr")
+    else:
+        t.write("Kein Einlass")</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> while-Schleife</div>
+      <p class="lueckentext">Wie bei Karol („wiederhole solange …“) wiederholt eine <b>while-Schleife</b> ihren <span class="luecke" style="--b:26mm"><span class="loes">eingerückten</span></span> Block, <span class="luecke" style="--b:22mm"><span class="loes">solange</span></span> die Bedingung <code>True</code> ist. Vor jedem Durchlauf wird die Bedingung neu <span class="luecke" style="--b:22mm"><span class="loes">geprüft</span></span>. Hinter der Bedingung steht ein <span class="luecke" style="--b:28mm"><span class="loes">Doppelpunkt</span></span>. Im Block muss sich etwas ändern, sonst entsteht eine <span class="luecke" style="--b:36mm"><span class="loes">Endlosschleife</span></span>.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Tobis Rennen verfolgen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 270px 1fr">
+<pre class="code">strecke = <span class="z">0</span>
+win = <span class="k">False</span>
+<span class="k">while</span> win == <span class="k">False</span>:
+    t.left(<span class="z">12</span>)
+    t.forward(<span class="z">10</span>)
+    strecke = strecke + <span class="z">10</span>
+    <span class="k">if</span> strecke &gt; <span class="z">100</span>:
+        win = <span class="k">True</span></pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tracetabelle (Werte nach dem Durchlauf). <span class="afb">AFB II</span></p>
+          <table class="raster zentriert mono" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th>Durchlauf</th><th class="mitte">strecke</th><th class="mitte">win</th></tr>
+            <tr><td class="k">1</td><td>10</td><td>False</td></tr>
+                        <tr><td class="k">10</td><td><span class="loes">100</span></td><td><span class="loes">False</span></td></tr>
+            <tr><td class="k">11</td><td><span class="loes">110</span></td><td><span class="loes">True</span></td></tr>
+          </table>
+          <p class="teil"><span class="tb">b)</span><b class="op">Begründe</b>, warum die Schleife dann endet. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Erst bei 110 ist strecke &gt; 100, win wird True und win == False gilt nicht mehr.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Schleifen programmieren</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Schreibe</b> einen Countdown von 10 bis 0. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="zeilen" style="--z:5"><span class="loes">zahl = 10
+while zahl &gt;= 0:
+    t.write(zahl)
+    t.forward(20)
+    zahl = zahl - 1</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Zeichne</b> ein Quadrat; zähle die Seiten mit. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="zeilen" style="--z:5"><span class="loes">seiten = 0
+while seiten &lt; 4:
+    t.forward(100)
+    t.left(90)
+    seiten = seiten + 1</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Tauscht</b> eure Lösungen <b class="op">aus</b>. <b class="op">Erklärt</b> euch, was passiert, wenn die letzte Zeile der Schleife fehlt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Die Variable ändert sich nie, die Bedingung bleibt True: Endlosschleife.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

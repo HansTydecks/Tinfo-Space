@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Was ist ein Algorithmus? – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Was ist ein Algorithmus?" data-url="https://tinfo.space/students/informatik/algorithmen/algorithmusbegriff">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Was ist ein Algorithmus?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann erklären, was ein Algorithmus ist, Algorithmen im Alltag erkennen und eine Anleitung so genau schreiben, dass eine Maschine sie ausführen kann.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="118" viewBox="0 0 250 118" aria-label="Drei Zettel: Rezept, Wegbeschreibung und Bauanleitung, jeweils mit nummerierten Schritten">
+          <g fill="#fff" stroke="#1F2433" stroke-width="1.4">
+            <rect x="4" y="8" width="72" height="88" rx="4"/><rect x="89" y="8" width="72" height="88" rx="4"/><rect x="174" y="8" width="72" height="88" rx="4"/>
+          </g>
+          <!-- Rezept: Pfanne -->
+          <ellipse cx="34" cy="30" rx="16" ry="7" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.3"/><line x1="50" y1="30" x2="66" y2="26" stroke="#1F2433" stroke-width="2"/>
+          <!-- Weg: Linie mit Ziel -->
+          <path d="M100 38 Q112 20 124 32 T150 22" fill="none" stroke="#3F8CF0" stroke-width="2" stroke-dasharray="4 3"/><circle cx="150" cy="22" r="4" fill="#1E8449"/>
+          <!-- Regal -->
+          <g fill="none" stroke="#1F2433" stroke-width="1.6"><rect x="196" y="16" width="28" height="30"/><line x1="196" y1="26" x2="224" y2="26"/><line x1="196" y1="36" x2="224" y2="36"/></g>
+          <!-- Schritte -->
+          <g font-size="10.5" fill="#5B6272">
+            <text x="10" y="58">1. ……</text><text x="10" y="72">2. ……</text><text x="10" y="86">3. ……</text>
+            <text x="95" y="58">1. ……</text><text x="95" y="72">2. ……</text><text x="95" y="86">3. ……</text>
+            <text x="180" y="58">1. ……</text><text x="180" y="72">2. ……</text><text x="180" y="86">3. ……</text>
+          </g>
+          <g font-size="11" fill="#1F2433" text-anchor="middle" font-weight="600"><text x="40" y="112">Rezept</text><text x="125" y="112">Wegbeschr.</text><text x="210" y="112">Bauanleitung</text></g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Drei Zettel <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Ein Rezept für Pfannkuchen, eine Wegbeschreibung, eine Bauanleitung für ein Regal.</p>
+        <p><b class="op">Nenne</b>, was alle drei gemeinsam haben.</p>
+        <div class="linien" style="--z:2"><span class="loes">Sie beschreiben Schritt für Schritt, wie man ein Ziel erreicht.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Pfannkuchen in der richtigen Reihenfolge</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Nummeriere</b> die Schritte des Rezepts in der richtigen Reihenfolge von 1 bis 6. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">4</span></span> Gieße etwas Teig in die Pfanne.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">1</span></span> Verrühre 2 Eier mit 250 ml Milch.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">6</span></span> Lege den Pfannkuchen auf einen Teller.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">3</span></span> Erhitze Öl in der Pfanne.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">2</span></span> Rühre 200 g Mehl unter, bis der Teig glatt ist.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">5</span></span> Wende den Pfannkuchen nach 2 Minuten.</div>
+      </div>
+      <p class="klein mt-s" style="margin-left:19px">Mengen und Zeiten sind Beispielwerte.</p>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b> an einem Beispiel, warum die Reihenfolge der Schritte wichtig ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Man kann den Pfannkuchen nicht wenden, bevor Teig in der Pfanne ist. Vertauscht man Schritte, klappt das Rezept nicht.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Algorithmus</div>
+      <p class="lueckentext">Ein <b>Algorithmus</b> ist eine <span class="luecke" style="--b:40mm"><span class="loes">Handlungsanweisung</span></span> aus einzelnen <span class="luecke" style="--b:22mm"><span class="loes">Schritten</span></span>. Die Schritte werden in einer klaren <span class="luecke" style="--b:30mm"><span class="loes">Reihenfolge</span></span> ausgeführt, um ein <span class="luecke" style="--b:22mm"><span class="loes">Problem</span></span> oder eine Aufgabe zu lösen. Das Wort hat nichts mit „Rhythmus“ zu tun. Es geht auf den persischen Mathematiker <b>al-Chwarizmi</b> zurück.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Algorithmen und das EVA-Prinzip</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p>Ein Algorithmus beschreibt, <b>wie</b> aus einer Eingabe eine Ausgabe wird. Er ist die Verarbeitung im EVA-Prinzip.</p>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Ergänze</b> die Zeilen 2 bis 4. Die erste Zeile ist ein Beispiel. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:30%">Eingabe</th><th style="width:36%">Algorithmus (Verarbeitung)</th><th>Ausgabe</th></tr>
+        <tr><td class="k">Zutaten</td><td class="k">Rezept</td><td class="k">Pfannkuchen</td></tr>
+        <tr><td><span class="loes">Startort und Zielort</span></td><td>Wegbeschreibung der Navi-App</td><td><span class="loes">Route zum Ziel</span></td></tr>
+        <tr><td><span class="loes">Bretter und Schrauben</span></td><td>Bauanleitung</td><td><span class="loes">fertiges Regal</span></td></tr>
+        <tr><td>zwei Zahlen, z. B. 47 und 85</td><td><span class="loes">schriftliche Addition</span></td><td><span class="loes">Summe 132</span></td></tr>
+        <tr><td><span class="loes">schmutzige Wäsche, Waschmittel</span></td><td><span class="loes">Waschprogramm</span></td><td><span class="loes">saubere Wäsche</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Finde</b> einen eigenen Algorithmus aus deinem Alltag und <b class="op">trage</b> ihn in die letzte Zeile <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+      <p class="teil"><span class="tb">c)</span><b class="op">Begründe</b> mit dem Merkkasten, warum ein Rezept ein Algorithmus ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Es besteht aus einzelnen Schritten in klarer Reihenfolge und löst eine Aufgabe: Aus Zutaten werden Pfannkuchen.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Maschinen interpretieren nicht</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Der Papierflieger-Roboter</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p>Ein Roboter tut <b>nur genau das</b>, was auf dem Zettel steht. Lina hat diese Anleitung geschrieben:</p>
+      <pre class="code fehler">1. Nimm ein Blatt.
+2. Falte es in der Mitte.
+3. Knicke die Ecken um.
+4. Falte die Flügel.</pre>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Beschreibe</b> für jeden Schritt, was daran ungenau ist. <b class="op">Schreibe</b> eine genauere Anweisung daneben. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:9%">Schritt</th><th style="width:38%">Was ist ungenau?</th><th>Genauere Anweisung</th></tr>
+        <tr><td class="k">1</td><td><span class="loes">Welches Blatt? Wie liegt es?</span></td><td><span class="loes">Lege ein DIN-A4-Blatt hochkant vor dich.</span></td></tr>
+        <tr><td class="k">2</td><td><span class="loes">Längs oder quer? Wohin?</span></td><td><span class="loes">Falte es längs, linke Kante auf rechte Kante, und klappe es wieder auf.</span></td></tr>
+        <tr><td class="k">3</td><td><span class="loes">Welche Ecken? Wohin?</span></td><td><span class="loes">Knicke die oberen beiden Ecken zur Mittellinie.</span></td></tr>
+        <tr><td class="k">4</td><td><span class="loes">Wie breit? Wo?</span></td><td><span class="loes">Falte jede Seite 3 cm neben der Mitte nach unten.</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b>, warum ein Mensch Linas Anleitung trotzdem befolgen könnte, ein Roboter aber nicht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Ein Mensch füllt die Lücken mit seiner Erfahrung, er weiß, wie ein Papierflieger aussieht. Ein Roboter kann nicht interpretieren.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Eindeutig</div>
+      <p class="lueckentext">Menschen füllen Lücken mit ihrer <span class="luecke" style="--b:28mm"><span class="loes">Erfahrung</span></span>: „Nimm ein Blatt“, aber welches? Eine Maschine kann nicht <span class="luecke" style="--b:30mm"><span class="loes">interpretieren</span></span>. Deshalb müssen Algorithmen <span class="luecke" style="--b:26mm"><span class="loes">eindeutig</span></span> sein.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Bilddiktat</h2><span class="zusatz">Rücken an Rücken</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 210px 1fr">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Zeichne</b> hier geheim eine Figur aus drei einfachen Formen. <span class="afb">AFB I</span></p>
+          <div class="feld kariert" style="--h:38mm; margin-left:19px"><span class="loes">z. B. Quadrat (3 cm) mit Dreieck als Dach, rechts daneben ein Kreis</span></div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Schreibe</b> eine Anleitung, mit der dein Partner deine Figur nachzeichnen kann, ohne sie zu sehen. <span class="afb">AFB III</span></p>
+          <div class="linien eingerueckt" style="--z:4"><span class="loes">Zeichne unten links ein Quadrat, 3 cm lang. Setze darauf ein Dreieck, Spitze 2 cm über der Mitte. Zeichne 3 cm rechts daneben einen Kreis, 2 cm breit, unten auf gleicher Höhe.</span></div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span>Setzt euch Rücken an Rücken. Lies deine Anleitung vor, ohne sie zu verändern. <b class="op">Zeichne</b> hier die Figur deines Partners, während er vorliest. <span class="afb">AFB II</span></p>
+      <div class="feld kariert" style="--h:25mm; margin-left:19px"><span class="loes">Zeichnung des Partners nach dessen Anleitung.</span></div>
+      <p class="teil mt-s"><span class="tb">d)</span><b class="op">Vergleicht</b> Zeichnung und Figur. <b class="op">Notiert</b> eine Stelle, an der die Anleitung ungenau war. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">z. B. „Zeichne ein Dreieck“: Größe und Lage fehlten.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

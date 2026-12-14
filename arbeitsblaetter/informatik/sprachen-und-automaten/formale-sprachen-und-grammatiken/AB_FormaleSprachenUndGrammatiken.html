@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Formale Sprachen und Grammatiken – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Sprachen &amp; Automaten" data-thema="Formale Sprachen &amp; Grammatiken" data-url="https://tinfo.space/students/informatik/sprachen-und-automaten/formale-sprachen-und-grammatiken">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Formale Sprachen: Sprachen exakt festlegen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann natürliche und formale Sprachen vergleichen, Alphabet, Wort, Sprache und Grammatik definieren, Wörter ableiten und eigene Grammatiken entwerfen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="262" height="128" viewBox="0 0 262 128" aria-label="Zwei deutsche Sätze werden beide verstanden, von zwei Python-Zeilen wird eine abgelehnt">
+          <!-- natürliche Sprache -->
+          <rect x="4" y="6" width="120" height="112" rx="7" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <text x="64" y="24" text-anchor="middle" font-size="11" font-weight="600" fill="#1F63C6">Deutsch</text>
+          <g font-size="10.5" fill="#1F2433">
+            <text x="12" y="48">Der Hund beißt</text><text x="12" y="61">den Mann.</text>
+            <text x="12" y="88">Den Mann beißt</text><text x="12" y="101">der Hund.</text>
+          </g>
+          <g font-size="13" font-weight="700" fill="#1E8449"><text x="104" y="61">✓</text><text x="104" y="101">✓</text></g>
+          <!-- Python -->
+          <rect x="138" y="6" width="120" height="112" rx="7" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <text x="198" y="24" text-anchor="middle" font-size="11" font-weight="600" fill="#C77A0A">Python</text>
+          <g class="mono" font-size="12" fill="#1F2433">
+            <text x="148" y="56">x = 42</text>
+            <text x="148" y="94">42 = x</text>
+          </g>
+          <text x="238" y="56" font-size="13" font-weight="700" fill="#1E8449">✓</text>
+          <text x="238" y="94" font-size="13" font-weight="700" fill="#D64545">✗</text>
+          <text x="148" y="110" font-size="10.5" fill="#D64545">SyntaxError</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Flexibel oder exakt? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Beide deutschen Sätze bedeuten dasselbe. Python dagegen nimmt nur eine der beiden Zeilen an.</p>
+        <p><b class="op">Erkläre</b>, warum eine Programmiersprache nicht so flexibel sein darf wie Deutsch.</p>
+        <div class="linien" style="--z:2"><span class="loes">Ein Compiler muss jedes Programm eindeutig verstehen. Mehrdeutige Regeln würde er falsch deuten.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Natürliche und formale Sprachen</h2>
+        <div class="rechts"><span class="afb">AFB I</span><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb"><b class="op">Vergleiche</b> die beiden Spracharten, indem du die Tabelle ergänzt.</p>
+      <table class="raster">
+        <tr><th style="width:22%">Kriterium</th><th style="width:39%">natürliche Sprache</th><th>formale Sprache</th></tr>
+        <tr><td class="k">Beispiele</td><td>Deutsch, Englisch, Arabisch</td><td>Python, HTML, reguläre Ausdrücke</td></tr>
+        <tr><td class="k">Entstehung</td><td><span class="loes">hat sich entwickelt</span></td><td><span class="loes">wurde festgelegt</span></td></tr>
+        <tr><td class="k">Regeln</td><td><span class="loes">mit Ausnahmen, mehrdeutig</span></td><td><span class="loes">exakt, eindeutig</span></td></tr>
+        <tr><td class="k">bei einem Fehler</td><td><span class="loes">wird oft trotzdem verstanden</span></td><td><span class="loes">Wort gehört nicht zur Sprache</span></td></tr>
+      </table>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Grundbegriffe und Grammatik</div>
+      <p class="lueckentext">Ein <b>Alphabet</b> Σ ist eine <span class="luecke" style="--b:22mm"><span class="loes">endliche</span></span> Menge von Zeichen, z. B. Σ = {0, 1}. Ein <b>Wort</b> ist eine endliche <span class="luecke" style="--b:22mm"><span class="loes">Folge</span></span> von Zeichen aus Σ; das leere Wort heißt <span class="luecke" style="--b:12mm"><span class="loes">ε</span></span>. Eine <b>formale Sprache</b> L ist eine <span class="luecke" style="--b:22mm"><span class="loes">Menge</span></span> von Wörtern über Σ. Eine <b>Grammatik</b> G = (N, T, P, S) beschreibt mit Regeln, wie man alle Wörter einer Sprache <span class="luecke" style="--b:24mm"><span class="loes">erzeugt</span></span>. In Regeln bedeutet | „oder“.</p>
+      <table class="raster mt-s">
+        <tr><th style="width:24%">Bestandteil</th><th>Bedeutung</th><th style="width:16%">Beispiel</th></tr>
+        <tr><td><b>N</b> <span class="luecke" style="--b:26mm"><span class="loes">Nichtterminale</span></span></td><td>Platzhalter, die noch ersetzt werden (Großbuchstaben)</td><td class="mono">S, A</td></tr>
+        <tr><td><b>T</b> Terminale</td><td>Zeichen, die im <span class="luecke" style="--b:30mm"><span class="loes">fertigen Wort</span></span> stehen</td><td class="mono">0, 1</td></tr>
+        <tr><td><b>P</b> <span class="luecke" style="--b:28mm"><span class="loes">Produktionsregeln</span></span></td><td>Ersetzungsregeln der Form links → rechts</td><td class="mono">S → 1A</td></tr>
+        <tr><td><b>S</b> Startsymbol</td><td>Nichtterminal, mit dem jede <span class="luecke" style="--b:26mm"><span class="loes">Ableitung</span></span> beginnt</td><td class="mono">S</td></tr>
+      </table>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Wörter einer Sprache erkennen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Σ = {0, 1}. Die Sprache L enthält alle Binärzahlen ohne führende Nullen.</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> alle Wörter <b class="op">an</b>, die zu L gehören. <span class="afb">AFB I</span></p>
+      <div class="ankreuzen nebeneinander mono">
+        <span class="richtig">0</span><span class="richtig">101</span><span>011</span><span class="richtig">1100</span><span>ε</span><span>102</span><span class="richtig">10</span><span>00</span>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Begründe</b>, warum L unendlich viele Wörter enthält, obwohl Σ nur zwei Zeichen hat. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Jedes Wort ist endlich, aber beliebig lang: 1, 10, 100, 1000, … Man kann immer ein weiteres Zeichen anhängen.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Grammatiken: Wörter ableiten und Regeln entwerfen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Wörter ableiten</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten-60-40">
+<pre class="code neutral">N = {S, A}   T = {0, 1}   Start S
+P:  S → 0 | 1A    A → 0A | 1A | ε</pre>
+        <div class="info"><b>Ableiten</b> bis nur Terminale übrig sind:<br><span class="mono">S ⇒ 1A ⇒ 10A ⇒ 101A ⇒ 101</span></div>
+      </div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Leite</b> das Wort <span class="mono">1100</span> mit dieser Grammatik <b class="op">ab</b>. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt mono" style="--z:1"><span class="loes">S ⇒ 1A ⇒ 11A ⇒ 110A ⇒ 1100A ⇒ 1100</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Begründe</b>, warum sich <span class="mono">011</span> nicht ableiten lässt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Ein Wort, das mit 0 beginnt, entsteht nur über S → 0. Danach ist kein Nichtterminal mehr übrig, die Ableitung endet bei „0“.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Eine Grammatik entwerfen</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Entwirf</b> allein eine Grammatik für alle Wörter über {a, b}, die mit <span class="mono">b</span> enden. <span class="afb">AFB III</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:1"><span class="loes">N = {S}   T = {a, b}   Start S   P:  S → aS | bS | b</span></div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Tauscht</b> eure Grammatiken <b class="op">aus</b> und <b class="op">leitet</b> mit der Grammatik eures Partners das Wort <span class="mono">abb</span> <b class="op">ab</b>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt mono" style="--z:1"><span class="loes">S ⇒ aS ⇒ abS ⇒ abb</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe">
+      <header><span class="badge">A5</span><h2>Backus-Naur-Form</h2><span class="zusatz">Leistungskurs</span>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+<pre class="code neutral">&lt;zuweisung&gt; ::= &lt;name&gt; "=" &lt;zahl&gt;
+&lt;name&gt;      ::= &lt;buchstabe&gt; | &lt;buchstabe&gt; &lt;name&gt;
+&lt;zahl&gt;      ::= &lt;ziffer&gt; | &lt;ziffer&gt; &lt;zahl&gt;
+&lt;ziffer&gt;    ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"</pre>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> alle Zuweisungen <b class="op">an</b>, die nach dieser BNF gültig sind. <span class="afb">AFB II</span></p>
+      <div class="ankreuzen nebeneinander mono">
+        <span class="richtig">x = 42</span><span>42 = x</span><span class="richtig">abc = 7</span><span>x = 4a</span><span>x = y</span><span>x =</span>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Ändere</b> die erste Regel so, dass rechts auch ein Name stehen darf (<span class="mono">x = y</span>). <span class="afb">AFB III</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:1"><span class="loes">&lt;zuweisung&gt; ::= &lt;name&gt; "=" &lt;zahl&gt; | &lt;name&gt; "=" &lt;name&gt;</span></div>
+      </div>
+    </section>
+
+    <!-- A6 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A6</span><h2>Chomsky-Hierarchie</h2><span class="zusatz">Leistungskurs</span>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle. Je weiter oben, desto mächtiger ist der Typ. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th class="mitte" style="width:7%">Typ</th><th style="width:22%">Name</th><th style="width:36%">Regelform (vereinfacht)</th><th>erkennbar durch</th></tr>
+        <tr><td class="mitte">0</td><td>unbeschränkt</td><td>beliebig</td><td><span class="loes">Turingmaschine</span></td></tr>
+        <tr><td class="mitte">1</td><td><span class="loes">kontextsensitiv</span></td><td>rechte Seite nicht kürzer als linke</td><td>linear beschränkter Automat</td></tr>
+        <tr><td class="mitte">2</td><td>kontextfrei</td><td><span class="loes">links genau ein Nichtterminal</span></td><td><span class="loes">Kellerautomat</span></td></tr>
+        <tr><td class="mitte">3</td><td><span class="loes">regulär</span></td><td class="mono">A → a, A → aB, A → ε</td><td><span class="loes">endlicher Automat</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Ordne</b> die Grammatik aus A3 begründet in die Hierarchie <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Typ 3 (regulär): Alle Regeln haben die Form A → a, A → aB oder A → ε, z. B. S → 1A, A → ε.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>PyTurtle Block 1 – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="PyTurtle Block 1: Variablen" data-url="https://tinfo.space/students/informatik/algorithmen/pyturtle/block1">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Variablen: Behälter für Werte</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Variablen nutzen, Programme mit Variablen vorhersagen und korrigieren und mit Eingaben rechnen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="270" height="130" viewBox="0 0 270 130" aria-label="Behälter mit der Aufschrift zahl: Der Wert 10 kommt hinein, der alte Wert 5 fällt heraus">
+          <defs>
+            <marker id="v1-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Behälter -->
+          <path d="M95 40 L95 112 Q95 122 105 122 L165 122 Q175 122 175 112 L175 40" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.6"/>
+          <rect x="105" y="92" width="60" height="22" rx="4" fill="#fff" stroke="#1F2433" stroke-width="1.2"/>
+          <text x="135" y="107" text-anchor="middle" font-size="12" class="mono" fill="#1F2433">zahl</text>
+          <!-- neuer Wert -->
+          <rect x="118" y="2" width="34" height="26" rx="4" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+          <text x="135" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2433">10</text>
+          <line x1="135" y1="30" x2="135" y2="70" stroke="#1F2433" stroke-width="2" marker-end="url(#v1-pf)"/>
+          <text x="12" y="20" font-size="11" fill="#5B6272" class="mono">zahl = 10</text>
+          <!-- alter Wert -->
+          <rect x="214" y="66" width="34" height="26" rx="4" fill="#F3F4F7" stroke="#A3A9B5" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="231" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#5B6272">5</text>
+          <path d="M172 62 Q200 50 212 68" fill="none" stroke="#5B6272" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#v1-pf)"/>
+          <text x="231" y="110" text-anchor="middle" font-size="11" fill="#5B6272">alter Wert</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein Behälter mit Namen <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>In der Variable <code>zahl</code> liegt der Wert 5. Jetzt wird <code>zahl = 10</code> ausgeführt.</p>
+        <p><b class="op">Beschreibe</b> mithilfe des Bildes, was mit dem alten Wert 5 passiert.</p>
+        <div class="linien" style="--z:1"><span class="loes">Die 5 verfällt, in zahl liegt nur noch die 10.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Variablen in Python</div>
+      <p class="lueckentext">Eine <b>Variable</b> ist wie ein <span class="luecke" style="--b:24mm"><span class="loes">Behälter</span></span> für einen <span class="luecke" style="--b:18mm"><span class="loes">Wert</span></span>. <code>x = 10</code> erstellt die Variable x, das ist die <span class="luecke" style="--b:26mm"><span class="loes">Definition</span></span>, und gibt ihr den Wert 10, das ist die <span class="luecke" style="--b:26mm"><span class="loes">Zuweisung</span></span>. Weil es ihr erster Wert ist, wird x damit <span class="luecke" style="--b:28mm"><span class="loes">initialisiert</span></span>. Das Zeichen <code>=</code> heißt <span class="luecke" style="--b:40mm"><span class="loes">Zuweisungsoperator</span></span>: Python berechnet zuerst die <span class="luecke" style="--b:18mm"><span class="loes">rechte</span></span> Seite und legt das Ergebnis in der Variable auf der <span class="luecke" style="--b:18mm"><span class="loes">linken</span></span> Seite ab. Namen schreibt man <span class="luecke" style="--b:18mm"><span class="loes">klein</span></span> und <span class="luecke" style="--b:34mm"><span class="loes">selbsterklärend</span></span>.</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Ausgaben vorhersagen</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Notiere</b> für jedes Programm, was Tobi auf den Bildschirm schreibt. Alle Programme beginnen mit <code>import turtle</code> und <code>t = turtle.Turtle()</code>. <span class="afb">AFB I</span></p>
+      <div class="spalten-3" style="margin-left:19px">
+        <div>
+<pre class="code">zahl = <span class="z">5</span>
+t.write(zahl)
+t.forward(<span class="z">50</span>)
+zahl = <span class="z">10</span>
+t.write(zahl)</pre>
+          <div class="linien" style="--z:1"><span class="loes">5, daneben 10</span></div>
+        </div>
+        <div>
+<pre class="code">a = <span class="z">7</span>
+b = <span class="z">3</span>
+summe = a + b
+t.write(<span class="s">"Summe: "</span>)
+t.forward(<span class="z">50</span>)
+t.write(summe)</pre>
+          <div class="linien" style="--z:1"><span class="loes">Summe: 10</span></div>
+        </div>
+        <div>
+<pre class="code">zahl = <span class="z">5</span>
+zahl = zahl + <span class="z">2</span>
+t.write(zahl)</pre>
+          <div class="linien" style="--z:1"><span class="loes">7</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Vorhersagen zu zweit. <b class="op">Erklärt</b> euch gegenseitig, warum <code>zahl = zahl + 2</code> in Mathe falsch wäre, in Python aber sinnvoll ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">In Mathe ist es eine Gleichung ohne Lösung. In Python ist = eine Zuweisung: Der alte Wert 5 plus 2 wird berechnet und als neuer Wert 7 in zahl gespeichert.</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Fehler finden und korrigieren</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 240px 1fr">
+<pre class="code fehler"><span class="k">import</span> turtle
+tobi = turtle.Turtle()
+
+<span class="z">8</span> = zahl
+t.write(zahl)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Markiere</b> die zwei Fehler im Programm und <b class="op">erkläre</b> sie. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Die Variable muss links vom = stehen, der Wert rechts. Die Schildkröte heißt tobi, eine Variable t gibt es nicht.</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Schreibe</b> die beiden Zeilen korrekt auf. <span class="afb">AFB I</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="zeilen" style="--z:2"><span class="loes">zahl = 8
+tobi.write(zahl)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Rechnen, tauschen, Eingaben verarbeiten</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Rechenzeichen in Python</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Es gilt <code>a = 7</code> und <code>b = 3</code>. <b class="op">Berechne</b> jeweils das Ergebnis. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px); table-layout:fixed">
+        <tr><th class="k" style="width:15%">Ausdruck</th><td class="mitte mono">a + b</td><td class="mitte mono">a - b</td><td class="mitte mono">a * b</td><td class="mitte mono">a / b</td><td class="mitte mono">a // b</td><td class="mitte mono">a % b</td><td class="mitte mono">a ** b</td></tr>
+        <tr><th class="k">Name</th><td class="mitte">Addition</td><td class="mitte">Subtraktion</td><td class="mitte" style="font-size:11px">Multiplikation</td><td class="mitte">Division</td><td class="mitte" style="font-size:11px">ganzzahlige Division</td><td class="mitte" style="font-size:11px">Modulo (Rest)</td><td class="mitte" style="font-size:11px">Potenzierung</td></tr>
+        <tr><th class="k">Ergebnis</th><td class="mitte"><span class="loes">10</span></td><td class="mitte"><span class="loes">4</span></td><td class="mitte"><span class="loes">21</span></td><td class="mitte"><span class="loes">2.333…</span></td><td class="mitte"><span class="loes">2</span></td><td class="mitte"><span class="loes">1</span></td><td class="mitte"><span class="loes">343</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b> den Unterschied zwischen <code>/</code> und <code>//</code> am Beispiel. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">/ teilt genau (Kommazahl 2.333…), // gibt nur den ganzzahligen Teil (2) zurück.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Werte vertauschen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Lina möchte die Werte von <code>a</code> und <code>b</code> tauschen, sodass am Ende <code>a == 7</code> und <code>b == 5</code> gilt.</p>
+      <div class="spalten-3" style="grid-template-columns: 130px 1fr 1.25fr">
+<pre class="code fehler">a = <span class="z">5</span>
+b = <span class="z">7</span>
+a = b
+b = a</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Verfolge</b> das Programm. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert mono" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th>Zeile</th><th class="mitte">a</th><th class="mitte">b</th></tr>
+            <tr><td class="k">1</td><td>5</td><td>–</td></tr>
+            <tr><td class="k">2</td><td><span class="loes">5</span></td><td><span class="loes">7</span></td></tr>
+            <tr><td class="k">3</td><td><span class="loes">7</span></td><td><span class="loes">7</span></td></tr>
+            <tr><td class="k">4</td><td><span class="loes">7</span></td><td><span class="loes">7</span></td></tr>
+          </table>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Korrigiere</b> das Programm mit einer <b>Hilfsvariable</b> <code>hilf</code>. <span class="afb">AFB II</span></p>
+          <div class="codefeld" style="margin-left:19px">
+            <div class="kopfzeile">a = 5
+b = 7</div>
+            <div class="zeilen" style="--z:3"><span class="loes">hilf = a
+a = b
+b = hilf</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erkläre</b> mithilfe der Tabelle, warum das Tauschen misslingt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">In Zeile 3 wird die 5 in a überschrieben und geht verloren, danach haben beide den Wert 7.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe">
+      <header><span class="badge">A5</span><h2>Eingaben von Usern</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 230px 1fr">
+<pre class="code">zahl = int(input())
+zahl = zahl + <span class="z">10</span>
+t.write(zahl)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib an</b>, was Tobi schreibt, wenn der User 32 eintippt. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">42</span></div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum <code>input()</code> hier in <code>int( )</code> stehen muss. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">input() liefert Text; erst int() macht daraus eine Zahl zum Rechnen.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A6 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A6</span><h2>Drei Kreise mit einer Variable</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+<pre class="code">radius = <span class="luecke" style="--b:22mm"><span class="loes">50</span></span>
+t.circle(radius)
+t.penup()
+t.forward(<span class="z">150</span>)
+t.pendown()
+radius = <span class="luecke" style="--b:36mm"><span class="loes">radius + 10</span></span>
+t.circle(<span class="luecke" style="--b:22mm"><span class="loes">radius</span></span>)
+t.penup()
+t.forward(<span class="z">150</span>)
+t.pendown()
+radius = <span class="luecke" style="--b:36mm"><span class="loes">radius + 10</span></span>
+t.circle(radius)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span>Das Programm soll drei Kreise nebeneinander zeichnen: Radius 50, dann jeweils 10 größer. <b class="op">Ergänzt</b> die Lücken zu zweit. <span class="afb">AFB II</span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Gib</b> die Radien der drei Kreise <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">50, 60 und 70</span></div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Begründe</b>, dass sich die Kreise bei <code>t.forward(150)</code> nicht überschneiden. <span class="afb">AFB III</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">Nachbarkreise berühren sich erst bei 60 + 70 = 130 Abstand (Summe der Radien). 150 ist mehr.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Datenpakete – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Netzwerke" data-thema="Datenpakete" data-url="https://tinfo.space/students/informatik/netzwerke/datenpakete">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Datenpakete: Wie reisen Daten durchs Netz?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann erklären, warum Daten in Pakete zerlegt werden, ein Datenpaket beschreiben und IP und TCP unterscheiden.</p>
+
+    <!-- Einstieg: Haus per Post -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="124" viewBox="0 0 250 124" aria-label="Ein Haus wird in vier nummerierte Pakete zerlegt und beim Empfänger wieder aufgebaut">
+          <defs>
+            <marker id="dp-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Haus links -->
+          <path d="M10 60 L40 34 L70 60 Z" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+          <rect x="16" y="60" width="48" height="38" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+          <rect x="34" y="76" width="12" height="22" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.1"/>
+          <text x="40" y="116" text-anchor="middle" font-size="11" fill="#5B6272">Absender</text>
+          <line x1="76" y1="70" x2="94" y2="70" stroke="#1F2433" stroke-width="2" marker-end="url(#dp-pf)"/>
+          <!-- Pakete -->
+          <g stroke="#3F8CF0" stroke-width="1.4" fill="#EAF2FD">
+            <rect x="100" y="38" width="22" height="22" rx="3"/><rect x="128" y="38" width="22" height="22" rx="3"/>
+            <rect x="100" y="66" width="22" height="22" rx="3"/><rect x="128" y="66" width="22" height="22" rx="3"/>
+          </g>
+          <g font-size="12" font-weight="700" fill="#1F63C6" text-anchor="middle">
+            <text x="111" y="54">1</text><text x="139" y="54">2</text><text x="111" y="82">3</text><text x="139" y="82">4</text>
+          </g>
+          <text x="125" y="116" text-anchor="middle" font-size="11" fill="#5B6272">Pakete</text>
+          <line x1="156" y1="70" x2="174" y2="70" stroke="#1F2433" stroke-width="2" marker-end="url(#dp-pf)"/>
+          <!-- Haus rechts -->
+          <path d="M180 60 L210 34 L240 60 Z" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+          <rect x="186" y="60" width="48" height="38" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+          <rect x="204" y="76" width="12" height="22" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.1"/>
+          <text x="210" y="116" text-anchor="middle" font-size="11" fill="#5B6272">Empfänger</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein Haus per Post <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Du willst ein ganzes <b>Haus</b> per Post verschicken. Kein Lieferwagen ist groß genug. Also zerlegst du es in viele kleine Pakete.</p>
+        <p><b class="op">Nenne</b> zwei Dinge, die du beilegen musst, damit der Empfänger das Haus wieder aufbauen kann.</p>
+        <div class="linien" style="--z:1"><span class="loes">Eine Nummer auf jedem Teil und eine Bauanleitung.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Aufbau eines Datenpakets</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>Nutzdaten</span><span>Ziel-Adresse</span><span>Paketnummer</span><span>Absender-Adresse</span><span>Prüfsumme</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die fünf Teile des Datenpakets mit Begriffen aus dem Wortspeicher. <span class="afb">AFB I</span></p>
+      <svg width="640" height="81" viewBox="0 4 660 84" aria-label="Datenpaket mit fünf Feldern: von A, an B, Nummer 3, Inhalt WEL, Prüfwert; darunter Schreiblinien" style="margin-left:19px">
+        <rect x="4" y="8" width="180" height="44" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+        <rect x="184" y="8" width="136" height="44" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+        <rect x="320" y="8" width="122" height="44" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <rect x="442" y="8" width="100" height="44" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+        <rect x="542" y="8" width="110" height="44" rx="6" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4" stroke-dasharray="1.5 3"/>
+        <g font-size="12" fill="#1F2433" text-anchor="middle" class="mono">
+          <text x="94" y="35">von: A</text><text x="252" y="35">an: B</text><text x="381" y="35">Nr. 3</text>
+          <text x="492" y="35">„WEL“</text><text x="597" y="35">Prüfwert</text>
+        </g>
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="8" y1="82" x2="180" y2="82"/><line x1="188" y1="82" x2="316" y2="82"/><line x1="324" y1="82" x2="438" y2="82"/>
+          <line x1="446" y1="82" x2="538" y2="82"/><line x1="546" y1="82" x2="650" y2="82"/>
+        </g>
+        <g class="loes" font-size="11.5" text-anchor="middle">
+          <text x="94" y="78">Absender-Adresse</text><text x="252" y="78">Ziel-Adresse</text><text x="381" y="78">Paketnummer</text>
+          <text x="492" y="78">Nutzdaten</text><text x="597" y="78">Prüfsumme</text>
+        </g>
+      </svg>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum jedes einzelne Paket die Ziel-Adresse tragen muss. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Jedes Paket wird einzeln und evtl. auf einem anderen Weg verschickt. Jeder Router muss am Paket selbst sehen, wohin es soll.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Paketvermittlung</div>
+      <p class="lueckentext">Große Daten wie ein Video oder eine Website werden in viele kleine <span class="luecke" style="--b:34mm"><span class="loes">Datenpakete</span></span> zerlegt. Jedes Paket enthält neben den <span class="luecke" style="--b:28mm"><span class="loes">Nutzdaten</span></span> die Absender-Adresse, die <span class="luecke" style="--b:30mm"><span class="loes">Ziel-Adresse</span></span> und eine <span class="luecke" style="--b:24mm"><span class="loes">Nummer</span></span>. Die Pakete werden <span class="luecke" style="--b:24mm"><span class="loes">einzeln</span></span> verschickt, eventuell auf <span class="luecke" style="--b:36mm"><span class="loes">unterschiedlichen Wegen</span></span>. Das Zielgerät setzt sie anhand der <span class="luecke" style="--b:26mm"><span class="loes">Nummern</span></span> wieder zusammen.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Pakete auf der Reise</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 345px 1fr">
+        <svg width="345" height="128" viewBox="0 0 345 128" aria-label="Netz aus Rechner A, vier Routern R1 bis R4 und Rechner B">
+          <g stroke="#A3A9B5" stroke-width="2">
+            <line x1="50" y1="64" x2="120" y2="24"/><line x1="50" y1="64" x2="120" y2="104"/>
+            <line x1="120" y1="24" x2="230" y2="24"/><line x1="120" y1="104" x2="230" y2="104"/>
+            <line x1="120" y1="24" x2="230" y2="104"/>
+            <line x1="230" y1="24" x2="300" y2="64"/><line x1="230" y1="104" x2="300" y2="64"/>
+          </g>
+          <rect x="8" y="46" width="44" height="36" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <text x="30" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#1F63C6">A</text>
+          <g fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4">
+            <circle cx="120" cy="24" r="15"/><circle cx="120" cy="104" r="15"/><circle cx="230" cy="24" r="15"/><circle cx="230" cy="104" r="15"/>
+          </g>
+          <g font-size="10.5" fill="#1F2433" text-anchor="middle">
+            <text x="120" y="28">R1</text><text x="120" y="108">R2</text><text x="230" y="28">R3</text><text x="230" y="108">R4</text>
+          </g>
+          <rect x="298" y="46" width="44" height="36" rx="5" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.5"/>
+          <text x="320" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#1E8449">B</text>
+        </svg>
+        <div>
+          <p class="mb">Rechner A schickt eine Nachricht in vier Paketen an B. Die Pakete nehmen verschiedene Wege. So kommen sie bei B an (Beispiel):</p>
+          <svg width="282" height="62" viewBox="0 0 282 62" aria-label="Ankunft bei B: Paket 3 WEL, Paket 1 HAL, Paket 4 T!, Paket 2 LO mit Leerzeichen">
+            <g fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4">
+              <rect x="1" y="2" width="64" height="40" rx="4"/><rect x="73" y="2" width="64" height="40" rx="4"/>
+              <rect x="145" y="2" width="64" height="40" rx="4"/><rect x="217" y="2" width="64" height="40" rx="4"/>
+            </g>
+            <g font-size="10.5" fill="#C77A0A" text-anchor="middle" font-weight="600">
+              <text x="33" y="16">Nr. 3</text><text x="105" y="16">Nr. 1</text><text x="177" y="16">Nr. 4</text><text x="249" y="16">Nr. 2</text>
+            </g>
+            <g font-size="12" fill="#1F2433" text-anchor="middle" class="mono">
+              <text x="33" y="34">WEL</text><text x="105" y="34">HAL</text><text x="177" y="34">T!</text><text x="249" y="34">LO_</text>
+            </g>
+            <text x="141" y="58" text-anchor="middle" font-size="10.5" fill="#5B6272">„_“ steht für ein Leerzeichen</text>
+          </svg>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Setze</b> die Nachricht in der richtigen Reihenfolge <b class="op">zusammen</b>. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">HALLO WELT!</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b> mit der Abbildung, warum Paket 3 vor Paket 1 ankommen kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Die Pakete nehmen unterschiedliche Wege, z. B. über R1 und R3 oder über R2 und R4. Ein Weg kann kürzer oder weniger belastet sein.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Wenn etwas schiefgeht: TCP/IP sorgt für Ordnung</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Was kann schiefgehen?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jedem Problem die passende Lösung im Internet <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 1 Ein Paket geht verloren.</div>
+        <div class="eintrag"><b>A</b> Router wählen einen anderen Weg.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 2 Pakete kommen in falscher Reihenfolge an.</div>
+        <div class="eintrag"><b>B</b> Eine Prüfsumme zeigt den Fehler.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 3 Ein Paket wurde beschädigt.</div>
+        <div class="eintrag"><b>C</b> Fehlendes wird neu angefordert.</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 4 Ein Weg ist gestört.</div>
+        <div class="eintrag"><b>D</b> Paketnummern ordnen die Pakete.</div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span>In A2 ist Paket 2 unterwegs verloren gegangen. <b class="op">Beschreibe</b>, woran B das merkt und was dann passiert. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Zwischen Nr. 1 und Nr. 3 fehlt eine Nummer. B bestätigt Nr. 2 nicht, A schickt Paket 2 noch einmal.</span></div>
+    </section>
+
+    <!-- Merke TCP/IP -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> TCP/IP</div>
+      <p class="lueckentext">Im Internet teilen sich zwei Protokolle die Arbeit. <b>IP</b> (<i>Internet Protocol</i>) kümmert sich um die <span class="luecke" style="--b:32mm"><span class="loes">Adressierung</span></span> und den <span class="luecke" style="--b:20mm"><span class="loes">Weg</span></span> der Pakete. <b>TCP</b> (<i>Transmission Control Protocol</i>) sorgt dafür, dass alle Pakete <span class="luecke" style="--b:30mm"><span class="loes">vollständig</span></span> und in der richtigen <span class="luecke" style="--b:30mm"><span class="loes">Reihenfolge</span></span> ankommen.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>IP oder TCP?</h2><span class="zusatz">a) allein, b) zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> für jede Aufgabe <b class="op">an</b>, welches Protokoll sie übernimmt. <span class="afb">AFB II</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Kreuze und <b class="op">klärt</b> Unterschiede mit dem Merkkasten. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th>Aufgabe im Netz</th><th class="kreuz">IP</th><th class="kreuz">TCP</th></tr>
+        <tr><td>Auf jedes Paket kommt die Adresse des Zielrechners.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>Fehlende Pakete werden beim Absender neu angefordert.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>Router finden einen Weg für das Paket zum Ziel.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>Der Empfänger bestätigt, welche Pakete angekommen sind.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Planspiel auswerten</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <p class="mb">Im Planspiel stecken „Rechner“ eine zerlegte Nachricht in nummerierte Umschläge, „Drucker“ setzen sie stumm wieder zusammen.</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Notiert</b>, was in jeder Phase schiefgehen konnte und wie das Internet es löst. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:18%">Phase</th><th style="width:41%">Das konnte schiefgehen</th><th>So löst es das Internet</th></tr>
+        <tr><td class="k">Erstellen</td><td><span class="loes">Umschlag ohne Nummer oder falsche Zieladresse</span></td><td><span class="loes">feste Regeln: jedes Paket bekommt Nummer und Adressen</span></td></tr>
+        <tr><td class="k">Versenden</td><td><span class="loes">Umschlag fällt herunter oder geht verloren</span></td><td><span class="loes">Empfang bestätigen, Fehlendes neu anfordern</span></td></tr>
+        <tr><td class="k">Zusammen­setzen</td><td><span class="loes">Zettel in falscher Reihenfolge, Text unleserlich</span></td><td><span class="loes">nach Paketnummern sortieren, Prüfsumme</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span>Ben meint: „Ein Video als ein einziges großes Paket zu verschicken, wäre einfacher.“ <b class="op">Beurteilt</b> seine Aussage mit zwei Argumenten. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Nicht sinnvoll: Ist ein Teil verloren oder beschädigt, muss das ganze Video neu gesendet werden. Bei Störungen kann es nicht auf andere Wege ausweichen.</span></div>
+    </section>
+
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Fraktale – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Fraktale" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/fortgeschritten/fraktale">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Fraktale: Selbstähnlichkeit rekursiv erzeugen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Selbstähnlichkeit erklären, in fraktalen Funktionen Basisfall und Rekursionsfall benennen und Anzahlen und Längen von Fraktalen berechnen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="268" height="96" viewBox="0 0 268 96" aria-label="Sierpinski-Dreieck in den Stufen 0, 1 und 2">
+          <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3" stroke-linejoin="round">
+            <polygon points="4.0,72.0 80.0,72.0 42.0,6.2"/>
+            <polygon points="96.0,72.0 134.0,72.0 115.0,39.1"/>
+            <polygon points="134.0,72.0 172.0,72.0 153.0,39.1"/>
+            <polygon points="115.0,39.1 153.0,39.1 134.0,6.2"/>
+            <polygon points="188.0,72.0 207.0,72.0 197.5,55.5"/>
+            <polygon points="207.0,72.0 226.0,72.0 216.5,55.5"/>
+            <polygon points="197.5,55.5 216.5,55.5 207.0,39.1"/>
+            <polygon points="226.0,72.0 245.0,72.0 235.5,55.5"/>
+            <polygon points="245.0,72.0 264.0,72.0 254.5,55.5"/>
+            <polygon points="235.5,55.5 254.5,55.5 245.0,39.1"/>
+            <polygon points="207.0,39.1 226.0,39.1 216.5,22.6"/>
+            <polygon points="226.0,39.1 245.0,39.1 235.5,22.6"/>
+            <polygon points="216.5,22.6 235.5,22.6 226.0,6.2"/>
+          </g>
+          <g font-size="11" fill="#5B6272" text-anchor="middle">
+            <text x="42" y="90">Stufe 0</text><text x="134" y="90">Stufe 1</text><text x="226" y="90">Stufe 2</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Das Sierpinski-Dreieck <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Ein Teil sieht aus wie das Ganze – wie beim Farnblatt.</p>
+        <p><b class="op">Beschreibe</b>, wie Stufe 2 aus Stufe 1 entsteht.</p>
+        <div class="linien" style="--z:2"><span class="loes">Stufe 2 besteht aus drei verkleinerten Kopien von Stufe 1: eine oben, zwei nebeneinander unten.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Fraktal und Rekursion</div>
+      <p class="lueckentext">Ein <b>Fraktal</b> ist ein Gebilde, das aus <span class="luecke" style="--b:40mm"><span class="loes">verkleinerten Kopien</span></span> von sich selbst besteht. Diese Eigenschaft heißt <span class="luecke" style="--b:36mm"><span class="loes">Selbstähnlichkeit</span></span>. Sie passt perfekt zur <b>Rekursion</b>: Eine Funktion ruft sich selbst mit einem <span class="luecke" style="--b:28mm"><span class="loes">kleineren</span></span> Problem auf (<span class="luecke" style="--b:34mm"><span class="loes">Rekursionsfall</span></span>), bis die Abbruchbedingung, der <span class="luecke" style="--b:24mm"><span class="loes">Basisfall</span></span>, erreicht ist.</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Das Sierpinski-Programm analysieren</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+<pre class="code"><span class="k">def</span> <span class="f">sierpinski</span>(n):
+    <span class="k">if</span> n == <span class="z">0</span>:
+        <span class="k">return</span> [<span class="s">"*"</span>]                   <span class="loes">← Basisfall</span>
+    klein = sierpinski(n - <span class="z">1</span>)          <span class="loes">← Rekursionsfall</span>
+    rand = <span class="s">" "</span> * (len(klein[<span class="z">0</span>]) // <span class="z">2</span> + <span class="z">1</span>)
+    oben = [rand + zeile + rand <span class="k">for</span> zeile <span class="k">in</span> klein]
+    unten = [zeile + <span class="s">" "</span> + zeile <span class="k">for</span> zeile <span class="k">in</span> klein]
+    <span class="k">return</span> oben + unten</pre>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Beschrifte</b> im Code rechts die Zeile mit dem Basisfall und die Zeile mit dem Rekursionsfall. <span class="afb">AFB I</span></p>
+      <div class="spalten" style="grid-template-columns: 210px 1fr">
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Trage</b> die Ausgabe von <code>sierpinski(2)</code> <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert mono" style="width:auto; margin-left:19px">
+            <tr><td class="mitte" style="width:22px"></td><td style="width:22px"></td><td style="width:22px"></td><td style="width:22px"><span class="loes">*</span></td><td style="width:22px"></td><td style="width:22px"></td><td style="width:22px"></td></tr>
+            <tr><td class="mitte"></td><td></td><td><span class="loes">*</span></td><td></td><td><span class="loes">*</span></td><td></td><td></td></tr>
+            <tr><td class="mitte"></td><td><span class="loes">*</span></td><td></td><td></td><td></td><td><span class="loes">*</span></td><td></td></tr>
+            <tr><td class="mitte"><span class="loes">*</span></td><td></td><td><span class="loes">*</span></td><td></td><td><span class="loes">*</span></td><td></td><td><span class="loes">*</span></td></tr>
+          </table>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Ergänze</b> die Tabelle und <b class="op">beschreibe</b>, wie sich beide Größen von Stufe zu Stufe ändern. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th style="width:30%">Stufe n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+            <tr><td class="k">Zeilen</td><td>1</td><td><span class="loes">2</span></td><td><span class="loes">4</span></td><td><span class="loes">8</span></td><td><span class="loes">16</span></td></tr>
+            <tr><td class="k">Sterne</td><td>1</td><td><span class="loes">3</span></td><td><span class="loes">9</span></td><td><span class="loes">27</span></td><td><span class="loes">81</span></td></tr>
+          </table>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">Zeilen verdoppeln sich (2ⁿ), Sterne verdreifachen sich (3ⁿ).</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Sterne rekursiv zählen</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 1.15fr 1fr">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Stelle</b> die Rekursionsgleichung für die Sternzahl <b class="op">auf</b>. <span class="afb">AFB II</span></p>
+          <div class="fall" style="margin-left:19px">
+            <span class="lhs">sterne(n) =</span><span class="klammer"></span>
+            <div class="zeilen">
+              <div class="zeile"><span class="feld-l"><span class="loes">1</span></span><span class="bed">für n = 0</span></div>
+              <div class="zeile"><span class="feld-l"><span class="loes">3 · sterne(n − 1)</span></span><span class="bed">für n &gt; 0</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Implementiere</b> sie rekursiv. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"><span class="k">def</span> anzahl_sterne(n):</div>
+            <div class="zeilen" style="--z:3"><span class="loes">    if n == 0:
+        return 1
+    return 3 * anzahl_sterne(n - 1)</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt"><span class="tb">c)</span><b class="op">Vergleicht</b> eure Funktionen. <b class="op">Erläutert</b> mit dem Bauplan des Dreiecks, warum die Anzahl 3ⁿ beträgt. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Jede Stufe = 3 Kopien der vorigen → die Sternzahl verdreifacht sich n-mal: 1 · 3 · … · 3 = 3ⁿ.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Koch-Kurve, Baum und Cantor-Menge berechnen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Die Koch-Kurve nachrechnen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Das mittlere Drittel jeder Strecke wird durch zwei Seiten eines gleichseitigen Dreiecks ersetzt.</p>
+      <svg width="640" height="76" viewBox="0 2 640 76" aria-label="Koch-Kurve in den Stufen 0, 1 und 2">
+        <g fill="none" stroke="#1F2433" stroke-width="1.8" stroke-linejoin="round">
+          <polyline points="10.0,60.0 190.0,60.0"/>
+          <polyline points="230.0,60.0 290.0,60.0 320.0,8.0 350.0,60.0 410.0,60.0"/>
+          <polyline points="450.0,60.0 470.0,60.0 480.0,42.7 490.0,60.0 510.0,60.0 520.0,42.7 510.0,25.4 530.0,25.4 540.0,8.0 550.0,25.4 570.0,25.4 560.0,42.7 570.0,60.0 590.0,60.0 600.0,42.7 610.0,60.0 630.0,60.0"/>
+        </g>
+        <g stroke="#3F8CF0" stroke-width="1.2" stroke-dasharray="3 2">
+          <line x1="290" y1="66" x2="290" y2="56"/><line x1="350" y1="66" x2="350" y2="56"/>
+        </g>
+        <g font-size="11" fill="#5B6272" text-anchor="middle">
+          <text x="100" y="76">Stufe 0</text><text x="320" y="76">Stufe 1</text><text x="540" y="76">Stufe 2</text>
+        </g>
+      </svg>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle für die Startlänge 1 (Länge auf drei Nachkommastellen). <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:24%">Stufe n</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>allgemein</th></tr>
+        <tr><td class="k">Anzahl Strecken</td><td>1</td><td><span class="loes">4</span></td><td><span class="loes">16</span></td><td><span class="loes">64</span></td><td><span class="loes">256</span></td><td><span class="loes">4ⁿ</span></td></tr>
+        <tr><td class="k">Gesamtlänge</td><td>1</td><td><span class="loes">1,333</span></td><td><span class="loes">1,778</span></td><td><span class="loes">2,370</span></td><td><span class="loes">3,160</span></td><td><span class="loes">(4/3)ⁿ</span></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Erkläre</b>, warum die Koch-Kurve unendlich lang wird und trotzdem immer auf dasselbe Blatt passt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Je Stufe Faktor 4/3 &gt; 1 → Länge wächst unbegrenzt; die Kurve bleibt aber über der Startstrecke.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Ein Baum als Text</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 365px 1fr">
+        <div>
+<pre class="code"><span class="k">def</span> <span class="f">baum</span>(tiefe, laenge, ebene=<span class="z">0</span>):
+    einrueckung = <span class="s">"    "</span> * ebene
+    <span class="k">if</span> tiefe == <span class="z">0</span>:
+        print(einrueckung + <span class="s">"Blatt"</span>)
+        <span class="k">return</span>
+    print(einrueckung + <span class="s">f"Ast (Länge {laenge})"</span>)
+    baum(tiefe - <span class="z">1</span>, laenge // <span class="z">2</span>, ebene + <span class="z">1</span>)
+    baum(tiefe - <span class="z">1</span>, laenge // <span class="z">2</span>, ebene + <span class="z">1</span>)</pre>
+          <p class="teil mt"><span class="tb">b)</span><b class="op">Implementiere</b> eine Funktion, die die Blätter zählt. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"><span class="k">def</span> blaetter(tiefe):</div>
+            <div class="zeilen" style="--z:3"><span class="loes">    if tiefe == 0:
+        return 1
+    return 2 * blaetter(tiefe - 1)</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> die Ausgabe von <code>baum(2, 80)</code> <b class="op">an</b>. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="zeilen" style="--z:7"><span class="loes">Ast (Länge 80)
+    Ast (Länge 40)
+        Blatt
+        Blatt
+    Ast (Länge 40)
+        Blatt
+        Blatt</span></div>
+          </div>
+          <p class="teil mt"><span class="tb">c)</span><b class="op">Gib</b> Blätter und Äste für Tiefe 10 <b class="op">an</b>. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">2¹⁰ = 1024 Blätter, 1023 Äste</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Die Cantor-Menge</h2>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="spalten" style="grid-template-columns: 1fr 1fr">
+        <div>
+          <p class="teil"><span class="tb">a)</span>Pro Stufe bleiben ⅔ der Länge übrig. <b class="op">Implementiere</b> eine Schleife, die die erste Stufe mit einer Gesamtlänge unter 0,01 findet. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile">laenge = 1
+stufe = 0</div>
+            <div class="zeilen" style="--z:3"><span class="loes">while laenge &gt;= 0.01:
+    laenge = laenge * 2 / 3
+    stufe += 1</span></div>
+          </div>
+          <p class="mt-s" style="margin-left:19px">Ergebnis: Stufe <span class="luecke" style="--b:14mm"><span class="loes">12</span></span></p>
+        </div>
+        <div>
+          <svg width="320" height="78" viewBox="0 0 320 78" aria-label="Cantor-Menge in den Stufen 0 bis 3">
+            <g fill="#F2A12E" stroke="#1F2433" stroke-width="0.8">
+              <rect x="60.0" y="4" width="243.0" height="9"/>
+              <rect x="60.0" y="24" width="81.0" height="9"/><rect x="222.0" y="24" width="81.0" height="9"/>
+              <rect x="60.0" y="44" width="27.0" height="9"/><rect x="114.0" y="44" width="27.0" height="9"/><rect x="222.0" y="44" width="27.0" height="9"/><rect x="276.0" y="44" width="27.0" height="9"/>
+              <rect x="60.0" y="64" width="9.0" height="9"/><rect x="78.0" y="64" width="9.0" height="9"/><rect x="114.0" y="64" width="9.0" height="9"/><rect x="132.0" y="64" width="9.0" height="9"/><rect x="222.0" y="64" width="9.0" height="9"/><rect x="240.0" y="64" width="9.0" height="9"/><rect x="276.0" y="64" width="9.0" height="9"/><rect x="294.0" y="64" width="9.0" height="9"/>
+            </g>
+            <g font-size="11" fill="#5B6272"><text x="0" y="13">Stufe 0</text><text x="0" y="33">Stufe 1</text><text x="0" y="53">Stufe 2</text><text x="0" y="73">Stufe 3</text></g>
+          </svg>
+          <p class="teil mt-s"><span class="tb">b)</span><b class="op">Beurteile</b> die Aussage „Am Ende bleibt nichts übrig.“ <b class="op">Tauscht</b> eure Urteile zu zweit <b class="op">aus</b>. <span class="afb">AFB III</span></p>
+          <div class="linien eingerueckt" style="--z:4"><span class="loes">Teils richtig: Die Länge (2/3)ⁿ geht gegen 0, aber unendlich viele Punkte bleiben übrig, z. B. alle Endpunkte 0, ⅓, ⅔, 1 …</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

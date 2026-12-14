@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Eingabe mit input() – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Eingabe mit input()" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/einsteiger/eingabe">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Eingabe mit input(): Programme, die nachfragen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Werte mit <code>input()</code> einlesen, Eingaben in Zahlen umwandeln und eine Eingabe mit <code>if</code> prüfen.</p>
+
+    <!-- Einstieg: Konsole -->
+    <div class="einstieg">
+      <figure>
+        <svg width="270" height="128" viewBox="0 0 270 128" aria-label="Konsole: Das Programm fragt nach dem Namen, der Nutzer tippt Mia, das Programm antwortet Hallo Mia">
+          <!-- Fenster -->
+          <rect x="4" y="6" width="262" height="116" rx="7" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+          <path d="M4 26 L266 26" stroke="#1F2433" stroke-width="1.2"/>
+          <circle cx="18" cy="16" r="3.5" fill="none" stroke="#1F2433" stroke-width="1.1"/>
+          <circle cx="30" cy="16" r="3.5" fill="none" stroke="#1F2433" stroke-width="1.1"/>
+          <circle cx="42" cy="16" r="3.5" fill="none" stroke="#1F2433" stroke-width="1.1"/>
+          <text x="150" y="20" text-anchor="middle" font-size="11" fill="#5B6272">Konsole</text>
+          <!-- Zeilen -->
+          <text x="16" y="52" font-size="12.5" class="mono" fill="#1F2433">Wie heißt du?</text>
+          <rect x="126" y="38" width="50" height="20" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3" stroke-dasharray="4 2"/>
+          <text x="151" y="52" text-anchor="middle" font-size="12.5" font-weight="700" class="mono" fill="#1F63C6">Mia</text>
+          <text x="16" y="82" font-size="12.5" class="mono" fill="#1F2433">Hallo Mia</text>
+          <!-- Hinweise -->
+          <text x="186" y="52" font-size="11" fill="#1F63C6">← getippt</text>
+          <text x="104" y="82" font-size="11" fill="#5B6272">← Antwort</text>
+          <text x="16" y="110" font-size="11" class="mono" fill="#5B6272">name = input("Wie heißt du? ")</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Das Programm fragt nach <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Bisher standen alle Werte fest im Code. Jetzt gibt der <b>Nutzer</b> sie beim Ausführen ein.</p>
+        <p><b class="op">Nenne</b> zwei Programme aus deinem Alltag, die dich nach einer Eingabe fragen.</p>
+        <div class="linien" style="--z:2"><span class="loes">z. B. Login (Benutzername, Passwort), Suchfeld einer Suchmaschine, Taschenrechner-App, Navi (Zieladresse).</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>input() liefert immer Text</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+        <div>
+<pre class="code">a = input(<span class="s">"Erste Zahl: "</span>)
+b = input(<span class="s">"Zweite Zahl: "</span>)</pre>
+          <p class="mt-s">Der Nutzer tippt zuerst <b>8</b>, dann <b>5</b>.</p>
+          <div class="tipp mt-s"><b>Tipp:</b> Text steht in Python in Anführungszeichen, z. B. <code>"8"</code>. Eine Zahl steht ohne, z. B. <code>8</code>.</div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> den Wert jedes Ausdrucks und seinen Datentyp (<code>str</code> oder <code>int</code>). <span class="afb">AFB II</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th style="width:42%">Ausdruck</th><th>Wert</th><th style="width:24%">Datentyp</th></tr>
+            <tr><td class="mono">a</td><td class="mono"><span class="loes">"8"</span></td><td class="mono"><span class="loes">str</span></td></tr>
+            <tr><td class="mono">a + b</td><td class="mono"><span class="loes">"85"</span></td><td class="mono"><span class="loes">str</span></td></tr>
+            <tr><td class="mono">int(a)</td><td class="mono"><span class="loes">8</span></td><td class="mono"><span class="loes">int</span></td></tr>
+            <tr><td class="mono">int(a) + int(b)</td><td class="mono"><span class="loes">13</span></td><td class="mono"><span class="loes">int</span></td></tr>
+            <tr><td class="mono">int(b) * 2</td><td class="mono"><span class="loes">10</span></td><td class="mono"><span class="loes">int</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b>, warum <code>a + b</code> nicht 13 ergibt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">input() liefert Text. Bei Text bedeutet + aneinanderhängen: "8" + "5" ergibt "85". Zum Rechnen muss man mit int() umwandeln.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Eingabe mit input()</div>
+      <p class="lueckentext"><code>input("Frage")</code> zeigt die Frage an und wartet, bis der Nutzer etwas eintippt. Das Ergebnis ist immer ein <span class="luecke" style="--b:26mm"><span class="loes">String (Text)</span></span>, auch wenn man eine Zahl eintippt. Zum Rechnen wandelt man mit <span class="luecke" style="--b:22mm"><span class="loes mono">int()</span></span> in eine ganze Zahl um. Kürzer geht es direkt: <code>a =</code> <span class="luecke" style="--b:44mm"><span class="loes mono">int(input("Zahl: "))</span></span>. Gibt der Nutzer etwas ein, das keine Zahl ist, z. B. <code>int("acht")</code>, dann <span class="luecke" style="--b:26mm"><span class="loes">stürzt</span></span> das Programm ab.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Ein- und Ausgabe vorhersagen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+<pre class="code">a = int(input(<span class="s">"Erste Zahl: "</span>))
+b = int(input(<span class="s">"Zweite Zahl: "</span>))
+print(<span class="s">"Summe:"</span>, a + b)
+print(<span class="s">"Produkt:"</span>, a * b)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span>Der Nutzer tippt <b>8</b> und <b>5</b>. <b class="op">Schreibe</b> unten auf, was in der Konsole steht. <span class="afb">AFB II</span></p>
+          <p class="teil"><span class="tb">b)</span>Bei der ersten Frage tippt der Nutzer „acht“. <b class="op">Beschreibe</b>, was passiert. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">Das Programm stürzt mit Fehler ab.</span></div>
+        </div>
+      </div>
+      <div class="linien eingerueckt mono" style="--z:4"><span class="loes">Erste Zahl: 8<br>Zweite Zahl: 5<br>Summe: 13<br>Produkt: 40</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Eingaben prüfen und eigene Programme schreiben</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Eingaben prüfen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 368px 1fr">
+<pre class="code">alter = int(input(<span class="s">"Dein Alter: "</span>))
+
+<span class="k">if</span> alter &lt; <span class="z">0</span>:
+    print(<span class="s">"Ein Alter kann nicht negativ sein."</span>)
+<span class="k">elif</span> alter &lt; <span class="z">18</span>:
+    print(<span class="s">"Noch nicht volljährig."</span>)
+<span class="k">else</span>:
+    print(<span class="s">"Volljährig."</span>)</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> für jede Eingabe die Ausgabe <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th style="width:17%">Eingabe</th><th>Ausgabe</th></tr>
+            <tr><td class="mono">-4</td><td><span class="loes">Ein Alter kann nicht negativ sein.</span></td></tr>
+            <tr><td class="mono">12</td><td><span class="loes">Noch nicht volljährig.</span></td></tr>
+            <tr><td class="mono">18</td><td><span class="loes">Volljährig.</span></td></tr>
+            <tr><td class="mono">acht</td><td><span class="loes">Absturz (Fehler bei int)</span></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span>Ein Alter über 120 ist unrealistisch. <b class="op">Entwickle</b> eine zusätzliche Prüfung. <b class="op">Gib an</b>, wo sie im Programm stehen muss. <span class="afb">AFB III</span></p>
+      <div class="spalten" style="margin-left:19px">
+        <div class="codefeld">
+          <div class="zeilen" style="--z:2"><span class="loes">elif alter > 120:
+    print("Das glaube ich nicht.")</span></div>
+        </div>
+        <div class="linien" style="--z:2"><span class="loes">Vor dem else (nach der Prüfung &lt; 18), sonst wird sie nie erreicht.</span></div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Programme mit Eingabe schreiben</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b>: Frage nach Name und Alter. Gib aus: „Hallo <i>Name</i>, in 10 Jahren bist du <i>X</i>.“ <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:3"><span class="loes">name = input("Name: ")
+alter = int(input("Alter: "))
+print("Hallo", name + ", in 10 Jahren bist du", alter + 10)</span></div>
+      </div>
+      <div class="spalten mt">
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Implementiere</b>: Frage nach Breite und Höhe eines Rechtecks. Gib Fläche und Umfang aus. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="zeilen" style="--z:4"><span class="loes">breite = int(input("Breite: "))
+hoehe = int(input("Höhe: "))
+print("Fläche:", breite * hoehe)
+print("Umfang:", 2 * (breite + hoehe))</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Implementiere</b> mit <code>while</code> einen Countdown bis 0, danach „Start!“. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile">start = int(input("Startzahl: "))</div>
+            <div class="zeilen" style="--z:4"><span class="loes">while start >= 0:
+    print(start)
+    start = start - 1
+print("Start!")</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">d)</span><b class="op">Tauscht</b> eure Programme <b class="op">aus</b> und <b class="op">testet</b> den Countdown mit 5, 0 und −3. <b class="op">Beurteilt</b>, ob er sich immer sinnvoll verhält. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Bei 5: 5, 4, 3, 2, 1, 0, Start!; bei 0: 0, Start!; bei −3 läuft die Schleife nie, es kommt sofort „Start!“. Besser: negative Eingaben vorher mit if abfangen.</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… Werte mit input() einlesen, mit int() umwandeln und mit if prüfen.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Notiere</b>, worauf du bei Eingaben achtest. <span class="satzanfang">Ich achte darauf, dass …</span></p>
+      <div class="linien" style="--z:1"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

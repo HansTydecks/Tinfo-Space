@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Maschinelles Lernen – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Künstliche Intelligenz" data-thema="Maschinelles Lernen" data-url="https://tinfo.space/students/informatik/kuenstliche-intelligenz/maschinelles-lernen">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Maschinelles Lernen: Wie lernt ein Computer?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann den Ablauf des maschinellen Lernens beschreiben, die drei Arten des Lernens unterscheiden und begründen, warum ein Modell nur so gut ist wie seine Daten.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="256" height="124" viewBox="0 0 256 124" aria-label="Links ein Hund, der auf das Kommando Sitz ein Leckerli bekommt, rechts ein Bilderbuch mit einem Apfel und der Beschriftung Apfel">
+          <!-- Sprechblase -->
+          <rect x="70" y="6" width="50" height="24" rx="8" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <path d="M82 30 L78 40 L92 30" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="95" y="23" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">Sitz!</text>
+          <!-- Hund (sitzend) -->
+          <ellipse cx="44" cy="80" rx="20" ry="22" fill="#FDF2E0" stroke="#C77A0A" stroke-width="1.5"/>
+          <circle cx="50" cy="50" r="14" fill="#FDF2E0" stroke="#C77A0A" stroke-width="1.5"/>
+          <path d="M40 42 L34 58 L44 52 Z" fill="#C77A0A"/>
+          <circle cx="55" cy="47" r="1.8" fill="#1F2433"/>
+          <ellipse cx="63" cy="54" rx="3" ry="2.4" fill="#1F2433"/>
+          <path d="M24 92 Q10 88 14 76" fill="none" stroke="#C77A0A" stroke-width="2"/>
+          <line x1="36" y1="100" x2="36" y2="106" stroke="#C77A0A" stroke-width="3"/><line x1="54" y1="100" x2="54" y2="106" stroke="#C77A0A" stroke-width="3"/>
+          <!-- Leckerli -->
+          <rect x="74" y="90" width="22" height="10" rx="5" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <line x1="4" y1="106" x2="110" y2="106" stroke="#A3A9B5" stroke-width="1.5"/>
+          <text x="56" y="121" text-anchor="middle" font-size="11" fill="#5B6272">Hund</text>
+          <!-- Bilderbuch -->
+          <path d="M134 26 L192 32 L192 104 L134 98 Z" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <path d="M250 26 L192 32 L192 104 L250 98 Z" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <circle cx="163" cy="64" r="15" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.5"/>
+          <path d="M163 49 L165 41" stroke="#1F2433" stroke-width="1.6"/>
+          <path d="M165 44 Q172 38 176 44 Q170 47 165 44 Z" fill="#1E8449"/>
+          <text x="221" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">Apfel</text>
+          <text x="192" y="121" text-anchor="middle" font-size="11" fill="#5B6272">Bilderbuch</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Wie lernen Hund und Kind? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Ein Hund lernt, sich bei „Sitz!“ zu setzen. Ein Kleinkind lernt mit einem Bilderbuch, Äpfel von Birnen zu unterscheiden.</p>
+        <p><b class="op">Beschreibe</b> für beide in je einem Satz, wodurch sie lernen.</p>
+        <div class="linien" style="--z:2"><span class="loes">Hund: Er bekommt ein Leckerli, wenn er sich setzt (Belohnung). Kind: Im Buch steht zu jedem Bild, was es ist.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Maschinelles Lernen</div>
+      <p class="lueckentext">Beim <b>maschinellen Lernen</b> sucht ein Computer <span class="luecke" style="--b:22mm"><span class="loes">selbst</span></span> Muster und Regeln in (meist sehr vielen) <span class="luecke" style="--b:22mm"><span class="loes">Daten</span></span>. Das Gelernte wird in einem <span class="luecke" style="--b:26mm"><span class="loes">Modell</span></span> gespeichert. Dieses kann danach auf <span class="luecke" style="--b:48mm"><span class="loes">neue, unbekannte Daten</span></span> angewendet werden. Ein Modell ist immer nur so gut wie die <span class="luecke" style="--b:26mm"><span class="loes">Daten</span></span>, mit denen es <span class="luecke" style="--b:30mm"><span class="loes">trainiert</span></span> wurde.</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Vom Training zur Vorhersage</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>Modell</span><span>Vorhersage</span><span>Regelbuch</span><span>Trainingsdaten</span><span>neue Daten</span><span>Lernverfahren</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> das Schema mit Begriffen aus dem Wortspeicher. Ein Begriff bleibt übrig. <span class="afb">AFB I</span></p>
+      <svg width="660" height="146" viewBox="0 0 660 146" aria-label="Schema mit fünf leeren Kästen: oben drei Kästen nacheinander verbunden, unten ein Kasten, der in den dritten Kasten führt, der dritte Kasten führt zu einem Ergebniskasten" style="margin-left:19px">
+        <defs>
+          <marker id="ml-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+        </defs>
+        <rect x="5" y="16" width="155" height="48" rx="7" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+        <rect x="200" y="16" width="155" height="48" rx="7" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.5"/>
+        <rect x="395" y="16" width="130" height="48" rx="7" fill="#FDF2E0" stroke="#F2A12E" stroke-width="2"/>
+        <rect x="200" y="94" width="155" height="48" rx="7" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <rect x="535" y="94" width="120" height="48" rx="7" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.5"/>
+        <g stroke="#A3A9B5" stroke-width="1">
+          <line x1="17" y1="50" x2="148" y2="50"/><line x1="212" y1="50" x2="343" y2="50"/><line x1="407" y1="50" x2="513" y2="50"/>
+          <line x1="212" y1="128" x2="343" y2="128"/><line x1="547" y1="128" x2="643" y2="128"/>
+        </g>
+        <g stroke="#1F2433" stroke-width="2" fill="none">
+          <line x1="162" y1="40" x2="194" y2="40" marker-end="url(#ml-pf)"/>
+          <line x1="357" y1="40" x2="389" y2="40" marker-end="url(#ml-pf)"/>
+          <path d="M357 118 L460 118 L460 70" marker-end="url(#ml-pf)"/>
+          <path d="M527 40 L595 40 L595 88" marker-end="url(#ml-pf)"/>
+        </g>
+        <g font-size="10.5" fill="#5B6272"><text x="5" y="11">Training</text><text x="200" y="89">Anwendung</text></g>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="82" y="46">Trainingsdaten</text><text x="277" y="46">Lernverfahren</text><text x="460" y="46">Modell</text>
+          <text x="277" y="124">neue Daten</text><text x="595" y="124">Vorhersage</text>
+        </g>
+      </svg>
+      <p class="teil mt-s"><span class="tb">b)</span>Ein Spamfilter wird mit maschinellem Lernen trainiert. <b class="op">Wende</b> das Schema auf ihn <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><td class="k" style="width:26%">Trainingsdaten</td><td><span class="loes">viele E-Mails, die schon als „Spam“ oder „kein Spam“ markiert sind</span></td></tr>
+        <tr><td class="k">neue Daten</td><td><span class="loes">eine neu eingehende E-Mail</span></td></tr>
+        <tr><td class="k">Vorhersage</td><td><span class="loes">„Spam“ oder „kein Spam“, ab in den passenden Ordner</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Das Modell kennt nur seine Daten</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">Ein Modell wurde nur mit Bananen trainiert. Es hat gelernt: gelb = reif, grün = unreif. Nun bekommt es einen gelben Apfel gezeigt.</div>
+      <p class="teil"><b class="op">Erkläre</b>, warum die Aussage des Modells über den Apfel nicht verlässlich ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Das Modell hat nie Äpfel gesehen. Seine Regel gilt nur für Bananen; ob ein gelber Apfel reif ist, kann es nicht wissen.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Drei Arten des Lernens</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Lernarten im Vergleich</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> die Tabelle mit den Begriffen Belohnung, beschrifteten Beispielen und Muster. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Ergänze</b> in der Zeile „Ziel“, was jede Lernart erreichen will. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:16%"></th><th style="width:28%">bestärkendes Lernen</th><th style="width:28%">überwachtes Lernen</th><th>unüberwachtes Lernen</th></tr>
+        <tr><td class="k">Idee</td><td>lernen durch <span class="luecke" style="--b:26mm"><span class="loes">Belohnung</span></span> und Bestrafung</td><td>lernen aus <span class="luecke" style="--b:44mm"><span class="loes">beschrifteten Beispielen</span></span></td><td><span class="luecke" style="--b:22mm"><span class="loes">Muster</span></span> in unbeschrifteten Daten finden</td></tr>
+        <tr><td class="k">Vergleich</td><td>Hund bekommt Leckerli</td><td>Kind mit Bilderbuch: „Das ist ein Apfel.“</td><td>Kind sortiert Bausteine selbst in Gruppen</td></tr>
+        <tr><td class="k">Ziel</td><td><span class="loes">Belohnung langfristig maximieren</span></td><td><span class="loes">vorhersagen oder klassifizieren</span></td><td><span class="loes">Gruppen oder Auffälligkeiten entdecken</span></td></tr>
+        <tr><td class="k">Beispiel</td><td>Spiele, Roboter, Empfehlungen</td><td>Spamfilter, Tumor auf Röntgenbild</td><td>Kundengruppen, Betrugserkennung</td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">c)</span><b class="op">Erkläre</b> am Beispiel von Bilderbuch und Bausteinen den Unterschied zwischen überwachtem und unüberwachtem Lernen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Im Bilderbuch steht die richtige Antwort dabei (beschriftete Daten). Beim Sortieren der Bausteine sagt niemand, was richtig ist; das Kind findet selbst Gruppen.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Welche Lernart passt?</h2><span class="zusatz">a) allein, b) zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> für jede Aufgabe die passende Lernart <b class="op">an</b>: bestärkend (B), überwacht (Ü) oder unüberwacht (U). <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th>Aufgabe</th><th class="kreuz">B</th><th class="kreuz">Ü</th><th class="kreuz">U</th></tr>
+        <tr><td>Ein Roboterstaubsauger soll lernen, möglichst schnell die ganze Wohnung zu saugen.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="kreuz"></td></tr>
+        <tr><td>Ein Onlineshop will herausfinden, welche Kundengruppen es gibt.</td><td class="kreuz"></td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>Eine App soll Pilze auf Fotos als „essbar“ oder „giftig“ einstufen.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Beurteilt</b>, ob ihr der Pilz-App vertrauen würdet. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:4"><span class="loes">Eher nicht: Kein Modell ist perfekt, ein Fehler kann tödlich sein. Ob die App stimmt, hängt von ihren Trainingsdaten ab (genug, vielfältig, richtig beschriftet?). Nur als Hinweis nutzen, Fachleute fragen.</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… erklären, was Trainingsdaten, Modell und Vorhersage sind.</td><td></td><td></td><td></td></tr>
+        <tr><td>… bestärkendes, überwachtes und unüberwachtes Lernen unterscheiden.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Notiere</b> ein eigenes Beispiel für maschinelles Lernen aus deinem Alltag. <span class="satzanfang">Mir begegnet maschinelles Lernen bei …</span></p>
+      <div class="linien" style="--z:2"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

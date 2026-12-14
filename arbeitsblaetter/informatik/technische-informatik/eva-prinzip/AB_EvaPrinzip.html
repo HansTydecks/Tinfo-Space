@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Das EVA-Prinzip – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Technische Informatik" data-thema="Das EVA-Prinzip" data-url="https://tinfo.space/students/informatik/technische-informatik/eva-prinzip">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Das EVA-Prinzip: Wie arbeitet ein Informatiksystem?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Geräte der Eingabe, Verarbeitung und Ausgabe zuordnen, Informatiksysteme mit dem EVA-Prinzip beschreiben und ein Zustandsdiagramm lesen und zeichnen.</p>
+
+    <!-- Einstieg: Supermarktkasse -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="128" viewBox="0 0 250 128" aria-label="Supermarktkasse: Barcode wird gescannt, die Kasse rechnet, das Display zeigt den Preis">
+          <defs>
+            <marker id="eva-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Barcode auf Packung -->
+          <rect x="6" y="38" width="58" height="62" rx="5" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+          <g stroke="#1F2433">
+            <line x1="16" y1="54" x2="16" y2="84" stroke-width="2"/><line x1="21" y1="54" x2="21" y2="84" stroke-width="1"/>
+            <line x1="25" y1="54" x2="25" y2="84" stroke-width="2.5"/><line x1="31" y1="54" x2="31" y2="84" stroke-width="1"/>
+            <line x1="35" y1="54" x2="35" y2="84" stroke-width="2"/><line x1="40" y1="54" x2="40" y2="84" stroke-width="1"/>
+            <line x1="44" y1="54" x2="44" y2="84" stroke-width="2.5"/><line x1="50" y1="54" x2="50" y2="84" stroke-width="1"/>
+            <line x1="54" y1="54" x2="54" y2="84" stroke-width="2"/>
+          </g>
+          <text x="35" y="116" text-anchor="middle" font-size="11" fill="#5B6272">Barcode</text>
+          <!-- Pfeil -->
+          <line x1="70" y1="69" x2="96" y2="69" stroke="#1F2433" stroke-width="2" marker-end="url(#eva-pf)"/>
+          <!-- Kasse -->
+          <rect x="102" y="40" width="58" height="58" rx="6" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+          <rect x="114" y="52" width="34" height="22" rx="3" fill="#fff" stroke="#1F2433" stroke-width="1.2"/>
+          <text x="131" y="67" text-anchor="middle" font-size="10.5" class="mono" fill="#1F2433">?</text>
+          <circle cx="120" cy="86" r="3" fill="#1F2433"/><circle cx="131" cy="86" r="3" fill="#1F2433"/><circle cx="142" cy="86" r="3" fill="#1F2433"/>
+          <text x="131" y="116" text-anchor="middle" font-size="11" fill="#5B6272">Kasse</text>
+          <!-- Pfeil -->
+          <line x1="166" y1="69" x2="192" y2="69" stroke="#1F2433" stroke-width="2" marker-end="url(#eva-pf)"/>
+          <!-- Display -->
+          <rect x="198" y="46" width="48" height="46" rx="5" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4"/>
+          <text x="222" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">2,49 €</text>
+          <text x="222" y="116" text-anchor="middle" font-size="11" fill="#5B6272">Display</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> An der Supermarktkasse <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Die Kassiererin zieht eine Packung über den Scanner. Einen Augenblick später steht der Preis auf dem Display.</p>
+        <p><b class="op">Beschreibe</b> in einem Satz, was in der Kasse zwischen Scannen und Anzeige passiert.</p>
+        <div class="linien" style="--z:1"><span class="loes">Sie liest den Barcode und sucht den Preis in ihrer Datenbank.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Geräte sortieren</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>Tastatur</span><span>Bildschirm</span><span>Prozessor</span><span>Mikrofon</span><span>Drucker</span><span>Kamera</span><span>Lautsprecher</span><span>Barcodescanner</span><span>Grafikchip</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> die Geräte aus dem Wortspeicher in die Tabelle <b class="op">ein</b>. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert eingerueckt" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:33%">Eingabe</th><th style="width:34%">Verarbeitung</th><th>Ausgabe</th></tr>
+        <tr><td><span class="loes">Tastatur</span></td><td><span class="loes">Prozessor</span></td><td><span class="loes">Bildschirm</span></td></tr>
+        <tr><td><span class="loes">Mikrofon</span></td><td><span class="loes">Grafikchip</span></td><td><span class="loes">Drucker</span></td></tr>
+        <tr><td><span class="loes">Kamera, Barcodescanner</span></td><td></td><td><span class="loes">Lautsprecher</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Begründe</b>, warum der Touchscreen eines Smartphones in zwei Spalten gehört. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Er zeigt Bilder an (Ausgabe) und erkennt, wo man tippt (Eingabe).</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> EVA-Prinzip</div>
+      <p class="lueckentext">Informatiksysteme arbeiten nach dem <b>EVA-Prinzip</b>: <span class="luecke" style="--b:28mm"><span class="loes">Eingabe</span></span> → <span class="luecke" style="--b:32mm"><span class="loes">Verarbeitung</span></span> → <span class="luecke" style="--b:28mm"><span class="loes">Ausgabe</span></span>. Über Eingabegeräte wie <span class="luecke" style="--b:28mm"><span class="loes">Tastatur</span></span> gelangen Daten in das System. Der <span class="luecke" style="--b:28mm"><span class="loes">Prozessor</span></span> verarbeitet sie nach den Anweisungen eines <span class="luecke" style="--b:28mm"><span class="loes">Programms</span></span>. Ausgabegeräte wie der <span class="luecke" style="--b:28mm"><span class="loes">Bildschirm</span></span> geben das Ergebnis an uns zurück.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Systeme mit EVA beschreiben</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle. Die erste Zeile ist ein Beispiel. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Tabellen und <b class="op">ergänzt</b> in der letzten Zeile ein eigenes Beispiel aus dem Alltag. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:22%">System</th><th style="width:26%">Eingabe</th><th style="width:26%">Verarbeitung</th><th>Ausgabe</th></tr>
+        <tr><td class="k">Supermarktkasse</td><td>Barcode scannen</td><td>Preis in der Datenbank nachschlagen</td><td>Preis auf dem Display</td></tr>
+        <tr><td class="k">Sprachassistent</td><td><span class="loes">Sprache über das Mikrofon</span></td><td><span class="loes">Sprache erkennen, Antwort suchen</span></td><td><span class="loes">Antwort über den Lautsprecher</span></td></tr>
+        <tr><td class="k">Calliope als Lautstärkemesser</td><td><span class="loes">Mikrofon misst die Lautstärke</span></td><td><span class="loes">prüfen: lauter als der Grenzwert?</span></td><td><span class="loes">Symbol auf der LED-Anzeige</span></td></tr>
+        <tr><td><span class="loes">z. B. Kochen</span></td><td><span class="loes">Zutaten</span></td><td><span class="loes">schneiden, kochen, würzen</span></td><td><span class="loes">fertiges Essen</span></td></tr>
+      </table>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>EVAS und Zustände: Systeme, die sich etwas merken</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Grenzen des EVA-Modells</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">Lea macht mit ihrem Smartphone ein Foto. Eine Woche später öffnet sie die Galerie und zeigt das Foto ihrer Oma.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Erkläre</b>, warum das einfache EVA-Modell diesen Ablauf nicht vollständig beschreibt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Das Foto wird nicht sofort ausgegeben, sondern abgelegt und erst später wieder abgerufen. Das Speichern kommt im EVA-Modell nicht vor.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Nenne</b> zwei weitere Beispiele, bei denen ein System Daten für später speichert. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Spielstand in einem Videospiel, Kontakte im Handy (auch: Dokumente, Musik).</span></div>
+    </section>
+
+    <!-- Merke EVAS -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> EVAS-Prinzip</div>
+      <p class="lueckentext">Viele Systeme merken sich etwas. Deshalb erweitert man das EVA-Prinzip um <b>S</b> wie <span class="luecke" style="--b:30mm"><span class="loes">Speicherung</span></span>: Daten werden für später <span class="luecke" style="--b:26mm"><span class="loes">abgelegt</span></span> und wieder <span class="luecke" style="--b:26mm"><span class="loes">abgerufen</span></span>.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Zustandsdiagramm einer Fußgängerampel</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Ein <b>Zustandsdiagramm</b> zeigt <b>Zustände</b> als abgerundete Kästen und <b>Übergänge</b> als Pfeile. An jedem Pfeil steht, was den Wechsel auslöst.</p>
+      <svg width="660" height="140" viewBox="0 0 660 140" aria-label="Zustandsdiagramm einer Fußgängerampel mit drei Zuständen und drei unbeschrifteten Übergängen" style="margin-left:19px">
+        <defs>
+          <marker id="za-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+        </defs>
+        <!-- Zustände -->
+        <rect x="4" y="40" width="150" height="46" rx="23" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.5"/>
+        <text x="79" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2433">Autos Grün</text>
+        <rect x="248" y="40" width="150" height="46" rx="23" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <text x="323" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2433">Autos Gelb</text>
+        <rect x="474" y="32" width="176" height="62" rx="23" fill="#FBEAEA" stroke="#C0262D" stroke-width="1.5" stroke-dasharray="2 3"/>
+        <text x="562" y="59" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2433">Autos Rot /</text>
+        <text x="562" y="75" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2433">Fußgänger Grün</text>
+        <!-- Übergänge -->
+        <line x1="158" y1="63" x2="242" y2="63" stroke="#1F2433" stroke-width="2" marker-end="url(#za-pf)"/>
+        <line x1="402" y1="63" x2="468" y2="63" stroke="#1F2433" stroke-width="2" marker-end="url(#za-pf)"/>
+        <path d="M562 98 L562 124 L79 124 L79 92" fill="none" stroke="#1F2433" stroke-width="2" marker-end="url(#za-pf)"/>
+        <!-- Schreiblinien -->
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="152" y1="32" x2="250" y2="32"/>
+          <line x1="364" y1="20" x2="510" y2="20"/>
+          <line x1="230" y1="117" x2="410" y2="117"/>
+        </g>
+        <g class="loes" font-size="11.5" text-anchor="middle">
+          <text x="201" y="28">Knopf gedrückt</text>
+          <text x="437" y="16">5 Sekunden vergangen</text>
+          <text x="320" y="113">20 Sekunden vergangen</text>
+        </g>
+      </svg>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die drei Übergänge: Knopf gedrückt, 5 Sekunden vergangen, 20 Sekunden vergangen. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span>Eine Taschenlampe hat einen Knopf. Jeder Druck schaltet weiter: aus, an, blinken, wieder aus. <b class="op">Zeichne</b> dazu ein Zustandsdiagramm. <span class="afb">AFB III</span></p>
+      <div class="feld kariert" style="--h:25mm; margin-left:19px"><span class="loes">Drei Zustände „aus“, „an“, „blinken“ als Kästen; Pfeile aus → an → blinken → aus, jeder Pfeil beschriftet mit „Knopf gedrückt“.</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… Geräte der Eingabe, Verarbeitung und Ausgabe zuordnen.</td><td></td><td></td><td></td></tr>
+        <tr><td>… Systeme mit EVA/EVAS beschreiben und Zustandsdiagramme zeichnen.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Notiere</b> eine Frage, die du noch hast. <span class="satzanfang">Ich frage mich noch, …</span></p>
+      <div class="linien" style="--z:1"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

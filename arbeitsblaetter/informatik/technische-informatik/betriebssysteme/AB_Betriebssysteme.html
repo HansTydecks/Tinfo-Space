@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Betriebssysteme – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Technische Informatik" data-thema="Betriebssysteme" data-url="https://tinfo.space/students/informatik/technische-informatik/betriebssysteme">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Betriebssysteme: Vermittler zwischen Programmen und Hardware</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die Aufgaben eines Betriebssystems erklären, das Schichtenmodell beschreiben, Prozesse, Threads und Scheduling unterscheiden und Open-Source- und proprietäre Systeme kriteriengeleitet beurteilen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="132" viewBox="0 0 250 132" aria-label="Drei Programme senden gleichzeitig Pfeile zu einem einzigen Drucker, daneben ein Fragezeichen">
+          <defs>
+            <marker id="bs-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4">
+            <rect x="4" y="6" width="72" height="30" rx="5"/><rect x="89" y="6" width="72" height="30" rx="5"/><rect x="174" y="6" width="72" height="30" rx="5"/>
+          </g>
+          <g font-size="11" font-weight="600" fill="#1F2433" text-anchor="middle"><text x="40" y="25">Browser</text><text x="125" y="25">Spiel</text><text x="210" y="25">Textprogr.</text></g>
+          <g stroke="#1F2433" stroke-width="2" fill="none">
+            <line x1="40" y1="38" x2="108" y2="78" marker-end="url(#bs-pf)"/>
+            <line x1="125" y1="38" x2="125" y2="76" marker-end="url(#bs-pf)"/>
+            <line x1="210" y1="38" x2="142" y2="78" marker-end="url(#bs-pf)"/>
+          </g>
+          <!-- Drucker -->
+          <rect x="105" y="84" width="40" height="12" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <rect x="93" y="94" width="64" height="26" rx="4" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+          <rect x="105" y="114" width="40" height="14" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+          <text x="125" y="111" text-anchor="middle" font-size="10.5" fill="#5B6272">Drucker</text>
+          <text x="186" y="112" font-size="26" font-weight="700" fill="#C77A0A">?</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Alle wollen den Drucker <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Drei Programme schicken im selben Moment einen Druckauftrag an denselben Drucker.</p>
+        <p><b class="op">Beschreibe</b>, was passieren könnte, wenn jedes Programm den Drucker direkt und ohne Absprache ansteuert.</p>
+        <div class="linien" style="--z:2"><span class="loes">Die Seiten würden vermischt gedruckt. Jedes Programm müsste den Drucker selbst genau kennen.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Das Schichtenmodell</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>Treiber</span><span>Anwendungen</span><span>Netzwerkkabel</span><span>Hardware</span><span>Betriebssystemkern (Kernel)</span><span>Systemprogramme, Bibliotheken</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> die fünf Schichten. Die grauen Hinweise rechts helfen dir. <span class="afb">AFB I</span></p>
+      <svg width="660" height="196" viewBox="0 0 660 196" aria-label="Fünf übereinanderliegende Schichten mit leeren Beschriftungslinien und Hinweisen rechts">
+        <defs>
+          <pattern id="bs-schraffur" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#A3A9B5" stroke-width="1.2"/></pattern>
+          <marker id="bs-pf2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#5B6272"/></marker>
+        </defs>
+        <rect x="40" y="4" width="360" height="34" rx="4" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+        <rect x="40" y="42" width="360" height="34" rx="4" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <rect x="40" y="80" width="360" height="34" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.6"/>
+        <rect x="40" y="118" width="360" height="34" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <rect x="40" y="156" width="360" height="34" rx="4" fill="url(#bs-schraffur)" stroke="#1F2433" stroke-width="1.4"/>
+        <rect x="100" y="160" width="240" height="26" fill="#fff"/>
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="70" y1="30" x2="370" y2="30"/><line x1="70" y1="68" x2="370" y2="68"/><line x1="70" y1="106" x2="370" y2="106"/><line x1="70" y1="144" x2="370" y2="144"/><line x1="105" y1="182" x2="335" y2="182"/>
+        </g>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="220" y="26">Anwendungen</text><text x="220" y="64">Systemprogramme, Bibliotheken</text><text x="220" y="102">Betriebssystemkern (Kernel)</text><text x="220" y="140">Treiber</text><text x="220" y="178">Hardware</text>
+        </g>
+        <g font-size="11" fill="#5B6272">
+          <text x="416" y="25">Browser, Spiele</text>
+          <text x="416" y="63">Hilfsprogramme, Programmbausteine</text>
+          <text x="416" y="101">verwaltet Prozesse, Speicher, Dateien</text>
+          <text x="416" y="139">steuert ein bestimmtes Gerät an</text>
+          <text x="416" y="177">Prozessor, SSD, Grafikkarte</text>
+        </g>
+        <line x1="20" y1="20" x2="20" y2="178" stroke="#5B6272" stroke-width="2" marker-end="url(#bs-pf2)"/>
+        <text x="10" y="100" font-size="10.5" fill="#5B6272" text-anchor="middle" transform="rotate(-90 10 100)">nutzt Dienste von</text>
+      </svg>
+      <p class="teil mt-s"><span class="tb">b)</span>Jede Schicht nutzt nur die Dienste der Schicht direkt darunter. <b class="op">Erläutere</b> den Vorteil an einem Beispiel. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Wird z. B. eine neue Grafikkarte eingebaut, muss nur der Treiber ausgetauscht werden. Das Spiel darüber bleibt unverändert, weil es nur die Dienste der Schichten darunter nutzt und die Hardware nicht kennen muss.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erkläre</b>, wie das Betriebssystem das Problem aus dem Einstieg löst. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Es verwaltet den Drucker als Betriebsmittel: Aufträge kommen in eine Warteschlange und werden nacheinander gedruckt, ein Treiber dient allen Programmen.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke wachsen">
+      <div class="merke-titel"><span class="badge">Merke</span> Betriebssystem</div>
+      <p class="lueckentext">Ein <b>Betriebssystem</b> ist die Software, die die <span class="luecke" style="--b:34mm"><span class="loes">Betriebsmittel</span></span> eines Rechners verwaltet: Prozessor, <span class="luecke" style="--b:24mm"><span class="loes">Speicher</span></span>, Geräte und <span class="luecke" style="--b:22mm"><span class="loes">Dateien</span></span>. Anwendungen bietet es eine <span class="luecke" style="--b:50mm"><span class="loes">einheitliche Schnittstelle</span></span> zur Hardware. Für Programme wirkt es wie eine <span class="luecke" style="--b:42mm"><span class="loes">virtuelle Maschine</span></span>: Sie müssen nicht wissen, welche Festplatte oder Grafikkarte genau verbaut ist.</p>
+    </div>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Prozesse, Speicher und die Wahl des Systems</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Grundbegriffe</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jedem Begriff die passende Erklärung <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px; grid-template-columns: 0.8fr 1.6fr">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 1 Prozess</div>
+        <div class="eintrag"><b>A</b> selten genutzte Daten werden auf die SSD ausgelagert</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">F</span></span> 2 Thread</div>
+        <div class="eintrag"><b>B</b> legen fest, wer eine Datei lesen, schreiben oder ausführen darf</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 3 Scheduling</div>
+        <div class="eintrag"><b>C</b> der Speicher wird in gleich große Seiten geteilt</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 4 Paging</div>
+        <div class="eintrag"><b>D</b> ein laufendes Programm mit eigenem Speicherbereich</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 5 Swapping</div>
+        <div class="eintrag"><b>E</b> Rechenzeit wird schnell zwischen Prozessen verteilt</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 6 Dateirechte</div>
+        <div class="eintrag"><b>F</b> Ausführungsstrang in einem Prozess, teilt sich den Speicher</div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span>Im Task-Manager sind 12 GB von 16 GB Arbeitsspeicher belegt (Beispielwerte). Dann startet ein großes Spiel. <b class="op">Erkläre</b>, warum der Rechner spürbar langsamer werden kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Reicht der RAM nicht, lagert das Betriebssystem Daten auf die SSD aus (Swapping). Die SSD ist viel langsamer als RAM, also dauern Zugriffe länger.</span></div>
+    </section>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Scheduling verfolgen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p>Ein Prozessorkern bekommt drei Prozesse. Das Betriebssystem teilt ihnen <b>reihum</b> je 10 ms Rechenzeit zu: A, B, C, A … Ist ein Prozess fertig, wird er übersprungen. Rechenbedarf (Beispielwerte): A 20 ms, B 30 ms, C 10 ms.</p>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Trage</b> in jedes Zeitfenster den Prozess <b class="op">ein</b>, der gerade rechnet. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th class="k" style="width:16%">Zeit in ms</th><th>0–10</th><th>10–20</th><th>20–30</th><th>30–40</th><th>40–50</th><th>50–60</th></tr>
+        <tr><td class="k">Prozess</td><td>A</td><td><span class="loes">B</span></td><td><span class="loes">C</span></td><td><span class="loes">A</span></td><td><span class="loes">B</span></td><td><span class="loes">B</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b>, warum es für Nutzer so wirkt, als liefen alle Programme gleichzeitig. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Die Zeitscheiben sind so kurz und wechseln so schnell, dass Menschen die Pausen eines Programms nicht bemerken.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Open Source oder proprietär?</h2><span class="zusatz">in Vierergruppen</span>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vergleicht</b> Linux (Open Source) mit Windows oder iOS (proprietär) in der Tabelle. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:18%">Kriterium</th><th style="width:41%">Open Source, z. B. Linux</th><th>proprietär, z. B. Windows, iOS</th></tr>
+        <tr><td class="k">Kosten</td><td><span class="loes">meist kostenlos</span></td><td><span class="loes">Lizenz oft im Gerätepreis enthalten</span></td></tr>
+        <tr><td class="k">Sicherheit</td><td><span class="loes">Quellcode prüfbar, Lücken schnell öffentlich</span></td><td><span class="loes">Hersteller liefert Updates, Code geheim</span></td></tr>
+        <tr><td class="k">Datenschutz</td><td><span class="loes">wenig Datenerfassung, gut überprüfbar</span></td><td><span class="loes">teils Telemetrie, schwer prüfbar</span></td></tr>
+        <tr><td class="k">Anpassbarkeit</td><td><span class="loes">frei veränderbar</span></td><td><span class="loes">nur in Grenzen des Herstellers</span></td></tr>
+        <tr><td class="k">Support</td><td><span class="loes">Community, Foren, teils Firmen</span></td><td><span class="loes">Hersteller-Support</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span>Ein Laptop bekommt keine Windows-Updates mehr. <b class="op">Beurteilt</b>, ob ein alternatives Betriebssystem eine gute Lösung ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Pro: Gerät bleibt mit Sicherheitsupdates nutzbar, spart Geld und Elektroschrott. Contra: Umgewöhnung, manche Programme oder Treiber fehlen. Urteil begründet, z. B. sinnvoll für Surfen und Schule.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

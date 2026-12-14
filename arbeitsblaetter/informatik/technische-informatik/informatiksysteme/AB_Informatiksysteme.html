@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Informatiksysteme – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Technische Informatik" data-thema="Informatiksysteme" data-url="https://tinfo.space/students/informatik/technische-informatik/informatiksysteme">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Informatiksysteme: Wo verarbeiten Geräte Daten?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann erklären, was ein Informatiksystem ist, Hardware und Software unterscheiden und Informatiksysteme in meinem Alltag erkennen.</p>
+
+    <!-- Einstieg: vier Alltagsgeräte -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="140" viewBox="0 0 250 140" aria-label="Vier Alltagsgeräte: Handy-Wecker, Kaffeemaschine, Abfahrtsanzeige und Scannerkasse">
+          <!-- Handy-Wecker -->
+          <rect x="34" y="4" width="40" height="52" rx="6" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+          <rect x="39" y="11" width="30" height="36" rx="2" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.1"/>
+          <text x="54" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2433">6:30</text>
+          <text x="54" y="68" text-anchor="middle" font-size="10.5" fill="#5B6272">Handy-Wecker</text>
+          <!-- Kaffeemaschine -->
+          <rect x="160" y="6" width="46" height="50" rx="4" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+          <rect x="166" y="12" width="34" height="10" rx="2" fill="#fff" stroke="#1F2433" stroke-width="1"/>
+          <path d="M175 36 L191 36 L189 52 L177 52 Z" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.2"/>
+          <path d="M210 14 C218 8 226 14 220 22 M214 20 C220 16 224 20 220 24" fill="none" stroke="#1F2433" stroke-width="1.2"/>
+          <text x="183" y="68" text-anchor="middle" font-size="10.5" fill="#5B6272">Kaffeemaschine</text>
+          <!-- Abfahrtsanzeige -->
+          <line x1="54" y1="112" x2="54" y2="122" stroke="#1F2433" stroke-width="2"/>
+          <rect x="12" y="80" width="84" height="32" rx="3" fill="#1F2433"/>
+          <text x="54" y="100" text-anchor="middle" font-size="11" class="mono" fill="#fff">Bus 61 3 min</text>
+          <text x="54" y="134" text-anchor="middle" font-size="10.5" fill="#5B6272">Abfahrtsanzeige</text>
+          <!-- Scannerkasse -->
+          <rect x="150" y="96" width="66" height="24" rx="3" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+          <rect x="168" y="84" width="30" height="12" rx="2" fill="#fff" stroke="#1F2433" stroke-width="1.2"/>
+          <line x1="160" y1="108" x2="206" y2="108" stroke="#D64545" stroke-width="2" stroke-dasharray="4 2"/>
+          <text x="183" y="134" text-anchor="middle" font-size="10.5" fill="#5B6272">Scannerkasse</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein ganz normaler Morgen <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Der Wecker auf dem Handy klingelt, die Kaffeemaschine startet per App, an der Bushaltestelle zeigt eine Anzeige die Abfahrtszeit, und im Supermarkt piept der Scanner.</p>
+        <p><b class="op">Notiere</b>, was diese vier Geräte gemeinsam haben.</p>
+        <div class="linien" style="--z:1"><span class="loes">Alle verarbeiten Daten und arbeiten mit einem Programm.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Das Smartphone: Hardware oder Software?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+        <figure>
+          <svg width="300" height="214" viewBox="0 0 300 214" aria-label="Smartphone mit sechs beschrifteten Teilen und je einem leeren Kästchen">
+            <!-- Gehäuse und Bildschirm -->
+            <rect x="10" y="6" width="110" height="204" rx="14" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.5"/>
+            <circle cx="65" cy="19" r="4.5" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+            <rect x="18" y="32" width="94" height="156" rx="3" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3"/>
+            <text x="24" y="44" font-size="10.5" fill="#1F2433">12:30</text>
+            <!-- App-Symbole: links neutral, rechts Kamera-App und Wecker-App -->
+            <rect x="28" y="58" width="30" height="30" rx="7" fill="#fff" stroke="#A3A9B5" stroke-width="1.1"/>
+            <rect x="28" y="98" width="30" height="30" rx="7" fill="#fff" stroke="#A3A9B5" stroke-width="1.1"/>
+            <rect x="70" y="58" width="30" height="30" rx="7" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+            <rect x="77" y="67" width="16" height="12" rx="2" fill="none" stroke="#1F2433" stroke-width="1.2"/>
+            <circle cx="85" cy="73" r="3.2" fill="none" stroke="#1F2433" stroke-width="1.2"/>
+            <rect x="70" y="98" width="30" height="30" rx="7" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+            <circle cx="85" cy="113" r="9" fill="none" stroke="#1F2433" stroke-width="1.2"/>
+            <path d="M85 107 L85 113 L89 116" fill="none" stroke="#1F2433" stroke-width="1.2"/>
+            <!-- Startleiste des Betriebssystems -->
+            <rect x="24" y="158" width="82" height="22" rx="6" fill="#fff" stroke="#1F2433" stroke-width="1.1"/>
+            <circle cx="42" cy="169" r="4" fill="#A3A9B5"/><circle cx="58" cy="169" r="4" fill="#A3A9B5"/><circle cx="74" cy="169" r="4" fill="#A3A9B5"/><circle cx="90" cy="169" r="4" fill="#A3A9B5"/>
+            <!-- Lautsprecherschlitze -->
+            <g stroke="#1F2433" stroke-width="1.6" stroke-linecap="round">
+              <line x1="52" y1="198" x2="52" y2="203"/><line x1="58" y1="198" x2="58" y2="203"/><line x1="64" y1="198" x2="64" y2="203"/><line x1="70" y1="198" x2="70" y2="203"/><line x1="76" y1="198" x2="76" y2="203"/>
+            </g>
+            <!-- Hinweislinien -->
+            <g stroke="#5B6272" stroke-width="1">
+              <line x1="146" y1="19" x2="71" y2="19"/>
+              <line x1="146" y1="52" x2="112" y2="52"/>
+              <line x1="146" y1="84" x2="101" y2="74"/>
+              <line x1="146" y1="116" x2="101" y2="114"/>
+              <line x1="146" y1="156" x2="107" y2="166"/>
+              <line x1="146" y1="196" x2="80" y2="200"/>
+            </g>
+            <!-- Beschriftungen -->
+            <g font-size="12" fill="#1F2433">
+              <text x="150" y="23">Kamera</text>
+              <text x="150" y="56">Touchscreen</text>
+              <text x="150" y="88">Kamera-App</text>
+              <text x="150" y="120">Wecker-App</text>
+              <text x="150" y="160">Betriebssystem</text>
+              <text x="150" y="200">Lautsprecher</text>
+            </g>
+            <!-- Kästchen -->
+            <g fill="#fff" stroke="#1F2433" stroke-width="1.2">
+              <rect x="266" y="8" width="24" height="22" rx="3"/>
+              <rect x="266" y="41" width="24" height="22" rx="3"/>
+              <rect x="266" y="73" width="24" height="22" rx="3"/>
+              <rect x="266" y="105" width="24" height="22" rx="3"/>
+              <rect x="266" y="145" width="24" height="22" rx="3"/>
+              <rect x="266" y="185" width="24" height="22" rx="3"/>
+            </g>
+            <g class="loes" font-size="13" font-weight="700" text-anchor="middle">
+              <text x="278" y="24">H</text>
+              <text x="278" y="57">H</text>
+              <text x="278" y="89">S</text>
+              <text x="278" y="121">S</text>
+              <text x="278" y="161">S</text>
+              <text x="278" y="201">H</text>
+            </g>
+          </svg>
+        </figure>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Trage</b> in jedes Kästchen <b>H</b> für Hardware oder <b>S</b> für Software <b class="op">ein</b>. <span class="afb">AFB I</span></p>
+          <p class="teil"><span class="tb">b)</span>„Hardware ohne Software ist nutzlos.“ <b class="op">Erkläre</b> diesen Satz am Beispiel des Smartphones. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">Ohne Betriebssystem und Apps kann das Smartphone nichts anzeigen, keine Fotos machen und nicht wecken.</span></div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Begründe</b>, warum auch Software nicht ohne Hardware auskommt. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Ein Programm braucht ein Gerät, auf dem es laufen kann (Prozessor, Speicher).</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Informatiksystem</div>
+      <p class="lueckentext">Ein <b>Informatiksystem</b> ist ein Gerät oder ein Verbund aus mehreren <span class="luecke" style="--b:24mm"><span class="loes">Geräten</span></span>, das <span class="luecke" style="--b:20mm"><span class="loes">Daten</span></span> und Informationen <span class="luecke" style="--b:30mm"><span class="loes">verarbeitet</span></span>. Es besteht immer aus <span class="luecke" style="--b:26mm"><span class="loes">Hardware</span></span> und <span class="luecke" style="--b:26mm"><span class="loes">Software</span></span>. <b>Hardware</b> ist alles, was man <span class="luecke" style="--b:26mm"><span class="loes">anfassen</span></span> kann: Geräte und Bauteile. <b>Software</b> kann man nicht anfassen, aber <span class="luecke" style="--b:26mm"><span class="loes">benutzen</span></span>: Programme und Apps, die auf der Hardware laufen und sie <span class="luecke" style="--b:24mm"><span class="loes">steuern</span></span>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Informatiksysteme im Alltag</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>Tastatur</span><span>Kassenprogramm</span><span>LED-Matrix</span><span>Textverarbeitung</span><span>Barcodescanner</span><span>Knöpfe</span><span>dein eigenes Programm</span><span>Prozessor</span><span>Kassenbondrucker</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle mit den Begriffen aus dem Wortspeicher. Die erste Zeile ist ein Beispiel. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:30%">Informatiksystem</th><th style="width:38%">Beispiel für Hardware</th><th>Beispiel für Software</th></tr>
+        <tr><td class="k">Smartphone</td><td>Touchscreen, Kamera, Akku</td><td>Betriebssystem, Kamera-App</td></tr>
+        <tr><td class="k">Personalcomputer</td><td><span class="loes">Tastatur, Prozessor</span></td><td><span class="loes">Textverarbeitung</span></td></tr>
+        <tr><td class="k">Calliope mini</td><td><span class="loes">LED-Matrix, Knöpfe</span></td><td><span class="loes">dein eigenes Programm</span></td></tr>
+        <tr><td class="k">Supermarktkasse</td><td><span class="loes">Barcodescanner, Kassenbondrucker</span></td><td><span class="loes">Kassenprogramm</span></td></tr>
+      </table>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Informatiksysteme finden und unterscheiden</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Detektivarbeit: Mias Tag</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="info mb">Um 6:30 Uhr klingelt Mias Handy-Wecker. Per App schaltet sie die Kaffeemaschine ein. Mit dem Fahrrad fährt sie zur Haltestelle, dort zeigt eine Anzeige: „Bus 61 in 3 min“. In Informatik programmiert Mia den Calliope mini so, dass er ein Herz anzeigt. Nachmittags piept an der Supermarktkasse der Barcodescanner. Abends liest Mia ein Buch aus Papier.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Notiere</b> alle Informatiksysteme aus der Geschichte in der Tabelle. <b class="op">Ergänze</b> je ein Beispiel für Hardware und Software. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:30%">Informatiksystem</th><th style="width:35%">Hardware</th><th>Software</th></tr>
+        <tr><td><span class="loes">Smartphone</span></td><td><span class="loes">Touchscreen, Lautsprecher</span></td><td><span class="loes">Wecker-App</span></td></tr>
+        <tr><td><span class="loes">Kaffeemaschine mit App</span></td><td><span class="loes">Heizung, Bedienfeld</span></td><td><span class="loes">Steuerprogramm, App</span></td></tr>
+        <tr><td><span class="loes">Abfahrtsanzeige</span></td><td><span class="loes">Leuchtanzeige</span></td><td><span class="loes">Programm für den Fahrplan</span></td></tr>
+        <tr><td><span class="loes">Calliope mini</span></td><td><span class="loes">LED-Matrix</span></td><td><span class="loes">Mias Herz-Programm</span></td></tr>
+        <tr><td><span class="loes">Supermarktkasse</span></td><td><span class="loes">Barcodescanner</span></td><td><span class="loes">Kassenprogramm</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Tabellen zu zweit und <b class="op">ergänzt</b>, was fehlt. <b class="op">Begründet</b>, warum Fahrrad und Buch nicht in die Tabelle gehören. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Fahrrad und Papierbuch verarbeiten keine Daten und haben keine Software.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Richtig oder falsch?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> an, ob die Aussage richtig (r) oder falsch (f) ist. <b class="op">Berichtige</b> die falschen Aussagen. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:56%">Aussage</th><th class="kreuz">r</th><th class="kreuz">f</th><th>Berichtigung</th></tr>
+        <tr><td>Ein Kabel gehört zur Software.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">Kabel sind Hardware.</span></td></tr>
+        <tr><td>Ein Informatiksystem kann aus mehreren Geräten bestehen.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td></td></tr>
+        <tr><td>Ein Browser ist Hardware.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">Browser sind Software.</span></td></tr>
+        <tr><td>Software kann auch ohne Hardware laufen.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">Software braucht Hardware.</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe">
+      <header><span class="badge">A5</span><h2>Ist das ein Informatiksystem?</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Ein alter Wecker hat nur ein Uhrwerk mit Feder und Zahnrädern. <b class="op">Beurteilt</b>, ob er ein Informatiksystem ist. <b class="op">Vergleicht</b> ihn dazu mit dem Handy-Wecker. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Kein Informatiksystem: Er besteht nur aus Mechanik, hat keine Software und verarbeitet keine Daten. Der Handy-Wecker hat Hardware und ein Programm, das die Weckzeit speichert und mit der Uhrzeit vergleicht.</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… erklären, was ein Informatiksystem ist.</td><td></td><td></td><td></td></tr>
+        <tr><td>… Hardware und Software unterscheiden.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Notiere</b> ein weiteres Informatiksystem bei dir zu Hause. <span class="satzanfang">Bei mir zu Hause …</span></p>
+      <div class="linien" style="--z:1"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

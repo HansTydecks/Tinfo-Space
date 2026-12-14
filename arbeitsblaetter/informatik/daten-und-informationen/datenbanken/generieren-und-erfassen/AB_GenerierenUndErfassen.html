@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Erfassen – Daten entstehen – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Daten & Informationen" data-thema="Erfassen – Daten entstehen" data-url="https://tinfo.space/students/informatik/daten-und-informationen/datenbanken/generieren-und-erfassen">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Daten erfassen: Wie gelangen Daten ins System?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann bewusst erzeugte und automatisch erfasste Daten unterscheiden und Mängel der Datenqualität beheben.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="132" viewBox="0 0 236 132" aria-label="Smartphone mit Kurzvideo-App; im Hintergrund werden Daten zur App übertragen">
+          <defs>
+            <marker id="ge-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Smartphone -->
+          <rect x="14" y="6" width="70" height="120" rx="10" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <rect x="21" y="18" width="56" height="88" rx="3" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.2"/>
+          <path d="M42 50 L42 74 L62 62 Z" fill="#3F8CF0"/>
+          <path d="M66 90 C66 86 60 85 60 89 C60 85 54 86 54 90 C54 94 60 98 60 98 C60 98 66 94 66 90 Z" fill="#fff" stroke="#1F2433" stroke-width="1.1"/>
+          <circle cx="49" cy="116" r="4" fill="none" stroke="#1F2433" stroke-width="1.1"/>
+          <!-- Übertragung -->
+          <line x1="92" y1="66" x2="146" y2="66" stroke="#1F2433" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ge-pf)"/>
+          <text x="119" y="44" text-anchor="middle" font-size="10.5" fill="#5B6272">im</text><text x="119" y="56" text-anchor="middle" font-size="10.5" fill="#5B6272">Hintergrund</text>
+          <!-- Server -->
+          <rect x="154" y="30" width="72" height="22" rx="4" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3"/>
+          <rect x="154" y="56" width="72" height="22" rx="4" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3"/>
+          <rect x="154" y="82" width="72" height="22" rx="4" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3"/>
+          <g fill="#1F2433"><circle cx="164" cy="41" r="2.5"/><circle cx="164" cy="67" r="2.5"/><circle cx="164" cy="93" r="2.5"/></g>
+          <g font-size="12" font-weight="700" fill="#1F2433" text-anchor="middle"><text x="196" y="45">?</text><text x="196" y="71">?</text><text x="196" y="97">?</text></g>
+          <text x="190" y="120" text-anchor="middle" font-size="11" fill="#5B6272">Server der App</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Was weiß die App? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Du schaust abends 20 Minuten lang Kurzvideos und likest eines davon. Danach legst du das Handy weg.</p>
+        <p><b class="op">Notiere</b>, was die App danach über dich wissen könnte.</p>
+        <div class="linien" style="--z:2"><span class="loes">welches Video geliked, wie lange jedes Video angesehen, Uhrzeit, Standort, Gerätetyp, Scrollverhalten</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Bewusst oder automatisch?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> für jedes Datum <b class="op">an</b>, ob du es bewusst erzeugst (b) oder ob es automatisch erfasst wird (a). <span class="afb">AFB I</span></p>
+      <div class="spalten" style="margin-left:19px">
+        <table class="raster">
+          <tr><th>Datum</th><th class="kreuz">b</th><th class="kreuz">a</th></tr>
+          <tr><td>Profilbild hochladen</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+          <tr><td>Uhrzeit eines Logins</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+          <tr><td>Kommentar unter einem Video</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+          <tr><td>Standort beim Öffnen der App</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+          <tr><td>Formular für ein Gewinnspiel</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        </table>
+        <table class="raster">
+          <tr><th>Datum</th><th class="kreuz">b</th><th class="kreuz">a</th></tr>
+          <tr><td>Gerätetyp (z. B. Tablet)</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+          <tr><td>ein Like für einen Beitrag</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+          <tr><td>wie weit du nach unten scrollst</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+          <tr><td>Nachricht an eine Freundin</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+          <tr><td>Wiedergabedauer eines Videos</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        </table>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum automatisch erfasste Daten oft unbemerkt bleiben. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Sie entstehen im Hintergrund, ohne dass man etwas eingibt oder sieht.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Zwei Arten von Daten</div>
+      <p class="lueckentext"><b>Bewusst erzeugte Daten</b> gibst du <span class="luecke" style="--b:22mm"><span class="loes">aktiv</span></span> ein, z. B. wenn du ein Formular ausfüllst oder eine <span class="luecke" style="--b:28mm"><span class="loes">Nachricht</span></span> schreibst. <b>Automatisch erfasste Daten</b> entstehen im <span class="luecke" style="--b:30mm"><span class="loes">Hintergrund</span></span>, oft ohne dass du es merkst, z. B. Uhrzeit, <span class="luecke" style="--b:26mm"><span class="loes">Standort</span></span> oder Gerätetyp. Fehler, die beim <span class="luecke" style="--b:26mm"><span class="loes">Erfassen</span></span> entstehen, ziehen sich durch alle weiteren Phasen.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Ein Foto, viele Daten</h2><span class="zusatz">a) allein, b) zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Du machst ein Foto mit dem Handy und teilst es in einer App. <b class="op">Trage</b> in die Tabelle <b class="op">ein</b>, welche Daten dabei entstehen. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:33%">bewusst erzeugt</th><th style="width:34%">automatisch beim Fotografieren</th><th>automatisch beim Hochladen</th></tr>
+        <tr><td><span class="loes">das Bild selbst</span></td><td><span class="loes">Aufnahmezeit</span></td><td><span class="loes">Uhrzeit des Hochladens</span></td></tr>
+        <tr><td><span class="loes">Bildunterschrift</span></td><td><span class="loes">GPS-Position</span></td><td><span class="loes">IP-Adresse</span></td></tr>
+        <tr><td><span class="loes">markierte Personen</span></td><td><span class="loes">Kameramodell</span></td><td><span class="loes">App-Version</span></td></tr>
+        <tr><td><span class="loes">gewählter Filter</span></td><td><span class="loes">Belichtung</span></td><td><span class="loes">wer das Bild wie lange ansieht</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Tabellen und <b class="op">ergänzt</b> fehlende Daten. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">c)</span>Lukas teilt ein Foto, das er zu Hause aufgenommen hat. <b class="op">Beurteile</b>, ob er die GPS-Position vorher entfernen sollte. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Ja: Die GPS-Position verrät seine Wohnadresse an alle, die das Foto sehen. Sie wird für das Teilen nicht gebraucht, also besser entfernen.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Datenqualität: Nur gute Daten nützen etwas</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Qualitätsmerkmale zuordnen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jedem Negativbeispiel das Qualitätsmerkmal <b class="op">zu</b>, das verletzt ist. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span><span>1 Geburtsjahr <code>2099</code></span></div>
+        <div class="eintrag"><b>A</b> vollständig</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 2 alte Adresse nach einem Umzug</div>
+        <div class="eintrag"><b>B</b> einheitlich</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span><span>3 <code>Dresden</code>, <code>DD</code> und <code>dresden</code> für denselben Ort</span></div>
+        <div class="eintrag"><b>C</b> korrekt</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 4 zwei Schüler namens „Max Müller“ ohne Unterscheidungsmerkmal</div>
+        <div class="eintrag"><b>D</b> eindeutig</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 5 Notfallnummer fehlt</div>
+        <div class="eintrag"><b>E</b> aktuell</div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Datenqualität</div>
+      <p class="lueckentext">Gute Daten sind korrekt, <span class="luecke" style="--b:28mm"><span class="loes">vollständig</span></span>, einheitlich, <span class="luecke" style="--b:24mm"><span class="loes">aktuell</span></span> und <span class="luecke" style="--b:26mm"><span class="loes">eindeutig</span></span>. Schon beim Erfassen helfen Gegenmaßnahmen: <span class="luecke" style="--b:34mm"><span class="loes">Auswahllisten</span></span> statt Freitext, <span class="luecke" style="--b:30mm"><span class="loes">Pflichtfelder</span></span> und <span class="luecke" style="--b:26mm"><span class="loes">Prüfungen</span></span>, z. B. „Das Geburtsdatum muss in der Vergangenheit liegen.“</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Fehleranalyse: Anmeldung zum Sportfest</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="mb">Die Schule sammelt Anmeldungen über ein Formular, in dem jedes Feld ein freies Textfeld ist (Beispielwerte).</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Untersucht</b> die Tabelle und <b class="op">notiert</b> in der letzten Spalte, welche Merkmale verletzt sind. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:17%">Name</th><th style="width:14%">Geburtsjahr</th><th style="width:12%">Wohnort</th><th style="width:19%">Notfallnummer</th><th>verletztes Merkmal</th></tr>
+        <tr><td>Lena Schmidt</td><td>2011</td><td>Dresden</td><td class="mono">0351 123456</td><td><span class="loes">keines</span></td></tr>
+        <tr><td>Max Müller</td><td>2099</td><td>DD</td><td class="mono">0351 654321</td><td><span class="loes">korrekt (2099), einheitlich (DD)</span></td></tr>
+        <tr><td>Max Müller</td><td>2010</td><td>dresden</td><td></td><td><span class="loes">vollständig, einheitlich, eindeutig</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Schlagt</b> für jedes Feld eine Gegenmaßnahme beim Erfassen <b class="op">vor</b>. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:22%">Feld</th><th>Gegenmaßnahme</th></tr>
+        <tr><td class="k">Geburtsjahr</td><td><span class="loes">Prüfung: Jahr muss in der Vergangenheit liegen</span></td></tr>
+        <tr><td class="k">Wohnort</td><td><span class="loes">Auswahlliste statt Freitext</span></td></tr>
+        <tr><td class="k">Notfallnummer</td><td><span class="loes">Pflichtfeld</span></td></tr>
+      </table>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Ausblick: Daten bereinigen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Beim <b>Normalisieren</b> bringt man gleiche Werte in ein einheitliches Format. Die Schule hat drei Nummern gespeichert: <code>0351/12345</code>, <code>+49 351 12345</code> und <code>0351 12345</code>.</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Schreibe</b> alle drei Nummern im Format <code>+49 351 …</code> <b class="op">auf</b> und <b class="op">nenne</b> das Problem, das danach sichtbar wird. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">+49 351 12345, +49 351 12345, +49 351 12345: Es ist dreimal dieselbe Nummer (Dublette).</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Nenne</b> zwei weitere Arbeiten, die beim Bereinigen von Daten anfallen. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Dubletten zusammenführen, Tippfehler korrigieren, fehlende Werte ergänzen oder kennzeichnen</span></div>
+      <p class="teil"><span class="tb">c)</span>Das Formular soll zusätzlich das Lieblingsessen und den Instagram-Namen abfragen. <b class="op">Beurteile</b> diesen Vorschlag. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Nicht sinnvoll: Für die Anmeldung zum Sportfest sind diese Daten nicht nötig. Man sollte nur erfassen, was für den Zweck gebraucht wird (Datensparsamkeit).</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

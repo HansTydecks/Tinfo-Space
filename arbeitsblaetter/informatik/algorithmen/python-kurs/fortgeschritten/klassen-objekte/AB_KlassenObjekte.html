@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Klassen &amp; Objekte – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Klassen &amp; Objekte" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/fortgeschritten/klassen-objekte">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Klassen und Objekte: Bauplan und Exemplar</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Klasse und Objekt unterscheiden, Klassen implementieren, Attribute kapseln und als UML-Diagramm darstellen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="290" height="132" viewBox="0 0 290 132" aria-label="Links der Bauplan Konto mit Attributen und Methoden, rechts zwei Konten von Ada und Alan; darunter zwei leere Beschriftungslinien">
+          <defs>
+            <marker id="ko-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Klasse -->
+          <rect x="4" y="8" width="108" height="100" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text x="58" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">Konto</text>
+          <line x1="4" y1="31" x2="112" y2="31" stroke="#3F8CF0" stroke-width="1.2"/>
+          <g font-size="10.5" class="mono" fill="#1F2433"><text x="12" y="46">inhaber</text><text x="12" y="60">kontostand</text></g>
+          <line x1="4" y1="67" x2="112" y2="67" stroke="#3F8CF0" stroke-width="1.2"/>
+          <g font-size="10.5" class="mono" fill="#1F2433"><text x="12" y="83">einzahlen()</text><text x="12" y="98">abheben()</text></g>
+          <!-- Pfeile -->
+          <line x1="114" y1="50" x2="164" y2="30" stroke="#1F2433" stroke-width="1.6" marker-end="url(#ko-pf)"/>
+          <line x1="114" y1="66" x2="164" y2="86" stroke="#1F2433" stroke-width="1.6" marker-end="url(#ko-pf)"/>
+          <!-- Objekte -->
+          <g font-size="10.5" class="mono" fill="#1F2433">
+            <rect x="170" y="4" width="116" height="50" rx="5" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.4"/>
+            <text x="178" y="18" font-weight="700" text-decoration="underline">k1</text>
+            <text x="178" y="33">inhaber="Ada"</text><text x="178" y="47">kontostand=100</text>
+            <rect x="170" y="62" width="116" height="50" rx="5" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.4"/>
+            <text x="178" y="76" font-weight="700" text-decoration="underline">k2</text>
+            <text x="178" y="91">inhaber="Alan"</text><text x="178" y="105">kontostand=200</text>
+          </g>
+          <!-- Beschriftungslinien -->
+          <g stroke="#1F2433" stroke-width="1.1"><line x1="6" y1="128" x2="110" y2="128"/><line x1="174" y1="128" x2="284" y2="128"/></g>
+          <g class="loes" font-size="11.5" text-anchor="middle"><text x="58" y="124">Klasse (Bauplan)</text><text x="229" y="124">Objekte (Exemplare)</text></g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein Plan, viele Konten <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Du kennst Objekte schon: <code>"Hallo"</code> ist ein Objekt der Klasse <code>str</code>. Jetzt baust du eigene Klassen.</p>
+        <p><b class="op">Beschrifte</b> die Grafik mit <b>Klasse (Bauplan)</b> und <b>Objekte (Exemplare)</b>. <b class="op">Nenne</b> einen Unterschied zwischen beiden.</p>
+        <div class="linien" style="--z:1"><span class="loes">Die Klasse ist nur der Plan; jedes Objekt hat eigene Werte.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Eine Klasse lesen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 345px 1fr">
+<pre class="code"><span class="k">class</span> <span class="f">Konto</span>:
+    <span class="k">def</span> <span class="f">__init__</span>(self, inhaber, kontostand=<span class="z">0</span>):
+        self.inhaber = inhaber
+        self.kontostand = kontostand
+    <span class="k">def</span> <span class="f">einzahlen</span>(self, betrag):
+        <span class="k">if</span> betrag &lt;= <span class="z">0</span>:
+            print(<span class="s">"Fehler: Betrag ungültig."</span>)
+            <span class="k">return</span>
+        self.kontostand += betrag
+    <span class="k">def</span> <span class="f">abheben</span>(self, betrag):
+        <span class="k">if</span> betrag &gt; self.kontostand:
+            print(<span class="s">"Fehler: Nicht genug Geld."</span>)
+            <span class="k">return</span>
+        self.kontostand -= betrag</pre>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> nach jeder Zeile den Kontostand <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th>Anweisung</th><th style="width:22%">Stand</th></tr>
+            <tr><td class="mono">k = Konto("Ada", 100)</td><td class="mono"><span class="loes">100</span></td></tr>
+            <tr><td class="mono">k.einzahlen(50)</td><td class="mono"><span class="loes">150</span></td></tr>
+            <tr><td class="mono">k.abheben(500)</td><td class="mono"><span class="loes">150</span></td></tr>
+            <tr><td class="mono">k.abheben(30)</td><td class="mono"><span class="loes">120</span></td></tr>
+          </table>
+          <p class="teil"><span class="tb">b)</span>Python führt <code>k.einzahlen(50)</code> als <code>Konto.einzahlen(k, 50)</code> aus. <b class="op">Erkläre</b> damit, wofür <code>self</code> steht. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">self ist das aktuelle Objekt (hier k); Python übergibt es automatisch.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Klasse, Objekt, Attribut, Methode</div>
+      <p class="lueckentext">Eine <b>Klasse</b> ist ein <span class="luecke" style="--b:22mm"><span class="loes">Bauplan</span></span>: Sie legt Eigenschaften (<span class="luecke" style="--b:24mm"><span class="loes">Attribute</span></span>) und Fähigkeiten (<span class="luecke" style="--b:24mm"><span class="loes">Methoden</span></span>) fest. Ein <b>Objekt</b> ist ein konkretes <span class="luecke" style="--b:22mm"><span class="loes">Exemplar</span></span> mit eigenen Attributwerten. Der <span class="luecke" style="--b:26mm"><span class="loes">Konstruktor</span></span> <code>__init__</code> wird beim Erzeugen mit <code>Konto(…)</code> automatisch aufgerufen und setzt die Startwerte. Die Methode <code>__str__</code> liefert den <span class="luecke" style="--b:18mm"><span class="loes">Text</span></span>, den <code>print</code> für ein Objekt ausgibt.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Die Klasse Schueler</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> die Klasse mit <code>name</code>, <code>noten</code> (anfangs leer), <code>note_hinzufuegen(note)</code> und <code>durchschnitt()</code>. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile"><span class="k">class</span> Schueler:
+    <span class="k">def</span> __init__(self, name):</div>
+        <div class="zeilen" style="--z:6"><span class="loes">        self.name = name
+        self.noten = []
+    def note_hinzufuegen(self, note):
+        self.noten.append(note)
+    def durchschnitt(self):
+        return sum(self.noten) / len(self.noten) if self.noten else 0</span></div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Kapselung, lesbare Ausgabe und UML</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Daten schützen: Kapselung</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Mit der Klasse aus A1 ist <code>k.kontostand = -1000000</code> erlaubt. <b class="op">Erläutere</b> das Problem. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Von außen kann jeder einen beliebigen Wert setzen. Die Prüfung in abheben wird umgangen, der Kontostand wird ungültig (negativ).</span></div>
+      <div class="spalten mt-s" style="grid-template-columns: 340px 1fr">
+<pre class="code"><span class="k">class</span> <span class="f">Konto</span>:
+    <span class="k">def</span> <span class="f">__init__</span>(self, inhaber, kontostand=<span class="z">0</span>):
+        self.inhaber = inhaber
+        self._kontostand = <span class="z">0</span>
+        self.set_kontostand(kontostand)
+    <span class="k">def</span> <span class="f">get_kontostand</span>(self):
+        <span class="k">return</span> self._kontostand
+    <span class="k">def</span> <span class="f">set_kontostand</span>(self, wert):
+        <span class="k">if</span> wert &lt; <span class="z">0</span>:
+            print(<span class="s">"Fehler: negativ!"</span>)
+        <span class="k">else</span>:
+            self._kontostand = wert
+k = Konto(<span class="s">"Grace"</span>, <span class="z">50</span>)
+k.set_kontostand(<span class="z">-20</span>)
+print(k.get_kontostand())</pre>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Gib</b> die Ausgabe des Programms <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes mono">Fehler: negativ!<br>50</span></div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Erkläre</b> die Bedeutung des Unterstrichs in <code>_kontostand</code> und die Aufgabe von Getter und Setter. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">_ heißt per Konvention „intern, nicht von außen benutzen“. Der Getter liest den Wert, der Setter schreibt ihn nur nach einer Prüfung.</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">d)</span><b class="op">Implementiere</b> eine Methode <code>__str__</code>, sodass <code>print(k)</code> z. B. <code>Konto von Grace: 50 €</code> ausgibt. <span class="afb">AFB II</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="zeilen" style="--z:2"><span class="loes">    def __str__(self):
+        return f"Konto von {self.inhaber}: {self._kontostand} €"</span></div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>UML-Klassendiagramm</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 300px 1fr">
+        <svg width="300" height="150" viewBox="0 0 300 150" aria-label="Leeres UML-Klassendiagramm mit Klassenname Schueler, Feld für Attribute und Feld für Methoden">
+          <rect x="2" y="2" width="296" height="146" rx="3" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <rect x="2" y="2" width="296" height="26" rx="3" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.5"/>
+          <text x="150" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1F2433">Schueler</text>
+          <line x1="2" y1="72" x2="298" y2="72" stroke="#1F2433" stroke-width="1.5"/>
+          <g class="loes mono" font-size="11.5">
+            <text x="12" y="46">+ name: str</text>
+            <text x="12" y="64">+ noten: list</text>
+            <text x="12" y="90">+ note_hinzufuegen(note)</text>
+            <text x="12" y="108">+ durchschnitt(): float</text>
+            <text x="12" y="126">+ __str__(): str</text>
+          </g>
+        </svg>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> das Diagramm für deine Klasse <code>Schueler</code> mit Attributen und Methoden. <span class="afb">AFB I</span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Diagramme. <b class="op">Begründet</b>, welche Attribute ihr mit <code>−</code> (privat/intern) kennzeichnen würdet. <span class="afb">AFB III</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">noten als − _noten: Änderungen nur über note_hinzufuegen (mit Prüfung).</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Transfer: Überweisen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Entwickle</b> eine Methode für A1, die Geld auf das Konto <code>ziel</code> bucht (nur bei genug Guthaben). <span class="afb">AFB III</span></p>
+      <div class="codefeld" style="margin-left:19px">
+        <div class="kopfzeile">    <span class="k">def</span> ueberweisen(self, ziel, betrag):</div>
+        <div class="zeilen" style="--z:5"><span class="loes">        if betrag &lt;= 0 or betrag &gt; self.kontostand:
+            print("Überweisung nicht möglich.")
+            return
+        self.kontostand -= betrag
+        ziel.kontostand += betrag</span></div>
+      </div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

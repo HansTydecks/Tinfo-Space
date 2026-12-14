@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Boolesche Algebra – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Technische Informatik" data-thema="Boolesche Algebra" data-url="https://tinfo.space/students/informatik/technische-informatik/boolesche-algebra">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Boolesche Algebra: Rechnen mit wahr und falsch</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann die Operationen NOT, AND, OR und XOR anwenden, Wahrheitstabellen für zusammengesetzte Ausdrücke aufstellen und Ausdrücke mit Rechengesetzen umformen.</p>
+
+    <!-- Einstieg: Treppenhauslicht -->
+    <div class="einstieg">
+      <figure>
+        <svg width="252" height="136" viewBox="0 0 252 136" aria-label="Treppe mit Schalter A unten und Schalter B oben sowie einer Lampe L; daneben eine Tabelle mit den Schalterstellungen und leerer Spalte für die Lampe">
+          <!-- Treppe -->
+          <polyline points="6,128 6,110 28,110 28,92 50,92 50,74 72,74 72,56 94,56 94,38 132,38" fill="none" stroke="#1F2433" stroke-width="1.6"/>
+          <line x1="6" y1="128" x2="132" y2="128" stroke="#A3A9B5" stroke-width="1"/>
+          <!-- Schalter A unten -->
+          <rect x="10" y="66" width="20" height="26" rx="3" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <text x="20" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#1F63C6">A</text>
+          <!-- Schalter B oben -->
+          <rect x="106" y="8" width="20" height="26" rx="3" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="4 2"/>
+          <text x="116" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#C77A0A">B</text>
+          <!-- Lampe -->
+          <circle cx="56" cy="22" r="10" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+          <text x="56" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#1F2433">L</text>
+          <g stroke="#1F2433" stroke-width="1.2"><line x1="56" y1="4" x2="56" y2="8"/><line x1="40" y1="22" x2="36" y2="22"/><line x1="72" y1="22" x2="76" y2="22"/><line x1="44" y1="10" x2="41" y2="7"/><line x1="68" y1="10" x2="71" y2="7"/></g>
+          <!-- Tabelle -->
+          <g stroke="#C6CBD4" stroke-width="1">
+            <rect x="150" y="6" width="96" height="124" fill="#fff"/>
+            <line x1="150" y1="30" x2="246" y2="30"/><line x1="150" y1="55" x2="246" y2="55"/><line x1="150" y1="80" x2="246" y2="80"/><line x1="150" y1="105" x2="246" y2="105"/>
+            <line x1="182" y1="6" x2="182" y2="130"/><line x1="214" y1="6" x2="214" y2="130"/>
+          </g>
+          <g font-size="12" text-anchor="middle" fill="#1F2433">
+            <text x="166" y="23" font-weight="700">A</text><text x="198" y="23" font-weight="700">B</text><text x="230" y="23" font-weight="700">L</text>
+            <text x="166" y="48">0</text><text x="198" y="48">0</text><text x="230" y="48">0</text>
+            <text x="166" y="73">0</text><text x="198" y="73">1</text>
+            <text x="166" y="98">1</text><text x="198" y="98">0</text>
+            <text x="166" y="123">1</text><text x="198" y="123">1</text>
+          </g>
+          <g class="loes" font-size="12" text-anchor="middle">
+            <text x="230" y="73">1</text><text x="230" y="98">1</text><text x="230" y="123">0</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Licht im Treppenhaus <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Mit Schalter A (unten) und Schalter B (oben) kann man das Licht jeweils ein- und ausschalten. Sind beide in Stellung 0, ist das Licht aus. <b class="op">Ergänze</b> die Spalte L (1 = Licht an).</p>
+        <p><b class="op">Beschreibe</b> in einem Satz, wann das Licht leuchtet.</p>
+        <div class="linien" style="--z:1"><span class="loes">Wenn genau ein Schalter in Stellung 1 ist.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Grundoperationen nach George Boole (1815–1864)</div>
+      <table class="raster" style="margin-bottom:6px">
+        <tr><th style="width:30%">Operation</th><th style="width:18%">Schreibweise</th><th>Bedeutung</th></tr>
+        <tr><td><b>NOT</b> (Negation)</td><td class="mitte">¬A</td><td>kehrt den Wert <span class="luecke" style="--b:22mm"><span class="loes">um</span></span></td></tr>
+        <tr><td><b>AND</b> (Konjunktion)</td><td class="mitte">A ∧ B</td><td>nur wahr, wenn <span class="luecke" style="--b:22mm"><span class="loes">beide</span></span> wahr sind</td></tr>
+        <tr><td><b>OR</b> (Disjunktion)</td><td class="mitte">A ∨ B</td><td>wahr, wenn <span class="luecke" style="--b:36mm"><span class="loes">mindestens einer</span></span> wahr ist</td></tr>
+        <tr><td><b>XOR</b> (exklusives Oder)</td><td class="mitte">A ⊕ B</td><td>wahr, wenn <span class="luecke" style="--b:36mm"><span class="loes">genau einer</span></span> wahr ist</td></tr>
+      </table>
+      <p class="lueckentext">Bei <i>n</i> Eingängen hat eine Wahrheitstabelle <span class="luecke" style="--b:14mm"><span class="loes">2<sup><i>n</i></sup></span></span> Zeilen.</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Wahrheitstabelle der Grundoperationen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> die Wahrheitstabelle. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th class="mitte">A</th><th class="mitte">B</th><th class="mitte">¬A</th><th class="mitte">A ∧ B</th><th class="mitte">A ∨ B</th><th class="mitte">A ⊕ B</th></tr>
+        <tr><td class="mitte">0</td><td>0</td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td></tr>
+        <tr><td class="mitte">0</td><td>1</td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td></tr>
+        <tr><td class="mitte">1</td><td>0</td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td></tr>
+        <tr><td class="mitte">1</td><td>1</td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Ordne</b> dem Treppenhauslicht aus dem Einstieg eine Operation <b class="op">zu</b> und <b class="op">begründe</b> mit der Tabelle. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">XOR: Die Spalte L stimmt mit der Spalte A ⊕ B überein (1 nur bei genau einem Schalter).</span></div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Boolesche Operatoren in der Praxis</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span>In Python heißen die Operatoren <span class="mono">not</span>, <span class="mono">and</span>, <span class="mono">or</span>. <b class="op">Gib</b> die beiden Ausgaben <b class="op">an</b>. <span class="afb">AFB II</span></p>
+<pre class="code" style="margin-left:19px">regen = <span class="k">True</span>
+schirm = <span class="k">False</span>
+<span class="f">print</span>(regen <span class="k">and not</span> schirm)
+<span class="f">print</span>(<span class="k">not</span> (regen <span class="k">or</span> schirm))</pre>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Zeile 3: True<br>Zeile 4: False</span></div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span>Bei Subnetzen wird die IP-Adresse <b>bitweise</b> mit der Subnetzmaske UND-verknüpft. <b class="op">Berechne</b> das Ergebnis Bit für Bit. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k" style="width:28%">Adresse</td><td class="mono">1011 0110</td></tr>
+            <tr><td class="k">Maske</td><td class="mono">1111 0000</td></tr>
+            <tr><td class="k">A ∧ M</td><td class="mono"><span class="loes">1011 0000</span></td></tr>
+          </table>
+          <p class="teil mt-s"><span class="tb">c)</span><b class="op">Beschreibe</b>, was das bitweise UND mit 1111 0000 bewirkt. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">Die vorderen 4 Bit bleiben erhalten, die hinteren 4 Bit werden auf 0 gesetzt.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Zusammengesetzte Ausdrücke und Rechengesetze</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Ausdrücke auswerten und aufstellen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten-60-40">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Stelle</b> die Wahrheitstabelle für (A ∧ ¬B) ∨ C <b class="op">auf</b>. <span class="afb">AFB II</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><th class="mitte">A</th><th class="mitte">B</th><th class="mitte">C</th><th class="mitte">¬B</th><th class="mitte">A ∧ ¬B</th><th class="mitte">(A ∧ ¬B) ∨ C</th></tr>
+            <tr><td class="mitte">0</td><td>0</td><td>0</td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td></tr>
+            <tr><td class="mitte">0</td><td>0</td><td>1</td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td></tr>
+            <tr><td class="mitte">0</td><td>1</td><td>0</td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td></tr>
+            <tr><td class="mitte">0</td><td>1</td><td>1</td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td></tr>
+            <tr><td class="mitte">1</td><td>0</td><td>0</td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td></tr>
+            <tr><td class="mitte">1</td><td>0</td><td>1</td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td></tr>
+            <tr><td class="mitte">1</td><td>1</td><td>0</td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td></tr>
+            <tr><td class="mitte">1</td><td>1</td><td>1</td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td></tr>
+          </table>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Gib</b> die Zeilenzahl für 4 Eingänge <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">2⁴ = 16 Zeilen</span></div>
+          <p class="teil"><span class="tb">c)</span>Eine Alarmanlage soll auslösen, wenn sie scharf geschaltet ist (S) und die Tür (T) oder das Fenster (F) geöffnet wird. <b class="op">Entwickle</b> dazu einen booleschen Ausdruck. <span class="afb">AFB III</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">S ∧ (T ∨ F)<br>(Klammer nötig, sonst (S ∧ T) ∨ F)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Rechengesetze zuordnen</h2>
+        <div class="rechts"><span class="afb">AFB I</span><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb"><b class="op">Ordne</b> jedem Gesetz die passende Regel <b class="op">zu</b>.</p>
+      <div class="zuordnen">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 1 Doppelnegation</div>
+        <div class="eintrag"><b>A</b> (A ∧ B) ∧ C = A ∧ (B ∧ C)</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 2 Kommutativgesetz</div>
+        <div class="eintrag"><b>B</b> ¬(A ∨ B) = ¬A ∧ ¬B</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 3 Assoziativgesetz</div>
+        <div class="eintrag"><b>C</b> ¬¬A = A</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 4 Distributivgesetz</div>
+        <div class="eintrag"><b>D</b> A ∧ (B ∨ C) = (A ∧ B) ∨ (A ∧ C)</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 5 De Morgan</div>
+        <div class="eintrag"><b>E</b> A ∨ B = B ∨ A</div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>De Morgan prüfen und vereinfachen</h2><span class="zusatz">a), b) allein, c), d) zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Weise</b> mit einer Wahrheitstabelle <b class="op">nach</b>, dass ¬(A ∧ B) = ¬A ∨ ¬B gilt. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th class="mitte">A</th><th class="mitte">B</th><th class="mitte">A ∧ B</th><th class="mitte">¬(A ∧ B)</th><th class="mitte">¬A</th><th class="mitte">¬B</th><th class="mitte">¬A ∨ ¬B</th></tr>
+        <tr><td class="mitte">0</td><td>0</td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td></tr>
+        <tr><td class="mitte">0</td><td>1</td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td></tr>
+        <tr><td class="mitte">1</td><td>0</td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td></tr>
+        <tr><td class="mitte">1</td><td>1</td><td><span class="loes">1</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td><td><span class="loes">0</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span>Beispiel: (A ∧ B) ∨ (A ∧ ¬B) = A ∧ (B ∨ ¬B) = A ∧ 1 = A. <b class="op">Vereinfache</b> ebenso ¬(¬A ∨ ¬B) und <b class="op">nenne</b> die verwendeten Gesetze. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">¬(¬A ∨ ¬B) = ¬¬A ∧ ¬¬B (De Morgan) = A ∧ B (Doppelnegation)</span></div>
+      <p class="teil"><span class="tb">c)</span>Ben behauptet: „¬(A ∧ B) ist dasselbe wie ¬A ∧ ¬B.“ <b class="op">Widerlegt</b> die Behauptung mit einem Gegenbeispiel. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">A = 1, B = 0: ¬(A ∧ B) = ¬0 = 1, aber ¬A ∧ ¬B = 0 ∧ 1 = 0. Richtig ist ¬A ∨ ¬B (De Morgan).</span></div>
+      <p class="teil"><span class="tb">d)</span>Jede Operation wird in der Hardware als eigenes Bauteil gebaut. <b class="op">Erläutert</b> am Beispiel aus b), warum man Ausdrücke vor dem Bau vereinfacht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">(A ∧ B) ∨ (A ∧ ¬B) braucht ein NOT, zwei AND und ein OR, vereinfacht bleibt nur A: kein Bauteil. Weniger Bauteile sind billiger, kleiner und brauchen weniger Strom.</span></div>
+    </section>
+
+  </main>
+</section>
+
+</body>
+</html>

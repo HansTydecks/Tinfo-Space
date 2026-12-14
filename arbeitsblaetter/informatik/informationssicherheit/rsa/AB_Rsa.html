@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>RSA-Verfahren – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Informationssicherheit" data-thema="RSA-Verfahren" data-url="https://tinfo.space/students/informatik/informationssicherheit/rsa">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>RSA: Werkzeuge und Schlüsselerzeugung</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Einweg- und Falltürfunktionen erklären, mit Modulo und der Phi-Funktion rechnen, ein RSA-Schlüsselpaar erzeugen, Zahlen ver- und entschlüsseln und die Sicherheit von RSA beurteilen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="104" viewBox="0 0 250 104" aria-label="Naives Schlüsselpaar: 5 wird mit plus 7 zu 12, mit minus 7 wieder zu 5">
+          <defs>
+            <marker id="rsa-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <rect x="4" y="38" width="44" height="32" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <text x="26" y="59" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2433">5</text>
+          <rect x="103" y="38" width="44" height="32" rx="5" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <text x="125" y="59" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2433">12</text>
+          <rect x="202" y="38" width="44" height="32" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <text x="224" y="59" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2433">5</text>
+          <line x1="52" y1="54" x2="97" y2="54" stroke="#1F2433" stroke-width="2" marker-end="url(#rsa-pf)"/>
+          <line x1="151" y1="54" x2="196" y2="54" stroke="#1F2433" stroke-width="2" marker-end="url(#rsa-pf)"/>
+          <text x="75" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1E8449">+ 7</text>
+          <text x="174" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#C77A0A">− 7</text>
+          <text x="75" y="90" text-anchor="middle" font-size="10.5" fill="#5B6272">öffentlich</text>
+          <text x="174" y="90" text-anchor="middle" font-size="10.5" fill="#5B6272">privat</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein naives Schlüsselpaar <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Bob veröffentlicht den Schlüssel „addiere 7“ und behält „subtrahiere 7“ für sich.</p>
+        <p><b class="op">Erkläre</b>, warum dieses Schlüsselpaar keinen Schutz bietet.</p>
+        <div class="linien" style="--z:2"><span class="loes">Wer den öffentlichen Schlüssel kennt, kann den privaten sofort ausrechnen (Umkehrung von + 7 ist − 7).</span></div>
+      </div>
+    </div>
+
+    <!-- Merke Einweg -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Einwegfunktion und Falltürfunktion</div>
+      <p class="lueckentext">RSA (Rivest, Shamir, Adleman, 1977) ist ein <b>asymmetrisches</b> Verfahren. Es beruht auf einer <b>Einwegfunktion</b>: Sie ist <span class="luecke" style="--b:22mm"><span class="loes">leicht</span></span> zu berechnen, aber sehr <span class="luecke" style="--b:34mm"><span class="loes">schwer umzukehren</span></span>. Zwei große <span class="luecke" style="--b:26mm"><span class="loes">Primzahlen</span></span> zu multiplizieren geht schnell, eine riesige Zahl in ihre <span class="luecke" style="--b:28mm"><span class="loes">Primfaktoren</span></span> zu zerlegen dauert unvorstellbar lange. Eine <span class="luecke" style="--b:30mm"><span class="loes">Falltürfunktion</span></span> ist eine Einwegfunktion, die mit einer <span class="luecke" style="--b:34mm"><span class="loes">Geheiminformation</span></span> doch leicht umkehrbar ist.</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Mathematische Werkzeuge</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Berechne</b> den Rest bei ganzzahliger Division (<b>Modulo</b>). <span class="afb">AFB I</span></p>
+      <table class="raster zentriert mono" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><td class="k">17 mod 5</td><td class="k">23 mod 7</td><td class="k">64 mod 33</td><td class="k">100 mod 9</td><td class="k">21 mod 20</td><td class="k">50 mod 10</td></tr>
+        <tr><td>2</td><td><span class="loes">2</span></td><td><span class="loes">31</span></td><td><span class="loes">1</span></td><td><span class="loes">1</span></td><td><span class="loes">0</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span>Zwei Zahlen sind <b>teilerfremd</b>, wenn ihr einziger gemeinsamer Teiler 1 ist. <b class="op">Kreuze</b> alle teilerfremden Paare <b class="op">an</b>. <span class="afb">AFB I</span></p>
+      <div class="ankreuzen nebeneinander">
+        <span class="richtig">13 und 100</span><span>10 und 50</span><span class="richtig">3 und 20</span><span>12 und 20</span><span class="richtig">9 und 32</span><span>6 und 32</span>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span>Die <b>eulersche Phi-Funktion</b> φ(<i>n</i>) zählt die Zahlen von 1 bis <i>n</i>, die zu <i>n</i> teilerfremd sind. <b class="op">Bestimme</b> die Werte. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><td class="k" style="width:22%"><i>n</i></td><td>10</td><td>7</td><td>12</td><td>33 = 3 · 11</td><td>51 = 3 · 17</td></tr>
+        <tr><td class="k">φ(<i>n</i>)</td><td>4 (1, 3, 7, 9)</td><td><span class="loes">6</span></td><td><span class="loes">4 (1, 5, 7, 11)</span></td><td><span class="loes">2 · 10 = 20</span></td><td><span class="loes">2 · 16 = 32</span></td></tr>
+      </table>
+      <div class="tipp mt-s"><b>Tipp:</b> Für eine Primzahl <i>p</i> gilt φ(<i>p</i>) = <i>p</i> − 1. Für <i>n</i> = <i>p</i> · <i>q</i> mit zwei Primzahlen gilt φ(<i>n</i>) = (<i>p</i> − 1) · (<i>q</i> − 1).</div>
+    </section>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Ein Schlüsselpaar erzeugen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> die Tabelle für Bobs Schlüssel mit <i>p</i> = 3 und <i>q</i> = 17. Wähle das kleinstmögliche <i>e</i>. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:27%">Schritt</th><th style="width:30%">allgemein</th><th style="width:17%">Beispiel</th><th>Bobs Schlüssel</th></tr>
+        <tr><td class="k">1. Primzahlen wählen</td><td><i>p</i>, <i>q</i></td><td>3 und 11</td><td>3 und 17</td></tr>
+        <tr><td class="k">2. Modul berechnen</td><td><span class="loes"><i>n</i> = <i>p</i> · <i>q</i></span></td><td>33</td><td><span class="loes">51</span></td></tr>
+        <tr><td class="k">3. Phi berechnen</td><td><span class="loes">φ(<i>n</i>) = (<i>p</i> − 1)(<i>q</i> − 1)</span></td><td>2 · 10 = 20</td><td><span class="loes">2 · 16 = 32</span></td></tr>
+        <tr><td class="k">4. <i>e</i> wählen</td><td>1 &lt; <i>e</i> &lt; φ(<i>n</i>), teilerfremd zu φ(<i>n</i>)</td><td>3</td><td><span class="loes">3</span></td></tr>
+        <tr><td class="k">5. <i>d</i> berechnen</td><td>(<i>e</i> · <i>d</i>) mod φ(<i>n</i>) = 1</td><td>7, da 21 mod 20 = 1</td><td><span class="loes">11, da 33 mod 32 = 1</span></td></tr>
+        <tr><td class="k">6. Schlüssel angeben</td><td>öffentlich (<i>e</i>, <i>n</i>), privat (<i>d</i>, <i>n</i>)</td><td>(3, 33), (7, 33)</td><td><span class="loes">(3, 51), (11, 51)</span></td></tr>
+      </table>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>RSA anwenden: Ver- und Entschlüsseln, Sicherheit</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Ver- und Entschlüsseln mit RSA</div>
+      <p class="lueckentext"><b>Verschlüsseln</b> mit dem öffentlichen Schlüssel (<i>e</i>, <i>n</i>): <i>C</i> = <span class="luecke" style="--b:28mm"><span class="loes"><i>M</i><sup><i>e</i></sup> mod <i>n</i></span></span>. <b>Entschlüsseln</b> mit dem privaten Schlüssel (<i>d</i>, <i>n</i>): <i>M</i> = <span class="luecke" style="--b:28mm"><span class="loes"><i>C</i><sup><i>d</i></sup> mod <i>n</i></span></span>. Die Nachricht wird als Zahl verschlüsselt, die <span class="luecke" style="--b:30mm"><span class="loes">kleiner als <i>n</i></span></span> ist. Deshalb nutzt man in der Praxis Primzahlen mit über <span class="luecke" style="--b:14mm"><span class="loes">300</span></span> Dezimalstellen.</p>
+    </div>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Ver- und Entschlüsseln</h2><span class="zusatz">zu zweit: einer verschlüsselt, einer entschlüsselt</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Prüft</b> das Beispiel mit <i>M</i> = 4 und dem öffentlichen Schlüssel (3, 33). <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes"><i>C</i> = 4³ mod 33 = 64 mod 33 = 31</span></div>
+      <p class="teil"><span class="tb">b)</span>Alice schickt Bob <i>M</i> = 2. <b class="op">Berechnet</b> <i>C</i> mit Bobs öffentlichem Schlüssel (3, 51) aus A2. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes"><i>C</i> = 2³ mod 51 = 8 mod 51 = 8</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Entschlüsselt</b> <i>C</i> mit Bobs privatem Schlüssel (11, 51) und <b class="op">vergleicht</b> mit <i>M</i>. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes"><i>M</i> = 8¹¹ mod 51 = (8⁸ · 8³) mod 51 = (1 · 512) mod 51 = 2. Das ist wieder die ursprüngliche Nachricht.</span></div>
+      <div class="tipp mt-s"><b>Tipp:</b> 8⁸ mod 51 = 1. Rechne mit 8¹¹ = 8⁸ · 8³.</div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Wenn die Nachricht zu groß ist</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Tom verschlüsselt <i>M</i> = 40 mit (3, 33) und entschlüsselt wieder. Er erhält 7 statt 40. <b class="op">Erkläre</b> das Ergebnis. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Modulo 33 liefert immer Reste von 0 bis 32. 40 und 7 haben denselben Rest (40 mod 33 = 7), RSA kann sie nicht unterscheiden. M muss kleiner als n sein.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Gib</b> die größte Zahl <b class="op">an</b>, die Bob mit dem Schlüssel (3, 51) eindeutig verschlüsseln kann. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">50, denn M muss kleiner als n = 51 sein (0 bis 50).</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Ist RSA sicher?</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <div class="info mb">Eve fängt den Geheimtext <i>C</i> = 31 ab. Sie kennt Bobs öffentlichen Schlüssel (3, 33).</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Knackt</b> die Nachricht wie Eve: Zerlegt <i>n</i>, berechnet φ(<i>n</i>) und <i>d</i>, entschlüsselt dann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">33 = 3 · 11, φ(33) = 20, d = 7 (21 mod 20 = 1). M = 31⁷ mod 33 = 4.</span></div>
+      <div class="tipp mt-s"><b>Tipp:</b> 31² mod 33 = 4. Rechne schrittweise und nimm nach jedem Schritt mod 33.</div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erklärt</b>, warum dieser Angriff bei echten RSA-Schlüsseln scheitert. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Für d braucht Eve φ(n), also p und q. Bei Primzahlen mit über 300 Stellen ist die Zerlegung von n praktisch unmöglich; auch für die e-te Wurzel modulo n gibt es keinen effizienten Algorithmus.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Beurteilt</b> die Aussage: „RSA bleibt für immer sicher.“ <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Nicht haltbar: Quantencomputer könnten die Primfaktorzerlegung eines Tages effizient lösen. Deshalb wird an Post-Quanten-Kryptographie geforscht; heute gilt RSA mit großen Schlüsseln aber als sicher.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

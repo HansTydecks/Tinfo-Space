@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Speichergrößen – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Technische Informatik" data-thema="Speichergrößen" data-url="https://tinfo.space/students/informatik/technische-informatik/speichergroessen">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Speichergrößen: Wie viel passt auf mein Handy?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Speichergrößen von Bit bis Terabyte umrechnen, SI- und Binärpräfixe unterscheiden und Downloadzeiten berechnen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="236" height="140" viewBox="0 0 236 140" aria-label="Handy mit 128 GB Speicher, daneben ein Foto mit 3 MB und ein Film mit 2 GB">
+          <!-- Handy -->
+          <rect x="10" y="6" width="78" height="128" rx="12" fill="#fff" stroke="#1F2433" stroke-width="1.6"/>
+          <rect x="18" y="18" width="62" height="100" rx="4" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.2"/>
+          <circle cx="49" cy="126" r="3" fill="#1F2433"/>
+          <text x="49" y="64" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2433">128</text>
+          <text x="49" y="80" text-anchor="middle" font-size="12" font-weight="600" fill="#1F2433">GB</text>
+          <!-- Foto -->
+          <rect x="112" y="14" width="56" height="42" rx="4" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4"/>
+          <path d="M116 52 L132 34 L144 46 L152 38 L164 52 Z" fill="#fff" stroke="#1F2433" stroke-width="1.1"/>
+          <circle cx="156" cy="24" r="4" fill="#fff" stroke="#1F2433" stroke-width="1.1"/>
+          <text x="176" y="32" font-size="12" font-weight="600" fill="#1F2433">Foto</text>
+          <text x="176" y="47" font-size="12" fill="#C77A0A">3 MB</text>
+          <!-- Film -->
+          <rect x="112" y="82" width="56" height="42" rx="4" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <g fill="#1F2433"><rect x="118" y="87" width="5" height="5"/><rect x="129" y="87" width="5" height="5"/><rect x="140" y="87" width="5" height="5"/><rect x="151" y="87" width="5" height="5"/>
+          <rect x="118" y="114" width="5" height="5"/><rect x="129" y="114" width="5" height="5"/><rect x="140" y="114" width="5" height="5"/><rect x="151" y="114" width="5" height="5"/></g>
+          <path d="M134 97 L134 109 L145 103 Z" fill="#1F2433"/>
+          <text x="176" y="100" font-size="12" font-weight="600" fill="#1F2433">Film</text>
+          <text x="176" y="115" font-size="12" fill="#1E8449">2 GB</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Voll oder nicht voll? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Fotos, Filme, Apps: Alles braucht Speicherplatz. <b class="op">Schätze</b>, wie viele Fotos mit je 3 MB auf das leere 128-GB-Handy passen. <b class="op">Notiere</b> deine Schätzung.</p>
+        <div class="linien" style="--z:1"><span class="loes">Schätzung offen; genau: 128 000 MB : 3 MB ≈ 42 600 Fotos</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Die Einheitenkette</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Durchgezogene Pfeile oben: in die <b>kleinere</b> Einheit. Gestrichelte Pfeile unten: in die <b>größere</b> Einheit.</p>
+      <svg width="640" height="142" viewBox="0 0 640 142" aria-label="Kette der Einheiten TB, GB, MB, kB, Byte, Bit mit Umrechnungspfeilen, zwei Einheiten und die meisten Pfeilbeschriftungen fehlen" style="margin-left:10px">
+        <defs>
+          <marker id="sp-pfg" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1E8449"/></marker>
+          <marker id="sp-pfo" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#C77A0A"/></marker>
+        </defs>
+          <rect x="12" y="50" width="76" height="40" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <text x="50" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2433">TB</text>
+          <rect x="120" y="50" width="76" height="40" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <line x1="130" y1="80" x2="186" y2="80" stroke="#1F2433" stroke-width="1.1"/>
+          <text class="loes" x="158" y="76" text-anchor="middle" font-size="13" font-weight="700">GB</text>
+          <rect x="228" y="50" width="76" height="40" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <text x="266" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2433">MB</text>
+          <rect x="336" y="50" width="76" height="40" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <line x1="346" y1="80" x2="402" y2="80" stroke="#1F2433" stroke-width="1.1"/>
+          <text class="loes" x="374" y="76" text-anchor="middle" font-size="13" font-weight="700">kB</text>
+          <rect x="444" y="50" width="76" height="40" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <text x="482" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2433">Byte</text>
+          <rect x="552" y="50" width="76" height="40" rx="6" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <text x="590" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#1F2433">Bit</text>
+          <path d="M58 48 Q104 22 150 48" fill="none" stroke="#1E8449" stroke-width="1.8" marker-end="url(#sp-pfg)"/>
+          <path d="M150 92 Q104 118 58 92" fill="none" stroke="#C77A0A" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#sp-pfo)"/>
+          <text x="104" y="18" text-anchor="middle" font-size="12" font-weight="600" fill="#1E8449">· 1000</text>
+          <text x="104" y="134" text-anchor="middle" font-size="12" font-weight="600" fill="#C77A0A">: 1000</text>
+          <path d="M166 48 Q212 22 258 48" fill="none" stroke="#1E8449" stroke-width="1.8" marker-end="url(#sp-pfg)"/>
+          <path d="M258 92 Q212 118 166 92" fill="none" stroke="#C77A0A" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#sp-pfo)"/>
+          <line x1="178" y1="20" x2="246" y2="20" stroke="#1F2433" stroke-width="1.1"/>
+          <text class="loes" x="212" y="16" text-anchor="middle" font-size="12" font-weight="600">· 1000</text>
+          <line x1="178" y1="136" x2="246" y2="136" stroke="#1F2433" stroke-width="1.1"/>
+          <text class="loes" x="212" y="132" text-anchor="middle" font-size="12" font-weight="600">: 1000</text>
+          <path d="M274 48 Q320 22 366 48" fill="none" stroke="#1E8449" stroke-width="1.8" marker-end="url(#sp-pfg)"/>
+          <path d="M366 92 Q320 118 274 92" fill="none" stroke="#C77A0A" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#sp-pfo)"/>
+          <line x1="286" y1="20" x2="354" y2="20" stroke="#1F2433" stroke-width="1.1"/>
+          <text class="loes" x="320" y="16" text-anchor="middle" font-size="12" font-weight="600">· 1000</text>
+          <line x1="286" y1="136" x2="354" y2="136" stroke="#1F2433" stroke-width="1.1"/>
+          <text class="loes" x="320" y="132" text-anchor="middle" font-size="12" font-weight="600">: 1000</text>
+          <path d="M382 48 Q428 22 474 48" fill="none" stroke="#1E8449" stroke-width="1.8" marker-end="url(#sp-pfg)"/>
+          <path d="M474 92 Q428 118 382 92" fill="none" stroke="#C77A0A" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#sp-pfo)"/>
+          <line x1="394" y1="20" x2="462" y2="20" stroke="#1F2433" stroke-width="1.1"/>
+          <text class="loes" x="428" y="16" text-anchor="middle" font-size="12" font-weight="600">· 1000</text>
+          <line x1="394" y1="136" x2="462" y2="136" stroke="#1F2433" stroke-width="1.1"/>
+          <text class="loes" x="428" y="132" text-anchor="middle" font-size="12" font-weight="600">: 1000</text>
+          <path d="M490 48 Q536 22 582 48" fill="none" stroke="#1E8449" stroke-width="1.8" marker-end="url(#sp-pfg)"/>
+          <path d="M582 92 Q536 118 490 92" fill="none" stroke="#C77A0A" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#sp-pfo)"/>
+          <line x1="502" y1="20" x2="570" y2="20" stroke="#1F2433" stroke-width="1.1"/>
+          <text class="loes" x="536" y="16" text-anchor="middle" font-size="12" font-weight="600">· 8</text>
+          <line x1="502" y1="136" x2="570" y2="136" stroke="#1F2433" stroke-width="1.1"/>
+          <text class="loes" x="536" y="132" text-anchor="middle" font-size="12" font-weight="600">: 8</text>
+      </svg>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Beschrifte</b> die zwei leeren Kästchen und alle leeren Pfeile. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Rechne</b> mithilfe der Kette <b class="op">um</b>. Die erste Zeile ist ein Beispiel. <span class="afb">AFB I</span></p>
+      <table class="raster hoch" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><td>3,5 GB = <b>3 500 MB</b> = <b>3 500 000 kB</b></td><td>2,4 TB = <span class="loes">2 400 GB</span></td><td>4 Byte = <span class="loes">32 Bit</span></td></tr>
+        <tr><td>0,8 GB = <span class="loes">800 MB = 800 000 kB</span></td><td>1 500 kB = <span class="loes">1,5 MB</span></td><td>64 Bit = <span class="loes">8 Byte</span></td></tr>
+        <tr><td>250 000 MB = <span class="loes">250 GB = 0,25 TB</span></td><td>7 000 Byte = <span class="loes">7 kB</span></td><td>1 kB = <span class="loes">8 000 Bit</span></td></tr>
+      </table>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Speichereinheiten</div>
+      <p class="lueckentext"><b>1 Bit</b> ist die kleinste Einheit: Es speichert <span class="luecke" style="--b:14mm"><span class="loes">0</span></span> oder <span class="luecke" style="--b:14mm"><span class="loes">1</span></span>. <b>1 Byte</b> = <span class="luecke" style="--b:12mm"><span class="loes">8</span></span> Bit. Bei den <b>SI-Präfixen</b> (kilo, mega, giga, tera) ist jede Stufe das <span class="luecke" style="--b:32mm"><span class="loes">Tausendfache</span></span> der vorherigen: 1 kB = <span class="luecke" style="--b:20mm"><span class="loes">1 000</span></span> Byte. Rechnet man in eine kleinere Einheit um, wird die Zahl <span class="luecke" style="--b:22mm"><span class="loes">größer</span></span>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Platz auf der Speicherkarte</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Ein Foto ist 4 MB groß (Beispielwert). <b class="op">Berechnet</b>, wie viele Fotos auf eine 128-GB-Speicherkarte passen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">128 GB = 128 000 MB; 128 000 MB : 4 MB = 32 000 Fotos</span></div>
+      <p class="teil"><span class="tb">b)</span>Auf der Karte sind schon 50 Filme mit je 2 GB. <b class="op">Berechnet</b>, wie viele 4-MB-Fotos noch daraufpassen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">50 · 2 GB = 100 GB belegt, 28 GB = 28 000 MB frei.<br>28 000 MB : 4 MB = 7 000 Fotos</span></div>
+      <p class="teil"><span class="tb">c)</span>1 Minute Video hat etwa 150 MB (Beispielwert). <b class="op">Berechnet</b>, wie viele Minuten Video noch passen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">28 000 MB : 150 MB ≈ 186 Minuten, also gut 3 Stunden Video</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Binärpräfixe und Übertragungsraten</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Warum hat meine 1-TB-Festplatte nur 931 GB?</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="info mb">Computer rechnen binär, und 2<sup>10</sup> = <b>1 024</b> liegt nahe an 1 000. Früher galt deshalb oft 1 Kilobyte = 1 024 Byte. Heute gibt es dafür eigene <b>Binärpräfixe</b> mit 1 024er-Schritten.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle der Binärpräfixe. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:22%">Einheit</th><th style="width:16%">Abkürzung</th><th>in Byte</th><th style="width:26%">zum Vergleich (SI)</th></tr>
+        <tr><td>Kibibyte</td><td>KiB</td><td>1 024</td><td>1 kB = 1 000 Byte</td></tr>
+        <tr><td>Mebibyte</td><td><span class="loes">MiB</span></td><td><span class="loes">1 024² = 1 048 576</span></td><td>1 MB = 1 000 000 Byte</td></tr>
+        <tr><td>Gibibyte</td><td><span class="loes">GiB</span></td><td><span class="loes">1 024³ = 1 073 741 824</span></td><td>1 GB = 10<sup>9</sup> Byte</td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span>Eine Festplatte mit 1 TB = 10<sup>12</sup> Byte wird in Windows mit „931 GB“ angezeigt. <b class="op">Erklärt</b> euch gegenseitig, woher der Unterschied kommt. <b class="op">Notiert</b> eure Erklärung mit einer Rechnung. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Hersteller: SI-Präfixe (10¹² Byte). Windows rechnet in Binärpräfixen, schreibt aber „GB“: 10¹² Byte : 1 024³ ≈ 931 GiB. Es fehlt nichts, es wird nur anders gezählt.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Berechne</b>, wie viel GiB Windows bei einer 500-GB-Festplatte anzeigt (mit Taschenrechner). <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">500 000 000 000 Byte : 1 073 741 824 ≈ 465,7 → etwa 466 GiB</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Übertragungsraten: Bit oder Byte?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="info mb">Internet-Tarife werden in <b>Bit pro Sekunde</b> angegeben (z. B. 100 Mbit/s), Dateigrößen in <b>Byte</b>. Für Byte pro Sekunde teilst du durch 8: 100 Mbit/s : 8 = <b>12,5 MB/s</b>.</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ergänze</b> die Tabelle. <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><td class="k" style="width:24%">Tarif in Mbit/s</td><td>100</td><td>16</td><td>50</td><td>250</td><td>1 000</td></tr>
+        <tr><td class="k">in MB/s</td><td>12,5</td><td><span class="loes">2</span></td><td><span class="loes">6,25</span></td><td><span class="loes">31,25</span></td><td><span class="loes">125</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Berechne</b>, wie lange der Download eines 4,5-GB-Spiels bei 50 Mbit/s dauert. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">4,5 GB = 4 500 MB; 50 Mbit/s = 6,25 MB/s<br>4 500 : 6,25 = 720 s = 12 Minuten</span></div>
+      <p class="teil"><span class="tb">c)</span>Lea sagt: „Mit 250 Mbit/s lade ich ein 1-GB-Video in 4 Sekunden.“ <b class="op">Beurteile</b> dies mit einer Rechnung. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Falsch: 250 Mbit/s = 31,25 MB/s; 1 000 MB : 31,25 MB/s = 32 s. Lea hat Bit und Byte verwechselt (Faktor 8).</span></div>
+    </section>
+
+    <!-- R -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">R</span><h2>Reflexion</h2>
+        <div class="rechts"><span class="sozial reflexion">Reflexion</span></div></header>
+      <table class="skala">
+        <tr><th>Ich kann …</th><th>sicher</th><th>meistens</th><th>noch nicht</th></tr>
+        <tr><td>… Speichergrößen von Bit bis Terabyte umrechnen.</td><td></td><td></td><td></td></tr>
+        <tr><td>… SI- und Binärpräfixe unterscheiden und Downloadzeiten berechnen.</td><td></td><td></td><td></td></tr>
+      </table>
+      <p class="mt"><b class="op">Schätze</b> oben <b class="op">ein</b>, wie sicher du bist. <b class="op">Notiere</b>, worauf du achten musst. <span class="satzanfang">Ich muss aufpassen, dass …</span></p>
+      <div class="linien" style="--z:1"></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

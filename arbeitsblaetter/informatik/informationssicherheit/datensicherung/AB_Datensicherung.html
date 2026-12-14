@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Datensicherung – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Informationssicherheit" data-thema="Datensicherung" data-url="https://tinfo.space/students/informatik/informationssicherheit/datensicherung">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Datensicherung: Wie bleiben Daten verfügbar?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Ursachen für Datenverlust nennen, vollständige, differentielle und inkrementelle Backups vergleichen, RAID-Stufen erklären und ein eigenes Sicherungskonzept entwerfen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="250" height="120" viewBox="0 0 250 120" aria-label="Drei Bedrohungen für Daten: Handy im Wasser, gestohlener Laptop, verschlüsselte Dateien mit Schloss">
+          <!-- Handy im Wasser -->
+          <path d="M6 78 Q20 70 34 78 T62 78 T90 78" fill="none" stroke="#3F8CF0" stroke-width="1.6"/>
+          <path d="M6 90 Q20 82 34 90 T62 90 T90 90" fill="none" stroke="#3F8CF0" stroke-width="1.6" stroke-dasharray="5 3"/>
+          <rect x="34" y="30" width="26" height="46" rx="5" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <rect x="38" y="36" width="18" height="30" rx="2" fill="#EAF2FD" stroke="#1F2433" stroke-width="1"/>
+          <text x="48" y="112" text-anchor="middle" font-size="11" fill="#5B6272">Wasserschaden</text>
+          <!-- Laptop mit Hand / Diebstahl -->
+          <rect x="102" y="40" width="46" height="30" rx="3" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.5"/>
+          <path d="M96 70 L154 70 L150 78 L100 78 Z" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <path d="M150 34 L162 22 M162 22 L156 22 M162 22 L162 28" fill="none" stroke="#1F2433" stroke-width="1.6"/>
+          <text x="125" y="112" text-anchor="middle" font-size="11" fill="#5B6272">Diebstahl</text>
+          <!-- Ransomware: Dokument mit Schloss -->
+          <path d="M184 28 L214 28 L224 38 L224 82 L184 82 Z" fill="#fff" stroke="#1F2433" stroke-width="1.5"/>
+          <g class="mono" font-size="10.5" fill="#5B6272"><text x="189" y="42">x7#q</text><text x="189" y="53">%k2!</text></g>
+          <rect x="198" y="66" width="22" height="14" rx="3" fill="#FBEAEA" stroke="#D64545" stroke-width="1.5"/>
+          <path d="M203 66 L203 63 A6 6 0 0 1 215 63 L215 66" fill="none" stroke="#D64545" stroke-width="1.8"/>
+          <text x="208" y="112" text-anchor="middle" font-size="11" fill="#5B6272">Ransomware</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Alles weg? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Dein Handy fällt ins Wasser, der Laptop wird gestohlen oder ein Erpressungstrojaner verschlüsselt alle Dateien.</p>
+        <p><b class="op">Notiere</b>, welche deiner Daten dann unwiederbringlich verloren wären und wie du sie bisher sicherst.</p>
+        <div class="linien" style="--z:1"><span class="loes">z. B. Fotos, Chats, Hausarbeiten; bisher nur in der Cloud.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Was gefährdet die Verfügbarkeit?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jedem Fall die passende Ursache für Datenverlust <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 1 Facharbeit aus dem Papierkorb gelöscht</div>
+        <div class="eintrag"><b>A</b> Hardwareausfall</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">F</span></span> 2 Laptop aus dem Auto entwendet</div>
+        <div class="eintrag"><b>B</b> Softwarefehler, fehlerhaftes Update</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 3 Festplatte im Schulserver defekt</div>
+        <div class="eintrag"><b>C</b> Cyberangriff</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 4 Ransomware sperrt alle Dateien</div>
+        <div class="eintrag"><b>D</b> menschlicher Fehler</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 5 Blitz legt das Rechenzentrum lahm</div>
+        <div class="eintrag"><b>E</b> Netzwerk- oder Stromausfall</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 6 Programm startet nach Update nicht</div>
+        <div class="eintrag"><b>F</b> Diebstahl, Sabotage</div>
+      </div>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b>, warum alle sechs Fälle dasselbe Schutzziel der Informationssicherheit verletzen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Die Daten sind nicht nutzbar, wenn man sie braucht: Schutzziel Verfügbarkeit.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Backup und 3-2-1-Regel</div>
+      <p class="lueckentext">Ein <b>Backup</b> ist eine <span class="luecke" style="--b:24mm"><span class="loes">Kopie</span></span> von Daten an einem <span class="luecke" style="--b:30mm"><span class="loes">anderen Ort</span></span>, mit der man den Zustand zu einem <span class="luecke" style="--b:36mm"><span class="loes">früheren Zeitpunkt</span></span> wiederherstellen kann. Backups sichern das Schutzziel <span class="luecke" style="--b:30mm"><span class="loes">Verfügbarkeit</span></span>. <span style="white-space:nowrap">Faustregel <b>3-2-1</b>:</span> <span class="luecke" style="--b:12mm"><span class="loes">3</span></span> Kopien der Daten auf <span class="luecke" style="--b:12mm"><span class="loes">2</span></span> verschiedenen <span class="luecke" style="--b:34mm"><span class="loes">Speichermedien</span></span>, davon <span class="luecke" style="--b:12mm"><span class="loes">1</span></span> an einem anderen Ort, z. B. in der Cloud.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Drei Backup-Strategien vergleichen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> die Tabelle. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:20%"></th><th style="width:22%">vollständig</th><th style="width:27%">differentiell</th><th>inkrementell</th></tr>
+        <tr><td class="k">gesichert wird</td><td>alle Daten</td><td><span class="loes">Änderungen seit dem letzten Vollbackup</span></td><td><span class="loes">Änderungen seit dem letzten Backup jeder Art</span></td></tr>
+        <tr><td class="k">Speicherbedarf</td><td><span class="loes">hoch</span></td><td><span class="loes">wächst mit jedem Tag</span></td><td>gering</td></tr>
+        <tr><td class="k">Dauer</td><td><span class="loes">lang</span></td><td>mittel</td><td><span class="loes">kurz</span></td></tr>
+        <tr><td class="k">Wiederherstellung</td><td>einfach: ein Backup</td><td><span class="loes">Vollbackup + letztes differentielles</span></td><td><span class="loes">Vollbackup + alle inkrementellen der Reihe nach</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Begründe</b>, warum ein differentielles Backup von Tag zu Tag mehr Speicher braucht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Es sichert jedes Mal alle Änderungen seit dem letzten Vollbackup. Je länger dieses her ist, desto mehr geänderte Dateien kommen zusammen.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Backups durchspielen, RAID, Sicherungskonzept</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Eine Sicherungswoche durchspielen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <svg width="660" height="86" viewBox="0 0 660 86" aria-label="Zeitstrahl: Sonntag Vollbackup, Montag ändert sich Datei A, Dienstag Datei B, Mittwoch Datei C, Donnerstag fällt die Festplatte aus" style="margin-left:19px">
+        <defs>
+          <marker id="ds-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+        </defs>
+        <line x1="4" y1="44" x2="650" y2="44" stroke="#A3A9B5" stroke-width="2" marker-end="url(#ds-pf)"/>
+        <rect x="10" y="20" width="110" height="48" rx="6" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.5"/>
+        <text x="65" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">Sonntag</text>
+        <text x="65" y="57" text-anchor="middle" font-size="11" fill="#1E8449">Vollbackup</text>
+        <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5">
+          <rect x="140" y="20" width="110" height="48" rx="6"/>
+          <rect x="270" y="20" width="110" height="48" rx="6"/>
+          <rect x="400" y="20" width="110" height="48" rx="6"/>
+        </g>
+        <g text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">
+          <text x="195" y="40">Montag</text><text x="325" y="40">Dienstag</text><text x="455" y="40">Mittwoch</text>
+        </g>
+        <g text-anchor="middle" font-size="11" fill="#1F63C6">
+          <text x="195" y="57">Datei A geändert</text><text x="325" y="57">Datei B geändert</text><text x="455" y="57">Datei C geändert</text>
+        </g>
+        <rect x="530" y="20" width="110" height="48" rx="6" fill="#FBEAEA" stroke="#D64545" stroke-width="1.5" stroke-dasharray="5 3"/>
+        <text x="585" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">Donnerstag</text>
+        <text x="585" y="57" text-anchor="middle" font-size="11" fill="#B03030">Festplatte defekt</text>
+        <text x="330" y="12" text-anchor="middle" font-size="10.5" fill="#5B6272">Jeden Abend läuft ein Backup.</text>
+      </svg>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Trage</b> für beide Strategien <b class="op">ein</b>, welche Dateien an jedem Abend gesichert werden und welche Sicherungen man am Donnerstag zur Wiederherstellung braucht. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:18%">Strategie</th><th style="width:13%">Montag</th><th style="width:13%">Dienstag</th><th style="width:13%">Mittwoch</th><th>nötig am Donnerstag</th></tr>
+        <tr><td class="k">differentiell</td><td><span class="loes">A</span></td><td><span class="loes">A, B</span></td><td><span class="loes">A, B, C</span></td><td><span class="loes">Vollbackup + Mittwoch</span></td></tr>
+        <tr><td class="k">inkrementell</td><td><span class="loes">A</span></td><td><span class="loes">B</span></td><td><span class="loes">C</span></td><td><span class="loes">Vollbackup + Mo + Di + Mi</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span>Das inkrementelle Backup vom Dienstag ist beschädigt. <b class="op">Erläutere</b> die Folgen für beide Strategien. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Inkrementell: Die Kette ist unterbrochen, B fehlt, der Stand ist unvollständig. Differentiell: kein Problem, das Mittwochsbackup enthält A, B und C.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>RAID</h2><span class="zusatz">Leistungskurs</span>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Bei <b>RAID</b> (<i>Redundant Array of Independent Disks</i>) arbeiten mehrere Festplatten zusammen. P steht für <b>Parität</b>.</p>
+      <svg width="660" height="128" viewBox="0 0 660 128" aria-label="Drei RAID-Anordnungen mit Datenblöcken auf zwei bzw. drei Festplatten, darunter je eine Schreiblinie" style="margin-left:19px">
+        <defs>
+          <pattern id="ds-schraffur" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#C77A0A" stroke-width="1.2"/></pattern>
+          <g id="ds-platte"><rect x="0" y="0" width="54" height="86" rx="6" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/></g>
+        </defs>
+        <!-- Anordnung X: gespiegelt (RAID 1) -->
+        <text x="80" y="12" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">X</text>
+        <use href="#ds-platte" x="20" y="20"/><use href="#ds-platte" x="86" y="20"/>
+        <!-- Anordnung Y: Parität (RAID 5) -->
+        <text x="330" y="12" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">Y</text>
+        <use href="#ds-platte" x="236" y="20"/><use href="#ds-platte" x="303" y="20"/><use href="#ds-platte" x="370" y="20"/>
+        <!-- Anordnung Z: verteilt (RAID 0) -->
+        <text x="580" y="12" text-anchor="middle" font-size="12" font-weight="700" fill="#1F2433">Z</text>
+        <use href="#ds-platte" x="520" y="20"/><use href="#ds-platte" x="586" y="20"/>
+        <!-- Blöcke -->
+        <g fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.2">
+          <rect x="27" y="28" width="40" height="20" rx="3"/><rect x="27" y="54" width="40" height="20" rx="3"/>
+          <rect x="93" y="28" width="40" height="20" rx="3"/><rect x="93" y="54" width="40" height="20" rx="3"/>
+          <rect x="243" y="28" width="40" height="20" rx="3"/><rect x="243" y="54" width="40" height="20" rx="3"/>
+          <rect x="310" y="28" width="40" height="20" rx="3"/><rect x="310" y="80" width="40" height="20" rx="3"/>
+          <rect x="377" y="54" width="40" height="20" rx="3"/><rect x="377" y="80" width="40" height="20" rx="3"/>
+          <rect x="527" y="28" width="40" height="20" rx="3"/><rect x="527" y="54" width="40" height="20" rx="3"/>
+          <rect x="593" y="28" width="40" height="20" rx="3"/><rect x="593" y="54" width="40" height="20" rx="3"/>
+        </g>
+        <g fill="url(#ds-schraffur)" stroke="#F2A12E" stroke-width="1.2">
+          <rect x="377" y="28" width="40" height="20" rx="3"/><rect x="310" y="54" width="40" height="20" rx="3"/><rect x="243" y="80" width="40" height="20" rx="3"/>
+        </g>
+        <g class="mono" font-size="11" font-weight="700" fill="#1F2433" text-anchor="middle">
+          <text x="47" y="42">A1</text><text x="47" y="68">A2</text><text x="113" y="42">A1</text><text x="113" y="68">A2</text>
+          <text x="263" y="42">A1</text><text x="263" y="68">B1</text><text x="330" y="42">A2</text><text x="330" y="94">C1</text>
+          <text x="397" y="68">B2</text><text x="397" y="94">C2</text>
+          <text x="547" y="42">A1</text><text x="547" y="68">A3</text><text x="613" y="42">A2</text><text x="613" y="68">A4</text>
+        </g>
+        <g class="mono" font-size="11" font-weight="700" fill="#1F2433" text-anchor="middle">
+          <rect x="384" y="31" width="26" height="14" fill="#fff"/><text x="397" y="42">P</text>
+          <rect x="317" y="57" width="26" height="14" fill="#fff"/><text x="330" y="68">P</text>
+          <rect x="250" y="83" width="26" height="14" fill="#fff"/><text x="263" y="94">P</text>
+        </g>
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="30" y1="124" x2="130" y2="124"/><line x1="280" y1="124" x2="380" y2="124"/><line x1="530" y1="124" x2="630" y2="124"/>
+        </g>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="80" y="120">RAID 1</text><text x="330" y="120">RAID 5</text><text x="580" y="120">RAID 0</text>
+        </g>
+      </svg>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Beschrifte</b> die Anordnungen X, Y und Z mit RAID 0, RAID 1 und RAID 5. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Gib</b> für jede Anordnung <b class="op">an</b>, wie viele Platten ausfallen dürfen, ohne dass Daten verloren gehen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">RAID 1: eine (von zwei); RAID 5: eine; RAID 0: keine – fällt eine aus, fehlt ein Teil jeder Datei.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Begründe</b> an einem Beispiel, warum RAID kein Backup ersetzt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Löscht man versehentlich eine Datei oder verschlüsselt Ransomware die Daten, passiert das auf allen Platten gleichzeitig. Ein früherer Stand fehlt.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Ein eigenes Sicherungskonzept</h2><span class="zusatz">a) allein, b) zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Entwirf</b> ein Sicherungskonzept für deine Daten. <span class="afb">AFB III</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:15%">Gerät</th><th style="width:24%">Was sichere ich?</th><th style="width:16%">Wie oft?</th><th>Wie und wohin?</th></tr>
+        <tr><td class="k">Handy</td><td><span class="loes">Fotos, Kontakte, Chats</span></td><td><span class="loes">täglich</span></td><td><span class="loes">inkrementell in Cloud, monatlich auf PC</span></td></tr>
+        <tr><td class="k">Schulrechner</td><td><span class="loes">Hausarbeiten, Referate</span></td><td><span class="loes">wöchentlich</span></td><td><span class="loes">voll auf externe Platte, zu Hause</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Prüft</b> eure Konzepte gegenseitig mit der 3-2-1-Regel und <b class="op">beurteilt</b> dabei die Risiken von Cloud-Speicher. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">3-2-1 erfüllt, wenn z. B. Original + externe Platte + Cloud. Cloud: automatisch und ortsunabhängig, aber Daten auf fremden Servern – wer hat Zugriff, sind sie verschlüsselt, was passiert, wenn der Anbieter den Dienst einstellt? Daher nicht einzige Kopie.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

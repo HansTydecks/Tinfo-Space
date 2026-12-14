@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Funktionen – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Algorithmen &amp; Programmieren" data-thema="Funktionen" data-url="https://tinfo.space/students/informatik/algorithmen/python-kurs/einsteiger/funktionen">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Funktionen: eigene Bausteine schreiben</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann eine Funktion mit <code>def</code> definieren und aufrufen, Parameter übergeben und ein Ergebnis mit <code>return</code> zurückgeben.</p>
+
+    <!-- Einstieg: Funktionsmaschine -->
+    <div class="einstieg">
+      <figure>
+        <svg width="270" height="120" viewBox="0 0 270 120" aria-label="Funktionsmaschine quadrat: die Zahl 5 geht hinein, 25 kommt heraus">
+          <defs>
+            <marker id="fkt-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#1F2433"/></marker>
+          </defs>
+          <!-- Eingabe -->
+          <circle cx="30" cy="60" r="22" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+          <text x="30" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2433">5</text>
+          <text x="30" y="104" text-anchor="middle" font-size="11" fill="#5B6272">hinein</text>
+          <line x1="54" y1="60" x2="78" y2="60" stroke="#1F2433" stroke-width="2" marker-end="url(#fkt-pf)"/>
+          <!-- Maschine -->
+          <rect x="84" y="22" width="104" height="76" rx="8" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.5"/>
+          <text x="136" y="16" text-anchor="middle" font-size="11.5" class="mono" fill="#1F2433">quadrat(x)</text>
+          <text x="136" y="55" text-anchor="middle" font-size="12" class="mono" fill="#1F2433">return</text>
+          <text x="136" y="74" text-anchor="middle" font-size="12" class="mono" fill="#1F2433">x * x</text>
+          <line x1="190" y1="60" x2="214" y2="60" stroke="#1F2433" stroke-width="2" marker-end="url(#fkt-pf)"/>
+          <!-- Ausgabe -->
+          <rect x="220" y="40" width="44" height="40" rx="6" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <text x="242" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2433">25</text>
+          <text x="242" y="104" text-anchor="middle" font-size="11" fill="#5B6272">heraus</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Die Funktionsmaschine <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p><code>print()</code> und <code>len()</code> hast du schon benutzt. Jetzt baust du <b>eigene</b> Funktionen wie diese Maschine.</p>
+        <p><b class="op">Beschreibe</b>, was die Maschine mit einem Wert macht. <b class="op">Gib an</b>, was bei 3 herauskommt.</p>
+        <div class="linien" style="--z:1"><span class="loes">Sie gibt x · x zurück. Bei 3 kommt 9 heraus.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Aufbau einer Funktion</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> das Programm mit den Begriffen <b>Schlüsselwort</b>, <b>Funktionsname</b>, <b>Parameter</b>, <b>Funktionskörper</b>, <b>Rückgabe</b>, <b>Aufruf</b> und <b>Argumente</b>. <span class="afb">AFB I</span></p>
+      <svg width="660" height="158" viewBox="0 0 660 158" aria-label="Programm rechteck_flaeche mit sieben leeren Beschriftungslinien" style="margin-left:19px">
+        <!-- Codekasten -->
+        <rect x="170" y="48" width="270" height="86" rx="6" fill="#F3F4F7" stroke="#A3A9B5" stroke-width="1.2"/>
+        <g font-size="13" class="mono" fill="#1F2433">
+          <text x="185" y="72"><tspan font-weight="700" fill="#8A3FD1">def</tspan> rechteck_flaeche(breite, hoehe):</text>
+          <text x="216" y="94"><tspan font-weight="700" fill="#8A3FD1">return</tspan> breite * hoehe</text>
+          <text x="185" y="126">print(rechteck_flaeche(8, 3))</text>
+        </g>
+        <!-- Hinweislinien -->
+        <g stroke="#5B6272" stroke-width="1" fill="none">
+          <line x1="160" y1="68" x2="183" y2="68"/>
+          <line x1="160" y1="96" x2="214" y2="90"/>
+          <line x1="262" y1="32" x2="262" y2="58"/>
+          <line x1="430" y1="32" x2="362" y2="58"/>
+          <line x1="356" y1="90" x2="498" y2="90"/>
+          <line x1="290" y1="131" x2="250" y2="152"/>
+          <line x1="345" y1="131" x2="420" y2="152"/>
+        </g>
+        <!-- Schreiblinien -->
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="6" y1="70" x2="158" y2="70"/>
+          <line x1="6" y1="98" x2="158" y2="98"/>
+          <line x1="184" y1="30" x2="340" y2="30"/>
+          <line x1="380" y1="30" x2="510" y2="30"/>
+          <line x1="500" y1="92" x2="656" y2="92"/>
+          <line x1="150" y1="154" x2="290" y2="154"/>
+          <line x1="390" y1="154" x2="530" y2="154"/>
+        </g>
+        <g class="loes" font-size="12" text-anchor="middle">
+          <text x="82" y="66">Schlüsselwort</text>
+          <text x="82" y="94">Rückgabe</text>
+          <text x="262" y="26">Funktionsname</text>
+          <text x="445" y="26">Parameter</text>
+          <text x="578" y="88">Funktionskörper</text>
+          <text x="220" y="150">Aufruf</text>
+          <text x="460" y="150">Argumente</text>
+        </g>
+      </svg>
+      <p class="teil mt-s"><span class="tb">b)</span><b class="op">Gib</b> die Ausgabe des Programms <b class="op">an</b>. <b class="op">Nenne</b> die Ausgabe für <code>rechteck_flaeche(5, 5)</code>. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">24 (8 · 3); für (5, 5) kommt 25 heraus.</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Funktionen</div>
+      <p class="lueckentext"><code>def name(parameter):</code> <span class="luecke" style="--b:26mm"><span class="loes">definiert</span></span> eine Funktion. Der eingerückte Block wird dabei noch <span class="luecke" style="--b:20mm"><span class="loes">nicht</span></span> ausgeführt. Erst der <span class="luecke" style="--b:22mm"><span class="loes">Aufruf</span></span> <code>name(wert)</code> startet ihn, beliebig oft. Über <span class="luecke" style="--b:26mm"><span class="loes">Parameter</span></span> gibt man Werte hinein. <code>print</code> zeigt etwas an, <code>return</code> gibt einen <span class="luecke" style="--b:20mm"><span class="loes">Wert</span></span> zurück, mit dem man weiterrechnen kann. Nach <code>return</code> endet die Funktion <span class="luecke" style="--b:20mm"><span class="loes">sofort</span></span>. Variablen aus einer Funktion sind <span class="luecke" style="--b:22mm"><span class="loes">lokal</span></span>: Es gibt sie nur dort.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Aufrufe verfolgen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Gib</b> für beide Programme die Ausgabe <b class="op">an</b>. <span class="afb">AFB II</span></p>
+      <div class="spalten" style="margin-left:19px">
+        <div>
+<pre class="code"><span class="k">def</span> <span class="f">begruessung</span>():
+    print(<span class="s">"Hallo!"</span>)
+    print(<span class="s">"Schön, dass du da bist."</span>)
+
+begruessung()
+begruessung()</pre>
+          <div class="linien mono" style="--z:4"><span class="loes">Hallo!<br>Schön, dass du da bist.<br>Hallo!<br>Schön, dass du da bist.</span></div>
+        </div>
+        <div>
+<pre class="code"><span class="k">def</span> <span class="f">quadrat</span>(x):
+    <span class="k">return</span> x * x
+
+ergebnis = quadrat(<span class="z">5</span>)
+print(ergebnis)
+print(quadrat(<span class="z">3</span>) + quadrat(<span class="z">4</span>))</pre>
+          <div class="linien mono" style="--z:4"><span class="loes">25<br>25</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Fehler finden und Funktionen schreiben</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Fehleranalyse</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+<pre class="code fehler"><span class="k">def</span> <span class="f">quadrat</span>(x):
+    print(x * x)
+
+summe = quadrat(<span class="z">3</span>) + quadrat(<span class="z">4</span>)</pre>
+          <p class="teil mt-s"><span class="tb">a)</span><b class="op">Erkläre</b>, warum die letzte Zeile einen Fehler auslöst. <b class="op">Korrigiere</b> die Funktion. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:3"><span class="loes">print zeigt x · x nur an, die Funktion gibt nichts (None) zurück. None + None geht nicht. Korrektur: return x * x</span></div>
+        </div>
+        <div>
+<pre class="code fehler"><span class="k">def</span> <span class="f">verdopple</span>(zahl):
+    doppelt = zahl * <span class="z">2</span>
+    <span class="k">return</span> doppelt
+
+print(verdopple(<span class="z">21</span>))
+print(doppelt)</pre>
+          <p class="teil mt-s"><span class="tb">b)</span><b class="op">Erkläre</b>, warum <code>print(doppelt)</code> einen Fehler auslöst. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:2"><span class="loes">doppelt ist eine lokale Variable. Sie existiert nur in der Funktion, außerhalb ist sie unbekannt.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Funktionen implementieren</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Implementiere</b> die Umrechnung mit der Formel <code>c * 9 / 5 + 32</code>. <span class="afb">AFB I</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"><span class="k">def</span> celsius_zu_fahrenheit(c):</div>
+            <div class="zeilen" style="--z:1"><span class="loes">    return c * 9 / 5 + 32</span></div>
+          </div>
+          <p class="teil mt-s"><span class="tb">b)</span><b class="op">Berechne</b> die Rückgabewerte. <span class="afb">AFB I</span></p>
+          <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+            <tr><td class="k">c</td><td class="mono">0</td><td class="mono">20</td><td class="mono">37</td></tr>
+            <tr><td class="k">Rückgabe</td><td class="mono"><span class="loes">32.0</span></td><td class="mono"><span class="loes">68.0</span></td><td class="mono"><span class="loes">98.6</span></td></tr>
+          </table>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">c)</span><b class="op">Implementiere</b> <code>groesser(a, b)</code>. Die Funktion gibt die größere Zahl zurück, ohne <code>max()</code>. <span class="afb">AFB II</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"><span class="k">def</span> groesser(a, b):</div>
+            <div class="zeilen" style="--z:4"><span class="loes">    if a > b:
+        return a
+    else:
+        return b</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">d)</span><b class="op">Implementiere</b> die Fakultät <i>n</i>! = 1 · 2 · … · <i>n</i> mit einer <code>for</code>-Schleife. Die Funktion soll das Ergebnis <b>zurückgeben</b>. <span class="afb">AFB II</span></p>
+      <div class="spalten" style="grid-template-columns: 1fr 1fr; margin-left:19px">
+        <div class="codefeld">
+          <div class="kopfzeile"><span class="k">def</span> fakultaet(n):
+    ergebnis = 1</div>
+          <div class="zeilen" style="--z:3"><span class="loes">    for i in range(1, n + 1):
+        ergebnis = ergebnis * i
+    return ergebnis</span></div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">e)</span><b class="op">Gib</b> den Wert von <code>fakultaet(5)</code> <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">120</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Transfer: Funktionen kombinieren</h2><span class="zusatz">erst allein, dann zu zweit</span>
+        <div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <div class="spalten">
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Entwickle</b> eine Funktion <code>groesste(a, b, c)</code>, die die größte von drei Zahlen zurückgibt. Nutze dazu deine Funktion <code>groesser</code>. <span class="afb">AFB III</span></p>
+          <div class="codefeld">
+            <div class="kopfzeile"><span class="k">def</span> groesste(a, b, c):</div>
+            <div class="zeilen" style="--z:2"><span class="loes">    return groesser(groesser(a, b), c)</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">b)</span><b class="op">Vergleicht</b> eure Lösungen. <b class="op">Begründet</b>, warum das nur klappt, wenn <code>groesser</code> mit <code>return</code> arbeitet. <span class="afb">AFB III</span></p>
+          <div class="linien eingerueckt" style="--z:4"><span class="loes">Das Ergebnis von groesser(a, b) wird als Wert weiterverwendet. Mit print würde nur angezeigt und None zurückgegeben; dann kann man nicht weiter vergleichen.</span></div>
+        </div>
+      </div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Verfolge</b> den Aufruf <code>groesste(17, 42, 8)</code>. <b class="op">Notiere</b> die Zwischenergebnisse und den Rückgabewert. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">groesser(17, 42) → 42, dann groesser(42, 8) → 42. Rückgabewert: 42</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Digitale Medien – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Daten &amp; Informationen" data-thema="Digitale Medien" data-url="https://tinfo.space/students/informatik/daten-und-informationen/digitale-medien">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Digitale Medien: Wie wird ein Bild gespeichert?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Pixel- und Vektorgrafiken vergleichen, den Speicherbedarf einer Pixelgrafik berechnen, Objekte mit Attributen und Methoden beschreiben und Formeln einer Tabellenkalkulation anwenden.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="240" height="124" viewBox="0 0 240 124" aria-label="Zwei vergrößerte Kreise: Bild A ist treppenförmig aus Kästchen, Bild B ist ein glatter Kreis">
+          <g fill="#3F8CF0" stroke="#1F63C6" stroke-width="0.6"><rect x="17" y="41" width="9" height="9"/><rect x="17" y="50" width="9" height="9"/><rect x="17" y="59" width="9" height="9"/><rect x="17" y="68" width="9" height="9"/><rect x="26" y="32" width="9" height="9"/><rect x="26" y="41" width="9" height="9"/><rect x="26" y="50" width="9" height="9"/><rect x="26" y="59" width="9" height="9"/><rect x="26" y="68" width="9" height="9"/><rect x="26" y="77" width="9" height="9"/><rect x="35" y="23" width="9" height="9"/><rect x="35" y="32" width="9" height="9"/><rect x="35" y="41" width="9" height="9"/><rect x="35" y="50" width="9" height="9"/><rect x="35" y="59" width="9" height="9"/><rect x="35" y="68" width="9" height="9"/><rect x="35" y="77" width="9" height="9"/><rect x="35" y="86" width="9" height="9"/><rect x="44" y="23" width="9" height="9"/><rect x="44" y="32" width="9" height="9"/><rect x="44" y="41" width="9" height="9"/><rect x="44" y="50" width="9" height="9"/><rect x="44" y="59" width="9" height="9"/><rect x="44" y="68" width="9" height="9"/><rect x="44" y="77" width="9" height="9"/><rect x="44" y="86" width="9" height="9"/><rect x="53" y="23" width="9" height="9"/><rect x="53" y="32" width="9" height="9"/><rect x="53" y="41" width="9" height="9"/><rect x="53" y="50" width="9" height="9"/><rect x="53" y="59" width="9" height="9"/><rect x="53" y="68" width="9" height="9"/><rect x="53" y="77" width="9" height="9"/><rect x="53" y="86" width="9" height="9"/><rect x="62" y="23" width="9" height="9"/><rect x="62" y="32" width="9" height="9"/><rect x="62" y="41" width="9" height="9"/><rect x="62" y="50" width="9" height="9"/><rect x="62" y="59" width="9" height="9"/><rect x="62" y="68" width="9" height="9"/><rect x="62" y="77" width="9" height="9"/><rect x="62" y="86" width="9" height="9"/><rect x="71" y="32" width="9" height="9"/><rect x="71" y="41" width="9" height="9"/><rect x="71" y="50" width="9" height="9"/><rect x="71" y="59" width="9" height="9"/><rect x="71" y="68" width="9" height="9"/><rect x="71" y="77" width="9" height="9"/><rect x="80" y="41" width="9" height="9"/><rect x="80" y="50" width="9" height="9"/><rect x="80" y="59" width="9" height="9"/><rect x="80" y="68" width="9" height="9"/></g>
+          <circle cx="178" cy="59" r="39" fill="#3F8CF0" stroke="#1F63C6" stroke-width="1.2"/>
+          <g font-size="11" fill="#5B6272" text-anchor="middle">
+            <text x="53" y="116">Bild A, vergrößert</text><text x="178" y="116">Bild B, vergrößert</text>
+          </g>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ganz nah heranzoomen <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Zwei Bilder eines Kreises, stark vergrößert.</p>
+        <p><b class="op">Beschreibe</b> den Unterschied zwischen Bild A und Bild B.</p>
+        <div class="linien" style="--z:2"><span class="loes">Bild A besteht aus Kästchen und hat treppenartige Ränder. Bild B bleibt auch vergrößert glatt und scharf.</span></div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Ein Bild aus Bits</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns: 236px 1fr">
+        <figure>
+          <svg width="236" height="128" viewBox="0 0 236 128" aria-label="Leeres Raster mit 8 mal 8 Kästchen, daneben acht Zeilen aus Nullen und Einsen">
+            <g stroke="#A3A9B5" stroke-width="1"><line x1="4" y1="4" x2="124" y2="4"/><line x1="4" y1="4" x2="4" y2="124"/><line x1="4" y1="19" x2="124" y2="19"/><line x1="19" y1="4" x2="19" y2="124"/><line x1="4" y1="34" x2="124" y2="34"/><line x1="34" y1="4" x2="34" y2="124"/><line x1="4" y1="49" x2="124" y2="49"/><line x1="49" y1="4" x2="49" y2="124"/><line x1="4" y1="64" x2="124" y2="64"/><line x1="64" y1="4" x2="64" y2="124"/><line x1="4" y1="79" x2="124" y2="79"/><line x1="79" y1="4" x2="79" y2="124"/><line x1="4" y1="94" x2="124" y2="94"/><line x1="94" y1="4" x2="94" y2="124"/><line x1="4" y1="109" x2="124" y2="109"/><line x1="109" y1="4" x2="109" y2="124"/><line x1="4" y1="124" x2="124" y2="124"/><line x1="124" y1="4" x2="124" y2="124"/></g>
+            <rect x="4" y="4" width="120" height="120" fill="none" stroke="#1F2433" stroke-width="1.3"/>
+            <g class="mono" font-size="12" fill="#1F2433" letter-spacing="1.5"><text x="140" y="15.5">00011000</text><text x="140" y="30.5">00111100</text><text x="140" y="45.5">01111110</text><text x="140" y="60.5">11111111</text><text x="140" y="75.5">01000010</text><text x="140" y="90.5">01011010</text><text x="140" y="105.5">01011010</text><text x="140" y="120.5">01111110</text></g>
+            <g class="loes" fill="#C0262D"><rect x="50.5" y="5.5" width="12" height="12"/><rect x="65.5" y="5.5" width="12" height="12"/><rect x="35.5" y="20.5" width="12" height="12"/><rect x="50.5" y="20.5" width="12" height="12"/><rect x="65.5" y="20.5" width="12" height="12"/><rect x="80.5" y="20.5" width="12" height="12"/><rect x="20.5" y="35.5" width="12" height="12"/><rect x="35.5" y="35.5" width="12" height="12"/><rect x="50.5" y="35.5" width="12" height="12"/><rect x="65.5" y="35.5" width="12" height="12"/><rect x="80.5" y="35.5" width="12" height="12"/><rect x="95.5" y="35.5" width="12" height="12"/><rect x="5.5" y="50.5" width="12" height="12"/><rect x="20.5" y="50.5" width="12" height="12"/><rect x="35.5" y="50.5" width="12" height="12"/><rect x="50.5" y="50.5" width="12" height="12"/><rect x="65.5" y="50.5" width="12" height="12"/><rect x="80.5" y="50.5" width="12" height="12"/><rect x="95.5" y="50.5" width="12" height="12"/><rect x="110.5" y="50.5" width="12" height="12"/><rect x="20.5" y="65.5" width="12" height="12"/><rect x="95.5" y="65.5" width="12" height="12"/><rect x="20.5" y="80.5" width="12" height="12"/><rect x="50.5" y="80.5" width="12" height="12"/><rect x="65.5" y="80.5" width="12" height="12"/><rect x="95.5" y="80.5" width="12" height="12"/><rect x="20.5" y="95.5" width="12" height="12"/><rect x="50.5" y="95.5" width="12" height="12"/><rect x="65.5" y="95.5" width="12" height="12"/><rect x="95.5" y="95.5" width="12" height="12"/><rect x="20.5" y="110.5" width="12" height="12"/><rect x="35.5" y="110.5" width="12" height="12"/><rect x="50.5" y="110.5" width="12" height="12"/><rect x="65.5" y="110.5" width="12" height="12"/><rect x="80.5" y="110.5" width="12" height="12"/><rect x="95.5" y="110.5" width="12" height="12"/></g>
+          </svg>
+        </figure>
+        <div>
+          <p class="teil"><span class="tb">a)</span>Jede Zeile aus Bits gehört zu einer Zeile im Raster: 1 = schwarz, 0 = weiß. <b class="op">Male</b> das Bild <b class="op">aus</b>. <span class="afb">AFB I</span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Gib</b> Auflösung und Farbtiefe des Bildes <b class="op">an</b>. <span class="afb">AFB I</span></p>
+          <p class="lueckentext" style="margin-left:19px">Auflösung: <span class="luecke" style="--b:22mm"><span class="loes">8 × 8</span></span> Pixel, Farbtiefe: <span class="luecke" style="--b:16mm"><span class="loes">1</span></span> Bit</p>
+          <p class="teil"><span class="tb">c)</span><b class="op">Berechne</b> den Speicherbedarf in Bit und in Byte. <span class="afb">AFB II</span></p>
+          <div class="linien eingerueckt" style="--z:1"><span class="loes">8 · 8 · 1 Bit = 64 Bit = 8 Byte</span></div>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">d)</span>Ein Handyfoto hat 1280 × 720 Pixel und 24 Bit Farbtiefe (Beispielwerte). <b class="op">Berechne</b> den Speicherbedarf ohne Komprimierung in Byte und in MB. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">24 Bit = 3 Byte pro Pixel. 1280 · 720 · 3 Byte = 2 764 800 Byte ≈ 2,8 MB</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Pixelgrafik</div>
+      <p class="lueckentext">Eine Pixelgrafik ist wie Karopapier gespeichert: Jedes Kästchen heißt <span class="luecke" style="--b:22mm"><span class="loes">Pixel</span></span> und hat eine Farbe. Die <span class="luecke" style="--b:28mm"><span class="loes">Auflösung</span></span> ist die Anzahl der Pixel in Breite × Höhe, z. B. 1920 × 1080. Die <span class="luecke" style="--b:28mm"><span class="loes">Farbtiefe</span></span> ist die Anzahl der Bits pro Pixel: Mit 1 Bit gibt es nur Schwarz und Weiß, mit 24 Bit über 16 Millionen Farben (je 8 Bit für Rot, Grün und <span class="luecke" style="--b:20mm"><span class="loes">Blau</span></span>). Speicherbedarf (unkomprimiert) = Breite × Höhe × <span class="luecke" style="--b:28mm"><span class="loes">Farbtiefe</span></span></p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A2</span><h2>Pixelgrafik oder Vektorgrafik?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="mb">Eine <b>Vektorgrafik</b> speichert keine Pixel, sondern <b>Formen mit Eigenschaften</b>, z. B. „Kreis, Mittelpunkt (50|50), Radius 20, Füllfarbe Rot“.</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständige</b> die Tabelle. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:28%"></th><th style="width:36%">Pixelgrafik</th><th>Vektorgrafik</th></tr>
+        <tr><td class="k">Was wird gespeichert?</td><td><span class="loes">Farbe jedes Pixels</span></td><td><span class="loes">Formen mit Eigenschaften</span></td></tr>
+        <tr><td class="k">typische Beispiele</td><td><span class="loes">Fotos</span></td><td><span class="loes">Logos, Symbole, Diagramme</span></td></tr>
+        <tr><td class="k">beim Vergrößern</td><td><span class="loes">wird pixelig</span></td><td><span class="loes">bleibt scharf</span></td></tr>
+        <tr><td class="k">Dateiendungen</td><td><span class="loes">.jpg, .png</span></td><td><span class="loes">.svg</span></td></tr>
+      </table>
+      <p class="teil mt-s"><span class="tb">b)</span>Das Schullogo soll auf ein 3 m breites Banner gedruckt werden. <b class="op">Begründe</b>, welche Grafikart besser geeignet ist. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Eine Vektorgrafik, weil sie beim Vergrößern scharf bleibt. Eine Pixelgrafik würde auf dem Banner pixelig aussehen.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Objekte, Formeln und das richtige Werkzeug</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Objekte in einer Vektorgrafik</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <svg width="640" height="128" viewBox="0 0 660 132" aria-label="Zeichnung mit kreis1 und rechteck1, daneben zwei Objektkarten" style="margin-left:19px">
+        <defs>
+          <marker id="dm-pf" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#5B6272"/></marker>
+        </defs>
+        <rect x="1" y="1" width="236" height="128" rx="4" fill="#fff" stroke="#A3A9B5" stroke-width="1"/>
+        <!-- kreis1 -->
+        <circle cx="62" cy="68" r="34" fill="#FBEAEA" stroke="#D64545" stroke-width="1.5"/>
+        <circle cx="62" cy="68" r="2.5" fill="#1F2433"/>
+        <line x1="62" y1="68" x2="96" y2="68" stroke="#1F2433" stroke-width="1.1" stroke-dasharray="3 2"/>
+        <text x="79" y="63" font-size="10.5" text-anchor="middle" fill="#1F2433">20</text>
+        <text x="62" y="120" font-size="11" text-anchor="middle" fill="#1F2433" class="mono">kreis1</text>
+        <!-- rechteck1 -->
+        <rect x="116" y="40" width="84" height="60" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.5" stroke-dasharray="6 3"/>
+        <line x1="116" y1="28" x2="200" y2="28" stroke="#5B6272" stroke-width="1" marker-start="url(#dm-pf)" marker-end="url(#dm-pf)"/>
+        <text x="158" y="23" font-size="10.5" text-anchor="middle" fill="#1F2433">60</text>
+        <line x1="211" y1="40" x2="211" y2="100" stroke="#5B6272" stroke-width="1" marker-start="url(#dm-pf)" marker-end="url(#dm-pf)"/>
+        <text x="217" y="74" font-size="10.5" text-anchor="start" fill="#1F2433">40</text>
+        <text x="158" y="120" font-size="11" text-anchor="middle" fill="#1F2433" class="mono">rechteck1</text>
+        <!-- Objektkarte kreis1 -->
+        <rect x="256" y="10" width="188" height="110" rx="6" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+        <line x1="256" y1="36" x2="444" y2="36" stroke="#1F2433" stroke-width="1.1"/>
+        <g class="mono" font-size="12" fill="#1F2433">
+          <text x="268" y="28" text-decoration="underline">kreis1 : KREIS</text>
+          <text x="268" y="58">mittelpunkt = (50|50)</text>
+          <text x="268" y="80">radius = 20</text>
+          <text x="268" y="102">füllfarbe = rot</text>
+        </g>
+        <!-- Objektkarte rechteck1 -->
+        <rect x="460" y="10" width="198" height="110" rx="6" fill="#fff" stroke="#1F2433" stroke-width="1.3"/>
+        <line x1="460" y1="36" x2="658" y2="36" stroke="#1F2433" stroke-width="1.1"/>
+        <g class="mono" font-size="12" fill="#1F2433">
+          <text x="470" y="28">rechteck1 :</text>
+          <text x="470" y="58">breite =</text>
+          <text x="470" y="80">höhe =</text>
+          <text x="470" y="102">füllfarbe = orange</text>
+        </g>
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="558" y1="30" x2="652" y2="30"/>
+          <line x1="534" y1="60" x2="630" y2="60"/>
+          <line x1="520" y1="82" x2="616" y2="82"/>
+        </g>
+        <g class="loes mono" font-size="12">
+          <text x="564" y="26">RECHTECK</text><text x="540" y="56">60</text><text x="526" y="78">40</text>
+        </g>
+      </svg>
+      <p class="teil mt-s"><span class="tb">a)</span><b class="op">Ergänze</b> die Objektkarte von <span class="mono">rechteck1</span> mit Hilfe der Zeichnung. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span>Nach der Methode <span class="mono">vergrößern()</span> ist <span class="mono">kreis1</span> doppelt so groß. <b class="op">Notiere</b>, welcher Attributwert sich wie ändert. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Der Wert von radius ändert sich von 20 auf 40.</span></div>
+      <p class="teil"><span class="tb">c)</span>Ein Textfeld in einer Präsentation ist auch ein Objekt. <b class="op">Nenne</b> zwei Attribute mit Attributwerten und eine Methode. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">schriftart = Arial, schriftgröße = 24; Methode: verschieben()</span></div>
+    </section>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Klasse, Objekt, Attribut, Methode</div>
+      <p class="lueckentext">Eine <b>Klasse</b> (KREIS) ist ein <span class="luecke" style="--b:24mm"><span class="loes">Bauplan</span></span> für gleichartige Objekte. Ein <b>Objekt</b> (kreis1) ist ein konkretes <span class="luecke" style="--b:26mm"><span class="loes">Exemplar</span></span> einer Klasse. Ein <b>Attribut</b> (radius) ist eine <span class="luecke" style="--b:28mm"><span class="loes">Eigenschaft</span></span> eines Objekts, der <b>Attributwert</b> (20) ihr konkreter Wert. Eine <b>Methode</b> (verschieben()) ist eine Fähigkeit, die den <span class="luecke" style="--b:24mm"><span class="loes">Zustand</span></span> ändert.</p>
+    </div>
+
+    <!-- A4 -->
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Rechnen mit Formeln</h2><span class="zusatz">a), b) allein, c) zu zweit</span>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="spalten-60-40">
+        <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+          <tr><th style="width:8%"></th><th style="width:22%">A</th><th style="width:16%">B</th><th style="width:20%">C</th><th>D</th></tr>
+          <tr><td class="k">1</td><td>Artikel</td><td>Anzahl</td><td>Preis in €</td><td>Gesamt in €</td></tr>
+          <tr><td class="k">2</td><td>Brötchen</td><td>10</td><td>0,40</td><td class="mono"><span class="loes">=B2*C2</span></td></tr>
+          <tr><td class="k">3</td><td>Saft</td><td>4</td><td>1,50</td><td class="mono"><span class="loes">=B3*C3</span></td></tr>
+          <tr><td class="k">4</td><td>Äpfel</td><td>12</td><td>0,30</td><td class="mono"><span class="loes">=B4*C4</span></td></tr>
+          <tr><td class="k">5</td><td></td><td></td><td>Summe</td><td class="mono"><span class="loes">=SUMME(D2:D4)</span></td></tr>
+        </table>
+        <div>
+          <p class="klein mb">Einkauf für das Klassenfrühstück (Beispielwerte)</p>
+          <p class="teil"><span class="tb">a)</span><b class="op">Trage</b> in D2 bis D5 passende Formeln <b class="op">ein</b>. <span class="afb">AFB II</span></p>
+          <p class="teil"><span class="tb">b)</span><b class="op">Berechne</b> den Wert, den D5 anzeigt. <span class="afb">AFB I</span> <span class="luecke" style="--b:22mm"><span class="loes">13,60 €</span></span></p>
+        </div>
+      </div>
+      <p class="teil mt-s"><span class="tb">c)</span>In B2 steht jetzt 20 statt 10. <b class="op">Erklärt</b> euch gegenseitig, was in D2 und D5 passiert, und <b class="op">notiert</b> die neuen Werte. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Die Formeln rechnen automatisch neu: D2 = 8,00 €, D5 = 17,60 €.</span></div>
+    </section>
+
+    <!-- A5 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A5</span><h2>Inhalt, Design und das richtige Werkzeug</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Eine Präsentation hat 30 Folien. <b class="op">Erkläre</b>, warum man ihr Design im Folienmaster festlegt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Inhalt und Design sind getrennt. Ändert man das Design einmal zentral im Folienmaster, passen sich alle 30 Folien an.</span></div>
+      <p class="teil"><span class="tb">b)</span>Mia rechnet die Klassenkasse mit dem Taschenrechner aus und tippt die Ergebnisse in ein Textdokument. <b class="op">Beurteile</b> ihr Vorgehen. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Ungünstig: Ändert sich ein Betrag, muss sie alles neu rechnen. Eine Tabellenkalkulation rechnet mit Formeln automatisch und ist das passende Werkzeug.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>
