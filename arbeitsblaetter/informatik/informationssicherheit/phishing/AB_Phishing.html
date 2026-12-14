@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Phishing – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Informationssicherheit" data-thema="Phishing" data-url="https://tinfo.space/students/informatik/informationssicherheit/phishing">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Phishing: Wer angelt nach meinen Daten?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann erklären, was Phishing ist, Warnzeichen in gefälschten Nachrichten erkennen und Regeln nennen, mit denen ich mich schütze.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="220" height="130" viewBox="0 0 220 130" aria-label="Angelhaken, an dem eine Karte mit einem Passwort hängt">
+          <!-- Angelrute -->
+          <line x1="4" y1="20" x2="150" y2="6" stroke="#1F2433" stroke-width="3" stroke-linecap="round"/>
+          <line x1="150" y1="6" x2="150" y2="62" stroke="#1F2433" stroke-width="1.2"/>
+          <!-- Haken -->
+          <path d="M150 62 L150 78 C150 90 166 90 166 78 L162 74" fill="none" stroke="#1F2433" stroke-width="2"/>
+          <!-- Karte am Haken -->
+          <rect x="110" y="84" width="104" height="40" rx="5" fill="#FBEAEA" stroke="#D64545" stroke-width="1.4"/>
+          <text x="162" y="100" text-anchor="middle" font-size="10.5" fill="#1F2433">Passwort</text>
+          <text x="162" y="116" text-anchor="middle" font-size="12" class="mono" font-weight="700" fill="#1F2433">••••••••</text>
+          <!-- Wasser -->
+          <path d="M4 70 Q20 62 36 70 T68 70 T100 70" fill="none" stroke="#3F8CF0" stroke-width="1.4"/>
+          <path d="M4 84 Q20 76 36 84 T68 84 T100 84" fill="none" stroke="#3F8CF0" stroke-width="1.4"/>
+          <text x="50" y="108" text-anchor="middle" font-size="11" fill="#5B6272">Password</text>
+          <text x="50" y="122" text-anchor="middle" font-size="11" fill="#5B6272">Fishing</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Kommt dir das bekannt vor? <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>„Ihr Konto wurde gesperrt! Bestätigen Sie Ihre Daten innerhalb von 24 Stunden unter folgendem Link …“</p>
+        <p><b class="op">Notiere</b>, was der Absender mit dieser Nachricht erreichen will.</p>
+        <div class="linien" style="--z:2"><span class="loes">Ich soll schnell auf den Link klicken und dort meine Zugangsdaten (Passwort) eingeben.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Phishing</div>
+      <p class="lueckentext"><b>Phishing</b> (von <i>Password Fishing</i>) bedeutet, dass Angreifer mit <span class="luecke" style="--b:34mm"><span class="loes">gefälschten</span></span> Nachrichten oder Websites versuchen, an <span class="luecke" style="--b:34mm"><span class="loes">persönliche Daten</span></span> zu kommen, etwa <span class="luecke" style="--b:30mm"><span class="loes">Passwörter</span></span>, Kreditkartennummern oder Zugangsdaten. Der angezeigte Absendername einer E-Mail lässt sich <span class="luecke" style="--b:30mm"><span class="loes">beliebig fälschen</span></span>.</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A1</span><h2>Eine verdächtige E-Mail untersuchen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <svg width="660" height="262" viewBox="0 0 660 262" aria-label="Erfundene Phishing-E-Mail der Musterbank mit sieben nummerierten Stellen" style="margin-left:0">
+        <defs>
+          <g id="ph-nr"><circle cx="0" cy="0" r="9" fill="#1F2433"/></g>
+        </defs>
+        <!-- Fenster -->
+        <rect x="2" y="2" width="656" height="258" rx="8" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+        <path d="M2 30 L658 30" stroke="#1F2433" stroke-width="1"/>
+        <path d="M10 2 L650 2 Q658 2 658 10 L658 30 L2 30 L2 10 Q2 2 10 2 Z" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.4"/>
+        <circle cx="18" cy="16" r="4" fill="#fff" stroke="#1F2433"/><circle cx="32" cy="16" r="4" fill="#fff" stroke="#1F2433"/>
+        <text x="330" y="20" text-anchor="middle" font-size="11" fill="#5B6272">E-Mail (erfundenes Beispiel)</text>
+        <!-- Kopf -->
+        <g font-size="12" fill="#1F2433">
+          <text x="44" y="52"><tspan font-weight="600">Von:</tspan> Musterbank Kundenservice &lt;service@musterbank-sicherheit.xyz&gt;</text>
+          <text x="44" y="72"><tspan font-weight="600">Betreff:</tspan> Ihr Konto wurde gesperrt!</text>
+          <text x="44" y="92"><tspan font-weight="600">Anhang:</tspan> <tspan class="mono">Rechnung.zip</tspan></text>
+        </g>
+        <line x1="14" y1="104" x2="646" y2="104" stroke="#A3A9B5" stroke-width="1"/>
+        <!-- Text -->
+        <g font-size="12" fill="#1F2433">
+          <text x="44" y="126">Sehr geehrter Kunde,</text>
+          <text x="44" y="148">wir haben ungewöhnliche Aktivitäten auf Ihrem Konto festgestellt. Bestätigen Sie Ihre Daten</text>
+          <text x="44" y="166">innerhalb von 24 Stunden, sonst wird Ihr Konto endgültig gelöscht!</text>
+          <text x="44" y="188">Geben Sie dazu Ihre Kontonummer, Ihr Passwort und Ihre PIN ein:</text>
+          <text x="44" y="246">Mit freundlichen Grüsen, Ihr Musterbank-Team</text>
+        </g>
+        <!-- Link + Mauszeiger -->
+        <rect x="44" y="198" width="150" height="24" rx="5" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.3"/>
+        <text x="119" y="214" text-anchor="middle" font-size="12" fill="#1F63C6" text-decoration="underline">www.musterbank.de</text>
+        <path d="M150 212 L150 230 L155 225 L159 233 L162 232 L158 224 L165 224 Z" fill="#fff" stroke="#1F2433" stroke-width="1.1"/>
+        <rect x="176" y="214" width="250" height="20" rx="3" fill="#F3F4F7" stroke="#5B6272" stroke-width="1" stroke-dasharray="3 2"/>
+        <text x="184" y="228" font-size="11" class="mono" fill="#1F2433">http://musterbank-login.xyz/konto</text>
+        <text x="436" y="228" font-size="10.5" fill="#5B6272">← wirkliches Ziel (Maus über dem Link)</text>
+        <!-- Nummern -->
+        <g font-size="11" font-weight="700" fill="#fff" text-anchor="middle">
+          <use href="#ph-nr" x="26" y="48"/><text x="26" y="52">1</text>
+          <use href="#ph-nr" x="26" y="68"/><text x="26" y="72">2</text>
+          <use href="#ph-nr" x="26" y="88"/><text x="26" y="92">3</text>
+          <use href="#ph-nr" x="26" y="122"/><text x="26" y="126">4</text>
+          <use href="#ph-nr" x="26" y="184"/><text x="26" y="188">5</text>
+          <use href="#ph-nr" x="26" y="210"/><text x="26" y="214">6</text>
+          <use href="#ph-nr" x="26" y="242"/><text x="26" y="246">7</text>
+        </g>
+      </svg>
+      <div class="wortspeicher mt-s mb"><span class="titel">Wortspeicher</span><span>Zeitdruck und Drohung</span><span>seltsamer Absender</span><span>Link führt woanders hin</span><span>unpersönliche Anrede</span><span>Abfrage sensibler Daten</span><span>unerwarteter Anhang</span><span>Fehler</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Ordne</b> jeder Nummer ein Warnzeichen aus dem Wortspeicher <b class="op">zu</b>. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:6%">Nr.</th><th style="width:44%">Warnzeichen</th><th style="width:6%">Nr.</th><th>Warnzeichen</th></tr>
+        <tr><td class="mitte">1</td><td><span class="loes">seltsamer Absender</span></td><td class="mitte">5</td><td><span class="loes">Abfrage sensibler Daten</span></td></tr>
+        <tr><td class="mitte">2</td><td><span class="loes">Zeitdruck und Drohung</span></td><td class="mitte">6</td><td><span class="loes">Link führt woanders hin</span></td></tr>
+        <tr><td class="mitte">3</td><td><span class="loes">unerwarteter Anhang</span></td><td class="mitte">7</td><td><span class="loes">Fehler („Grüsen“)</span></td></tr>
+        <tr><td class="mitte">4</td><td><span class="loes">unpersönliche Anrede</span></td><td></td><td></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Erkläre</b>, warum Angreifer in ihren Nachrichten Zeitdruck machen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Wer Angst hat und sich beeilt, denkt nicht nach und prüft Absender und Link nicht. So klickt man eher auf den Link.</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Phishing erkennen und sich schützen</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Absender und Links prüfen</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> für jeden Fall <b class="op">an</b>, ob er unauffällig (u) oder verdächtig (v) ist. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Begründe</b> jedes Kreuz bei „verdächtig“. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:52%">Fall</th><th class="kreuz">u</th><th class="kreuz">v</th><th>Begründung</th></tr>
+        <tr><td>Absender: <span class="mono">support@paypa1-sicherheit.com</span></td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">„1“ statt „l“, nicht die echte Domain</span></td></tr>
+        <tr><td>Link zeigt <span class="mono">bank.de</span>, Maus darüber zeigt <span class="mono">bank-login.xyz</span></td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">Link führt woanders hin als angezeigt</span></td></tr>
+        <tr><td>Link zeigt <span class="mono">schule.de/plan</span>, Maus darüber zeigt <span class="mono">https://schule.de/plan</span></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td></td></tr>
+        <tr><td>Eine Mail „von deiner Bank“ bittet dich, deine PIN zur Sicherheit zurückzuschicken.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td><span class="loes">Seriöse Firmen fragen nie per E-Mail nach PIN.</span></td></tr>
+      </table>
+    </section>
+
+    <!-- Merke Schutz -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> So schützt du dich</div>
+      <div class="wortspeicher mb"><span class="titel">Wortspeicher</span><span>selbst</span><span>Link-Ziel</span><span>PINs</span><span>anderen Weg</span><span>Zwei-Faktor-Authentifizierung</span><span>Anhang</span></div>
+        <p class="lueckentext"><b class="op">Ergänze</b> mit dem Wortspeicher. Klicke nicht auf Links, sondern rufe die Website <span class="luecke" style="--b:28mm"><span class="loes">selbst</span></span> im Browser auf. Prüfe Absender-Adresse und <span class="luecke" style="--b:26mm"><span class="loes">Link-Ziel</span></span>. Gib nie Passwörter oder <span class="luecke" style="--b:18mm"><span class="loes">PINs</span></span> auf Anfrage heraus. Frage im Zweifel auf einem <span class="luecke" style="--b:28mm"><span class="loes">anderen Weg</span></span> nach, z. B. per Anruf bei der Bank. Aktiviere die <span class="luecke" style="--b:52mm"><span class="loes">Zwei-Faktor-Authentifizierung</span></span>.</p>
+    </div>
+
+    <!-- A3 -->
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Ein Fall aus dem Alltag</h2>
+        <div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="info mb">Tom bekommt im Messenger eine Nachricht: „Hier ist der Support deiner Spiele-Plattform. Dein Account wird heute um 18 Uhr gelöscht. Schick uns sofort dein Passwort, dann retten wir ihn.“ (erfundenes Beispiel)</div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Nennt</b> zwei Warnzeichen in der Nachricht. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Zeitdruck und Drohung („heute um 18 Uhr gelöscht“), Abfrage des Passworts</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erklärt</b> Tom, was er jetzt tun sollte. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Nicht antworten, kein Passwort schicken; selbst in der echten App nachsehen.</span></div>
+      <p class="teil"><span class="tb">c)</span>Tom hat Zwei-Faktor-Authentifizierung eingeschaltet. <b class="op">Erläutert</b>, warum ihm das hilft, falls er das Passwort doch verrät. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Für die Anmeldung braucht man zusätzlich z. B. einen Code auf Toms Handy. Das Passwort allein reicht dem Angreifer nicht.</span></div>
+    </section>
+
+    <!-- A4 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A4</span><h2>Stimmt das?</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil">Lea sagt: „Die Mail hat keinen einzigen Rechtschreibfehler und kommt von meiner Bank. Also ist sie echt.“ <b class="op">Beurteile</b> Leas Aussage. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Falsch. Dank KI haben Phishing-Mails immer seltener Fehler. Der Absendername lässt sich beliebig fälschen. Lea muss die anderen Warnzeichen prüfen (Link-Ziel, Zeitdruck, Datenabfrage) und im Zweifel bei der Bank anrufen.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>

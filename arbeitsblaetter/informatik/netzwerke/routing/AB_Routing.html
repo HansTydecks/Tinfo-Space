@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Routing – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Netzwerke" data-thema="Routing" data-url="https://tinfo.space/students/informatik/netzwerke/routing">
+
+<!-- ======================================================= SEITE 1 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Routing: Wie findet ein Paket seinen Weg?</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann Schnittstelle und Gateway unterscheiden, eine Routingtabelle lesen, mit Longest Prefix Match die passende Route bestimmen und statisches mit dynamischem Routing vergleichen.</p>
+
+    <!-- Einstieg -->
+    <div class="einstieg">
+      <figure>
+        <svg width="230" height="132" viewBox="0 0 230 132" aria-label="Wegweiser mit drei Richtungen, an dem ein Datenpaket ankommt">
+          <line x1="2" y1="126" x2="228" y2="126" stroke="#A3A9B5" stroke-width="1"/>
+          <!-- Pfahl -->
+          <rect x="132" y="20" width="8" height="106" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3"/>
+          <!-- Schilder -->
+          <path d="M140 22 L206 22 L222 34 L206 46 L140 46 Z" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.4"/>
+          <text x="178" y="38" text-anchor="middle" font-size="11" font-weight="600" fill="#1F63C6">Netz B</text>
+          <path d="M132 54 L66 54 L50 66 L66 78 L132 78 Z" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <text x="94" y="70" text-anchor="middle" font-size="11" font-weight="600" fill="#1E8449">Netz C</text>
+          <path d="M140 86 L206 86 L222 98 L206 110 L140 110 Z" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="1.5 3"/>
+          <text x="178" y="102" text-anchor="middle" font-size="11" font-weight="600" fill="#C77A0A">Internet</text>
+          <!-- Paket -->
+          <rect x="8" y="96" width="44" height="28" rx="3" fill="#fff" stroke="#1F2433" stroke-width="1.4"/>
+          <path d="M8 96 L30 112 L52 96" fill="none" stroke="#1F2433" stroke-width="1.2"/>
+          <text x="30" y="90" text-anchor="middle" font-size="10.5" fill="#5B6272">Paket</text>
+        </svg>
+      </figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Ein Paket an der Kreuzung <span class="sozial einzel" style="margin-left:auto">Einzelarbeit</span></h2>
+        <p>Ein Paket aus deinem Heimnetz soll zu einem Webserver in einem anderen Netz. Unterwegs kommt es an mehreren Routern vorbei. Keiner kennt den ganzen Weg.</p>
+        <p><b class="op">Beschreibe</b>, welche Entscheidung jeder Router für das Paket treffen muss.</p>
+        <div class="linien" style="--z:2"><span class="loes">Er muss entscheiden, wohin das Paket als Nächstes geht: über welchen Ausgang an welchen nächsten Router.</span></div>
+      </div>
+    </div>
+
+    <!-- Merke -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Routing, Schnittstelle, Gateway</div>
+      <p class="lueckentext"><b>Routing</b> bedeutet, für ein Datenpaket einen <span class="luecke" style="--b:20mm"><span class="loes">Weg</span></span> vom Absender- zum Zielnetz zu finden. <b>Router</b> (in Filius: <span class="luecke" style="--b:40mm"><span class="loes">Vermittlungsrechner</span></span>) verbinden verschiedene <span class="luecke" style="--b:20mm"><span class="loes">Netze</span></span>. Die <b>Schnittstelle</b> ist der <span class="luecke" style="--b:34mm"><span class="loes">eigene Ausgang</span></span> des Routers: eine Netzwerkkarte mit eigener IP-Adresse. Das <b>Gateway</b> ist der <span class="luecke" style="--b:34mm"><span class="loes">nächste Router</span></span> („nächster Hop“), an den das Paket übergeben wird.</p>
+    </div>
+
+    <!-- A1 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A1</span><h2>Netzplan und Routingtabelle von R1</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <svg width="660" height="150" viewBox="0 0 660 150" aria-label="Netzplan: Netz 192.168.0.0/24, Router R1, Netz 172.16.0.0/16, Router R2, dahinter Netz 10.0.0.0/8 und das Internet">
+        <defs>
+          <g id="rt-pc"><rect x="0" y="0" width="24" height="17" rx="2" fill="#fff" stroke="#1F2433" stroke-width="1.2"/><line x1="12" y1="17" x2="12" y2="22" stroke="#1F2433" stroke-width="1.2"/><line x1="5" y1="22" x2="19" y2="22" stroke="#1F2433" stroke-width="1.2"/></g>
+        </defs>
+        <!-- Netz links -->
+        <rect x="2" y="36" width="138" height="72" rx="8" fill="#E6F4EC" stroke="#1E8449" stroke-width="1.4"/>
+        <use href="#rt-pc" x="20" y="48"/><use href="#rt-pc" x="58" y="48"/><use href="#rt-pc" x="96" y="48"/>
+        <text x="71" y="96" text-anchor="middle" font-size="11" class="mono" fill="#1F2433">192.168.0.0/24</text>
+        <!-- R1 -->
+        <line x1="140" y1="72" x2="236" y2="72" stroke="#1F2433" stroke-width="1.6"/>
+        <circle cx="256" cy="72" r="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+        <text x="256" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#1F63C6">R1</text>
+        <!-- Transfernetz -->
+        <line x1="276" y1="72" x2="430" y2="72" stroke="#1F2433" stroke-width="1.6"/>
+        <rect x="300" y="98" width="110" height="22" rx="5" fill="#F3F4F7" stroke="#A3A9B5" stroke-width="1"/>
+        <text x="355" y="113" text-anchor="middle" font-size="11" class="mono" fill="#1F2433">172.16.0.0/16</text>
+        <line x1="355" y1="98" x2="355" y2="74" stroke="#A3A9B5" stroke-width="1" stroke-dasharray="3 3"/>
+        <!-- R2 -->
+        <circle cx="450" cy="72" r="20" fill="#EAF2FD" stroke="#3F8CF0" stroke-width="1.5"/>
+        <text x="450" y="77" text-anchor="middle" font-size="13" font-weight="700" fill="#1F63C6">R2</text>
+        <!-- rechts -->
+        <path d="M466 60 L530 30" stroke="#1F2433" stroke-width="1.6"/>
+        <path d="M466 84 L530 114" stroke="#1F2433" stroke-width="1.6"/>
+        <rect x="530" y="10" width="126" height="40" rx="8" fill="#FDF2E0" stroke="#F2A12E" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <text x="593" y="35" text-anchor="middle" font-size="11" class="mono" fill="#1F2433">10.0.0.0/8</text>
+        <path d="M548 134 C530 134 530 112 546 110 C546 94 572 90 582 102 C598 92 624 102 616 116 C632 120 626 136 612 134 Z" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.3"/>
+        <text x="583" y="124" text-anchor="middle" font-size="11" fill="#1F2433">Internet</text>
+        <!-- Schreiblinien -->
+        <g stroke="#1F2433" stroke-width="1.1">
+          <line x1="140" y1="62" x2="232" y2="62"/>
+          <line x1="280" y1="62" x2="372" y2="62"/>
+          <line x1="404" y1="36" x2="496" y2="36"/>
+        </g>
+        <g font-size="10.5" fill="#5B6272" text-anchor="middle">
+          <text x="186" y="42">Schnittstelle</text>
+          <text x="326" y="42">Schnittstelle</text>
+          <text x="450" y="14">Adresse von R2</text>
+        </g>
+        <g class="loes" font-size="11.5" text-anchor="middle">
+          <text x="186" y="59">192.168.0.1</text>
+          <text x="326" y="59">172.16.0.1</text>
+          <text x="450" y="32">172.16.0.2</text>
+        </g>
+      </svg>
+      <table class="raster zentriert" style="margin:6px 0 8px 19px; width:calc(100% - 19px)">
+        <tr><th style="width:8%">Zeile</th><th>Ziel</th><th>Subnetzmaske</th><th>Schnittstelle</th><th>Gateway</th></tr>
+        <tr><td>1</td><td class="mono">192.168.0.0</td><td class="mono">255.255.255.0</td><td class="mono">192.168.0.1</td><td class="mono">192.168.0.1</td></tr>
+        <tr><td>2</td><td class="mono">172.16.0.0</td><td class="mono">255.255.0.0</td><td class="mono">172.16.0.1</td><td class="mono">172.16.0.1</td></tr>
+        <tr><td>3</td><td class="mono">10.0.0.0</td><td class="mono">255.0.0.0</td><td class="mono">172.16.0.1</td><td class="mono">172.16.0.2</td></tr>
+        <tr><td>4</td><td class="mono">0.0.0.0</td><td class="mono">0.0.0.0</td><td class="mono">172.16.0.1</td><td class="mono">172.16.0.2</td></tr>
+      </table>
+      <p class="teil"><span class="tb">a)</span><b class="op">Beschrifte</b> im Netzplan die beiden Schnittstellen von R1 und die Adresse von R2. Nutze die Routingtabelle. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Bestimme</b> für jedes Ziel die passende Zeile, die Schnittstelle und das Gateway. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:24%">Ziel-IP</th><th style="width:10%">Zeile</th><th>Schnittstelle</th><th>Gateway</th><th style="width:22%">direkt erreichbar?</th></tr>
+        <tr><td class="mono">192.168.0.77</td><td><span class="loes">1</span></td><td class="mono"><span class="loes">192.168.0.1</span></td><td class="mono"><span class="loes">192.168.0.1</span></td><td><span class="loes">ja</span></td></tr>
+        <tr><td class="mono">10.4.5.6</td><td><span class="loes">3</span></td><td class="mono"><span class="loes">172.16.0.1</span></td><td class="mono"><span class="loes">172.16.0.2</span></td><td><span class="loes">nein, über R2</span></td></tr>
+        <tr><td class="mono">172.16.8.9</td><td><span class="loes">2</span></td><td class="mono"><span class="loes">172.16.0.1</span></td><td class="mono"><span class="loes">172.16.0.1</span></td><td><span class="loes">ja</span></td></tr>
+        <tr><td class="mono">5.6.7.8</td><td><span class="loes">4</span></td><td class="mono"><span class="loes">172.16.0.1</span></td><td class="mono"><span class="loes">172.16.0.2</span></td><td><span class="loes">nein, über R2</span></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">c)</span><b class="op">Erkläre</b> die Bedeutung von Zeile 4. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Standardroute (default route): Alles, wofür keine andere Zeile passt, geht an R2 (172.16.0.2).</span></div>
+    </section>
+  </main>
+</section>
+
+<!-- ======================================================= SEITE 2 -->
+<section class="seite">
+  <header class="kopf">
+    <div class="titelzeile"><h1>Longest Prefix Match und Routingverfahren</h1></div>
+  </header>
+
+  <main class="inhalt">
+    <!-- Merke LPM -->
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Longest Prefix Match</div>
+      <p class="lueckentext">Passen mehrere Einträge, nimmt der Router den <span class="luecke" style="--b:28mm"><span class="loes">genauesten</span></span>, also den mit dem <span class="luecke" style="--b:34mm"><span class="loes">längsten Präfix</span></span> (den meisten Einsen in der Maske). Für jedes Paket vergleicht er zuerst die Ziel-IP mit jeder Zeile: Ziel-IP <span class="luecke" style="--b:16mm"><span class="loes">UND</span></span> Maske = Zielnetz? Dann wählt er unter den passenden Zeilen die mit dem längsten Präfix. Schließlich sendet er das Paket über die <span class="luecke" style="--b:30mm"><span class="loes">Schnittstelle</span></span> dieser Zeile an das <span class="luecke" style="--b:24mm"><span class="loes">Gateway</span></span>.</p>
+    </div>
+
+    <!-- A2 -->
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Die genaueste Route finden</h2>
+        <div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten-40-60">
+        <div>
+          <table class="raster zentriert">
+            <tr><th>Eintrag</th><th>Zielnetz</th><th>Gateway</th></tr>
+            <tr><td>A</td><td class="mono">192.168.10.0/24</td><td class="mono">10.0.0.2</td></tr>
+            <tr><td>B</td><td class="mono">192.168.0.0/16</td><td class="mono">10.0.0.3</td></tr>
+            <tr><td>C</td><td class="mono">192.0.0.0/8</td><td class="mono">10.0.0.4</td></tr>
+            <tr><td>D</td><td class="mono">0.0.0.0/0</td><td class="mono">10.0.0.5</td></tr>
+          </table>
+          <p class="klein mt-s">Routingtabelle eines Routers (Beispielwerte)</p>
+        </div>
+        <div>
+          <p class="teil"><span class="tb">a)</span><b class="op">Ermittle</b> für jede Ziel-IP alle passenden Einträge, den gewählten Eintrag und das Gateway. Die erste Zeile ist ein Beispiel. <span class="afb">AFB II</span></p>
+        </div>
+      </div>
+      <table class="raster zentriert" style="margin:8px 0 0 19px; width:calc(100% - 19px)">
+        <tr><th style="width:26%">Ziel-IP</th><th>passende Einträge</th><th>gewählt</th><th>Gateway</th></tr>
+        <tr><td class="mono">192.168.10.25</td><td>A, B, C, D</td><td>A (/24)</td><td class="mono">10.0.0.2</td></tr>
+        <tr><td class="mono">192.168.200.7</td><td><span class="loes">B, C, D</span></td><td><span class="loes">B (/16)</span></td><td class="mono"><span class="loes">10.0.0.3</span></td></tr>
+        <tr><td class="mono">192.10.1.1</td><td><span class="loes">C, D</span></td><td><span class="loes">C (/8)</span></td><td class="mono"><span class="loes">10.0.0.4</span></td></tr>
+        <tr><td class="mono">5.6.7.8</td><td><span class="loes">D</span></td><td><span class="loes">D (/0)</span></td><td class="mono"><span class="loes">10.0.0.5</span></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">b)</span><b class="op">Begründe</b> mit dem bitweisen UND, warum Eintrag D zu jeder Ziel-IP passt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Maske 0.0.0.0 = nur Nullen: Ziel-IP UND 0.0.0.0 = 0.0.0.0, das Zielnetz von D.</span></div>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erläutere</b>, was passieren würde, wenn der Router stattdessen den kürzesten Präfix wählte. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Die Standardroute D passt immer. Alle Pakete gingen an 10.0.0.5, auch die für 192.168.10.0/24; genauere Routen würden nie genutzt.</span></div>
+    </section>
+
+    <!-- A3 -->
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A3</span><h2>Statisches und dynamisches Routing</h2>
+        <div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vervollständigt</b> die Tabelle gemeinsam. <span class="afb">AFB I</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:24%">Kriterium</th><th>statisches Routing</th><th>dynamisches Routing</th></tr>
+        <tr><td class="k">Definition</td><td>Routen werden <b>von Hand</b> eingetragen.</td><td><span class="loes">Routen werden automatisch über Routingprotokolle berechnet.</span></td></tr>
+        <tr><td class="k">Wartung</td><td><span class="loes">hoch</span></td><td><span class="loes">gering</span></td></tr>
+        <tr><td class="k">Reaktion auf Ausfälle</td><td><span class="loes">keine automatische Anpassung</span></td><td><span class="loes">findet selbstständig neue Wege</span></td></tr>
+        <tr><td class="k">Ressourcenbedarf</td><td><span class="loes">sehr gering</span></td><td><span class="loes">höher (Rechenleistung, Bandbreite)</span></td></tr>
+        <tr><td class="k">typisch für</td><td><span class="loes">kleine, stabile Netze</span></td><td><span class="loes">große Netze, das Internet</span></td></tr>
+      </table>
+      <p class="teil mt"><span class="tb">b)</span>In Filius verbindet ihr zwei Netze über einen Vermittlungsrechner. Später kommen zwei weitere Vermittlungsrechner und ein drittes Netz hinzu. <b class="op">Beurteilt</b>, ob statisches Routing dafür noch geeignet ist. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Statisch ist noch möglich, aber in jeden Vermittlungsrechner müssen neue Zeilen von Hand eingetragen werden (Tippfehler!). Mit jedem weiteren Netz wächst der Aufwand; fällt eine Verbindung aus, passt sich nichts an. Für größere Netze ist dynamisches Routing besser.</span></div>
+    </section>
+  </main>
+</section>
+
+</body>
+</html>
