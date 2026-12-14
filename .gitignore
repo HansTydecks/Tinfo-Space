@@ -8,3 +8,8 @@ docs/public/pyodide/
 # Upload ZIPs built from docs/.vitepress/dist by package_for_upload.js / create-zip.js
 website_upload.zip
 website-upload.zip
+
+# Arbeitsblätter: Vorschaubilder und Quell-PDFs nicht einchecken.
+# Die veröffentlichten PDFs liegen unter docs/public/ab/ (scripts/build-arbeitsblaetter.mjs kopiert sie dorthin).
+arbeitsblaetter/**/vorschau/
+arbeitsblaetter/**/*.pdf

@@ -58,6 +58,7 @@ export default defineConfig({
           message: `
             <span class="footer-links"> 
               <a href="https://tinfo.space/teachers/Digitale_Tools/" target="_blank" rel="noopener">More apps</a> |
+              <a href="/arbeitsblaetter/">Worksheets</a> |
               <a href="https://contact.tinfo.space/" id="contact-link" target="_blank" rel="noopener">Contact</a> |
               <a href="/en/about/imprint">Imprint</a> |
               <a href="/en/about/privacy">Privacy</a> |
@@ -84,6 +85,7 @@ export default defineConfig({
           message: `
             <span class="footer-links"> 
               <a href="https://tinfo.space/teachers/Digitale_Tools/" target="_blank" rel="noopener">Більше застосунків</a> |
+              <a href="/arbeitsblaetter/">Робочі аркуші</a> |
               <a href="https://contact.tinfo.space/" id="contact-link" target="_blank" rel="noopener">Контакти</a> |
               <a href="/uk/about/imprint">Вихідні дані</a> |
               <a href="/about/privacy">Політика конфіденційності</a> |
@@ -106,6 +108,7 @@ export default defineConfig({
       message: `
         <span class="footer-links"> 
           <a href="https://tinfo.space/teachers/Digitale_Tools/" target="_blank" rel="noopener">More apps</a> |
+          <a href="/arbeitsblaetter/">Arbeitsblätter</a> |
           <a href="https://contact.tinfo.space/" id="contact-link" target="_blank" rel="noopener">Kontakt</a> |
           <a href="/about/impressum">Impressum</a> |
           <a href="/about/privacy">Datenschutz</a> |
