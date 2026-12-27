@@ -3,7 +3,7 @@ title: "Generative KI"
 description: "Wie KI Bilder und Texte erzeugt: Trainingsdaten, das Entrauschen bei Bildgeneratoren und die Wortvorhersage bei Sprachmodellen."
 ---
 
-# Generative KI <Badge type="tip" text="Klasse 9" />
+# Generative KI
 
 Bisher haben unsere Modelle **eingeordnet** (beißt / beißt nicht). **Generative KI** erzeugt **neue Inhalte**: Bilder, Texte, Musik oder Videos, meist aus einer Texteingabe, dem **Prompt**.
 

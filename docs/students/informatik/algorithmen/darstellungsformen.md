@@ -3,7 +3,7 @@ title: "Darstellungsformen von Algorithmen"
 description: "Algorithmen verbal, als Flussdiagramm, als Struktogramm, in Blöcken und als Programmcode darstellen, am Beispiel Handy entsperren."
 ---
 
-# Darstellungsformen von Algorithmen <Badge type="tip" text="Klasse 7/8" />
+# Darstellungsformen von Algorithmen
 
 Damit wir Algorithmen mit anderen Menschen teilen können, nutzen wir **einheitliche Darstellungen**. Gleiche Elemente sehen immer gleich aus, dann versteht jede:r sie.
 

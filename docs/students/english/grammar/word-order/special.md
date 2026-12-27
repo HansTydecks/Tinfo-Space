@@ -3,7 +3,7 @@ title: "Special word order: inversion & emphasis"
 description: "When English changes its word order: So do I / Neither do I, inversion after Never, Not only, Hardly, Only then, Had I known …, Here comes the bus, and emphasis with It was Tom who … and What I need is … – with graphics and exercises."
 ---
 
-# 7 · Special word order: inversion & emphasis <Badge type="tip" text="class 9–11" />
+# 7 · Special word order: inversion & emphasis
 
 ## Goals
 - answer with **So do I** and **Neither do I**

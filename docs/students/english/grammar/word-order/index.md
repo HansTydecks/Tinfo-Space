@@ -3,7 +3,7 @@ title: "Word order – the big picture"
 description: "English word order made clear: the sentence train subject – verb – object – manner – place – time, the 5 golden rules and the biggest differences to German. With graphics, tables and the typical school order."
 ---
 
-# Word order <Badge type="tip" text="the big picture" />
+# Word order
 
 ## Goals
 - understand **why** word order is so important in English

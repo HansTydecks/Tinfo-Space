@@ -3,7 +3,7 @@ title: "Netzwerktopologien"
 description: "Netzwerke als Graphen modellieren: Knoten und Kanten, die Topologien Linie, Ring, Stern, Baum, vermascht und vollvermascht, Kantenanzahl und Redundanz."
 ---
 
-# Netzwerktopologien <Badge type="info" text="Oberstufe" />
+# Netzwerktopologien
 
 Straßenkarten, Freundeskreise, Stromnetze und Rechnernetze haben etwas gemeinsam: Man kann sie als **Graph** zeichnen.
 
@@ -23,7 +23,7 @@ Mit |V| ist die Anzahl der Knoten gemeint, mit |E| die Anzahl der Kanten.
 | **Linie (Bus)** | \|V\| − 1 | keine: Fällt eine Kante aus, zerfällt das Netz | frühe Netzwerke |
 | **Ring** | \|V\| | gering: Der Ausfall **einer** Kante wird verkraftet | Glasfaserringe |
 | **Stern** | \|V\| − 1 (Zentrum mitgezählt) | keine: Fällt das Zentrum aus, ist alles getrennt | Heimnetz mit Switch |
-| **Baum** <Badge type="warning" text="Lk" /> | \|V\| − 1 | keine: jeder Knoten ist genau über einen Weg erreichbar | Firmennetze mit mehreren Switch-Ebenen |
+| **Baum** | \|V\| − 1 | keine: jeder Knoten ist genau über einen Weg erreichbar | Firmennetze mit mehreren Switch-Ebenen |
 | **vermascht** | zwischen \|V\| − 1 und \|V\|·(\|V\|−1)/2 | teilweise: mehrere Wege zwischen vielen Knoten | das Internet |
 | **vollvermascht** | \|V\| · (\|V\| − 1) / 2 | maximal: jeder Knoten ist direkt mit jedem verbunden | kleine, kritische Netze |
 

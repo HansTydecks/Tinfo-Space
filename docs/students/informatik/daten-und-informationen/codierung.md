@@ -3,7 +3,7 @@ title: "Codierung"
 description: "Codieren und Decodieren, das Sender-Empfänger-Modell und historische und digitale Codes wie Balkentelegrafie, Morsecode und ASCII."
 ---
 
-# Codierung <Badge type="tip" text="Klasse 7" />
+# Codierung
 
 Mit einem Computer zu „sprechen“ ist nicht einfach: Er versteht nur Nullen und Einsen. Damit er unsere Informationen verarbeiten kann, müssen wir sie **codieren**.
 

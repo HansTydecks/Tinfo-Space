@@ -9,10 +9,10 @@ Menschen verstehen auch Sätze mit Fehlern. Computer brauchen **exakte Regeln**.
 
 ## Dein Lernweg
 
-| Stufe | Worum geht es? | Seiten |
-|---|---|---|
-| <Badge type="tip" text="Klasse 10" /> | Regeln und Bedeutung, Muster in Texten finden, Dokumente mit HTML und Markdown strukturieren | [Syntax & Semantik](./syntax-und-semantik) · [Reguläre Ausdrücke](./regulaere-ausdruecke) · [Auszeichnungssprachen](./auszeichnungssprachen) |
-| <Badge type="info" text="Oberstufe" /> | formale Grammatiken, endliche Automaten, Umwandlung zwischen beiden, Compiler und Sprachassistenten | [Grammatiken](./formale-sprachen-und-grammatiken) · [Endliche Automaten](./endliche-automaten) · [Grammatik ↔ Automat](./grammatik-und-automat) · [Sprachverarbeitung](./sprachverarbeitung) |
+| Worum geht es? | Seiten |
+|---|---|
+| Regeln und Bedeutung, Muster in Texten finden, Dokumente mit HTML und Markdown strukturieren | [Syntax & Semantik](./syntax-und-semantik) · [Reguläre Ausdrücke](./regulaere-ausdruecke) · [Auszeichnungssprachen](./auszeichnungssprachen) |
+| formale Grammatiken, endliche Automaten, Umwandlung zwischen beiden, Compiler und Sprachassistenten | [Grammatiken](./formale-sprachen-und-grammatiken) · [Endliche Automaten](./endliche-automaten) · [Grammatik ↔ Automat](./grammatik-und-automat) · [Sprachverarbeitung](./sprachverarbeitung) |
 
 ::: tip Wiedereinstieg
 Für Grammatiken und Automaten in der Oberstufe solltest du den Unterschied zwischen **Syntax** und **Semantik** kennen und einfache **reguläre Ausdrücke** lesen können. Dazu kommt das [Zustandsdiagramm](../technische-informatik/eva-prinzip) aus Klasse 7.

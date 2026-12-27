@@ -3,7 +3,7 @@ title: "Grammatik ↔ Automat"
 description: "Reguläre Grammatiken in endliche Automaten umwandeln und umgekehrt, mit Überführungsregeln und Beispiel."
 ---
 
-# Grammatik ↔ Automat <Badge type="info" text="Oberstufe" />
+# Grammatik ↔ Automat
 
 Reguläre Grammatiken und endliche Automaten beschreiben **genau dieselben Sprachen**, nur auf zwei verschiedene Arten:
 - Die **Grammatik** **erzeugt** Wörter.

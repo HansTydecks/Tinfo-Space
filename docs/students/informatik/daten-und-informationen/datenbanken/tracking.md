@@ -3,7 +3,7 @@ title: "③ Tracking & Werbung"
 description: "Wie Apps, Websites und Kundenkarten Daten sammeln, Nutzerprofile bilden und personalisierte Werbung ausspielen, und was mit Standortdaten passieren kann."
 ---
 
-# ③ Tracking & Werbung <Badge type="tip" text="Klasse 9" />
+# ③ Tracking & Werbung
 
 Viele Apps und Websites sind **kostenlos**. Trotzdem verdienen die Anbieter Milliarden. Wie?
 

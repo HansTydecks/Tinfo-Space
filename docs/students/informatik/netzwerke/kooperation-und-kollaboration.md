@@ -3,7 +3,7 @@ title: "Kooperation & Kollaboration"
 description: "Gemeinsam in vernetzten Systemen arbeiten: Unterschied zwischen Kooperation und Kollaboration, Kommunikations- und Kollaborationsdienste, Netiquette."
 ---
 
-# Kooperation & Kollaboration <Badge type="tip" text="Klasse 8" />
+# Kooperation & Kollaboration
 
 Vernetzte Systeme machen es möglich, dass mehrere Personen gleichzeitig an einem Dokument arbeiten, auch wenn sie in verschiedenen Städten sitzen.
 

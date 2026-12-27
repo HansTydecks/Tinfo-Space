@@ -3,7 +3,7 @@ title: "Informationen und Daten"
 description: "Was Informatik ist, der Unterschied zwischen Daten und Informationen und die Vielfalt der Darstellungsformen von Informationen."
 ---
 
-# Informationen und Daten <Badge type="tip" text="Klasse 7" />
+# Informationen und Daten
 
 ## Was ist Informatik?
 

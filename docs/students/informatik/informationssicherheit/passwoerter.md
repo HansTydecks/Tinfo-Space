@@ -3,7 +3,7 @@ title: "Passwörter"
 description: "Was ein sicheres Passwort ausmacht, wie man die Anzahl möglicher Kombinationen berechnet und wie Brute-Force-Angriffe funktionieren."
 ---
 
-# Passwörter <Badge type="tip" text="Klasse 8" />
+# Passwörter
 
 Ein Fahrradschloss mit **4 Ziffern**: Wie lange brauchst du, um es durch Ausprobieren zu öffnen?
 

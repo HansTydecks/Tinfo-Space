@@ -3,7 +3,7 @@ title: "Past progressive"
 description: "I was reading when the phone rang. The past progressive: was/were + -ing, background and interruption, when and while – with timelines and exercises."
 ---
 
-# 4 · Past progressive <Badge type="tip" text="class 6–7" />
+# 4 · Past progressive
 
 ## Goals
 - build the **past progressive**: *was / were* + **-ing**

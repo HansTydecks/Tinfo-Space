@@ -3,7 +3,7 @@ title: "② Primär- und Fremdschlüssel"
 description: "Datensätze eindeutig identifizieren mit Primärschlüsseln, Tabellen verknüpfen mit Fremdschlüsseln und Beziehungen 1:1, 1:n und n:m in Tabellen umsetzen."
 ---
 
-# ② Primär- und Fremdschlüssel <Badge type="tip" text="Klasse 9" />
+# ② Primär- und Fremdschlüssel
 
 An unserer Schule gibt es zwei Schülerinnen mit dem Namen **Lena Schmidt**. Wie weiß die Datenbank, welche Lena welche Note bekommen hat?
 

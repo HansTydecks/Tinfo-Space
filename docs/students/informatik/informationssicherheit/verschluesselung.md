@@ -3,7 +3,7 @@ title: "Verschlüsselung"
 description: "Warum wir verschlüsseln, die Caesar-Verschlüsselung, das Schlüsseltauschproblem sowie symmetrische und asymmetrische Verschlüsselung."
 ---
 
-# Verschlüsselung <Badge type="tip" text="Klasse 8/9" />
+# Verschlüsselung
 
 Woher weißt du eigentlich, dass niemand deine Nachricht **unterwegs liest**? Dieses Problem ist viel älter als das Internet.
 
@@ -74,6 +74,6 @@ Man kann sich den öffentlichen Schlüssel wie ein **offenes Vorhängeschloss** 
 
 ## Weiterlesen
 
-- Mathematik dahinter: [RSA](./rsa) <Badge type="info" text="Oberstufe" />
+- Mathematik dahinter: [RSA](./rsa)
 - Historische Verfahren Schritt für Schritt: [Cäsar](../netzwerke/verschluesselungen/caesar) · [Vigenère](../netzwerke/verschluesselungen/vigenere) · [Skytale](../netzwerke/verschluesselungen/skytale)
 - Weitere Verfahren wie der Gartenzaun: [CrypTool Online](https://www.cryptool.org/de/cto/)

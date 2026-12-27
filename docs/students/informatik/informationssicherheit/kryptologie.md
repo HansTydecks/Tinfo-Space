@@ -3,7 +3,7 @@ title: "Kryptologie – Grundbegriffe"
 description: "Kryptologie, Kryptographie und Kryptoanalyse, die Fachbegriffe Klartext, Geheimtext, Schlüssel und Schlüsselraum, die Skytale und Kerckhoffs' Prinzip."
 ---
 
-# Kryptologie – Grundbegriffe <Badge type="info" text="Oberstufe" />
+# Kryptologie – Grundbegriffe
 
 **Kryptologie** kommt aus dem Griechischen: *kryptós* = verborgen, *lógos* = Lehre.
 

@@ -3,7 +3,7 @@ title: "Projektmanagement"
 description: "Grundlagen des Projektmanagements für informatische Projekte: magisches Dreieck, Stakeholderanalyse, Projektstrukturplan, Gantt-Diagramm, Risiken, Kreativitätstechniken und Reflexion."
 ---
 
-# Projektmanagement <Badge type="info" text="Oberstufe" />
+# Projektmanagement
 
 Im **informatischen Projekt** entwickelt ihr im Team eine eigene Lösung, z. B. ein Spiel, eine Web-App, eine KI oder ein vernetztes Gerät. Damit am Ende etwas Fertiges herauskommt, braucht es **Planung**.
 
@@ -30,7 +30,7 @@ Jedes Projekt bewegt sich zwischen **Qualität** (Umfang), **Zeit** und **Kosten
 | **Aufgaben zerlegen** | **Projektstrukturplan (PSP)** oder **User Stories** | Welche Teilaufgaben gibt es? |
 | **Zeit planen** | **Gantt-Diagramm** oder Sprints | Was passiert wann, und was hängt wovon ab? |
 | **Ressourcen planen** | **Kostenplanung** | Welche Zeit, Geräte und Software brauchen wir? |
-| **Risiken bedenken** | **Risikomanagement** <Badge type="warning" text="Lk" /> | Was kann schiefgehen, und was tun wir dann? |
+| **Risiken bedenken** | **Risikomanagement** | Was kann schiefgehen, und was tun wir dann? |
 | **Durchführen** | Kanban-Board, regelmäßige Treffen | Wer macht gerade was? |
 | **Abschließen** | **Dokumentation** und **Reflexion** | Was hat funktioniert, was machen wir nächstes Mal anders? |
 

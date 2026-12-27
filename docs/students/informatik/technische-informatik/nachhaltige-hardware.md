@@ -3,7 +3,7 @@ title: "Nachhaltige Hardware"
 description: "Elektroschrott, Nutzungsdauer von Smartphones, Reparierbarkeit, die EU-Ökodesign-Verordnung für Smartphones und eine Fishbowl-Diskussion."
 ---
 
-# Nachhaltige Hardware <Badge type="info" text="Oberstufe" />
+# Nachhaltige Hardware
 
 Wie alt ist dein Smartphone? Und was ist mit deinem letzten passiert?
 

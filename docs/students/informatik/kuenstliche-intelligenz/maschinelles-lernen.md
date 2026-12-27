@@ -3,7 +3,7 @@ title: "Maschinelles Lernen"
 description: "Überblick über maschinelles Lernen: Trainingsdaten, Modell und die drei Lernarten bestärkendes, überwachtes und unüberwachtes Lernen."
 ---
 
-# Maschinelles Lernen <Badge type="tip" text="Klasse 9" />
+# Maschinelles Lernen
 
 Wie bringst du einem Hund bei, sich beim Kommando „Sitz!“ hinzusetzen? Wie einem Kleinkind, Äpfel von Birnen zu unterscheiden? Maschinen lernen erstaunlich ähnlich.
 

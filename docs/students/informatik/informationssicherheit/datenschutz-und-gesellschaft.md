@@ -3,7 +3,7 @@ title: "Datenschutz & Gesellschaft"
 description: "Prinzipien des Datenschutzes, rechtliche Grundlagen (DSGVO, BDSG, SächsDSG) und die Debatte um Ende-zu-Ende-Verschlüsselung und Chatkontrolle."
 ---
 
-# Datenschutz & Gesellschaft <Badge type="info" text="Oberstufe" />
+# Datenschutz & Gesellschaft
 
 Informationssicherheit ist nicht nur Technik. Wer wann auf welche Daten zugreifen darf, ist eine **gesellschaftliche und politische** Frage.
 

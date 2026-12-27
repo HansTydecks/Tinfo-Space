@@ -3,7 +3,7 @@ title: "Aufbau des Internets"
 description: "Wie eine Website vom Webserver auf dein Handy kommt: Heimnetz, Router, Provider, Webserver, DNS und wichtige Protokolle."
 ---
 
-# Aufbau des Internets <Badge type="tip" text="Klasse 9" />
+# Aufbau des Internets
 
 Du tippst eine Adresse wie `www.tagesschau.de` ein und Sekunden später steht die Seite auf deinem Bildschirm. Aber **wo liegt diese Seite eigentlich**, und **welchen Weg** nimmt sie bis zu dir?
 
@@ -56,5 +56,5 @@ Damit Geräte verschiedener Hersteller sich verstehen, halten sich alle an **Pro
 
 ## Weiterlesen
 
-- DNS im Detail: [Namensauflösung](./dns) <Badge type="info" text="Oberstufe" />
-- Wie Router den Weg finden: [Routing](./routing) <Badge type="info" text="Oberstufe" />
+- DNS im Detail: [Namensauflösung](./dns)
+- Wie Router den Weg finden: [Routing](./routing)

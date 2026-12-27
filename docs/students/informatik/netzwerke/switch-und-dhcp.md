@@ -3,7 +3,7 @@ title: "Switch & DHCP"
 description: "Ein Rechnernetz mit Filius aufbauen: Aufgabe des Switches, automatische IP-Vergabe mit DHCP und was bei einem Ausfall passiert (APIPA)."
 ---
 
-# Switch & DHCP <Badge type="info" text="Oberstufe" />
+# Switch & DHCP
 
 ::: info Merke: Rechnernetz
 Ein **Rechnernetz** ist eine physische und logische Verbindung von **mindestens zwei Informatiksystemen** über ein Übertragungsmedium, damit sie **Ressourcen gemeinsam nutzen** können.

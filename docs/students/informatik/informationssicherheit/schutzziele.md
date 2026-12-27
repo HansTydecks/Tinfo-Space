@@ -3,7 +3,7 @@ title: "Schutzziele der Informationssicherheit"
 description: "Vertraulichkeit, Integrität, Authentizität, Verfügbarkeit und Verbindlichkeit sowie die Handlungsfelder Datensicherheit, Datensicherung und Datenschutz."
 ---
 
-# Schutzziele der Informationssicherheit <Badge type="info" text="Oberstufe" />
+# Schutzziele der Informationssicherheit
 
 Alice und Bob tauschen in einem Peer-to-Peer-Netz Dateien. Alice bekommt eine Nachricht: *„Ich bin's, Bob. Hier sind wichtige Daten.“*
 Kann Alice den Daten vertrauen? Welche Informationen bräuchte sie dafür?
@@ -17,7 +17,7 @@ Kann Alice den Daten vertrauen? Welche Informationen bräuchte sie dafür?
 | **Integrität** | Daten bleiben **vollständig und unverändert**, bzw. Änderungen werden **erkannt**. | Manipulation unterwegs | [Hashwerte](./hashes-und-signaturen) |
 | **Authentizität** | **Echtheit** der Daten und **Identität** des Absenders sind nachweisbar. | Mallory gibt sich als Bob aus | [Digitale Signaturen](./hashes-und-signaturen) |
 | **Verfügbarkeit** | Daten und Systeme sind für Berechtigte **zugänglich, wenn sie gebraucht werden**. | Festplattendefekt, Serverausfall, Ransomware | [Backups](./datensicherung) |
-| **Verbindlichkeit** <Badge type="warning" text="Lk" /> | Ein Absender kann **nicht abstreiten**, eine Nachricht geschickt zu haben. | „Das war ich nicht!“ | digitale Signaturen |
+| **Verbindlichkeit** | Ein Absender kann **nicht abstreiten**, eine Nachricht geschickt zu haben. | „Das war ich nicht!“ | digitale Signaturen |
 :::
 
 ::: warning Authentisch ≠ vertrauenswürdig

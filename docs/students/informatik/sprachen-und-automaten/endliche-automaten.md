@@ -3,7 +3,7 @@ title: "Endliche Automaten"
 description: "Deterministische endliche Automaten entwerfen: Zustände, Übergangsgraph, formale Definition als 5-Tupel, Wörter prüfen, Grenzen endlicher Automaten und weitere Automatentypen."
 ---
 
-# Endliche Automaten <Badge type="info" text="Oberstufe" />
+# Endliche Automaten
 
 Ein Getränkeautomat, eine Ampel, ein Türschloss mit Zahlencode: Sie alle befinden sich immer in einem **Zustand** und wechseln je nach **Eingabe** in einen anderen. Genau das ist die Idee eines **Automaten**.
 
@@ -89,7 +89,7 @@ Zeichne und teste deine Automaten mit [FLACI](https://flaci.com/).
 Ein endlicher Automat „merkt“ sich nur seinen aktuellen Zustand, und davon gibt es endlich viele. Deshalb kann er z. B. **Palindrome** (`abba`, `racecar`) nicht erkennen: Er müsste sich die gesamte erste Hälfte des Wortes merken, die beliebig lang sein kann. Auch „gleich viele a wie b“ oder korrekte Klammerungen schafft er nicht.
 :::
 
-## Weitere Automatentypen <Badge type="warning" text="Lk" />
+## Weitere Automatentypen
 
 | Automat | Besonderheit | erkennt |
 |---|---|---|

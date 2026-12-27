@@ -3,7 +3,7 @@ title: "Subordinate clauses & indirect questions"
 description: "English subordinate clauses keep subject – verb: because I was tired (not: because I tired was). Clauses at the start, that-clauses, indirect questions (Can you tell me where the station is?) and relative clauses with who, which, that."
 ---
 
-# 6 · Subordinate clauses & indirect questions <Badge type="tip" text="class 7–8" />
+# 6 · Subordinate clauses & indirect questions
 
 ## Goals
 - keep **S – V** in clauses with *because, when, if, that, although …*

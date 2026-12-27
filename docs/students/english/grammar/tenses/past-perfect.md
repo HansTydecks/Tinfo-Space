@@ -3,7 +3,7 @@ title: "Past perfect (simple and progressive)"
 description: "The film had already started when we arrived. Past perfect simple (had + 3rd form) and past perfect progressive (had been + -ing): the past before the past – with timelines and exercises."
 ---
 
-# 5 · Past perfect (simple & progressive) <Badge type="tip" text="class 7–10" />
+# 5 · Past perfect (simple & progressive)
 
 ## Goals
 - build the **past perfect**: *had* + **3rd form**

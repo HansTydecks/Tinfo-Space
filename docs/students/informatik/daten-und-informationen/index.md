@@ -9,12 +9,12 @@ Informatik ist die Wissenschaft von der **Verarbeitung von Daten und Information
 
 ## Dein Lernweg
 
-| Stufe | Worum geht es? | Seiten |
-|---|---|---|
-| <Badge type="tip" text="Klasse 7" /> | Daten vs. Informationen, Sender-Empfänger-Modell, Pixel- und Vektorgrafik, Objekte und Attribute | [Informationen & Daten](./informationen-und-daten) · [Codierung](./codierung) · [Digitale Medien](./digitale-medien) |
-| <Badge type="tip" text="Klasse 8" /> | Suchstrategien, Quellen prüfen, manipulierte und KI-generierte Inhalte | [Informationen beurteilen](./informationen-beurteilen) |
-| <Badge type="tip" text="Klasse 9" /> | Datenbanksysteme, Datenlebenszyklus, ER-Modell, Kardinalitäten, Schlüssel, SQL | [Datenbanken](./datenbanken/) · [Datenlebenszyklus](./datenbanken/datenlebenszyklus) · [ER-Modell](./datenbanken/er-modell) · [SQL](./datenbanken/sql-abfragen) |
-| <Badge type="info" text="Oberstufe" /> | Relationenmodell, Redundanz und Normalisierung, Datenaustausch, Bias in Daten | [Relationenmodell](./datenbanken/relationenmodell) · [Daten auswerten](./datenbanken/daten-auswerten) · [Daten austauschen](./datenbanken/daten-austauschen) |
+| Worum geht es? | Seiten |
+|---|---|
+| Daten vs. Informationen, Sender-Empfänger-Modell, Pixel- und Vektorgrafik, Objekte und Attribute | [Informationen & Daten](./informationen-und-daten) · [Codierung](./codierung) · [Digitale Medien](./digitale-medien) |
+| Suchstrategien, Quellen prüfen, manipulierte und KI-generierte Inhalte | [Informationen beurteilen](./informationen-beurteilen) |
+| Datenbanksysteme, Datenlebenszyklus, ER-Modell, Kardinalitäten, Schlüssel, SQL | [Datenbanken](./datenbanken/) · [Datenlebenszyklus](./datenbanken/datenlebenszyklus) · [ER-Modell](./datenbanken/er-modell) · [SQL](./datenbanken/sql-abfragen) |
+| Relationenmodell, Redundanz und Normalisierung, Datenaustausch, Bias in Daten | [Relationenmodell](./datenbanken/relationenmodell) · [Daten auswerten](./datenbanken/daten-auswerten) · [Daten austauschen](./datenbanken/daten-austauschen) |
 
 ::: tip Wiedereinstieg
 Bevor du mit Datenbanken startest, solltest du den Unterschied zwischen **Daten** und **Informationen** erklären können → [Informationen & Daten](./informationen-und-daten).

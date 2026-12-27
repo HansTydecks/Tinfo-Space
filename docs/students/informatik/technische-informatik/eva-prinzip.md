@@ -3,7 +3,7 @@ title: "Das EVA-Prinzip"
 description: "Eingabe, Verarbeitung, Ausgabe: das EVA-Modell an realen Informatiksystemen, seine Erweiterung um Speicherung und Zustandsdiagramme."
 ---
 
-# Das EVA-Prinzip <Badge type="tip" text="Klasse 7" />
+# Das EVA-Prinzip
 
 Informatiksysteme arbeiten nach einem einfachen Muster: Etwas kommt **herein**, wird **verarbeitet**, und etwas kommt **heraus**.
 

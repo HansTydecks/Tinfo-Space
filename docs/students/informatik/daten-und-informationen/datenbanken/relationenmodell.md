@@ -3,7 +3,7 @@ title: "② Relationenmodell & Normalisierung"
 description: "Vom ER-Modell zum Relationenmodell, Redundanz und Anomalien, Konsistenz und Integrität, Normalformen, Datenbankmodelle und das CAP-Theorem."
 ---
 
-# ② Relationenmodell & Normalisierung <Badge type="info" text="Oberstufe" />
+# ② Relationenmodell & Normalisierung
 
 Das [ER-Modell](./er-modell) ist ein Bauplan. Im **Relationenmodell** wird daraus eine Sammlung von **Tabellen** (*Relationen*), die ein relationales Datenbanksystem direkt umsetzen kann.
 
@@ -69,7 +69,7 @@ Dieselben Informationen stehen **mehrfach** da (**Redundanz**). Das kostet Platz
 | **Persistenz** | die Daten bleiben **dauerhaft** gespeichert |
 :::
 
-## Normalformen <Badge type="warning" text="Lk" />
+## Normalformen
 
 Die **Normalisierung** zerlegt Tabellen schrittweise, bis Redundanzen verschwinden.
 
@@ -83,7 +83,7 @@ Ergebnis der Normalisierung: genau die vier Tabellen oben.
 
 <SortierAufgabe aufgabe="relationen-normalformen" />
 
-## Datenbankmodelle <Badge type="warning" text="Lk" />
+## Datenbankmodelle
 
 | Modell | Idee | Einsatz |
 |---|---|---|

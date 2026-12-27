@@ -3,7 +3,7 @@ title: "Grenzen der Berechenbarkeit"
 description: "Praktische und theoretische Grenzen von Algorithmen: Komplexitätsklassen, exponentieller Aufwand, P und NP, Näherungslösungen, das Halteproblem und die Church-Turing-These."
 ---
 
-# Grenzen der Berechenbarkeit <Badge type="info" text="Oberstufe" />
+# Grenzen der Berechenbarkeit
 
 Computer werden jedes Jahr schneller. Kann man also irgendwann **jedes** Problem lösen? Nein, und zwar aus zwei ganz unterschiedlichen Gründen.
 
@@ -34,7 +34,7 @@ Wächst der Aufwand **exponentiell** (2ⁿ) oder noch schneller (n!), hilft auch
 
 Zum Vergleich: Das **Königsberger Brückenproblem** (Gibt es einen Weg, der jede *Kante* genau einmal benutzt?) lässt sich dagegen schnell entscheiden.
 
-### P und NP <Badge type="warning" text="Lk" />
+### P und NP
 
 - **P:** Probleme, die sich in **polynomieller Zeit lösen** lassen (z. B. O(n²)). Sie gelten als „praktisch lösbar“.
 - **NP:** Probleme, bei denen man eine **vorgeschlagene Lösung** in polynomieller Zeit **überprüfen** kann. Ist diese Rundreise kürzer als 1000 km? Das ist schnell nachgerechnet, sie zu **finden** scheint aber nur mit exponentiellem Aufwand zu gehen.
@@ -60,7 +60,7 @@ Was passiert bei `trotz(trotz)`? Hält es an, hätte es endlos laufen müssen, u
 
 Solche Probleme heißen **algorithmisch unlösbar** bzw. **unentscheidbar**.
 
-## Church-Turing-These <Badge type="warning" text="Lk" />
+## Church-Turing-These
 
 Alles, was **intuitiv berechenbar** ist, kann auch eine **Turingmaschine** berechnen, und damit jeder heutige Computer (mit genug Zeit und Speicher). Die These lässt sich nicht beweisen, gilt aber als allgemein anerkannt.
 Man unterscheidet **berechenbare** und **nicht berechenbare Funktionen** sowie **entscheidbare** und **unentscheidbare Mengen**.

@@ -3,7 +3,7 @@ title: "Formale Sprachen & Grammatiken"
 description: "Natürliche und formale Sprachen, Alphabet, Wort und Sprache, formale Grammatiken mit Terminalen, Nichtterminalen, Produktionsregeln und Startsymbol, Ableitungen, Backus-Naur-Form und Chomsky-Hierarchie."
 ---
 
-# Formale Sprachen & Grammatiken <Badge type="info" text="Oberstufe" />
+# Formale Sprachen & Grammatiken
 
 „Der Hund beißt den Mann.“ und „Den Mann beißt der Hund.“ bedeuten dasselbe. Natürliche Sprachen sind **flexibel und mehrdeutig**. Programmiersprachen dürfen das nicht sein: Ein Compiler muss **jedes** Programm eindeutig verstehen.
 
@@ -60,7 +60,7 @@ Also gehört `101` zur Sprache. Das Wort `011` lässt sich **nicht** ableiten: B
 2. Schreibe eine Grammatik für alle Wörter über {a, b}, die mit `b` **enden**.
 :::
 
-## Backus-Naur-Form <Badge type="warning" text="Lk" />
+## Backus-Naur-Form
 
 Für Programmiersprachen nutzt man eine lesbarere Schreibweise, die **BNF**. Nichtterminale stehen in spitzen Klammern:
 
@@ -73,7 +73,7 @@ Für Programmiersprachen nutzt man eine lesbarere Schreibweise, die **BNF**. Nic
 
 Damit ist `x = 42` gültig, `42 = x` nicht.
 
-## Chomsky-Hierarchie <Badge type="warning" text="Lk" />
+## Chomsky-Hierarchie
 
 Noam Chomsky ordnete Grammatiken nach der **Form ihrer Regeln**. Je weiter oben, desto mächtiger:
 

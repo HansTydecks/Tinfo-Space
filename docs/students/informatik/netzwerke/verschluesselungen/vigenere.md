@@ -3,7 +3,7 @@ title: "Vigenère-Verschlüsselung"
 description: "Die Vigenère-Verschlüsselung: Cäsar mit einem Schlüsselwort. Schritt für Schritt erklärt, mit Animation, Vigenère-Quadrat und Aufgaben."
 ---
 
-# Vigenère-Verschlüsselung <Badge type="tip" text="Klasse 8" />
+# Vigenère-Verschlüsselung
 
 Die [Cäsar-Verschlüsselung](./caesar) hat zwei Schwächen: nur 25 Schlüssel, und gleiche Buchstaben werden immer gleich verschlüsselt. Im 16. Jahrhundert beschrieb der Franzose **Blaise de Vigenère** ein Verfahren, das beides deutlich schwieriger macht. Es galt fast 300 Jahre lang als **unknackbar**.
 

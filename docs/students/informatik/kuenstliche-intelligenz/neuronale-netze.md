@@ -3,7 +3,7 @@ title: "Künstliche neuronale Netze"
 description: "Aufbau eines künstlichen Neurons, Gewichte und Schwellenwert, logische Schaltungen, Lernregeln, Trennlinie und warum man mehrere Schichten braucht."
 ---
 
-# Künstliche neuronale Netze <Badge type="info" text="Oberstufe" />
+# Künstliche neuronale Netze
 
 ::: info Merke: Künstliches neuronales Netz (KNN)
 Ein **künstliches neuronales Netz** besteht aus vielen **künstlichen Neuronen**, die miteinander verbunden sind. Das Vorbild sind Nervenzellen im Gehirn.

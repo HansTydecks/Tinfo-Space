@@ -3,7 +3,7 @@ title: "④ Archivieren oder löschen?"
 description: "Das Ende des Datenlebenszyklus: welche Daten archiviert oder gelöscht werden sollten, Aufbewahrungsfristen, Recht auf Löschung sowie logisches und physisches Löschen."
 ---
 
-# ④ Archivieren oder löschen? <Badge type="tip" text="Klasse 9" />
+# ④ Archivieren oder löschen?
 
 Irgendwann werden Daten **nicht mehr täglich gebraucht**. Soll man sie dann aufheben oder vernichten?
 

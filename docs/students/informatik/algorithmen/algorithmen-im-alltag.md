@@ -3,7 +3,7 @@ title: "Algorithmen im Alltag"
 description: "Algorithmen in sozialen Medien, Smarthome, In-App-Käufen und Werbung, maschinelle Entscheidungen und die Bedeutung von Algorithmen für die Gesellschaft."
 ---
 
-# Algorithmen im Alltag <Badge type="tip" text="Klasse 8/10" />
+# Algorithmen im Alltag
 
 Algorithmen entscheiden jeden Tag mit, **was du siehst, kaufst und erlebst**, meistens, ohne dass du es merkst.
 
@@ -22,7 +22,7 @@ Algorithmen entscheiden jeden Tag mit, **was du siehst, kaufst und erlebst**, me
 Suche dir drei Beispiele aus der Tabelle aus. Prüfe mit dem [EVA-Prinzip](../technische-informatik/eva-prinzip): Was ist die **Eingabe**, was die **Verarbeitung**, was die **Ausgabe**? Und erfüllt es alle [Eigenschaften eines Algorithmus](./eigenschaften)?
 :::
 
-## Maschinelle Entscheidungen <Badge type="tip" text="Klasse 10" />
+## Maschinelle Entscheidungen
 
 Immer öfter treffen Algorithmen **Entscheidungen über Menschen**:
 - **autonomes Fahren:** Bremsen oder ausweichen?

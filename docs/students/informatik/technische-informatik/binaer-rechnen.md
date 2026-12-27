@@ -3,7 +3,7 @@ title: "Rechnen mit Binärzahlen"
 description: "Binärzahlen schriftlich addieren mit Übertrag, Multiplikation und Schiebeoperationen."
 ---
 
-# Rechnen mit Binärzahlen <Badge type="tip" text="Klasse 7" />
+# Rechnen mit Binärzahlen
 
 Binärzahlen addiert man **genau wie Dezimalzahlen** schriftlich untereinander, nur dass es bloß die Ziffern 0 und 1 gibt.
 
@@ -55,4 +55,4 @@ Eine Multiplikation lässt sich damit auf **Schieben und Addieren** zurückführ
 
 ## Weiterlesen
 
-- Wie ein Computer diese Addition **in Hardware** ausführt: [Schaltnetze – Halbaddierer](./schaltnetze) <Badge type="info" text="Oberstufe" />
+- Wie ein Computer diese Addition **in Hardware** ausführt: [Schaltnetze – Halbaddierer](./schaltnetze)

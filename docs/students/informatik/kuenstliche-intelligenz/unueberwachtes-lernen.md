@@ -3,7 +3,7 @@ title: "Unüberwachtes Lernen"
 description: "Unsupervised Learning: Muster in unbeschrifteten Daten finden, Clustering mit k-Means am Goldrausch-Beispiel und typische Anwendungen."
 ---
 
-# Unüberwachtes Lernen <Badge type="tip" text="Klasse 9" />
+# Unüberwachtes Lernen
 
 ## Gedankenexperiment: Goldrausch
 
@@ -43,4 +43,4 @@ Das Goldrausch-Spiel ist eine Variante des **k-Means-Verfahrens** (k = Anzahl de
 - **Cyberangriffe** und Kreditkartenbetrug erkennen: ungewöhnliches Verhalten fällt aus allen Gruppen heraus
 - Fotos in der Galerie nach Gesichtern sortieren
 
-**Vertiefung** <Badge type="warning" text="Lk" />: Bei der **Vektorquantisierung** wird jeder Datenpunkt durch sein nächstgelegenes Zentrum ersetzt, z. B. um Bilder mit wenigen Farben darzustellen.
+**Vertiefung**: Bei der **Vektorquantisierung** wird jeder Datenpunkt durch sein nächstgelegenes Zentrum ersetzt, z. B. um Bilder mit wenigen Farben darzustellen.

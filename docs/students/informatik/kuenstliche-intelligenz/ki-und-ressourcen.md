@@ -3,7 +3,7 @@ title: "KI & Ressourcen"
 description: "Energie-, Wasser- und Rohstoffverbrauch von KI: Hardware, Training und Nutzung unterscheiden und Medienaussagen kritisch prüfen."
 ---
 
-# KI & Ressourcen <Badge type="info" text="Oberstufe" />
+# KI & Ressourcen
 
 In Medien liest man Aussagen wie:
 - „Eine Chatbot-Anfrage verbraucht so viel Strom wie eine Glühbirne in einer Stunde.“

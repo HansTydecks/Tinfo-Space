@@ -3,7 +3,7 @@ title: "RSA-Verfahren"
 description: "Das asymmetrische RSA-Verfahren Schritt für Schritt: Einwegfunktionen, Teilerfremdheit, Modulo, eulersche Phi-Funktion, Schlüsselerzeugung und warum RSA sicher ist."
 ---
 
-# RSA-Verfahren <Badge type="info" text="Oberstufe" />
+# RSA-Verfahren
 
 RSA (nach **R**ivest, **S**hamir und **A**dleman, 1977) ist das bekannteste **asymmetrische** Verfahren. Es löst das [Schlüsseltauschproblem](./verschluesselung) mit Mathematik.
 

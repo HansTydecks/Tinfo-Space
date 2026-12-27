@@ -3,7 +3,7 @@ title: "Betriebssysteme"
 description: "Aufgaben und Aufbau von Betriebssystemen: Schichtenmodell, Betriebsmittelverwaltung, Prozesse und Threads, Speicherverwaltung, Rechte sowie Open Source und proprietäre Systeme."
 ---
 
-# Betriebssysteme <Badge type="warning" text="Leistungskurs" />
+# Betriebssysteme
 
 In Klasse 7 hast du die [Aufgaben eines Betriebssystems](./software) kennengelernt. Hier geht es darum, **wie** ein Betriebssystem diese Aufgaben erfüllt.
 

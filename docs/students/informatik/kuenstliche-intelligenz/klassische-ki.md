@@ -3,7 +3,7 @@ title: "Klassische KI"
 description: "Symbolische KI: Wissensrepräsentation, Wissensverarbeitung, Expertensysteme und die Grenzen dieses Ansatzes."
 ---
 
-# Klassische KI <Badge type="tip" text="Klasse 9" />
+# Klassische KI
 
 Lange bevor Computer aus Millionen Bildern lernen konnten, versuchte man, ihnen **menschliches Wissen direkt beizubringen**.
 
@@ -26,7 +26,7 @@ Regeln:   WENN Tier hat Federn               DANN Tier ist ein Vogel.
 Schluss:  Das Tier ist ein Pinguin.
 ```
 
-Solche **Expertensysteme** wurden z. B. in der Medizin oder bei der Fehlersuche an Maschinen eingesetzt. Auch **Wissensgraphen**, die Begriffe und ihre Beziehungen speichern, gehören dazu <Badge type="warning" text="Lk" />.
+Solche **Expertensysteme** wurden z. B. in der Medizin oder bei der Fehlersuche an Maschinen eingesetzt. Auch **Wissensgraphen**, die Begriffe und ihre Beziehungen speichern, gehören dazu.
 
 ## Vorteile und Grenzen
 

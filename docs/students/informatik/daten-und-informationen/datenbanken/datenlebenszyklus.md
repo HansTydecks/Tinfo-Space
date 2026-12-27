@@ -3,7 +3,7 @@ title: "Der Datenlebenszyklus"
 description: "Die vier Phasen im Leben von Daten: Erfassen, Speichern und Verwalten, Nutzen und Teilen, Archivieren oder Löschen, am Beispiel einer Schulanmeldung."
 ---
 
-# Der Datenlebenszyklus <Badge type="tip" text="Klasse 9" />
+# Der Datenlebenszyklus
 
 Daten sind nicht einfach „da“. Sie **entstehen**, werden **aufbewahrt**, **benutzt** und irgendwann **nicht mehr gebraucht**. Diesen Weg nennt man **Datenlebenszyklus** (*Data Life Cycle*).
 

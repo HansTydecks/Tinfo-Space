@@ -3,7 +3,7 @@ title: "② Entity-Relationship-Modell"
 description: "Datenmodellierung mit dem Entity-Relationship-Modell: Entitäten, Attribute, Beziehungen und ihre Symbole am Beispiel einer Schulbibliothek."
 ---
 
-# ② Entity-Relationship-Modell <Badge type="tip" text="Klasse 9" />
+# ② Entity-Relationship-Modell
 
 Bevor man eine Datenbank baut, plant man sie, so wie ein Architekt einen Bauplan zeichnet, bevor gebaut wird. Dafür nutzt man das **Entity-Relationship-Modell (ERM)**.
 
@@ -118,4 +118,4 @@ Die Zahlen an den Linien heißen **Kardinalitäten** (→ [nächste Seite](./kar
 ## Weiterlesen
 
 - [Kardinalitäten](./kardinalitaeten) · [Primär- & Fremdschlüssel](./schluessel)
-- Wie aus dem ERM Tabellen werden: [Relationenmodell](./relationenmodell) <Badge type="info" text="Oberstufe" />
+- Wie aus dem ERM Tabellen werden: [Relationenmodell](./relationenmodell)

@@ -3,7 +3,7 @@ title: "Reported speech (indirect speech)"
 description: "Reported speech at a glance: backshift of tenses, pronouns, time and place words, say and tell, questions and commands – with pictures, tables and typical mistakes."
 ---
 
-# Reported speech <Badge type="tip" text="indirect speech" />
+# Reported speech
 
 ## Goals
 - report what somebody **said**, **asked** or **told** you to do

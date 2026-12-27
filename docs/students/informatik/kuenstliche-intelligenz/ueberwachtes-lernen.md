@@ -3,7 +3,7 @@ title: "Überwachtes Lernen"
 description: "Supervised Learning: aus beschrifteten Beispielen Regeln lernen, Entscheidungsbäume am Affen-Beispiel, gute Trainingsdaten und Garbage In, Garbage Out."
 ---
 
-# Überwachtes Lernen <Badge type="tip" text="Klasse 9" />
+# Überwachtes Lernen
 
 Ein Kind lernt Formen mit einem Bilderbuch: Auf jeder Seite steht, was zu sehen ist. Nach vielen Beispielen erkennt es Zylinder und Quader auch dann, wenn es sie zum ersten Mal sieht.
 
@@ -60,4 +60,4 @@ Beispiel: 2016 veröffentlichte Microsoft den Chatbot **Tay**, der von Nutzer:in
 - Handschrift und Sprache erkennen
 - Katzen- von Hundebildern unterscheiden
 
-**Vertiefung** <Badge type="info" text="Oberstufe" />: Weitere Verfahren sind die **lineare Regression** (Zahlenwerte vorhersagen, z. B. Preise) und **künstliche neuronale Netze** (→ [Neuronale Netze](./neuronale-netze)).
+**Vertiefung**: Weitere Verfahren sind die **lineare Regression** (Zahlenwerte vorhersagen, z. B. Preise) und **künstliche neuronale Netze** (→ [Neuronale Netze](./neuronale-netze)).

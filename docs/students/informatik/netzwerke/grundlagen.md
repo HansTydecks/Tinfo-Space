@@ -3,7 +3,7 @@ title: "Netzwerke – Grundlagen"
 description: "Was ein Netzwerk ist, Netzwerkgrößen (PAN, LAN, WAN), Netzwerkkomponenten, Übertragungsmedien sowie Client-Server- und Peer-to-Peer-Prinzip."
 ---
 
-# Netzwerke – Grundlagen <Badge type="tip" text="Klasse 9" />
+# Netzwerke – Grundlagen
 
 ::: info Merke: Netzwerk
 Ein **Netzwerk** besteht aus **Elementen (Knoten)**, die über **Verbindungen (Kanten)** miteinander verbunden sind. Netzwerke nutzen wir, um **Ressourcen zu teilen**, zum Beispiel Informationen, Drucker oder einen Internetzugang.

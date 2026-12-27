@@ -3,7 +3,7 @@ title: "Simple past"
 description: "The simple past: regular verbs with -ed, irregular verbs, was/were, did/didn't, signal words and typical mistakes – with a timeline and exercises."
 ---
 
-# 2 · Simple past <Badge type="tip" text="class 5–6" />
+# 2 · Simple past
 
 ## Goals
 - build the **simple past** of regular verbs (*played*) and irregular verbs (*went*)

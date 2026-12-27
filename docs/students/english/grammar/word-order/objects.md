@@ -3,7 +3,7 @@ title: "Two objects & phrasal verbs"
 description: "give him the book or give the book to him? Two objects in English, pronouns (give it to me), explain / describe + to, for + person, and phrasal verbs: turn the TV off, turn off the TV – but only turn it off."
 ---
 
-# 5 · Two objects & phrasal verbs <Badge type="tip" text="class 6–7" />
+# 5 · Two objects & phrasal verbs
 
 ## Goals
 - use verbs with **two objects**: *give **him** **the book*** / *give **the book** **to him***

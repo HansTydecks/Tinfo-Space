@@ -3,7 +3,7 @@ title: "Persönliche Daten"
 description: "Welche Daten wir in vernetzten Systemen teilen, was personenbezogene Daten sind, App-Berechtigungen und Metadaten."
 ---
 
-# Persönliche Daten <Badge type="tip" text="Klasse 8/9" />
+# Persönliche Daten
 
 Jedes Mal, wenn du ein Foto postest, eine App öffnest oder eine Nachricht schreibst, gibst du Daten preis, oft mehr, als dir bewusst ist.
 

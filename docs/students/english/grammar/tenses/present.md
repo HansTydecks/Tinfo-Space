@@ -3,7 +3,7 @@ title: "Simple present vs present progressive"
 description: "I play or I am playing? Simple present and present progressive: forms, uses, signal words, state verbs and typical mistakes – with timelines and exercises."
 ---
 
-# 1 · Simple present vs present progressive <Badge type="tip" text="class 5" />
+# 1 · Simple present vs present progressive
 
 ## Goals
 - build the **simple present** (*I play, she plays*) and the **present progressive** (*I am playing*)

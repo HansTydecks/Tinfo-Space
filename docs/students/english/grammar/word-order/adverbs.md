@@ -3,7 +3,7 @@ title: "Frequency adverbs & the middle position"
 description: "Where do always, usually, often, sometimes, never go? Before the main verb, after be and after the first helping verb – plus already, just, also, even, every day at the end and also vs too. With graphics and exercises."
 ---
 
-# 3 · Frequency adverbs & the middle position <Badge type="tip" text="class 5–6" />
+# 3 · Frequency adverbs & the middle position
 
 ## Goals
 - put **always, usually, often, sometimes, never** in the right place

@@ -3,7 +3,7 @@ title: "Subject – verb – object"
 description: "The basic English word order S – V – O: no inversion after Yesterday or Today, never split verb and object, the subject is a must (It is raining, There is …), negatives with don’t – with graphics and exercises."
 ---
 
-# 1 · Subject – verb – object <Badge type="tip" text="class 5" />
+# 1 · Subject – verb – object
 
 ## Goals
 - build statements in the order **subject – verb – object**

@@ -3,7 +3,7 @@ title: "Informatiksysteme"
 description: "Was ein Informatiksystem ist und wie Hardware und Software zusammenspielen, mit Beispielen aus dem Alltag."
 ---
 
-# Informatiksysteme <Badge type="tip" text="Klasse 7" />
+# Informatiksysteme
 
 Der Wecker auf dem Handy klingelt, die Kaffeemaschine startet per App, an der Bushaltestelle zeigt eine Anzeige die Abfahrtszeit, und im Supermarkt piept der Scanner. Überall arbeiten **Informatiksysteme**.
 

@@ -3,7 +3,7 @@ title: "Speichergrößen"
 description: "Bit, Byte, Kilobyte, Megabyte, Gigabyte und Terabyte umrechnen, der Unterschied zwischen SI- und Binärpräfixen sowie Übertragungsraten."
 ---
 
-# Speichergrößen <Badge type="tip" text="Klasse 7" />
+# Speichergrößen
 
 Ein Foto auf deinem Handy ist vielleicht 3 MB groß, ein Film 2 GB, und dein Handy hat 128 GB Speicher. Was bedeuten diese Angaben?
 

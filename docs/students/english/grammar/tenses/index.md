@@ -3,7 +3,7 @@ title: "Tense & aspect – the big picture"
 description: "English tenses made clear: tense (present, past) and aspect (simple, progressive, perfect) as one simple grid – plus the ways to talk about the future. With timelines, tables and the typical school order."
 ---
 
-# Tense & aspect <Badge type="tip" text="the big picture" />
+# Tense & aspect
 
 ## Goals
 - understand the difference between **tense** (*when?*) and **aspect** (*how do I look at it?*)

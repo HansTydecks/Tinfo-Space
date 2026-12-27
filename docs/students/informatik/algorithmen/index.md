@@ -9,12 +9,12 @@ Ob Kuchenrezept, Navigationsgerät oder Social-Media-Feed: Hinter allem stecken 
 
 ## Dein Lernweg
 
-| Stufe | Worum geht es? | Seiten |
-|---|---|---|
-| <Badge type="tip" text="Klasse 7" /> | Was ist ein Algorithmus? Erste Programme mit Blöcken | [Algorithmusbegriff](./algorithmusbegriff) · [Blockbasiert programmieren](./blockbasiert-programmieren) |
-| <Badge type="tip" text="Klasse 8" /> | Eigenschaften, Struktogramm und Flussdiagramm, Sequenz, Verzweigung, Wiederholung, Algorithmen in der Gesellschaft | [Eigenschaften](./eigenschaften) · [Darstellungsformen](./darstellungsformen) · [Kontrollstrukturen](./kontrollstrukturen) · [Algorithmen im Alltag](./algorithmen-im-alltag) |
-| <Badge type="tip" text="Python" /> | interaktiver Python-Kurs in drei Kapiteln (Einsteiger, Fortgeschrittene, Profis): Variablen, Verzweigungen, Schleifen, Funktionen, Klassen, Rekursion, Suchen, Sortieren, Komplexität | [Python-Kurs](./python-kurs/) · [Python-Wiki](./python-kurs/wiki) · [Wasserfallmodell](./softwareentwicklung/wasserfallmodell) |
-| <Badge type="info" text="Oberstufe" /> | Objektorientierung, Grenzen der Berechenbarkeit, Softwareentwicklung und Projekte | [Objektorientierung](./objektorientierung) · [Berechenbarkeit](./grenzen-der-berechenbarkeit) · [Agile Entwicklung](./softwareentwicklung/agile-entwicklung) · [Projektmanagement](./softwareentwicklung/projektmanagement) |
+| Worum geht es? | Seiten |
+|---|---|
+| Was ist ein Algorithmus? Erste Programme mit Blöcken | [Algorithmusbegriff](./algorithmusbegriff) · [Blockbasiert programmieren](./blockbasiert-programmieren) |
+| Eigenschaften, Struktogramm und Flussdiagramm, Sequenz, Verzweigung, Wiederholung, Algorithmen in der Gesellschaft | [Eigenschaften](./eigenschaften) · [Darstellungsformen](./darstellungsformen) · [Kontrollstrukturen](./kontrollstrukturen) · [Algorithmen im Alltag](./algorithmen-im-alltag) |
+| interaktiver Python-Kurs in drei Kapiteln (Einsteiger, Fortgeschrittene, Profis): Variablen, Verzweigungen, Schleifen, Funktionen, Klassen, Rekursion, Suchen, Sortieren, Komplexität | [Python-Kurs](./python-kurs/) · [Python-Wiki](./python-kurs/wiki) · [Wasserfallmodell](./softwareentwicklung/wasserfallmodell) |
+| Objektorientierung, Grenzen der Berechenbarkeit, Softwareentwicklung und Projekte | [Objektorientierung](./objektorientierung) · [Berechenbarkeit](./grenzen-der-berechenbarkeit) · [Agile Entwicklung](./softwareentwicklung/agile-entwicklung) · [Projektmanagement](./softwareentwicklung/projektmanagement) |
 
 ::: tip Wiedereinstieg
 Bevor du mit Python startest, solltest du **Sequenz, Verzweigung und Wiederholung** sicher erkennen und in einem Struktogramm darstellen können → [Kontrollstrukturen](./kontrollstrukturen).

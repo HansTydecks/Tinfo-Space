@@ -3,7 +3,7 @@ title: "Hardware"
 description: "Hardwarekomponenten eines Informatiksystems: Prozessor, Arbeitsspeicher, Speicher, Mainboard sowie Ein- und Ausgabegeräte, am Beispiel von PC, Smartphone und Calliope mini."
 ---
 
-# Hardware <Badge type="tip" text="Klasse 7" />
+# Hardware
 
 ::: info Merke
 **Hardware** sind alle **physischen Bauteile** eines Informatiksystems, also alles, was man anfassen kann.

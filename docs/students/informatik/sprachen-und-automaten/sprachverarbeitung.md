@@ -3,7 +3,7 @@ title: "Sprachverarbeitung"
 description: "Wie Compiler und Interpreter Programmiersprachen übersetzen (lexikalische und syntaktische Analyse), sowie Chancen und Risiken automatischer Verarbeitung natürlicher Sprache und der Turing-Test."
 ---
 
-# Sprachverarbeitung <Badge type="info" text="Oberstufe" />
+# Sprachverarbeitung
 
 Der Prozessor versteht nur Maschinenbefehle aus Nullen und Einsen. Wie wird aus `print("Hallo")` etwas, das er ausführen kann? Und wie versteht ein Sprachassistent „Stell einen Wecker auf sieben“?
 
@@ -20,7 +20,7 @@ Der Prozessor versteht nur Maschinenbefehle aus Nullen und Einsen. Wie wird aus 
 **Maschinensprache** (Bits) → **Assembler** (kurze Befehle wie `MOV`, `ADD`, nah an der Hardware) → **höhere Programmiersprachen** (Python, Java; unabhängig von der Hardware, gut lesbar).
 :::
 
-## Der Übersetzungsprozess <Badge type="warning" text="Lk" />
+## Der Übersetzungsprozess
 
 Beispiel: `summe = a + 42`
 

@@ -9,13 +9,13 @@ Warum rechnet ein Computer so viel schneller als wir, obwohl er eigentlich nur *
 
 ## Dein Lernweg
 
-| Stufe | Worum geht es? | Seiten |
-|---|---|---|
-| <Badge type="tip" text="Klasse 7" /> | Hardware und Software, Ein- und Ausgabe, EVA-Prinzip | [Informatiksysteme](./informatiksysteme) · [Hardware](./hardware) · [Software](./software) · [EVA-Prinzip](./eva-prinzip) |
-| <Badge type="tip" text="Klasse 7" /> | Stellenwertsysteme, Binärzahlen, rechnen mit Bits, Byte, Kilo, Mega, Giga | [Binärzahlen](./binaerzahlen) · [Rechnen mit Binärzahlen](./binaer-rechnen) · [Speichergrößen](./speichergroessen) |
-| <Badge type="info" text="Oberstufe" /> | Hexadezimalsystem, ASCII und Unicode, Festkomma, Zweierkomplement, Gleitkomma | [Hex & Zeichencodes](./hexadezimal-und-zeichencodes) · [Zahlenformate](./zahlenformate) |
-| <Badge type="info" text="Oberstufe" /> | Boolesche Algebra, Transistoren, Halb- und Volladdierer, Chipherstellung | [Boolesche Algebra](./boolesche-algebra) · [Schaltnetze](./schaltnetze) · [Mikrochips](./mikrochips) |
-| <Badge type="info" text="Oberstufe" /> | Von-Neumann-Architektur, Speichertechnik, Betriebssysteme, Nachhaltigkeit | [Von-Neumann](./von-neumann) · [Speichertechnik](./speichertechnik) · [Betriebssysteme](./betriebssysteme) · [Nachhaltige Hardware](./nachhaltige-hardware) |
+| Worum geht es? | Seiten |
+|---|---|
+| Hardware und Software, Ein- und Ausgabe, EVA-Prinzip | [Informatiksysteme](./informatiksysteme) · [Hardware](./hardware) · [Software](./software) · [EVA-Prinzip](./eva-prinzip) |
+| Stellenwertsysteme, Binärzahlen, rechnen mit Bits, Byte, Kilo, Mega, Giga | [Binärzahlen](./binaerzahlen) · [Rechnen mit Binärzahlen](./binaer-rechnen) · [Speichergrößen](./speichergroessen) |
+| Hexadezimalsystem, ASCII und Unicode, Festkomma, Zweierkomplement, Gleitkomma | [Hex & Zeichencodes](./hexadezimal-und-zeichencodes) · [Zahlenformate](./zahlenformate) |
+| Boolesche Algebra, Transistoren, Halb- und Volladdierer, Chipherstellung | [Boolesche Algebra](./boolesche-algebra) · [Schaltnetze](./schaltnetze) · [Mikrochips](./mikrochips) |
+| Von-Neumann-Architektur, Speichertechnik, Betriebssysteme, Nachhaltigkeit | [Von-Neumann](./von-neumann) · [Speichertechnik](./speichertechnik) · [Betriebssysteme](./betriebssysteme) · [Nachhaltige Hardware](./nachhaltige-hardware) |
 
 ::: tip Wiedereinstieg
 Alles in der Oberstufe baut auf **Binärzahlen** auf. Wenn du nicht mehr sicher von Binär nach Dezimal umrechnen kannst, beginne mit [Binärzahlen](./binaerzahlen) und [Rechnen mit Binärzahlen](./binaer-rechnen).

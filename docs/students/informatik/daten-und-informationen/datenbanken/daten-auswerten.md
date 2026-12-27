@@ -3,7 +3,7 @@ title: "③ Daten auswerten"
 description: "Kennzahlen berechnen, Daten gruppieren und visualisieren, passende Diagramme wählen, Korrelation und Kausalität unterscheiden und Datenquellen auf Bias prüfen."
 ---
 
-# ③ Daten auswerten <Badge type="tip" text="Klasse 9" />
+# ③ Daten auswerten
 
 Daten zu speichern ist nur der Anfang. Spannend wird es, wenn wir aus ihnen **Informationen gewinnen**: Wie viel lesen die Klassen? Welche Bücher sind beliebt? Werden es mehr oder weniger Ausleihen?
 
@@ -48,7 +48,7 @@ Daten zeigen, dass zwei Dinge **gemeinsam auftreten** (**Korrelation**). Ob das 
 
 Aus vergangenen Daten lassen sich Vorhersagen ableiten: *Im September werden viele Bücher ausgeliehen, also bestellen wir im August nach.* Wie Computer solche Muster selbstständig finden, lernst du im Kapitel [Maschinelles Lernen](../../kuenstliche-intelligenz/maschinelles-lernen).
 
-## Datenquellen beurteilen <Badge type="warning" text="Lk" />
+## Datenquellen beurteilen
 
 Auswertungen sind nur so gut wie die Daten. Prüfe auf **Bias** (Verzerrung):
 - **Selbstauskünfte:** Geben Menschen ehrlich an, wie viel sie lesen oder am Handy sind?

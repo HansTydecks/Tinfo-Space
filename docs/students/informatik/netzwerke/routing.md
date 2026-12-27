@@ -3,7 +3,7 @@ title: "Routing"
 description: "Wie ein Router mit Routingtabelle, Schnittstelle und Gateway den Weg in andere Netze findet, Longest Prefix Match sowie statisches und dynamisches Routing."
 ---
 
-# Routing <Badge type="info" text="Oberstufe" />
+# Routing
 
 ::: info Merke: Routing
 **Routing** bedeutet, für ein Datenpaket einen **Weg** vom Absender- zum Zielnetz zu finden. Das erledigen **Router** (in Filius: *Vermittlungsrechner*). Sie verbinden verschiedene Netze und entscheiden bei jedem Paket, **wohin es als Nächstes** geht.

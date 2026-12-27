@@ -3,7 +3,7 @@ title: "③ Daten austauschen"
 description: "Daten zwischen Systemen austauschen mit standardisierten Formaten wie CSV, JSON, XML und SQL-Dump, über APIs sowie Open Data."
 ---
 
-# ③ Daten austauschen <Badge type="info" text="Oberstufe" />
+# ③ Daten austauschen
 
 Die Schulbibliothek möchte ihren Bestand mit der Stadtbibliothek teilen, und die Stadtbibliothek nutzt ein ganz anderes Programm. Damit das klappt, braucht man **standardisierte Datenformate**.
 

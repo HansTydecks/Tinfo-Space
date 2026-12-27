@@ -3,7 +3,7 @@ title: "② Übungen zur Datenmodellierung"
 description: "Modellierungsaufgaben zu ER-Modell, Schlüsseln, Kardinalitäten und SQL: Fahrradverleih, Schülerzeitung, Tierheim und E-Sport-Turnier."
 ---
 
-# ② Übungen zur Datenmodellierung <Badge type="tip" text="Klasse 9" />
+# ② Übungen zur Datenmodellierung
 
 Für jedes Szenario gilt, wenn nichts anderes steht:
 1. Erstelle das **ER-Modell** mit den richtigen Symbolen.

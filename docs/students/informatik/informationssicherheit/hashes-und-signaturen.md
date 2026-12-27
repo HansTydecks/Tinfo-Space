@@ -3,7 +3,7 @@ title: "Hashes, Signaturen & Zertifikate"
 description: "Integrität und Authentizität mit Kryptographie: Hashfunktionen, digitale Signaturen, Man-in-the-Middle-Angriffe, Zertifizierungsstellen und Public-Key-Infrastruktur."
 ---
 
-# Hashes, Signaturen & Zertifikate <Badge type="info" text="Oberstufe" />
+# Hashes, Signaturen & Zertifikate
 
 Mit Verschlüsselung erreichen wir **Vertraulichkeit**. Zwei weitere [Schutzziele](./schutzziele), **Integrität** und **Authentizität**, lassen sich ebenfalls mit Kryptographie sichern.
 
@@ -24,7 +24,7 @@ Beispiel mit SHA-256 (nur **eine** Ziffer ist anders):
 ```
 
 **Integrität prüfen:** Der Empfänger berechnet selbst den Hashwert und vergleicht ihn mit dem mitgeschickten. Stimmen sie nicht überein, wurde die Nachricht verändert.
-Auch **Passwörter** werden auf Servern als Hashwert gespeichert, und Blockchains verketten Blöcke über Hashwerte <Badge type="warning" text="Lk" />.
+Auch **Passwörter** werden auf Servern als Hashwert gespeichert, und Blockchains verketten Blöcke über Hashwerte.
 
 ## Digitale Signaturen
 
@@ -73,4 +73,4 @@ Ein System aus CAs, die Zertifikate ausstellen, verteilen und prüfen, heißt **
 
 - Warum wäre ein erfolgreicher Angriff auf eine **Zertifizierungsstelle** besonders gefährlich?
 - Erkläre den Satz: „Das Internet basiert auf Vertrauen.“
-- <Badge type="warning" text="Lk" /> Auch E-Mails lassen sich signieren und verschlüsseln: **S/MIME** (mit CA-Zertifikaten) oder **PGP** (mit einem „Netz des Vertrauens“ ohne zentrale CA).
+- Auch E-Mails lassen sich signieren und verschlüsseln: **S/MIME** (mit CA-Zertifikaten) oder **PGP** (mit einem „Netz des Vertrauens“ ohne zentrale CA).

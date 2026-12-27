@@ -3,7 +3,7 @@ title: "KI & Gesellschaft"
 description: "Bias in KI-Systemen, Korrelation und Kausalität, KI-generierte Inhalte im Netz und die Frage, wem wir noch vertrauen können."
 ---
 
-# KI & Gesellschaft <Badge type="tip" text="Klasse 9" />
+# KI & Gesellschaft
 
 Wer glaubt, dass KI immer **richtig und fair** entscheidet, irrt. KI-Systeme lernen aus Daten, und Daten spiegeln unsere Welt mit all ihren Ungerechtigkeiten.
 
@@ -42,6 +42,6 @@ Täglich begegnen uns Bilder, Texte, Stimmen und Videos, die von KI erzeugt wurd
 Frag bei überraschenden Bildern, Videos und Zitaten: **Wer** hat es veröffentlicht? Gibt es **seriöse Quellen**, die berichten? Passt es zu dem, was ich sicher weiß? (→ [Informationen beurteilen](../daten-und-informationen/informationen-beurteilen))
 :::
 
-## Für die Oberstufe <Badge type="info" text="Oberstufe" />
+## Für die Oberstufe
 
 Positioniere dich zu **Nachvollziehbarkeit und Erklärbarkeit**: Darf eine KI über Kredite, Bewerbungen oder Diagnosen entscheiden, wenn niemand erklären kann, *warum* sie so entschieden hat? Und was bedeutet es, wenn **subjektive Modellannahmen** als **objektive Tatsachen** wahrgenommen werden („Quantifizierung der Welt“)?

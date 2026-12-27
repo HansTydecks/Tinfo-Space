@@ -3,7 +3,7 @@ title: "Datenbanken – Daten in der Schule"
 description: "Wie eine Schule ihre Daten verwaltet: analoge und digitale Speicherung im Vergleich, Datenbanksystem aus Datenbasis und Datenbankmanagementsystem und dessen Aufgaben."
 ---
 
-# Datenbanken <Badge type="tip" text="Klasse 9" />
+# Datenbanken
 
 An unserer Schule gibt es Daten über hunderte Schüler:innen, ihre Eltern und die Lehrkräfte: Namen, Adressen, Klassen, Kurse, Noten, Allergien, Notfallnummern. **Wie werden diese Daten festgehalten und verwaltet?**
 

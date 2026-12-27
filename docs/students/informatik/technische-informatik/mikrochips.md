@@ -3,7 +3,7 @@ title: "Mikrochips"
 description: "Einblick in die Herstellung von Mikrochips: Silizium, Wafer, Fotolithografie und Reinraum."
 ---
 
-# Mikrochips <Badge type="info" text="Oberstufe" />
+# Mikrochips
 
 Ein moderner Prozessor ist kleiner als eine Briefmarke und enthält Milliarden Transistoren. Wie baut man so etwas?
 

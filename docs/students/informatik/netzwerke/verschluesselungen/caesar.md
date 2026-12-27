@@ -3,7 +3,7 @@ title: "Cäsar-Verschlüsselung"
 description: "Die Cäsar-Verschlüsselung Schritt für Schritt: Buchstaben verschieben, ver- und entschlüsseln, warum sie ein Substitutionsverfahren ist und wie man sie knackt."
 ---
 
-# Cäsar-Verschlüsselung <Badge type="tip" text="Klasse 8" />
+# Cäsar-Verschlüsselung
 
 Vor über 2000 Jahren schickte der römische Feldherr **Gaius Julius Cäsar** Befehle per Bote an seine Truppen. Fiel ein Bote dem Gegner in die Hände, sollte der mit dem Brief nichts anfangen können. Deshalb verschob Cäsar jeden Buchstaben um **3 Stellen** im Alphabet.
 

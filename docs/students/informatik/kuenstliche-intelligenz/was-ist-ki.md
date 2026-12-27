@@ -3,7 +3,7 @@ title: "Was ist KI?"
 description: "Was Intelligenz bedeutet, starke und schwache KI und der Unterschied zwischen klassischen Algorithmen und KI-Systemen."
 ---
 
-# Was ist KI? <Badge type="tip" text="Klasse 9" />
+# Was ist KI?
 
 Ist ein Taschenrechner intelligent? Eine Krähe, die Nüsse auf die Straße legt, damit Autos sie knacken? Ein Schachcomputer? Ein Chatbot?
 

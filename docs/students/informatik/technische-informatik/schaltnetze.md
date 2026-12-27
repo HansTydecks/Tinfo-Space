@@ -3,7 +3,7 @@ title: "Schaltnetze"
 description: "Transistoren als Schalter, Gatter für AND, OR und NOT, Schaltnetz-Analyse und -Synthese sowie Halb- und Volladdierer."
 ---
 
-# Schaltnetze <Badge type="info" text="Oberstufe" />
+# Schaltnetze
 
 Wir können Binärzahlen addieren und logische Ausdrücke auswerten. Aber wie **steuert** ein Computer eigentlich den Strom?
 
@@ -54,7 +54,7 @@ Vergleiche mit den Wahrheitstabellen:
 Ein Halbaddierer besteht also aus einem XOR- und einem AND-Gatter.
 :::
 
-## Der Volladdierer <Badge type="warning" text="Lk" />
+## Der Volladdierer
 
 Ab der zweiten Stelle muss zusätzlich der **Übertrag der vorherigen Stelle** (Cᵢₙ) addiert werden, also drei Eingänge.
 

@@ -55,9 +55,7 @@ features:
 
 ## So nutzt du diese Seite
 
-Jedes Kapitel ist nach **Lernstufen** aufgebaut. Oben stehen die Grundlagen, weiter unten wird es anspruchsvoller. Die kleinen Markierungen neben den Überschriften zeigen dir, wann ein Thema im Unterricht vorkommt:
-
-<Badge type="tip" text="Klasse 7–10" /> Sekundarstufe I &nbsp; <Badge type="info" text="Grundkurs" /> Oberstufe &nbsp; <Badge type="warning" text="Leistungskurs" /> nur im Leistungskurs
+Jedes Kapitel ist nach **Lernstufen** aufgebaut. Oben stehen die Grundlagen, weiter unten wird es anspruchsvoller.
 
 ::: tip Wiedereinstieg
 Du startest in ein neues Thema und merkst, dass dir etwas fehlt? Öffne das Kapitel und lies zuerst die Seiten der früheren Klassenstufen. Sie sind kurz gehalten und bringen dich schnell wieder auf den Stand.

@@ -3,7 +3,7 @@ title: "Agile Softwareentwicklung"
 description: "Klassische und agile Vorgehensmodelle im Vergleich, Scrum mit Sprints, Kanban, User Stories, Prototyping, Softwarearchitektur und Versionsverwaltung mit Git."
 ---
 
-# Agile Softwareentwicklung <Badge type="info" text="Oberstufe" />
+# Agile Softwareentwicklung
 
 Mit dem [Wasserfallmodell](./wasserfallmodell) wird ein Projekt in festen Phasen nacheinander abgearbeitet. Das funktioniert gut, **wenn von Anfang an klar ist, was gebaut werden soll**. Doch was, wenn die Kund:innen erst beim Ausprobieren merken, was sie wirklich wollen?
 
@@ -53,7 +53,7 @@ Ein **Prototyp** ist eine frühe, einfache Version (Papierskizze, Klick-Dummy, M
 | alles in **einem** großen Programmblock | Aufteilung in **Model** (Daten und Logik), **View** (Darstellung) und **Controller** (verarbeitet Eingaben) |
 | am Anfang einfach, später schwer zu ändern | Teile lassen sich getrennt entwickeln und austauschen |
 
-## Versionsverwaltung <Badge type="warning" text="Lk" />
+## Versionsverwaltung
 
 Wenn mehrere Personen am selben Code arbeiten, braucht man eine **Versionsverwaltung** wie **Git**:
 - Jede Änderung wird als **Commit** mit Beschreibung gespeichert, und man kann jederzeit zu früheren Ständen zurück.
