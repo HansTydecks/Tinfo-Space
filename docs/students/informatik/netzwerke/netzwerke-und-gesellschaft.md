@@ -3,7 +3,7 @@ title: "Netzwerke & Gesellschaft"
 description: "Wie Empfehlungsalgorithmen in sozialen Netzwerken Meinungen beeinflussen: Filterblasen, Echokammern und ein kritischer Umgang mit Kommentaren."
 ---
 
-# Netzwerke & Gesellschaft <Badge type="tip" text="Klasse 9" />
+# Netzwerke & Gesellschaft
 
 Soziale Netzwerke verbinden Milliarden Menschen. Sie entscheiden aber auch, **was** wir zu sehen bekommen, und das bleibt nicht ohne Folgen.
 

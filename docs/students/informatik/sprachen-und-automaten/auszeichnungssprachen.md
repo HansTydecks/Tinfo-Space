@@ -3,7 +3,7 @@ title: "Auszeichnungssprachen"
 description: "Dokumente strukturieren mit Auszeichnungssprachen wie HTML, Markdown und LaTeX: Überschriften, Listen, Tabellen, Bilder, Links, Trennung von Inhalt und Design sowie Barrierefreiheit."
 ---
 
-# Auszeichnungssprachen <Badge type="tip" text="Klasse 10" />
+# Auszeichnungssprachen
 
 Ein Medium hat immer zwei Seiten: **Inhalt** (Was steht da?) und **Design** (Wie sieht es aus?). Auszeichnungssprachen beschreiben vor allem den **Inhalt und seine Struktur**.
 

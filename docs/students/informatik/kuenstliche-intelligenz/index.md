@@ -9,20 +9,22 @@ Sprachassistenten, Gesichtserkennung, Übersetzungsprogramme, Chatbots: KI-Syste
 
 ## Dein Lernweg
 
-| Stufe | Worum geht es? | Seiten |
-|---|---|---|
-| <Badge type="tip" text="Klasse 9" /> | Was ist Intelligenz? Starke/schwache KI, klassische KI vs. maschinelles Lernen, drei Lernverfahren | [Was ist KI?](./was-ist-ki) · [Klassische KI](./klassische-ki) · [Maschinelles Lernen](./maschinelles-lernen) · [Bestärkend](./bestaerkendes-lernen) · [Überwacht](./ueberwachtes-lernen) · [Unüberwacht](./unueberwachtes-lernen) |
-| <Badge type="tip" text="Klasse 9" /> | Bilder und Texte generieren, gute Prompts, Bias und Verantwortung | [Generative KI](./generative-ki) · [Prompting](./prompting) · [KI & Gesellschaft](./ki-und-gesellschaft) |
-| <Badge type="info" text="Oberstufe" /> | künstliche Neuronen und Netze, Lernregeln, Ressourcenverbrauch | [Neuronale Netze](./neuronale-netze) · [KI & Ressourcen](./ki-und-ressourcen) |
+| Worum geht es? | Seiten |
+|---|---|
+| Was ist Intelligenz? Starke/schwache KI, klassische KI vs. maschinelles Lernen, drei Lernverfahren | [Was ist KI?](./was-ist-ki) · [Klassische KI](./klassische-ki) · [Maschinelles Lernen](./maschinelles-lernen) · [Bestärkend](./bestaerkendes-lernen) · [Überwacht](./ueberwachtes-lernen) · [Unüberwacht](./unueberwachtes-lernen) |
+| Bilder und Texte generieren, gute Prompts, Bias und Verantwortung | [Generative KI](./generative-ki) · [Prompting](./prompting) · [KI & Gesellschaft](./ki-und-gesellschaft) |
+| künstliche Neuronen und Netze, Lernregeln, Ressourcenverbrauch | [Neuronale Netze](./neuronale-netze) · [KI & Ressourcen](./ki-und-ressourcen) |
 
 ::: tip Wiedereinstieg
-In der Oberstufe bauen wir direkt auf den drei Arten des maschinellen Lernens auf. Wenn du unsicher bist, lies zuerst [Maschinelles Lernen](./maschinelles-lernen) und die drei Unterseiten.
+Der Fortgeschrittenen-Teil baut direkt auf den drei Arten des maschinellen Lernens auf. Wenn du unsicher bist, lies zuerst [Maschinelles Lernen](./maschinelles-lernen) und die drei Unterseiten.
 :::
 
 ## Werkzeuge & Links
 
 - [Schlag das Krokodil](https://www.stefanseegerer.de/schlag-das-krokodil/): bestärkendes Lernen zum Anfassen
 - [Das Affen-Spiel](https://www.stefanseegerer.de/decision-tree-monkey-game/): Entscheidungsbäume selbst bauen
+- [Affen suchen Bananenbäume](https://affen.tinfo.space/): Gruppen finden mit unüberwachtem Lernen
+- [Bandit-Simulator](https://bandit.tinfo.space/): Exploration vs. Exploitation an Spielautomaten
 - [Teachable Machine](https://teachablemachine.withgoogle.com/): eigenes Bilderkennungsmodell trainieren
 - [TensorFlow Playground](https://playground.tensorflow.org/): neuronale Netze im Browser
 - [Informatikbuch – KI](https://buch.informatik.cc/ki/): weitere Erklärungen und Infografiken

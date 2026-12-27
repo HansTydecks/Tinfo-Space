@@ -3,7 +3,7 @@ title: "Eigenschaften von Algorithmen"
 description: "Ausführbarkeit, Eindeutigkeit, Determiniertheit, Endlichkeit und Terminierung: Woran man einen Algorithmus erkennt, mit Beispielen aus dem Alltag."
 ---
 
-# Eigenschaften von Algorithmen <Badge type="tip" text="Klasse 8" />
+# Eigenschaften von Algorithmen
 
 Nicht jede Handlungsanweisung ist ein Algorithmus. „Mach mal was Leckeres“ ist keiner. Woran erkennt man einen?
 
@@ -32,5 +32,5 @@ Schreibe einen Algorithmus für das **Schmieren eines Brotes**. Prüfe ihn ansch
 :::
 
 ::: tip Gut zu wissen
-In der Oberstufe lernst du Probleme kennen, für die es **beweisbar keinen Algorithmus** geben kann → [Grenzen der Berechenbarkeit](./grenzen-der-berechenbarkeit).
+Später lernst du Probleme kennen, für die es **beweisbar keinen Algorithmus** geben kann → [Grenzen der Berechenbarkeit](./grenzen-der-berechenbarkeit).
 :::

@@ -3,7 +3,7 @@ title: "Datenbanken – Daten in der Schule"
 description: "Wie eine Schule ihre Daten verwaltet: analoge und digitale Speicherung im Vergleich, Datenbanksystem aus Datenbasis und Datenbankmanagementsystem und dessen Aufgaben."
 ---
 
-# Datenbanken <Badge type="tip" text="Klasse 9" />
+# Datenbanken
 
 An unserer Schule gibt es Daten über hunderte Schüler:innen, ihre Eltern und die Lehrkräfte: Namen, Adressen, Klassen, Kurse, Noten, Allergien, Notfallnummern. **Wie werden diese Daten festgehalten und verwaltet?**
 
@@ -41,7 +41,7 @@ Ein DBMS kümmert sich um:
 - **Datensicherheit:** Nach einem Absturz bleibt ein gültiger Stand erhalten, Backups werden unterstützt.
 - **Abfragen:** Daten schnell suchen, sortieren und auswerten (→ [SQL](./sql-abfragen)).
 
-::: details Für die Oberstufe: Transaktionen und ACID
+::: details Für Fortgeschrittene: Transaktionen und ACID
 Zusammengehörige Änderungen (Platz im Kurs belegen **und** Platz aus der Warteliste streichen) fasst ein DBMS zu einer **Transaktion** zusammen. Sie erfüllt die **ACID**-Eigenschaften:
 **A**tomarität (ganz oder gar nicht) · **C**onsistency (Regeln bleiben erfüllt) · **I**solation (gleichzeitige Transaktionen stören sich nicht) · **D**auerhaftigkeit (Abgeschlossenes bleibt gespeichert).
 :::

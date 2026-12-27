@@ -3,7 +3,7 @@ title: "DNS – Namensauflösung"
 description: "Wie das Domain Name System Namen wie www.beispiel.de schrittweise in IP-Adressen übersetzt: Resolver, Root-Server, TLD- und Second-Level-Server."
 ---
 
-# DNS – Namensauflösung <Badge type="info" text="Oberstufe" />
+# DNS – Namensauflösung
 
 Menschen merken sich Namen, Rechner arbeiten mit Zahlen. Das **Domain Name System (DNS)** übersetzt zwischen beiden Welten.
 

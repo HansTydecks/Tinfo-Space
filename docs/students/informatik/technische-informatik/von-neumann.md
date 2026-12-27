@@ -3,7 +3,7 @@ title: "Von-Neumann-Architektur"
 description: "Aufbau eines Von-Neumann-Rechners mit Rechenwerk, Steuerwerk, Speicherwerk, Ein- und Ausgabewerk und Bussystem, Vergleich mit EVAS, Arbeitsspeicher und Prozessoren."
 ---
 
-# Von-Neumann-Architektur <Badge type="info" text="Oberstufe" />
+# Von-Neumann-Architektur
 
 Fast alle heutigen Computer, vom Smartphone bis zum Server, folgen einem Bauplan, den **John von Neumann** 1945 beschrieben hat.
 
@@ -65,7 +65,7 @@ Alle Daten und Befehle müssen **nacheinander über denselben Bus**. Die CPU ist
 | **Befehlssatz** | welche Grundbefehle die CPU versteht (z. B. x86 in PCs, ARM in Smartphones) |
 | **Taktfrequenz** | wie viele Arbeitsschritte pro Sekunde (in GHz) |
 | **Energieeffizienz** | Rechenleistung pro Watt, wichtig für Akkulaufzeit und Kühlung |
-| **Mehrkern / Multi-Threading** <Badge type="warning" text="Lk" /> | mehrere Aufgaben werden wirklich gleichzeitig bearbeitet |
+| **Mehrkern / Multi-Threading** | mehrere Aufgaben werden wirklich gleichzeitig bearbeitet |
 
 ## Aufgabe
 

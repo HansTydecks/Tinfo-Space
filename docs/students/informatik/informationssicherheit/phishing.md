@@ -3,7 +3,7 @@ title: "Phishing"
 description: "Was Phishing ist, woran man gefälschte E-Mails und Websites erkennt und wie man sich schützt."
 ---
 
-# Phishing <Badge type="tip" text="Klasse 8" />
+# Phishing
 
 „Ihr Konto wurde gesperrt! Bestätigen Sie Ihre Daten innerhalb von 24 Stunden unter folgendem Link …“ Kommt dir das bekannt vor?
 

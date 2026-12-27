@@ -3,7 +3,7 @@ title: "Manner, place, time"
 description: "Where do place and time go in an English sentence? Manner – place – time (M – P – T) at the end, time at the start, go home without to, small before big – with graphics and exercises."
 ---
 
-# 2 · Manner, place, time <Badge type="tip" text="class 5–6" />
+# 2 · Manner, place, time
 
 ## Goals
 - put **how**, **where** and **when** in the right order: **M – P – T**

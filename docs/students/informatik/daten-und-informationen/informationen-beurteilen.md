@@ -3,7 +3,7 @@ title: "Informationen beurteilen"
 description: "Suchstrategien, wie Suchmaschinen Ergebnisse sortieren (SEO), Kriterien zur Beurteilung von Quellen sowie manipulierte und KI-generierte Inhalte."
 ---
 
-# Informationen beurteilen <Badge type="tip" text="Klasse 8" />
+# Informationen beurteilen
 
 Wir suchen ständig im Internet nach Informationen. Doch **wovon hängt ab, wem wir vertrauen**?
 
@@ -55,4 +55,4 @@ Diskutiert: Welche **Chancen** bietet der einfache Zugang zu Informationen (Bild
 
 ## Weiterlesen
 
-- [KI & Gesellschaft](../kuenstliche-intelligenz/ki-und-gesellschaft) <Badge type="tip" text="Klasse 9" />
+- [KI & Gesellschaft](../kuenstliche-intelligenz/ki-und-gesellschaft)

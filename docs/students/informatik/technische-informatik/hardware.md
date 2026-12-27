@@ -3,7 +3,7 @@ title: "Hardware"
 description: "Hardwarekomponenten eines Informatiksystems: Prozessor, Arbeitsspeicher, Speicher, Mainboard sowie Ein- und Ausgabegeräte, am Beispiel von PC, Smartphone und Calliope mini."
 ---
 
-# Hardware <Badge type="tip" text="Klasse 7" />
+# Hardware
 
 ::: info Merke
 **Hardware** sind alle **physischen Bauteile** eines Informatiksystems, also alles, was man anfassen kann.
@@ -43,4 +43,4 @@ Nimm einen Calliope mini in die Hand und stelle Vermutungen an, wo sich diese Ko
 ## Weiterlesen
 
 - Wie die Bauteile zusammenarbeiten: [EVA-Prinzip](./eva-prinzip)
-- Für die Oberstufe: [Von-Neumann-Architektur](./von-neumann) und [Speichertechnik](./speichertechnik)
+- Für Fortgeschrittene: [Von-Neumann-Architektur](./von-neumann) und [Speichertechnik](./speichertechnik)

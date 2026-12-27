@@ -3,7 +3,7 @@ title: "Adressen & E-Mail"
 description: "Warum Adressen in Netzwerken eindeutig sein müssen, wie E-Mail- und Web-Adressen aufgebaut sind und wie man eine gute E-Mail schreibt."
 ---
 
-# Adressen & E-Mail <Badge type="tip" text="Klasse 8" />
+# Adressen & E-Mail
 
 Du möchtest deinem Freund Stefan eine Nachricht schicken, und zwar **nur** ihm. Dafür brauchst du etwas, das genau zu Stefan gehört: seine Handynummer, seine Postanschrift oder seine E-Mail-Adresse.
 
@@ -61,4 +61,4 @@ Verfasse eine kurze E-Mail an zwei Mitschüler:innen: eine Person steht in **An*
 
 ## Weiterlesen
 
-- Rechner haben neben „Namen“ auch Zahlen-Adressen: [IP- und MAC-Adressen](./ip-und-mac) <Badge type="tip" text="Klasse 9" />
+- Rechner haben neben „Namen“ auch Zahlen-Adressen: [IP- und MAC-Adressen](./ip-und-mac)

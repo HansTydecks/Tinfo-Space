@@ -3,7 +3,7 @@ title: "Skytale"
 description: "Die Skytale der Spartaner: Nachrichten mit einem Stab verschlüsseln, warum sie ein Transpositionsverfahren ist, mit Animation, Bastelanleitung und Aufgaben."
 ---
 
-# Skytale <Badge type="tip" text="Klasse 8" />
+# Skytale
 
 Die **Skytale** ist eines der ältesten bekannten Verschlüsselungsverfahren. Schon vor rund 2500 Jahren nutzten die **Spartaner** im antiken Griechenland einen Holzstab, um geheime Befehle zu übermitteln.
 

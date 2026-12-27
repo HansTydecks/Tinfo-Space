@@ -3,7 +3,7 @@ title: "Prompting"
 description: "Wie man gute Prompts für generative KI schreibt: Rolle, Kontext, Aufgabe, Format, Beispiele und kritisches Prüfen der Ergebnisse."
 ---
 
-# Prompting <Badge type="tip" text="Klasse 9" />
+# Prompting
 
 Ein Sprachmodell antwortet auf das, was du eingibst. Ein **guter Prompt** (die Eingabe) sorgt für eine brauchbare Ausgabe, ein vager Prompt für eine vage Antwort. Das ist wieder das [EVA-Prinzip](../technische-informatik/eva-prinzip).
 
@@ -28,6 +28,7 @@ Ein Prompt muss nicht beim ersten Mal perfekt sein. Frage nach („Begründe Pun
 - Beachte die Regeln deiner Schule zur Nutzung von KI bei Hausaufgaben und Leistungen.
 :::
 
-## Aufgabe
+## Weiterlesen
 
-Erarbeite dir mit [Informatikbuch: Prompting](https://buch.informatik.cc/ki/prompting) weitere Prompt-Strategien und probiere sie in einem KI-Tool aus. Vergleiche die Antwort auf einen **kurzen** Prompt mit der Antwort auf einen Prompt, der alle Bausteine nutzt.
+- Weitere Prompt-Strategien: [Informatikbuch: Prompting](https://buch.informatik.cc/ki/prompting)
+- Wie ein Sprachmodell überhaupt antwortet: [Generative KI](./generative-ki)

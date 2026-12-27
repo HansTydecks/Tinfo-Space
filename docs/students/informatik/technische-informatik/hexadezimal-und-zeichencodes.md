@@ -3,7 +3,7 @@ title: "Hexadezimalsystem & Zeichencodes"
 description: "Das Hexadezimalsystem, Zeichenkodierung mit ASCII und Unicode (UTF-8)."
 ---
 
-# Hexadezimalsystem & Zeichencodes <Badge type="info" text="Oberstufe" />
+# Hexadezimalsystem & Zeichencodes
 
 ## Das Hexadezimalsystem
 

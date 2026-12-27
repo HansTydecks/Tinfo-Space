@@ -3,7 +3,7 @@ title: "② Kardinalitäten"
 description: "Beziehungstypen 1:1, 1:n und n:m in Datenbanken bestimmen, mit der Zwei-Richtungen-Methode und Übungen aus dem Schulalltag."
 ---
 
-# ② Kardinalitäten <Badge type="tip" text="Klasse 9" />
+# ② Kardinalitäten
 
 Wir planen die Bibliotheksdatenbank. Es gibt **Leser:innen** und **Bücher**. Aber darf ein Buch gleichzeitig an 100 Personen verliehen werden? Ohne klare Angabe wüsste das System es nicht.
 

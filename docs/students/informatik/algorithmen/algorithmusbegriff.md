@@ -3,7 +3,7 @@ title: "Was ist ein Algorithmus?"
 description: "Der Algorithmusbegriff, algorithmische Vorgänge im Alltag und warum Anweisungen für Maschinen eindeutig sein müssen."
 ---
 
-# Was ist ein Algorithmus? <Badge type="tip" text="Klasse 7/8" />
+# Was ist ein Algorithmus?
 
 Ein Rezept für Pfannkuchen, eine Wegbeschreibung, eine Bauanleitung für ein Regal: Alle beschreiben **Schritt für Schritt**, wie man ein Ziel erreicht.
 
@@ -43,5 +43,5 @@ Menschen füllen Lücken mit ihrer Erfahrung: „Nimm ein Blatt“, aber welches
 
 ## Weiterlesen
 
-- Welche Bedingungen ein Algorithmus erfüllen muss: [Eigenschaften](./eigenschaften) <Badge type="tip" text="Klasse 8" />
+- Welche Bedingungen ein Algorithmus erfüllen muss: [Eigenschaften](./eigenschaften)
 - Erste Algorithmen auf dem Calliope mini: [Blockbasiert programmieren](./blockbasiert-programmieren)

@@ -3,7 +3,7 @@ title: "Present perfect progressive"
 description: "I have been studying for two hours. The present perfect progressive: have/has been + -ing, how long until now, visible results – and the difference to the present perfect simple. With timelines and exercises."
 ---
 
-# 6 · Present perfect progressive <Badge type="tip" text="class 7–9" />
+# 6 · Present perfect progressive
 
 ## Goals
 - build the **present perfect progressive**: *have / has been* + **-ing**

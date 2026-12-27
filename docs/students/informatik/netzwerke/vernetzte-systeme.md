@@ -3,7 +3,7 @@ title: "Vernetzte Systeme"
 description: "Was vernetzte Systeme sind, wie Rechner kommunizieren und welche Rolle Client und Server spielen."
 ---
 
-# Vernetzte Systeme <Badge type="tip" text="Klasse 8" />
+# Vernetzte Systeme
 
 Dein Smartphone, der Schulrechner, die Spielkonsole und der Fernseher im Wohnzimmer haben etwas gemeinsam: Sie sind mit anderen Geräten verbunden und tauschen ständig Daten aus.
 
@@ -44,4 +44,4 @@ Wenn sehr viele Clients zentral auf **einen** Server angewiesen sind, passiert F
 
 ## Weiterlesen
 
-- Wie groß das „Netz“ wirklich ist, erfährst du in [Aufbau des Internets](./aufbau-des-internets). <Badge type="tip" text="Klasse 9" />
+- Wie groß das „Netz“ wirklich ist, erfährst du in [Aufbau des Internets](./aufbau-des-internets).

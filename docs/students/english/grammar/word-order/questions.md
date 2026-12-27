@@ -3,7 +3,7 @@ title: "Questions & negatives"
 description: "English questions: question word – helping verb – subject – verb. do / does / did, questions with be and can, subject questions (Who called you?) vs object questions (Who did you call?), prepositions at the end, negatives and short answers."
 ---
 
-# 4 · Questions & negatives <Badge type="tip" text="class 5–7" />
+# 4 · Questions & negatives
 
 ## Goals
 - build questions with the formula **QW – A – S – V**

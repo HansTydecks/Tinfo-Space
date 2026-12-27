@@ -3,7 +3,7 @@ title: "Authentifizierung"
 description: "Unterschied zwischen Identifizierung und Authentifizierung, die drei Faktoren Wissen, Besitz und Eigenschaft sowie Zwei-Faktor-Authentifizierung."
 ---
 
-# Authentifizierung <Badge type="tip" text="Klasse 9" />
+# Authentifizierung
 
 Wenn du dich bei einer App anmeldest, passieren zwei Dinge: Du sagst, **wer du bist**, und du **beweist** es.
 
@@ -37,5 +37,5 @@ Würdest du älteren Menschen (z. B. deinen Großeltern) empfehlen, **überall**
 
 ## Weiterlesen
 
-- In Rechnernetzen wird oft zusätzlich zentral authentifiziert, z. B. über **RADIUS** im Schul-WLAN <Badge type="warning" text="Lk" />.
-- Wie Websites *ihre* Identität beweisen: [Hashes & Signaturen](./hashes-und-signaturen) <Badge type="info" text="Oberstufe" />
+- In Rechnernetzen wird oft zusätzlich zentral authentifiziert, z. B. über **RADIUS** im Schul-WLAN.
+- Wie Websites *ihre* Identität beweisen: [Hashes & Signaturen](./hashes-und-signaturen)

@@ -3,7 +3,7 @@ title: "Software"
 description: "Arten von Software, Aufgaben des Betriebssystems, Vielfalt der Betriebssysteme und der Zusammenhang zwischen Dateityp und Anwendung."
 ---
 
-# Software <Badge type="tip" text="Klasse 7" />
+# Software
 
 ::: info Merke
 **Software** sind **Programme**, die auf der Hardware laufen und sie steuern. Man unterscheidet
@@ -46,4 +46,4 @@ Die **Dateiendung** verrät, welcher **Dateityp** vorliegt und mit welcher Anwen
 
 ## Weiterlesen
 
-- Für den Leistungskurs: [Betriebssysteme](./betriebssysteme)
+- Vertiefung: [Betriebssysteme](./betriebssysteme)

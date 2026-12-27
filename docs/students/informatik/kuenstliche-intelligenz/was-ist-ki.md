@@ -3,7 +3,7 @@ title: "Was ist KI?"
 description: "Was Intelligenz bedeutet, starke und schwache KI und der Unterschied zwischen klassischen Algorithmen und KI-Systemen."
 ---
 
-# Was ist KI? <Badge type="tip" text="Klasse 9" />
+# Was ist KI?
 
 Ist ein Taschenrechner intelligent? Eine Krähe, die Nüsse auf die Straße legt, damit Autos sie knacken? Ein Schachcomputer? Ein Chatbot?
 
@@ -31,8 +31,8 @@ Intelligenz beschreibt die **geistige Leistungsfähigkeit**, besonders beim **L�
 
 Darüber hinaus spricht man von **Künstlicher Superintelligenz**, einer hypothetischen KI, die dem Menschen in allem überlegen wäre.
 
-::: details Diskussion: Ist ChatGPT eine starke KI?
-ChatGPT kann über fast jedes Thema schreiben. Das wirkt „allgemein“. Aber: Es erzeugt Texte, indem es wahrscheinliche Fortsetzungen berechnet. Es kann nicht selbstständig handeln, hat kein echtes Verständnis der Welt und macht leicht überprüfbare Fehler. Die meisten Fachleute zählen solche Systeme deshalb zur **schwachen KI**. Wie siehst du das?
+::: details Ist ChatGPT eine starke KI?
+ChatGPT kann über fast jedes Thema schreiben. Das wirkt „allgemein“. Aber: Es erzeugt Texte, indem es wahrscheinliche Fortsetzungen berechnet. Es kann nicht selbstständig handeln, hat kein echtes Verständnis der Welt und macht leicht überprüfbare Fehler. Die meisten Fachleute zählen solche Systeme deshalb zur **schwachen KI**.
 :::
 
 ## KI oder „normaler“ Algorithmus?

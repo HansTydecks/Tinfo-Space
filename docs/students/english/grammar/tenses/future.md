@@ -3,7 +3,7 @@ title: "Talking about the future"
 description: "will, going to, present progressive or simple present? The ways to talk about the future in English – plus future progressive and future perfect. With graphics and exercises."
 ---
 
-# 7 · Talking about the future <Badge type="tip" text="class 6–12" />
+# 7 · Talking about the future
 
 ## Goals
 - know that English has **no future tense** – but **four main ways** to talk about the future

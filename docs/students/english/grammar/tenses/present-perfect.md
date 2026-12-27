@@ -3,7 +3,7 @@ title: "Present perfect vs simple past"
 description: "I have visited or I visited? The present perfect: form, experiences, results, for and since, just/already/yet – and the big contrast with the simple past. With timelines and exercises."
 ---
 
-# 3 · Present perfect vs simple past <Badge type="tip" text="class 6" />
+# 3 · Present perfect vs simple past
 
 ## Goals
 - build the **present perfect**: *have / has* + **3rd form**

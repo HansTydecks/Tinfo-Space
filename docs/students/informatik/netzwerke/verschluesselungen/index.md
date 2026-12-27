@@ -3,7 +3,7 @@ title: "Verschlüsselungen – Nachrichten vor dem Abhören schützen"
 description: "Warum Nachrichten im Internet abgehört werden können, was Klartext, Geheimtext und Schlüssel sind und wie sich Substitutions- und Transpositionsverfahren unterscheiden."
 ---
 
-# Verschlüsselungen <Badge type="tip" text="Klasse 8" />
+# Verschlüsselungen
 
 **Wie kann ich meine Nachrichten im Internet davor schützen, dass jemand mitliest?**
 
@@ -78,5 +78,5 @@ b) **Transposition**: Es sind genau dieselben Buchstaben (i, n, f, o, r, m, a, t
 
 ## Weiterlesen
 
-- Symmetrisch, asymmetrisch und das Schlüsseltauschproblem: [Verschlüsselung](../../informationssicherheit/verschluesselung) <Badge type="tip" text="Klasse 8/9" />
-- Wie man Verfahren knackt: [Kryptoanalyse](../../informationssicherheit/kryptoanalyse) <Badge type="info" text="Oberstufe" />
+- Symmetrisch, asymmetrisch und das Schlüsseltauschproblem: [Verschlüsselung](../../informationssicherheit/verschluesselung)
+- Wie man Verfahren knackt: [Kryptoanalyse](../../informationssicherheit/kryptoanalyse)

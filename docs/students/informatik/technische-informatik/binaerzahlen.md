@@ -3,7 +3,7 @@ title: "Binärzahlen"
 description: "Warum Computer mit 0 und 1 arbeiten, das Stellenwertsystem, Umrechnung zwischen Binär- und Dezimalzahlen sowie Bit und Byte."
 ---
 
-# Binärzahlen <Badge type="tip" text="Klasse 7" />
+# Binärzahlen
 
 ## Warum 0 und 1?
 

@@ -3,7 +3,7 @@ title: "Kryptoanalyse"
 description: "Verschlüsselung brechen ohne Schlüssel: Brute-Force-Angriffe, Häufigkeitsanalyse bei Substitutionsverfahren und Social Engineering."
 ---
 
-# Kryptoanalyse <Badge type="info" text="Oberstufe" />
+# Kryptoanalyse
 
 ::: info Merke: Kryptoanalyse
 **Kryptoanalyse** ist die Wissenschaft, verschlüsselte Informationen **ohne den vorgesehenen Schlüssel** zu entziffern oder die Sicherheit eines Verfahrens zu überprüfen.
@@ -41,7 +41,7 @@ Knacke diesen Geheimtext, der mit Caesar verschlüsselt wurde. Welche Hinweise g
 Bei **polyalphabetischen** Verfahren wie Vigenère wird derselbe Buchstabe je nach Position unterschiedlich verschlüsselt. Die Häufigkeiten werden „verschmiert“.
 :::
 
-## Social Engineering <Badge type="warning" text="Lk" />
+## Social Engineering
 
 Oft ist nicht die Mathematik die Schwachstelle, sondern der **Mensch**. Beim **Social Engineering** bringen Angreifer Menschen dazu, Geheimnisse preiszugeben, etwa durch einen gefälschten Anruf „vom IT-Support“ oder [Phishing](./phishing).
 Mit **Open Source Intelligence (OSINT)** sammeln Angreifer vorher öffentlich verfügbare Informationen, z. B. aus Social Media: Name des Haustiers, Geburtstag, Schule.

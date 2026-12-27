@@ -3,7 +3,7 @@ title: "Rechnerinterne Zahlenformate"
 description: "Wie Computer negative Zahlen und Kommazahlen speichern: Zweierkomplement, Festkommadarstellung und Gleitkommazahlen mit ihren Grenzen."
 ---
 
-# Rechnerinterne Zahlenformate <Badge type="info" text="Oberstufe" />
+# Rechnerinterne Zahlenformate
 
 Mit 8 Bit kann man die Zahlen 0 bis 255 speichern. Aber wie speichert ein Computer **−5** oder **3,75**?
 

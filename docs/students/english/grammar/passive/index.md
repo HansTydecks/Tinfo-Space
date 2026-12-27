@@ -3,7 +3,7 @@ title: "Passive voice"
 description: "The passive at a glance: be + past participle, when to use it, all tenses, modal verbs, the by-agent, questions and negatives, two objects, have something done and He is said to … – with pictures, tables and typical mistakes."
 ---
 
-# Passive voice <Badge type="tip" text="the passive" />
+# Passive voice
 
 ## Goals
 - turn an **active** sentence into a **passive** sentence

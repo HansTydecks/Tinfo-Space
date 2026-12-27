@@ -3,7 +3,7 @@ title: "Daten im Alltag"
 description: "Wo uns Datenbanken im Alltag begegnen, was Big Data bedeutet und was Metadaten über uns verraten."
 ---
 
-# Daten im Alltag <Badge type="tip" text="Klasse 9" />
+# Daten im Alltag
 
 ## Datenbanken überall
 

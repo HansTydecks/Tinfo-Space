@@ -3,7 +3,7 @@ title: "Boolesche Algebra"
 description: "Wahrheitswerte, die Grundoperationen NOT, AND, OR und XOR, Wahrheitstabellen sowie Rechengesetze und De Morgansche Regeln."
 ---
 
-# Boolesche Algebra <Badge type="info" text="Oberstufe" />
+# Boolesche Algebra
 
 Strom an, Strom aus. Wahr, falsch. 1, 0. Mit nur zwei Werten lässt sich rechnen, und zwar nach den Regeln des Mathematikers **George Boole** (1815–1864).
 
@@ -48,7 +48,7 @@ Beispiel: **(A ∨ B) ∧ ¬C**
 | 1 | 1 | 0 | 1 | 1 | **1** |
 | 1 | 1 | 1 | 1 | 0 | 0 |
 
-## Rechengesetze <Badge type="warning" text="Lk" />
+## Rechengesetze
 
 | Gesetz | Regel |
 |---|---|

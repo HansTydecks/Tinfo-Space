@@ -46,7 +46,7 @@ const D = `${B}/daten-und-informationen`
 const datenUndInformationen: DefaultTheme.SidebarItem[] = [
   { text: 'Daten & Informationen', link: `${D}/` },
   {
-    text: 'Grundlagen · Klasse 7/8',
+    text: 'Grundlagen',
     items: [
       { text: 'Informationen und Daten', link: `${D}/informationen-und-daten` },
       { text: 'Codierung', link: `${D}/codierung` },
@@ -55,7 +55,7 @@ const datenUndInformationen: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
-    text: 'Datenbanken · Klasse 9',
+    text: 'Datenbanken · Grundlagen',
     items: [
       { text: 'Daten in der Schule', link: `${D}/datenbanken/` },
       { text: 'Der Datenlebenszyklus', link: `${D}/datenbanken/datenlebenszyklus` },
@@ -103,7 +103,7 @@ const T = `${B}/technische-informatik`
 const technischeInformatik: DefaultTheme.SidebarItem[] = [
   { text: 'Technische Informatik', link: `${T}/` },
   {
-    text: 'Informatiksysteme · Klasse 7',
+    text: 'Informatiksysteme · Grundlagen',
     items: [
       { text: 'Informatiksysteme', link: `${T}/informatiksysteme` },
       { text: 'Hardware', link: `${T}/hardware` },
@@ -112,7 +112,7 @@ const technischeInformatik: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
-    text: 'Zahlen & Codes · Klasse 7 bis Oberstufe',
+    text: 'Zahlen & Codes',
     items: [
       { text: 'Binärzahlen', link: `${T}/binaerzahlen` },
       { text: 'Rechnen mit Binärzahlen', link: `${T}/binaer-rechnen` },
@@ -122,7 +122,7 @@ const technischeInformatik: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
-    text: 'Logik & Schaltungen · Oberstufe',
+    text: 'Logik & Schaltungen · Fortgeschritten',
     items: [
       { text: 'Boolesche Algebra', link: `${T}/boolesche-algebra` },
       { text: 'Schaltnetze', link: `${T}/schaltnetze` },
@@ -130,7 +130,7 @@ const technischeInformatik: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
-    text: 'Rechnerarchitektur · Oberstufe',
+    text: 'Rechnerarchitektur · Fortgeschritten',
     items: [
       { text: 'Von-Neumann-Architektur', link: `${T}/von-neumann` },
       { text: 'Speichertechnik', link: `${T}/speichertechnik` },
@@ -149,7 +149,7 @@ const PK = `${A}/python-kurs`
 const algorithmen: DefaultTheme.SidebarItem[] = [
   { text: 'Algorithmen & Programmieren', link: `${A}/` },
   {
-    text: 'Algorithmen verstehen · Klasse 7/8',
+    text: 'Algorithmen verstehen · Grundlagen',
     items: [
       { text: 'Was ist ein Algorithmus?', link: `${A}/algorithmusbegriff` },
       { text: 'Eigenschaften', link: `${A}/eigenschaften` },
@@ -230,7 +230,7 @@ const algorithmen: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
-    text: 'Vertiefung · Oberstufe',
+    text: 'Fortgeschritten',
     items: [
       { text: 'Objektorientierung', link: `${A}/objektorientierung` },
       { text: 'Grenzen der Berechenbarkeit', link: `${A}/grenzen-der-berechenbarkeit` }
@@ -254,7 +254,7 @@ const N = `${B}/netzwerke`
 const netzwerke: DefaultTheme.SidebarItem[] = [
   { text: 'Netzwerke', link: `${N}/` },
   {
-    text: 'Vernetzte Systeme · Klasse 8',
+    text: 'Vernetzte Systeme · Grundlagen',
     items: [
       { text: 'Vernetzte Systeme', link: `${N}/vernetzte-systeme` },
       { text: 'Adressen & E-Mail', link: `${N}/adressen-und-e-mail` },
@@ -262,7 +262,7 @@ const netzwerke: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
-    text: 'Verschlüsselungen · Klasse 8',
+    text: 'Verschlüsselungen · Grundlagen',
     items: [
       { text: 'Vor dem Abhören schützen', link: `${N}/verschluesselungen/` },
       { text: 'Cäsar', link: `${N}/verschluesselungen/caesar` },
@@ -271,7 +271,7 @@ const netzwerke: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
-    text: 'Netzwerke & Internet · Klasse 9',
+    text: 'Netzwerke & Internet · Grundlagen',
     items: [
       { text: 'Grundlagen', link: `${N}/grundlagen` },
       { text: 'Datenpakete', link: `${N}/datenpakete` },
@@ -281,7 +281,7 @@ const netzwerke: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
-    text: 'Rechnernetze · Oberstufe',
+    text: 'Rechnernetze · Fortgeschritten',
     items: [
       { text: 'Topologien', link: `${N}/topologien` },
       { text: 'Switch & DHCP', link: `${N}/switch-und-dhcp` },
@@ -300,7 +300,7 @@ const S = `${B}/informationssicherheit`
 const informationssicherheit: DefaultTheme.SidebarItem[] = [
   { text: 'Informationssicherheit', link: `${S}/` },
   {
-    text: 'Sicher im Netz · Klasse 8',
+    text: 'Sicher im Netz · Grundlagen',
     items: [
       { text: 'Phishing', link: `${S}/phishing` },
       { text: 'Persönliche Daten', link: `${S}/persoenliche-daten` },
@@ -308,14 +308,14 @@ const informationssicherheit: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
-    text: 'Sichere Kommunikation · Klasse 9',
+    text: 'Sichere Kommunikation · Grundlagen',
     items: [
       { text: 'Authentifizierung', link: `${S}/authentifizierung` },
       { text: 'Verschlüsselung', link: `${S}/verschluesselung` }
     ]
   },
   {
-    text: 'Kryptographie · Oberstufe',
+    text: 'Kryptographie · Fortgeschritten',
     items: [
       { text: 'Schutzziele', link: `${S}/schutzziele` },
       { text: 'Kryptologie', link: `${S}/kryptologie` },
@@ -327,7 +327,7 @@ const informationssicherheit: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
-    text: 'Verfügbarkeit & Datenschutz · Oberstufe',
+    text: 'Verfügbarkeit & Datenschutz · Fortgeschritten',
     items: [
       { text: 'Datensicherung', link: `${S}/datensicherung` },
       { text: 'Datenschutz & Gesellschaft', link: `${S}/datenschutz-und-gesellschaft` }
@@ -343,7 +343,7 @@ const K = `${B}/kuenstliche-intelligenz`
 const kuenstlicheIntelligenz: DefaultTheme.SidebarItem[] = [
   { text: 'Künstliche Intelligenz', link: `${K}/` },
   {
-    text: 'Grundlagen · Klasse 9',
+    text: 'Grundlagen',
     items: [
       { text: 'Was ist KI?', link: `${K}/was-ist-ki` },
       { text: 'Klassische KI', link: `${K}/klassische-ki` },
@@ -354,7 +354,7 @@ const kuenstlicheIntelligenz: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
-    text: 'Generative KI & Gesellschaft · Klasse 9',
+    text: 'Generative KI & Gesellschaft · Grundlagen',
     items: [
       { text: 'Generative KI', link: `${K}/generative-ki` },
       { text: 'Prompting', link: `${K}/prompting` },
@@ -362,7 +362,7 @@ const kuenstlicheIntelligenz: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
-    text: 'Vertiefung · Oberstufe',
+    text: 'Fortgeschritten',
     items: [
       { text: 'Künstliche neuronale Netze', link: `${K}/neuronale-netze` },
       { text: 'KI & Ressourcen', link: `${K}/ki-und-ressourcen` }
@@ -378,7 +378,7 @@ const L = `${B}/sprachen-und-automaten`
 const sprachenUndAutomaten: DefaultTheme.SidebarItem[] = [
   { text: 'Sprachen & Automaten', link: `${L}/` },
   {
-    text: 'Sprachen · Klasse 10',
+    text: 'Sprachen · Grundlagen',
     items: [
       { text: 'Syntax & Semantik', link: `${L}/syntax-und-semantik` },
       { text: 'Reguläre Ausdrücke', link: `${L}/regulaere-ausdruecke` },
@@ -386,7 +386,7 @@ const sprachenUndAutomaten: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
-    text: 'Formale Sprachen · Oberstufe',
+    text: 'Formale Sprachen · Fortgeschritten',
     items: [
       { text: 'Grammatiken', link: `${L}/formale-sprachen-und-grammatiken` },
       { text: 'Endliche Automaten', link: `${L}/endliche-automaten` },

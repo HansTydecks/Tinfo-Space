@@ -3,9 +3,9 @@ title: "Objektorientierung"
 description: "Objektorientierte Programmierung in Python: Klasse und Objekt, Attribute und Methoden, Kapselung, Vererbung und Polymorphie mit interaktiven Beispielen."
 ---
 
-# Objektorientierung <Badge type="info" text="Oberstufe" />
+# Objektorientierung
 
-In Klasse 7 hast du Vektorgrafiken als **Objekte mit Attributen** betrachtet (→ [Digitale Medien](../daten-und-informationen/digitale-medien)). In der **objektorientierten Programmierung (OOP)** baust du solche Objekte selbst.
+In den Grundlagen hast du Vektorgrafiken als **Objekte mit Attributen** betrachtet (→ [Digitale Medien](../daten-und-informationen/digitale-medien)). In der **objektorientierten Programmierung (OOP)** baust du solche Objekte selbst.
 
 ::: info Merke
 | Begriff | Bedeutung |
@@ -130,7 +130,7 @@ Vor dem Programmieren plant man Klassen oft als **Klassendiagramm**:
 
 Oben der Klassenname, in der Mitte die Attribute, unten die Methoden. `−` bedeutet privat, `+` öffentlich.
 
-## Für den Leistungskurs <Badge type="warning" text="Lk" />
+## Vertiefung
 
 - **Assoziation:** Objekte kennen sich („Schüler:in *besucht* Kurs“).
 - **Aggregation:** Ein Objekt besteht aus anderen, die auch allein existieren können (Kurs *hat* Schüler:innen).

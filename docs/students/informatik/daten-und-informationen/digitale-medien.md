@@ -3,7 +3,7 @@ title: "Digitale Medien"
 description: "Wie Bilder, Texte und Tabellen als Daten gespeichert werden: Pixel- und Vektorgrafik, Auflösung und Farbtiefe, Klasse–Objekt–Attribut–Methode, Trennung von Inhalt und Design und Automatisierung mit Tabellenkalkulation."
 ---
 
-# Digitale Medien <Badge type="tip" text="Klasse 7" />
+# Digitale Medien
 
 Fotos, Präsentationen, Tabellen und Videos: Wir erstellen ständig digitale Medien. Wer die **Konzepte dahinter** versteht, findet sich in jeder neuen App schnell zurecht.
 
@@ -48,7 +48,7 @@ In einer Vektorgrafik (und in fast jeder Software) begegnen dir **Objekte**:
 | **Methode** | Fähigkeit, die den Zustand ändert | verschieben(), vergrößern() |
 :::
 
-Diese Sichtweise hilft dir in allen Programmen: Ein **Textfeld** ist ein Objekt mit Attributen wie Schriftart und Schriftgröße. Das Wissen brauchst du auch später bei der [Objektorientierung](../algorithmen/objektorientierung) <Badge type="info" text="Oberstufe" />.
+Diese Sichtweise hilft dir in allen Programmen: Ein **Textfeld** ist ein Objekt mit Attributen wie Schriftart und Schriftgröße. Das Wissen brauchst du auch später bei der [Objektorientierung](../algorithmen/objektorientierung).
 
 ## Trennung von Inhalt und Design
 

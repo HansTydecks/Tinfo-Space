@@ -3,7 +3,7 @@ title: "Hybride Verschlüsselung"
 description: "Wie symmetrische und asymmetrische Verschlüsselung kombiniert werden: Sitzungsschlüssel, Ablauf, Vor- und Nachteile im Vergleich."
 ---
 
-# Hybride Verschlüsselung <Badge type="info" text="Oberstufe" />
+# Hybride Verschlüsselung
 
 Asymmetrische Verfahren lösen das Schlüsseltauschproblem, sind aber **langsam**. Symmetrische Verfahren sind **schnell**, haben aber das Schlüsseltauschproblem. Die Lösung in der Praxis: **beides kombinieren**.
 

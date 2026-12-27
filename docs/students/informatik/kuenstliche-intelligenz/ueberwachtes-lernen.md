@@ -3,7 +3,7 @@ title: "Überwachtes Lernen"
 description: "Supervised Learning: aus beschrifteten Beispielen Regeln lernen, Entscheidungsbäume am Affen-Beispiel, gute Trainingsdaten und Garbage In, Garbage Out."
 ---
 
-# Überwachtes Lernen <Badge type="tip" text="Klasse 9" />
+# Überwachtes Lernen
 
 Ein Kind lernt Formen mit einem Bilderbuch: Auf jeder Seite steht, was zu sehen ist. Nach vielen Beispielen erkennt es Zylinder und Quader auch dann, wenn es sie zum ersten Mal sieht.
 
@@ -16,24 +16,16 @@ Beim **überwachten Lernen** bekommt das Lernverfahren **Beispieldaten mit der r
 
 Du bist Tierpfleger:in im Zoo. Von den Affen, die schon da sind, weißt du, welche beißen. Bald kommen neue Affen dazu. Kannst du vorhersagen, welche beißen, **ohne es auszuprobieren**?
 
-::: info Aufgabe
+::: info So spielst du
 Öffne das [Affen-Spiel](https://www.stefanseegerer.de/decision-tree-monkey-game/) (zuerst Anfänger, dann Fortgeschritten).
 1. **Merkmale untersuchen:** Worin unterscheiden sich beißende und nicht beißende Affen?
 2. **Regeln finden:** Baue einen Entscheidungsbaum.
 3. **An neuen Daten prüfen:** Wie viele neue Affen ordnet dein Baum richtig ein?
 :::
 
-Ein **Entscheidungsbaum** stellt Fragen zu Merkmalen, bis eine Entscheidung feststeht. So könnte ein Baum aussehen (ausgedachtes Beispiel, die Merkmale im Spiel sind andere):
+Ein **Entscheidungsbaum** stellt Fragen zu Merkmalen, bis eine Entscheidung feststeht. So könnte ein Baum aussehen. Schick einen neuen Affen hindurch:
 
-```text:no-line-numbers
-               Zähne sichtbar?
-              /              \
-            ja               nein
-       Ohren spitz?       beißt nicht
-        /       \
-      ja        nein
-   beißt      beißt nicht
-```
+<KiGrafik art="entscheidungsbaum" />
 
 ::: warning Kein Modell ist perfekt
 Oft ordnet selbst das beste Modell nicht **alle** Affen richtig ein. Man wählt das Modell, das auf **neuen** Daten am häufigsten richtig liegt, und bleibt vorsichtig.
@@ -60,4 +52,4 @@ Beispiel: 2016 veröffentlichte Microsoft den Chatbot **Tay**, der von Nutzer:in
 - Handschrift und Sprache erkennen
 - Katzen- von Hundebildern unterscheiden
 
-**Vertiefung** <Badge type="info" text="Oberstufe" />: Weitere Verfahren sind die **lineare Regression** (Zahlenwerte vorhersagen, z. B. Preise) und **künstliche neuronale Netze** (→ [Neuronale Netze](./neuronale-netze)).
+**Vertiefung**: Weitere Verfahren sind die **lineare Regression** (Zahlenwerte vorhersagen, z. B. Preise) und **künstliche neuronale Netze** (→ [Neuronale Netze](./neuronale-netze)).

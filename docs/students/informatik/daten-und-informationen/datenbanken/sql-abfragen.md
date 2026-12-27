@@ -3,7 +3,7 @@ title: "③ Abfragen mit SQL"
 description: "Daten mit SQL abfragen, filtern, sortieren, zählen, gruppieren und verknüpfen sowie Datensätze einfügen, ändern und löschen, am Beispiel der Schulbibliothek."
 ---
 
-# ③ Abfragen mit SQL <Badge type="tip" text="Klasse 9" />
+# ③ Abfragen mit SQL
 
 Die Bibliotheksdatenbank ist gefüllt. Jetzt wollen wir Fragen stellen: *Welche Bücher sind über 300 Seiten lang? Wer hat „Tschick“ ausgeliehen? Welche Klasse liest am meisten?*
 Dafür gibt es die Abfragesprache **SQL** (*Structured Query Language*).

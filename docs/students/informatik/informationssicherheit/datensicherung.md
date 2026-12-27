@@ -3,7 +3,7 @@ title: "Datensicherung"
 description: "Verfügbarkeit von Daten sichern: Ursachen für Datenverlust, vollständige, differentielle und inkrementelle Backups sowie RAID."
 ---
 
-# Datensicherung <Badge type="info" text="Oberstufe" />
+# Datensicherung
 
 Dein Handy fällt ins Wasser, der Laptop wird gestohlen, oder ein Erpressungstrojaner verschlüsselt alle Dateien. Sind deine Fotos, Hausarbeiten und Notizen dann weg?
 
@@ -42,7 +42,7 @@ Ein **Backup** ist eine **Kopie** von Daten an einem **anderen Ort**, mit der ma
 
 Cloudbasierte Speicher sichern automatisch und ortsunabhängig. Aber: Die Daten liegen auf **fremden Servern**. Wer hat Zugriff? Sind sie verschlüsselt? Was, wenn der Anbieter den Dienst einstellt?
 
-## RAID <Badge type="warning" text="Lk" />
+## RAID
 
 **RAID** (*Redundant Array of Independent Disks*) verbindet mehrere Festplatten:
 - **RAID 0:** Daten werden verteilt → schneller, aber **keine** Ausfallsicherheit.

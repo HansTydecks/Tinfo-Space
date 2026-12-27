@@ -3,7 +3,7 @@ title: "Kontrollstrukturen"
 description: "Die algorithmischen Grundstrukturen Sequenz, Verzweigung und Wiederholung (Zählschleife, kopf- und fußgesteuerte Schleife) mit Struktogramm und Python-Code."
 ---
 
-# Kontrollstrukturen <Badge type="tip" text="Klasse 8" />
+# Kontrollstrukturen
 
 Jeder Algorithmus, egal wie kompliziert, lässt sich aus **drei Grundbausteinen** zusammensetzen.
 

@@ -19,7 +19,7 @@ Programmierung, Algorithmen und digitale Kompetenzen für das 21. Jahrhundert
 - 🌐 **Netzwerke** - Wie das Internet funktioniert
 - 🤖 **Künstliche Intelligenz** - Zukunftstechnologien verstehen
 
-**Themenkapitel (Klasse 7 bis Oberstufe):**
+**Themenkapitel (von den Grundlagen bis zu fortgeschrittenen Themen):**
 - [Daten & Informationen](/students/informatik/daten-und-informationen/) - Codierung, digitale Medien, Datenbanken
 - [Technische Informatik](/students/informatik/technische-informatik/) - Binärzahlen, Schaltungen, Rechnerarchitektur
 - [Algorithmen & Programmieren](/students/informatik/algorithmen/) - Calliope, PyTurtle, Python-Kurs

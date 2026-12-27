@@ -3,7 +3,7 @@ title: "Speichertechnik"
 description: "Elektronische, magnetische und optische Speicher im Vergleich: Funktionsprinzip, Beispiele, flüchtig und nichtflüchtig."
 ---
 
-# Speichertechnik <Badge type="info" text="Oberstufe" />
+# Speichertechnik
 
 Ein Bit braucht einen **physikalischen Zustand**, der zwei Werte unterscheiden kann. Je nach Technik ist das etwas ganz anderes.
 

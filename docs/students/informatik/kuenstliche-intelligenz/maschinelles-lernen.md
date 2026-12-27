@@ -3,7 +3,7 @@ title: "Maschinelles Lernen"
 description: "Überblick über maschinelles Lernen: Trainingsdaten, Modell und die drei Lernarten bestärkendes, überwachtes und unüberwachtes Lernen."
 ---
 
-# Maschinelles Lernen <Badge type="tip" text="Klasse 9" />
+# Maschinelles Lernen
 
 Wie bringst du einem Hund bei, sich beim Kommando „Sitz!“ hinzusetzen? Wie einem Kleinkind, Äpfel von Birnen zu unterscheiden? Maschinen lernen erstaunlich ähnlich.
 
@@ -11,13 +11,13 @@ Wie bringst du einem Hund bei, sich beim Kommando „Sitz!“ hinzusetzen? Wie e
 Beim **maschinellen Lernen** sucht ein Computer **selbst Muster und Regeln in (meist sehr vielen) Daten**. Das Gelernte wird in einem **Modell** gespeichert. Dieses Modell kann danach auf **neue, unbekannte Daten** angewendet werden.
 :::
 
-```text:no-line-numbers
-Trainingsdaten ──► Lernverfahren ──► Modell
-                                        │
-                  neue Daten ──────────►└──► Vorhersage / Entscheidung
-```
+<KiGrafik art="pipeline" />
 
 ## Drei Arten des Lernens
+
+Die Lernarten unterscheiden sich darin, **was das Lernverfahren außer den Daten bekommt**:
+
+<KiGrafik art="lernarten" />
 
 | | Bestärkendes Lernen | Überwachtes Lernen | Unüberwachtes Lernen |
 |---|---|---|---|
@@ -30,10 +30,3 @@ Trainingsdaten ──► Lernverfahren ──► Modell
 ::: warning Das Modell kennt nur seine Daten
 Ein Modell, das mit **Bananen** trainiert wurde („gelb = reif, grün = unreif“), sagt über einen **Apfel** nichts Verlässliches, auch wenn der Apfel gelb ist. Ein Modell ist immer nur so gut wie die Daten, mit denen es trainiert wurde.
 :::
-
-## Aufgabe
-
-Überlege für jede Aufgabe, welche Art des Lernens passt:
-1. Ein Roboterstaubsauger soll lernen, möglichst schnell die ganze Wohnung zu saugen.
-2. Ein Onlineshop will herausfinden, welche Kundengruppen es gibt.
-3. Eine App soll Pilze auf Fotos als „essbar“ oder „giftig“ einstufen. (Würdest du ihr vertrauen?)

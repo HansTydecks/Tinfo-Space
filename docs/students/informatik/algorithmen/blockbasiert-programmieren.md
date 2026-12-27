@@ -3,7 +3,7 @@ title: "Blockbasiert programmieren"
 description: "Erste Programme mit dem Calliope mini in MakeCode: Text anzeigen, Lautstärkemesser, Ampelschaltung und Tieranimation."
 ---
 
-# Blockbasiert programmieren <Badge type="tip" text="Klasse 7/8" />
+# Blockbasiert programmieren
 
 In einer **Blocksprache** setzt du Programme aus farbigen **Puzzleteilen** zusammen. Du musst dir keine Befehle merken und kannst keine Tippfehler machen, und trotzdem programmierst du echte Algorithmen.
 

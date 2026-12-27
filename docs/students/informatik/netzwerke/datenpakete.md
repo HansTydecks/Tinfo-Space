@@ -3,7 +3,7 @@ title: "Datenpakete"
 description: "Warum Daten im Netzwerk in Pakete zerlegt werden, was in einem Paket steht und welche Probleme dabei auftreten können."
 ---
 
-# Datenpakete <Badge type="tip" text="Klasse 9" />
+# Datenpakete
 
 Stell dir vor, du willst ein ganzes **Haus** per Post verschicken. Kein Lieferwagen ist groß genug. Also baust du das Haus in Einzelteile auseinander, nummerierst jedes Teil, legst eine Bauanleitung bei und verschickst viele kleine Pakete. Der Empfänger baut das Haus wieder zusammen.
 

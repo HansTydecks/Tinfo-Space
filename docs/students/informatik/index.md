@@ -1,12 +1,12 @@
 ---
 layout: home
 title: "Informatik"
-description: "Informatik am Gymnasium nach Themen sortiert – von Klasse 7 bis zur Oberstufe: Daten, Technische Informatik, Algorithmen, Netzwerke, Informationssicherheit, KI, Sprachen und Automaten."
+description: "Informatik am Gymnasium nach Themen sortiert – von den Grundlagen bis zu fortgeschrittenen Themen: Daten, Technische Informatik, Algorithmen, Netzwerke, Informationssicherheit, KI, Sprachen und Automaten."
 
 hero:
   name: "Informatik"
   text: "Nach Themen, nicht nach Klassen"
-  tagline: "Jedes Kapitel wächst mit dir – von den Grundlagen in Klasse 7 bis zur Oberstufe. Du kannst jederzeit zurückspringen und Altes wiederholen."
+  tagline: "Jedes Kapitel wächst mit dir – von den Grundlagen bis zu fortgeschrittenen Themen. Du kannst jederzeit zurückspringen und Altes wiederholen."
   actions:
     - theme: brand
       text: Nach Klassenstufe suchen
@@ -18,12 +18,12 @@ hero:
 features:
   - icon: 📊
     title: Daten & Informationen
-    details: "Daten, Codierung und digitale Medien, Datenbanken und der Datenlebenszyklus bis hin zu SQL. Klasse 7 bis Oberstufe."
+    details: "Daten, Codierung und digitale Medien, Datenbanken und der Datenlebenszyklus bis hin zu SQL."
     link: /students/informatik/daten-und-informationen/
     linkText: Zum Kapitel
   - icon: 🔌
     title: Technische Informatik
-    details: "Informatiksysteme, EVA-Prinzip, Binärzahlen, Logik, Schaltnetze und die Von-Neumann-Architektur. Klasse 7 bis Oberstufe."
+    details: "Informatiksysteme, EVA-Prinzip, Binärzahlen, Logik, Schaltnetze und die Von-Neumann-Architektur."
     link: /students/informatik/technische-informatik/
     linkText: Zum Kapitel
   - icon: 🧩
@@ -33,7 +33,7 @@ features:
     linkText: Zum Kapitel
   - icon: 🌐
     title: Netzwerke
-    details: "Client und Server, IP-Adressen, Datenpakete, DNS, Topologien, Subnetze und Routing. Klasse 8 bis Oberstufe."
+    details: "Client und Server, IP-Adressen, Datenpakete, DNS, Topologien, Subnetze und Routing."
     link: /students/informatik/netzwerke/
     linkText: Zum Kapitel
   - icon: 🔐
@@ -55,9 +55,7 @@ features:
 
 ## So nutzt du diese Seite
 
-Jedes Kapitel ist nach **Lernstufen** aufgebaut. Oben stehen die Grundlagen, weiter unten wird es anspruchsvoller. Die kleinen Markierungen neben den Überschriften zeigen dir, wann ein Thema im Unterricht vorkommt:
-
-<Badge type="tip" text="Klasse 7–10" /> Sekundarstufe I &nbsp; <Badge type="info" text="Grundkurs" /> Oberstufe &nbsp; <Badge type="warning" text="Leistungskurs" /> nur im Leistungskurs
+Jedes Kapitel ist nach **Lernstufen** aufgebaut. Oben stehen die Grundlagen, weiter unten wird es anspruchsvoller.
 
 ::: tip Wiedereinstieg
 Du startest in ein neues Thema und merkst, dass dir etwas fehlt? Öffne das Kapitel und lies zuerst die Seiten der früheren Klassenstufen. Sie sind kurz gehalten und bringen dich schnell wieder auf den Stand.

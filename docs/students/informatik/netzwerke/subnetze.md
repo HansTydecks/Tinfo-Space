@@ -3,7 +3,7 @@ title: "Subnetze & Subnetzmasken"
 description: "Netzwerkanteil und Hostanteil einer IPv4-Adresse, Subnetzmasken, CIDR-Schreibweise und die Anzahl möglicher Hosts."
 ---
 
-# Subnetze & Subnetzmasken <Badge type="info" text="Oberstufe" />
+# Subnetze & Subnetzmasken
 
 Ein Router muss bei jedem Paket entscheiden: Liegt das Ziel **in meinem Netz** oder muss ich es **weiterschicken**? Dafür teilt er jede IP-Adresse in zwei Teile.
 
@@ -62,7 +62,7 @@ Anzahl nutzbarer Hosts = **2ʰ − 2**
 | /16 = 255.255.0.0 | 16 | 2¹⁶ − 2 = 65 534 |
 | /28 = 255.255.255.240 | 4 | 2⁴ − 2 = 14 |
 
-## Für den Leistungskurs <Badge type="warning" text="Lk" />
+## Vertiefung
 
 Mit **Subnetting** teilt man ein großes Netz in kleinere Teilnetze auf, indem man Hostbits für den Netzwerkanteil „ausleiht“. Bei **VLSM** (*Variable Length Subnet Mask*) bekommen Teilnetze je nach Bedarf unterschiedlich große Masken. **VLANs** trennen Netze logisch, obwohl sie dieselben Switches nutzen.
 

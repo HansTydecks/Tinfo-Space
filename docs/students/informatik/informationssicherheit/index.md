@@ -9,15 +9,15 @@ Wem kannst du im Netz vertrauen? Wie schützt du deine Daten vor Fremden, und wi
 
 ## Dein Lernweg
 
-| Stufe | Worum geht es? | Seiten |
-|---|---|---|
-| <Badge type="tip" text="Klasse 8" /> | gefälschte Nachrichten erkennen, eigene Daten schützen, starke Passwörter | [Phishing](./phishing) · [Persönliche Daten](./persoenliche-daten) · [Passwörter](./passwoerter) |
-| <Badge type="tip" text="Klasse 9" /> | Identität nachweisen, Caesar, symmetrische und asymmetrische Verschlüsselung | [Authentifizierung](./authentifizierung) · [Verschlüsselung](./verschluesselung) |
-| <Badge type="info" text="Oberstufe" /> | Schutzziele, Kryptologie, RSA, hybride Verfahren, Hashes und Signaturen, Kryptoanalyse, Steganografie | [Schutzziele](./schutzziele) · [Kryptologie](./kryptologie) · [RSA](./rsa) · [Hybrid](./hybride-verschluesselung) · [Hashes & Signaturen](./hashes-und-signaturen) · [Kryptoanalyse](./kryptoanalyse) · [Steganografie](./steganografie) |
-| <Badge type="info" text="Oberstufe" /> | Verfügbarkeit durch Backups, Datenschutz als gesellschaftliche Frage | [Datensicherung](./datensicherung) · [Datenschutz & Gesellschaft](./datenschutz-und-gesellschaft) |
+| Worum geht es? | Seiten |
+|---|---|
+| gefälschte Nachrichten erkennen, eigene Daten schützen, starke Passwörter | [Phishing](./phishing) · [Persönliche Daten](./persoenliche-daten) · [Passwörter](./passwoerter) |
+| Identität nachweisen, Caesar, symmetrische und asymmetrische Verschlüsselung | [Authentifizierung](./authentifizierung) · [Verschlüsselung](./verschluesselung) |
+| Schutzziele, Kryptologie, RSA, hybride Verfahren, Hashes und Signaturen, Kryptoanalyse, Steganografie | [Schutzziele](./schutzziele) · [Kryptologie](./kryptologie) · [RSA](./rsa) · [Hybrid](./hybride-verschluesselung) · [Hashes & Signaturen](./hashes-und-signaturen) · [Kryptoanalyse](./kryptoanalyse) · [Steganografie](./steganografie) |
+| Verfügbarkeit durch Backups, Datenschutz als gesellschaftliche Frage | [Datensicherung](./datensicherung) · [Datenschutz & Gesellschaft](./datenschutz-und-gesellschaft) |
 
 ::: tip Wiedereinstieg
-Für RSA und Signaturen in der Oberstufe musst du das **Schlüsseltauschproblem** und die Idee von **öffentlichem und privatem Schlüssel** kennen. Wiederhole dazu [Verschlüsselung](./verschluesselung).
+Für RSA und Signaturen im Fortgeschrittenen-Teil musst du das **Schlüsseltauschproblem** und die Idee von **öffentlichem und privatem Schlüssel** kennen. Wiederhole dazu [Verschlüsselung](./verschluesselung).
 :::
 
 ## Werkzeuge & Links

@@ -3,7 +3,7 @@ title: "IP- und MAC-Adressen"
 description: "Aufbau von IPv4- und IPv6-Adressen, private und öffentliche IP-Adressen, MAC-Adressen und der Unterschied zwischen beiden."
 ---
 
-# IP- und MAC-Adressen <Badge type="tip" text="Klasse 8/9" />
+# IP- und MAC-Adressen
 
 Damit Datenpakete ankommen, braucht jedes Gerät im Netz eine eindeutige **Netzwerkadresse**, so wie ein Haus eine Postanschrift braucht.
 
@@ -19,7 +19,7 @@ Jede der vier Zahlen entspricht **8 Bit**, die ganze Adresse also **32 Bit**.
 11000000 . 10101000 . 00000000 . 00001111
 ```
 
-Ein Teil der Adresse beschreibt das **Netzwerk**, der andere Teil das **Gerät** in diesem Netzwerk (→ [Subnetze](./subnetze) <Badge type="info" text="Oberstufe" />).
+Ein Teil der Adresse beschreibt das **Netzwerk**, der andere Teil das **Gerät** in diesem Netzwerk (→ [Subnetze](./subnetze)).
 
 ::: details Wie viele IPv4-Adressen gibt es?
 32 Bit ergeben 2³² ≈ 4,3 Milliarden Adressen. Das klingt viel, reicht aber nicht für alle Smartphones, Laptops, Smart-TVs und vernetzten Kühlschränke der Welt.

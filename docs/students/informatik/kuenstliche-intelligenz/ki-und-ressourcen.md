@@ -3,7 +3,7 @@ title: "KI & Ressourcen"
 description: "Energie-, Wasser- und Rohstoffverbrauch von KI: Hardware, Training und Nutzung unterscheiden und Medienaussagen kritisch prüfen."
 ---
 
-# KI & Ressourcen <Badge type="info" text="Oberstufe" />
+# KI & Ressourcen
 
 In Medien liest man Aussagen wie:
 - „Eine Chatbot-Anfrage verbraucht so viel Strom wie eine Glühbirne in einer Stunde.“
@@ -31,10 +31,6 @@ Stelle dir bei jeder Zahl diese Fragen:
 - **Welches Modell** und **wann**? Modelle und Chips werden schnell effizienter, aber auch größer.
 - **Wer** hat gemessen oder geschätzt, und mit welchen Annahmen? Veröffentlichen die Firmen ihre Daten?
 - **Womit wird verglichen** (Glühbirne, Suchanfrage, Autofahrt), und ist der Vergleich fair?
-
-## Aufgabe (Gruppenarbeit)
-
-Recherchiert in Gruppen **belastbare und nachvollziehbare** Informationen zu **einer** Phase. Gestaltet anschließend gemeinsam eine Übersicht, die verständlich macht, was große Modelle wirklich verbrauchen und wo die Unsicherheiten liegen.
 
 ## Weiterlesen
 

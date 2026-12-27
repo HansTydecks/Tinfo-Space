@@ -3,7 +3,7 @@ title: "Steganografie"
 description: "Nachrichten verstecken statt verschlüsseln: Steganografie in Texten und Bildern, das Least-Significant-Bit-Verfahren sowie Vor- und Nachteile."
 ---
 
-# Steganografie <Badge type="info" text="Oberstufe" />
+# Steganografie
 
 Finde den Unterschied zwischen zwei Urlaubsfotos. Du siehst keinen? Trotzdem kann in einem der beiden eine **geheime Nachricht** stecken.
 

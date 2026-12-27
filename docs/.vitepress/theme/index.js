@@ -54,6 +54,11 @@ export default {
       'RekursionAnimation',
       defineAsyncComponent(() => import('./components/rekursion/RekursionAnimation.vue')),
     )
+    // Grafiken und Animationen im Kapitel „Künstliche Intelligenz“
+    app.component(
+      'KiGrafik',
+      defineAsyncComponent(() => import('./components/ki/KiGrafik.vue')),
+    )
     // Modulo-Visualizer: Canvas-Animationen nur auf der Visualizer-Seite laden
     app.component(
       'ModuloVisualizer',

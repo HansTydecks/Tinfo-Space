@@ -3,7 +3,7 @@ title: "Grammatik ↔ Automat"
 description: "Reguläre Grammatiken in endliche Automaten umwandeln und umgekehrt, mit Überführungsregeln und Beispiel."
 ---
 
-# Grammatik ↔ Automat <Badge type="info" text="Oberstufe" />
+# Grammatik ↔ Automat
 
 Reguläre Grammatiken und endliche Automaten beschreiben **genau dieselben Sprachen**, nur auf zwei verschiedene Arten:
 - Die **Grammatik** **erzeugt** Wörter.
@@ -71,4 +71,4 @@ Mit [FLACI](https://flaci.com/) kannst du Grammatiken und Automaten eingeben, in
 
 ## Zusammenhang mit regulären Ausdrücken
 
-Auch **reguläre Ausdrücke** aus Klasse 10 beschreiben genau die regulären Sprachen. Die Grammatik oben entspricht dem regulären Ausdruck `0|1[01]*` (→ [Reguläre Ausdrücke](./regulaere-ausdruecke)). Regex-Suchmaschinen wandeln Muster intern in Automaten um.
+Auch **reguläre Ausdrücke** aus den Grundlagen beschreiben genau die regulären Sprachen. Die Grammatik oben entspricht dem regulären Ausdruck `0|1[01]*` (→ [Reguläre Ausdrücke](./regulaere-ausdruecke)). Regex-Suchmaschinen wandeln Muster intern in Automaten um.
