@@ -16,13 +16,15 @@ Sprachassistenten, Gesichtserkennung, Übersetzungsprogramme, Chatbots: KI-Syste
 | künstliche Neuronen und Netze, Lernregeln, Ressourcenverbrauch | [Neuronale Netze](./neuronale-netze) · [KI & Ressourcen](./ki-und-ressourcen) |
 
 ::: tip Wiedereinstieg
-In der Oberstufe bauen wir direkt auf den drei Arten des maschinellen Lernens auf. Wenn du unsicher bist, lies zuerst [Maschinelles Lernen](./maschinelles-lernen) und die drei Unterseiten.
+Der Fortgeschrittenen-Teil baut direkt auf den drei Arten des maschinellen Lernens auf. Wenn du unsicher bist, lies zuerst [Maschinelles Lernen](./maschinelles-lernen) und die drei Unterseiten.
 :::
 
 ## Werkzeuge & Links
 
 - [Schlag das Krokodil](https://www.stefanseegerer.de/schlag-das-krokodil/): bestärkendes Lernen zum Anfassen
 - [Das Affen-Spiel](https://www.stefanseegerer.de/decision-tree-monkey-game/): Entscheidungsbäume selbst bauen
+- [Affen suchen Bananenbäume](https://affen.tinfo.space/): Gruppen finden mit unüberwachtem Lernen
+- [Bandit-Simulator](https://bandit.tinfo.space/): Exploration vs. Exploitation an Spielautomaten
 - [Teachable Machine](https://teachablemachine.withgoogle.com/): eigenes Bilderkennungsmodell trainieren
 - [TensorFlow Playground](https://playground.tensorflow.org/): neuronale Netze im Browser
 - [Informatikbuch – KI](https://buch.informatik.cc/ki/): weitere Erklärungen und Infografiken

@@ -41,7 +41,7 @@ Ein DBMS kümmert sich um:
 - **Datensicherheit:** Nach einem Absturz bleibt ein gültiger Stand erhalten, Backups werden unterstützt.
 - **Abfragen:** Daten schnell suchen, sortieren und auswerten (→ [SQL](./sql-abfragen)).
 
-::: details Für die Oberstufe: Transaktionen und ACID
+::: details Für Fortgeschrittene: Transaktionen und ACID
 Zusammengehörige Änderungen (Platz im Kurs belegen **und** Platz aus der Warteliste streichen) fasst ein DBMS zu einer **Transaktion** zusammen. Sie erfüllt die **ACID**-Eigenschaften:
 **A**tomarität (ganz oder gar nicht) · **C**onsistency (Regeln bleiben erfüllt) · **I**solation (gleichzeitige Transaktionen stören sich nicht) · **D**auerhaftigkeit (Abgeschlossenes bleibt gespeichert).
 :::

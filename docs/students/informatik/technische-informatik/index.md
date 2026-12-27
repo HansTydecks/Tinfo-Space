@@ -18,7 +18,7 @@ Warum rechnet ein Computer so viel schneller als wir, obwohl er eigentlich nur *
 | Von-Neumann-Architektur, Speichertechnik, Betriebssysteme, Nachhaltigkeit | [Von-Neumann](./von-neumann) · [Speichertechnik](./speichertechnik) · [Betriebssysteme](./betriebssysteme) · [Nachhaltige Hardware](./nachhaltige-hardware) |
 
 ::: tip Wiedereinstieg
-Alles in der Oberstufe baut auf **Binärzahlen** auf. Wenn du nicht mehr sicher von Binär nach Dezimal umrechnen kannst, beginne mit [Binärzahlen](./binaerzahlen) und [Rechnen mit Binärzahlen](./binaer-rechnen).
+Der ganze Fortgeschrittenen-Teil baut auf **Binärzahlen** auf. Wenn du nicht mehr sicher von Binär nach Dezimal umrechnen kannst, beginne mit [Binärzahlen](./binaerzahlen) und [Rechnen mit Binärzahlen](./binaer-rechnen).
 :::
 
 ## Werkzeuge & Links

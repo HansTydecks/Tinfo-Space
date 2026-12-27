@@ -12,11 +12,9 @@ KNNs lösen Probleme, für die man **nur schwer ausdrückliche Regeln** formulie
 
 ## Das künstliche Neuron
 
-```text:no-line-numbers
- e₁ ──(w₁)──┐
- e₂ ──(w₂)──┼──► Σ = w₁·e₁ + w₂·e₂ + … + wₙ·eₙ ──► Σ > s ? ──► a
- eₙ ──(wₙ)──┘                                    (Schwellenwert)
-```
+Ein Neuron multipliziert jeden Eingang mit einem **Gewicht**, addiert alles und vergleicht die Summe mit einem **Schwellenwert**. Probiere es aus:
+
+<KiGrafik art="neuron" />
 
 | Symbol | Bedeutung |
 |---|---|
@@ -60,13 +58,11 @@ Wiederhole das, bis alle Beispiele richtig sind.
 
 ## Die Trennlinie
 
-Ein Neuron mit zwei Eingängen x₁, x₂ und den Gewichten 2 und 1 bei s = 1,5 feuert, wenn
+Ein Neuron mit zwei Eingängen x₁, x₂ und den Gewichten 2 und 1 bei s = 1,5 feuert, wenn **2·x₁ + x₂ > 1,5** gilt.
 
-```text:no-line-numbers
-2·x₁ + x₂ > 1,5
-```
+Die Grenze 2·x₁ + x₂ = 1,5 lässt sich umstellen zu **x₂ = −2·x₁ + 1,5**, einer **Geraden** (y = m·x + n):
 
-Die Grenze 2·x₁ + x₂ = 1,5 lässt sich umstellen zu **x₂ = −2·x₁ + 1,5**, einer **Geraden** (y = m·x + n).
+<KiGrafik art="trennlinie" />
 
 ::: info Merke
 Ein einzelnes Neuron teilt die Ebene mit einer **Geraden** in zwei Bereiche: „feuert“ und „feuert nicht“. Es kann also nur Daten trennen, die sich **durch eine Gerade trennen lassen** (*linear separierbar*).

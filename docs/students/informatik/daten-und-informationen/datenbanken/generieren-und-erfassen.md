@@ -39,7 +39,7 @@ Eine Datenbank ist nur so gut wie die Daten darin.
 
 **Gegenmaßnahmen beim Erfassen:** Auswahllisten statt Freitext, Pflichtfelder, Prüfungen („Geburtsdatum muss in der Vergangenheit liegen“).
 
-## Für die Oberstufe
+## Für Fortgeschrittene
 
 - **Zielgerichtete Erfassung:** Nur erfassen, was für den Zweck **wirklich nötig** ist (→ [Datensparsamkeit](../../informationssicherheit/datenschutz-und-gesellschaft)).
 - **Datenextraktion:** Daten aus unstrukturierten Quellen herausziehen, z. B. Telefonnummern aus Texten mit [regulären Ausdrücken](../../sprachen-und-automaten/regulaere-ausdruecke), und Werte **normalisieren** (`0351/12345`, `+49 351 12345` → ein Format).

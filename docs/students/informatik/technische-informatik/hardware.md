@@ -43,4 +43,4 @@ Nimm einen Calliope mini in die Hand und stelle Vermutungen an, wo sich diese Ko
 ## Weiterlesen
 
 - Wie die Bauteile zusammenarbeiten: [EVA-Prinzip](./eva-prinzip)
-- Für die Oberstufe: [Von-Neumann-Architektur](./von-neumann) und [Speichertechnik](./speichertechnik)
+- Für Fortgeschrittene: [Von-Neumann-Architektur](./von-neumann) und [Speichertechnik](./speichertechnik)

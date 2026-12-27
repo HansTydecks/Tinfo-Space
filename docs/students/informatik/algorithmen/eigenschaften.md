@@ -32,5 +32,5 @@ Schreibe einen Algorithmus für das **Schmieren eines Brotes**. Prüfe ihn ansch
 :::
 
 ::: tip Gut zu wissen
-In der Oberstufe lernst du Probleme kennen, für die es **beweisbar keinen Algorithmus** geben kann → [Grenzen der Berechenbarkeit](./grenzen-der-berechenbarkeit).
+Später lernst du Probleme kennen, für die es **beweisbar keinen Algorithmus** geben kann → [Grenzen der Berechenbarkeit](./grenzen-der-berechenbarkeit).
 :::

@@ -49,4 +49,4 @@ Morsezeichen sind **unterschiedlich lang** (E = `·`, H = `····`). Die **Pau
 ## Ausprobieren
 
 - [Binär-ASCII-Visualizer](https://bascii.tinfo.space/): Schreibe deinen Namen in ASCII.
-- Für die Oberstufe: [Hexadezimal & Zeichencodes](../technische-informatik/hexadezimal-und-zeichencodes) (ASCII-Tabelle, Unicode)
+- Für Fortgeschrittene: [Hexadezimal & Zeichencodes](../technische-informatik/hexadezimal-und-zeichencodes) (ASCII-Tabelle, Unicode)

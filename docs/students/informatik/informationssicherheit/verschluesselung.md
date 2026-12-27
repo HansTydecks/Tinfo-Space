@@ -7,7 +7,7 @@ description: "Warum wir verschlüsseln, die Caesar-Verschlüsselung, das Schlüs
 
 Woher weißt du eigentlich, dass niemand deine Nachricht **unterwegs liest**? Dieses Problem ist viel älter als das Internet.
 
-::: tip Einstieg in Klasse 8
+::: tip Einstieg
 Cäsar, Vigenère und Skytale mit Animationen findest du im Kapitel [Verschlüsselungen](../netzwerke/verschluesselungen/).
 :::
 

@@ -62,7 +62,7 @@ Anzahl nutzbarer Hosts = **2ʰ − 2**
 | /16 = 255.255.0.0 | 16 | 2¹⁶ − 2 = 65 534 |
 | /28 = 255.255.255.240 | 4 | 2⁴ − 2 = 14 |
 
-## Für den Leistungskurs
+## Vertiefung
 
 Mit **Subnetting** teilt man ein großes Netz in kleinere Teilnetze auf, indem man Hostbits für den Netzwerkanteil „ausleiht“. Bei **VLSM** (*Variable Length Subnet Mask*) bekommen Teilnetze je nach Bedarf unterschiedlich große Masken. **VLANs** trennen Netze logisch, obwohl sie dieselben Switches nutzen.
 

@@ -16,15 +16,9 @@ Das geschieht in zwei Schritten:
 
 ## Beispiel: ein kleines Expertensystem
 
-```text:no-line-numbers
-Fakten:   Tier hat Federn.   Tier kann nicht fliegen.   Tier lebt in der Antarktis.
+Ein Expertensystem soll ein Tier bestimmen. Klicke auf „Schlussfolgern“ und verfolge, wie es aus Fakten und Regeln Schritt für Schritt neues Wissen ableitet:
 
-Regeln:   WENN Tier hat Federn               DANN Tier ist ein Vogel.
-          WENN Vogel UND kann nicht fliegen
-               UND lebt in der Antarktis     DANN Tier ist ein Pinguin.
-
-Schluss:  Das Tier ist ein Pinguin.
-```
+<KiGrafik art="expertensystem" />
 
 Solche **Expertensysteme** wurden z. B. in der Medizin oder bei der Fehlersuche an Maschinen eingesetzt. Auch **Wissensgraphen**, die Begriffe und ihre Beziehungen speichern, gehören dazu.
 
@@ -35,10 +29,6 @@ Solche **Expertensysteme** wurden z. B. in der Medizin oder bei der Fehlersuche 
 | **nachvollziehbar**: Man sieht, welche Regel zum Ergebnis führte | **jede Situation** muss vorher als Regel formuliert werden |
 | braucht **keine riesigen Datenmengen** | viel Wissen lässt sich **nicht in Regeln fassen** (Wie erkennst du ein Gesicht?) |
 | verhält sich **vorhersagbar** | schlecht **skalierbar**: Tausende Regeln widersprechen sich leicht |
-
-::: tip Denkaufgabe
-Versuche, Regeln zu formulieren, mit denen ein Computer auf Fotos **Katzen von Hunden** unterscheiden kann. Warum scheitert das schnell?
-:::
 
 ## Weiterlesen
 

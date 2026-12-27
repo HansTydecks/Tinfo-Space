@@ -17,7 +17,7 @@ Wenn du ein Video streamst, eine Nachricht schickst oder eine Website öffnest, 
 | Topologien als Graphen, DHCP, DNS, Subnetzmasken und Routingtabellen | [Topologien](./topologien) · [Switch & DHCP](./switch-und-dhcp) · [DNS](./dns) · [Subnetze](./subnetze) · [Routing](./routing) |
 
 ::: tip Wiedereinstieg
-Bevor du in der Oberstufe mit Filius arbeitest, solltest du sicher erklären können, was **Client, Server, Router** und eine **IP-Adresse** sind. Lies dazu [Vernetzte Systeme](./vernetzte-systeme), [IP- und MAC-Adressen](./ip-und-mac) und [Aufbau des Internets](./aufbau-des-internets).
+Bevor du im Fortgeschrittenen-Teil mit Filius arbeitest, solltest du sicher erklären können, was **Client, Server, Router** und eine **IP-Adresse** sind. Lies dazu [Vernetzte Systeme](./vernetzte-systeme), [IP- und MAC-Adressen](./ip-und-mac) und [Aufbau des Internets](./aufbau-des-internets).
 :::
 
 ## Werkzeuge & Links
@@ -26,5 +26,5 @@ Bevor du in der Oberstufe mit Filius arbeitest, solltest du sicher erklären kö
 - [Becimal](https://becimal.tinfo.space/): Dezimal- und Binärzahlen umrechnen, hilfreich für IP-Adressen und Subnetzmasken
 - [Filius](https://www.lernsoftware-filius.de/): Rechnernetze am eigenen Rechner simulieren
 - [beuche.info – Netzwerke](https://beuche.info/): Schritt-für-Schritt-Anleitungen zu Filius
-- Erste Verschlüsselungsverfahren (Klasse 8): [Verschlüsselungen](./verschluesselungen/)
+- Erste Verschlüsselungsverfahren: [Verschlüsselungen](./verschluesselungen/)
 - Sicherheit im Netz (Verschlüsselung, TLS, Zertifikate) findest du im Kapitel [Informationssicherheit](../informationssicherheit/).

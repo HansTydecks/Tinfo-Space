@@ -32,10 +32,6 @@ Stelle dir bei jeder Zahl diese Fragen:
 - **Wer** hat gemessen oder geschätzt, und mit welchen Annahmen? Veröffentlichen die Firmen ihre Daten?
 - **Womit wird verglichen** (Glühbirne, Suchanfrage, Autofahrt), und ist der Vergleich fair?
 
-## Aufgabe (Gruppenarbeit)
-
-Recherchiert in Gruppen **belastbare und nachvollziehbare** Informationen zu **einer** Phase. Gestaltet anschließend gemeinsam eine Übersicht, die verständlich macht, was große Modelle wirklich verbrauchen und wo die Unsicherheiten liegen.
-
 ## Weiterlesen
 
 - [Nachhaltige Hardware](../technische-informatik/nachhaltige-hardware)

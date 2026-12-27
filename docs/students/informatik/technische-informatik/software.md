@@ -46,4 +46,4 @@ Die **Dateiendung** verrät, welcher **Dateityp** vorliegt und mit welcher Anwen
 
 ## Weiterlesen
 
-- Für den Leistungskurs: [Betriebssysteme](./betriebssysteme)
+- Vertiefung: [Betriebssysteme](./betriebssysteme)

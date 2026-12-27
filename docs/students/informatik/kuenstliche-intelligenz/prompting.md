@@ -28,6 +28,7 @@ Ein Prompt muss nicht beim ersten Mal perfekt sein. Frage nach („Begründe Pun
 - Beachte die Regeln deiner Schule zur Nutzung von KI bei Hausaufgaben und Leistungen.
 :::
 
-## Aufgabe
+## Weiterlesen
 
-Erarbeite dir mit [Informatikbuch: Prompting](https://buch.informatik.cc/ki/prompting) weitere Prompt-Strategien und probiere sie in einem KI-Tool aus. Vergleiche die Antwort auf einen **kurzen** Prompt mit der Antwort auf einen Prompt, der alle Bausteine nutzt.
+- Weitere Prompt-Strategien: [Informatikbuch: Prompting](https://buch.informatik.cc/ki/prompting)
+- Wie ein Sprachmodell überhaupt antwortet: [Generative KI](./generative-ki)

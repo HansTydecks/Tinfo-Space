@@ -5,7 +5,7 @@ description: "Aufgaben und Aufbau von Betriebssystemen: Schichtenmodell, Betrieb
 
 # Betriebssysteme
 
-In Klasse 7 hast du die [Aufgaben eines Betriebssystems](./software) kennengelernt. Hier geht es darum, **wie** ein Betriebssystem diese Aufgaben erfüllt.
+In den Grundlagen hast du die [Aufgaben eines Betriebssystems](./software) kennengelernt. Hier geht es darum, **wie** ein Betriebssystem diese Aufgaben erfüllt.
 
 ::: info Merke: Betriebssystem
 Ein **Betriebssystem** ist die Software, die die **Betriebsmittel** eines Rechners (Prozessor, Speicher, Geräte, Dateien) **verwaltet** und Anwendungen eine **einheitliche Schnittstelle** zur Hardware bietet. Für Programme wirkt es wie eine **virtuelle Maschine**: Sie müssen nicht wissen, welche Festplatte oder Grafikkarte genau verbaut ist.

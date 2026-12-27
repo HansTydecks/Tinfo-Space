@@ -16,7 +16,7 @@ Der Prozessor versteht nur Maschinenbefehle aus Nullen und Einsen. Wie wird aus 
 | schnell bei der Ausführung, Fehler zeigen sich vor dem Start | flexibel, gut zum Ausprobieren, Fehler erst bei Erreichen der Zeile |
 | Beispiele: C, C++, Rust | Beispiele: Python, JavaScript (vereinfacht) |
 
-::: tip Programmiersprachen klassifizieren (Leistungskurs)
+::: tip Vertiefung: Programmiersprachen klassifizieren
 **Maschinensprache** (Bits) → **Assembler** (kurze Befehle wie `MOV`, `ADD`, nah an der Hardware) → **höhere Programmiersprachen** (Python, Java; unabhängig von der Hardware, gut lesbar).
 :::
 

@@ -17,7 +17,7 @@ Wem kannst du im Netz vertrauen? Wie schützt du deine Daten vor Fremden, und wi
 | Verfügbarkeit durch Backups, Datenschutz als gesellschaftliche Frage | [Datensicherung](./datensicherung) · [Datenschutz & Gesellschaft](./datenschutz-und-gesellschaft) |
 
 ::: tip Wiedereinstieg
-Für RSA und Signaturen in der Oberstufe musst du das **Schlüsseltauschproblem** und die Idee von **öffentlichem und privatem Schlüssel** kennen. Wiederhole dazu [Verschlüsselung](./verschluesselung).
+Für RSA und Signaturen im Fortgeschrittenen-Teil musst du das **Schlüsseltauschproblem** und die Idee von **öffentlichem und privatem Schlüssel** kennen. Wiederhole dazu [Verschlüsselung](./verschluesselung).
 :::
 
 ## Werkzeuge & Links

@@ -15,7 +15,7 @@ Menschen verstehen auch Sätze mit Fehlern. Computer brauchen **exakte Regeln**.
 | formale Grammatiken, endliche Automaten, Umwandlung zwischen beiden, Compiler und Sprachassistenten | [Grammatiken](./formale-sprachen-und-grammatiken) · [Endliche Automaten](./endliche-automaten) · [Grammatik ↔ Automat](./grammatik-und-automat) · [Sprachverarbeitung](./sprachverarbeitung) |
 
 ::: tip Wiedereinstieg
-Für Grammatiken und Automaten in der Oberstufe solltest du den Unterschied zwischen **Syntax** und **Semantik** kennen und einfache **reguläre Ausdrücke** lesen können. Dazu kommt das [Zustandsdiagramm](../technische-informatik/eva-prinzip) aus Klasse 7.
+Für Grammatiken und Automaten im Fortgeschrittenen-Teil solltest du den Unterschied zwischen **Syntax** und **Semantik** kennen und einfache **reguläre Ausdrücke** lesen können. Dazu kommt das [Zustandsdiagramm](../technische-informatik/eva-prinzip) aus Klasse 7.
 :::
 
 ## Werkzeuge & Links

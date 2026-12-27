@@ -51,10 +51,10 @@ Manche Systeme verhalten sich je nach **Zustand** unterschiedlich. Ein **Zustand
         └──────────────────── 20 Sekunden vergangen ─────────────┘
 ```
 
-Solche Diagramme begegnen dir in der Oberstufe wieder bei den [endlichen Automaten](../sprachen-und-automaten/endliche-automaten).
+Solche Diagramme begegnen dir später wieder bei den [endlichen Automaten](../sprachen-und-automaten/endliche-automaten).
 
 ## Ausprobieren
 
 - [EVA-Stationen](https://scanner.eva.tinfo.space/): Scanner, [Mikrofon](https://mic.eva.tinfo.space), [Tastatur](https://keys.eva.tinfo.space) und [Kamera](https://camera.eva.tinfo.space/) als Eingabe erleben
 - Programmiere mit dem Calliope mini einen Lautstärkedetektor: [calliopemini.info](https://calliopemini.info/)
-- Für die Oberstufe: Wie EVAS mit der [Von-Neumann-Architektur](./von-neumann) zusammenhängt
+- Für Fortgeschrittene: Wie EVAS mit der [Von-Neumann-Architektur](./von-neumann) zusammenhängt

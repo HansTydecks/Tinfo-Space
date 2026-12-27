@@ -16,7 +16,7 @@ Es lernt also durch **Versuch und Irrtum**, ohne dass ihm jemand die richtige L�
 
 Im Spiel [Schlag das Krokodil](https://www.stefanseegerer.de/schlag-das-krokodil/) spielst du mit Affen gegen die Krokodile des Computers. Die Figuren ziehen wie Bauern im Schach: geradeaus vorwärts, schlagen schräg. Wer die letzte Reihe erreicht oder den Gegner zugunfähig macht, gewinnt.
 
-::: info Aufgabe
+::: info So spielst du
 1. Aktiviere „nur mögliche Züge“ und spiele mehrere Runden.
 2. Beobachte genau, was mit den **bunten Kugeln** bei den möglichen Zügen des Computers passiert, wenn er gewinnt oder verliert.
 3. Schaffst du es, die KI 15-mal zu schlagen? Was fällt dir auf?
@@ -41,6 +41,10 @@ Soll der Agent den bisher **besten bekannten** Zug wählen oder etwas **Neues au
 
 ::: info Merke: Multi-Armed-Bandit-Problem
 Du stehst vor mehreren Spielautomaten („einarmige Banditen“) mit **unbekannten Gewinnchancen**. Welche Hebel ziehst du wie oft, um insgesamt am meisten zu gewinnen? Das Problem beschreibt das Dilemma zwischen Exploration und Exploitation.
+:::
+
+::: tip Ausprobieren: Der Bandit-Simulator
+Auf **[bandit.tinfo.space](https://bandit.tinfo.space/)** spielst du selbst an vier Automaten mit verborgenen Gewinnchancen. Danach lässt du Strategien wie *Greedy*, *ε-Greedy* und *UCB* gegeneinander antreten und siehst, was die Mathematik dahinter sagt. Dort gibt es auch ein Arbeitsblatt mit Musterlösung.
 :::
 
 ::: tip Fun Fact
