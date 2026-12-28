@@ -1,7 +1,7 @@
 <script setup>
 // Vektorquantisierung am Beispiel „Affen suchen Bananenbäume“:
 // Für jede Sichtung zieht die nächstgelegene Affenfamilie (Prototyp) ein Stück in Richtung des Baums.
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useAbspielen } from '../krypto/useAbspielen.js'
 import { zufall, normal } from './zufall.js'
 
@@ -14,6 +14,7 @@ const FAMILIEN = [
 const seed = ref(7)
 const modus = ref('halb') // 'halb' | 'kleiner'
 const zeigeZentren = ref(false)
+const faerbung = ref('damals') // 'damals': Familie, die beim Sichten gezogen ist · 'jetzt': aktuell nächstes Nest
 
 function erzeuge(sd) {
   const r = zufall(sd)
@@ -64,6 +65,18 @@ const guete = computed(() => {
   const d = daten.value.baeume.map((b) => Math.min(...p.map((q) => Math.hypot(q[0] - b[0], q[1] - b[1]))))
   return d.reduce((a, b) => a + b, 0) / d.length
 })
+const naechstes = (b, p) => {
+  const d = p.map((q) => Math.hypot(q[0] - b[0], q[1] - b[1]))
+  return d.indexOf(Math.min(...d))
+}
+const farbeVon = (st) => FAMILIEN[faerbung.value === 'jetzt' ? naechstes(st.baum, positionen.value) : st.n].farbe
+// wie viele schon gesehene Bäume gehören jetzt zu einem anderen Nest als beim Sichten?
+const gewechselt = computed(() => gesehen.value.filter((st) => naechstes(st.baum, positionen.value) !== st.n).length)
+// am Ende zählt das jetzt nächste Nest, beim Neustart wieder die Färbung „beim Sichten“
+watch(index, (i, alt) => {
+  if (i === schritte.value.length - 1 && alt !== i) faerbung.value = 'jetzt'
+  else if (i < 0) faerbung.value = 'damals'
+})
 const fmt = (x) => x.toFixed(1).replace('.', ',')
 const neueDaten = () => { neu(); seed.value = Math.floor(Math.random() * 1e6) }
 const setzeModus = (m) => { neu(); modus.value = m }
@@ -88,7 +101,7 @@ const setzeModus = (m) => { neu(); modus.value = m }
       <g v-for="(st, i) in gesehen" :key="'b' + i" :transform="`translate(${st.baum[0] * S},${st.baum[1] * S})`"
         :class="['kgv-baum', { aktuell: i === index }]">
         <rect x="-1.6" y="2" width="3.2" height="8" rx="1" fill="#7a4b20" />
-        <circle r="7.5" fill="#2e8b3e" :stroke="FAMILIEN[st.n].farbe" stroke-width="2.5" />
+        <circle r="7.5" fill="#2e8b3e" :stroke="farbeVon(st)" stroke-width="2.5" />
         <path d="M-3.5,-1 Q0,4.5 3.5,-1" stroke="#ffd43b" stroke-width="2.6" fill="none" stroke-linecap="round" />
       </g>
 
@@ -121,6 +134,11 @@ const setzeModus = (m) => { neu(); modus.value = m }
       <button class="kg-btn" :aria-pressed="modus === 'kleiner'" @click="setzeModus('kleiner')">kleiner werdend</button>
       <button class="kg-btn" :aria-pressed="zeigeZentren" @click="zeigeZentren = !zeigeZentren">Echte Baumgruppen zeigen</button>
     </div>
+    <div class="kg-zeile">
+      <span class="kg-label">Baum-Farbe:</span>
+      <button class="kg-btn" :aria-pressed="faerbung === 'damals'" @click="faerbung = 'damals'">wer beim Sichten hinzog</button>
+      <button class="kg-btn" :aria-pressed="faerbung === 'jetzt'" @click="faerbung = 'jetzt'">nächstes Nest jetzt</button>
+    </div>
     <div class="kg-erklaerung" aria-live="polite">
       <template v-if="!s">
         Die drei Affenfamilien starten an <b>zufälligen</b> Stellen. Wo die Bananenbäume wachsen, weiß niemand.
@@ -130,7 +148,8 @@ const setzeModus = (m) => { neu(); modus.value = m }
         Sichtung {{ index + 1 }} von {{ schritte.length }}: Baum bei ({{ Math.round(s.baum[0]) }}|{{ Math.round(s.baum[1]) }}).
         Am nächsten ist Familie <b :style="{ color: FAMILIEN[s.n].farbe }">{{ FAMILIEN[s.n].name }}</b> (Abstand {{ fmt(s.abstand) }}).
         Sie zieht <b>{{ s.faktor === 0.5 ? 'den halben Weg' : s.faktor === 1 ? 'den ganzen Weg (erster Baum)' : `1/${Math.round(1 / s.faktor)} des Weges` }}</b> auf den Baum zu.
-        <template v-if="index === schritte.length - 1"><br>Fertig. Mittlerer Abstand eines Baums zum nächsten Nest: <b>{{ fmt(guete) }}</b>.</template>
+        <template v-if="index === schritte.length - 1"><br>Fertig. Mittlerer Abstand eines Baums zum nächsten Nest: <b>{{ fmt(guete) }}</b>.
+          Die Bäume sind jetzt nach dem <b>nächsten Nest</b> gefärbt<template v-if="gewechselt">: {{ gewechselt }} {{ gewechselt === 1 ? 'Baum gehört' : 'Bäume gehören' }} heute zu einer anderen Familie als beim Sichten</template>.</template>
       </template>
     </div>
   </div>

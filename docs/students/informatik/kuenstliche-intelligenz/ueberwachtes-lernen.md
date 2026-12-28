@@ -53,3 +53,5 @@ Beispiel: 2016 veröffentlichte Microsoft den Chatbot **Tay**, der von Nutzer:in
 - Katzen- von Hundebildern unterscheiden
 
 **Vertiefung**: Weitere Verfahren sind die **lineare Regression** (Zahlenwerte vorhersagen, z. B. Preise) und **künstliche neuronale Netze** (→ [Neuronale Netze](./neuronale-netze)).
+
+<small>📖 Zum Weiterlesen: [Planet Schule: Was ist Künstliche Intelligenz?](https://www.planet-schule.de/thema/dennis-und-die-ki-was-ist-ki-100.html)</small>

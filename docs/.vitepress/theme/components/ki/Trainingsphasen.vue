@@ -4,7 +4,7 @@ const PHASEN = [
   {
     nr: 1, titel: 'Vortraining', art: 'selbstüberwacht', farbe: 'var(--kg-gruen)',
     daten: 'riesige Mengen Text aus Büchern und dem Internet',
-    was: 'Lücken füllen und das nächste Wort vorhersagen',
+    was: 'immer das nächste Wort vorhersagen',
     ergebnis: 'kann Texte fortsetzen, aber noch nicht gut antworten',
   },
   {

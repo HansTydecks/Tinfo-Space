@@ -20,6 +20,8 @@ const KOMPONENTEN = {
   wortraum: lade(() => import('./Wortraum.vue')),
   trainingsphasen: lade(() => import('./Trainingsphasen.vue')),
   rauschen: lade(() => import('./Rauschen.vue')),
+  daumenkino: lade(() => import('./Daumenkino.vue')),
+  'naechste-note': lade(() => import('./NaechsteNote.vue')),
 }
 </script>
 

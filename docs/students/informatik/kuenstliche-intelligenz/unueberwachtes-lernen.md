@@ -31,8 +31,6 @@ Die Idee stammt aus dem Spiel **Goldrausch** von Stefan Seegerer (Projekt SnAIp)
 Beim **unüberwachten Lernen** bekommt das Lernverfahren **nur Rohdaten**: keine Beschriftungen (wie beim überwachten Lernen) und keine Belohnungen (wie beim bestärkenden Lernen). Es sucht selbstständig **Ähnlichkeiten, Gruppen (Cluster) und Ausreißer** und macht so Zusammenhänge sichtbar, die man vorher nicht kannte.
 :::
 
-<KiGrafik art="lernarten" />
-
 ## Das Verfahren: Vektorquantisierung
 
 Viele Spielerinnen und Spieler finden von selbst eine Regel, die erstaunlich gut funktioniert. Sie heißt **Vektorquantisierung**. Die Affenfamilien sind dabei die **Prototypen**: Jeder Prototyp steht stellvertretend für eine Gruppe.
@@ -50,6 +48,16 @@ Verfolge Schritt für Schritt, wie die Familien wandern:
 
 Nach vielen Sichtungen liegen die Nester meist ungefähr **in der Mitte der Baumgruppen**. Niemand hat den Affen gesagt, wo diese Gruppen sind: Das Verfahren hat sie **selbst gefunden**.
 
+::: details Warum sind manche Bäume „falsch“ gefärbt?
+Vielleicht ist dir aufgefallen: Ein Baum ist blau umrandet, obwohl am Ende das rote Nest viel näher ist. Und das blaue Nest ist inzwischen ganz woanders. Was stimmt denn nun?
+
+Die Farbe beim Sichten ist **kein Namensschild**, sondern eher ein **Fußabdruck**. Sie zeigt nur, welche Familie sich **in diesem Moment** auf den Baum zubewegt hat, weil sie gerade am nächsten war. Danach vergessen die Affen den Baum sofort wieder. Niemand merkt sich, zu welcher Familie er gehört.
+
+Weil die Nester danach weiterwandern, kann sich das später ändern. Zu welcher Gruppe ein Baum **am Ende** gehört, entscheidet deshalb nur eine Frage: **Welches Nest ist ihm jetzt am nächsten?** Schalte oben bei „Baum-Farbe“ auf „nächstes Nest jetzt“ und vergleiche. Am Ende der Animation passiert das automatisch.
+
+Genau dieses Problem löst k-Means (weiter unten): Dort werden **alle** Punkte nach jeder Verschiebung **neu zugeordnet**, so lange, bis sich nichts mehr ändert.
+:::
+
 ## Warum klappt es nicht immer?
 
 Klicke oben mehrmals auf „Neuer Wald“. Manchmal landet ein Nest **zwischen zwei Gruppen** oder eine Familie geht ganz leer aus. Das liegt an zwei Dingen:
@@ -63,7 +71,7 @@ Ideen, wie man das Verfahren **verbessern** kann:
 
 ## Wie viele Gruppen gibt es?
 
-Das Verfahren braucht die Zahl k als Vorgabe. Aber woher soll man wissen, wie viele Gruppen in den Daten stecken? Darauf gibt es **keine allgemeine Antwort**: Sie hängt davon ab, was man mit dem Ergebnis vorhat. Ein Busunternehmen, das Haltestellen plant, wählt k nach der Zahl seiner Busse, eine Marketingabteilung nach der Zahl der Kundengruppen, die sie unterscheiden kann.
+Das Verfahren braucht die Zahl k als Vorgabe. Aber woher soll man wissen, wie viele Gruppen in den Daten stecken? Darauf gibt es **keine allgemeine Antwort**: Sie hängt davon ab, was man mit dem Ergebnis vorhat. Ein Busunternehmen, das Haltestellen plant, wählt k danach, wie viele Haltestellen es einrichten kann, eine Marketingabteilung nach der Zahl der Kundengruppen, die sie unterscheiden kann.
 
 ## k-Means
 
@@ -114,3 +122,5 @@ Gerade das macht unüberwachtes Lernen spannend: Es findet Muster, auf die wir s
 ::: tip Quelle
 Diese Seite folgt der Unterrichtsreihe [SnAIp, Teil B: Unsupervised Learning](https://computingeducation.de/proj-snaip-B/) von Stefan Seegerer und Kolleg:innen. Dort gibt es auch eine Programmierumgebung in Snap!, in der man die Vektorquantisierung selbst baut.
 :::
+
+<small>📖 Zum Weiterlesen: [Elements of AI: Die Arten maschinellen Lernens](https://course.elementsofai.com/de/4/1/)</small>

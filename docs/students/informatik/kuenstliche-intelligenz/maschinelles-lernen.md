@@ -30,3 +30,5 @@ Die Lernarten unterscheiden sich darin, **was das Lernverfahren außer den Daten
 ::: warning Das Modell kennt nur seine Daten
 Ein Modell, das mit **Bananen** trainiert wurde („gelb = reif, grün = unreif“), sagt über einen **Apfel** nichts Verlässliches, auch wenn der Apfel gelb ist. Ein Modell ist immer nur so gut wie die Daten, mit denen es trainiert wurde.
 :::
+
+<small>📖 Zum Weiterlesen: [Internet-ABC: Machine Learning einfach erklärt](https://www.internet-abc.de/kinder/lexikon/m/machine-learning/)</small>

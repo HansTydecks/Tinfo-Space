@@ -79,7 +79,7 @@ const rgb = (c) => `rgb(${c[0]},${c[1]},${c[2]})`
       <div>
         <p class="kg-titel">Original</p>
         <canvas ref="links" :width="BR" :height="HO" class="kgf-canvas" aria-label="Originalbild mit vielen Farben" />
-        <p class="kgf-info">viele tausend Farben · 24 Bit pro Pixel</p>
+        <p class="kgf-info">bis zu 2.560 Farben (fast jedes Pixel anders) · 24 Bit pro Pixel</p>
       </div>
       <div class="kgf-pfeil" aria-hidden="true">→</div>
       <div>
