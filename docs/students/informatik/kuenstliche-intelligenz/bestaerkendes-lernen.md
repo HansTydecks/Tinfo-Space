@@ -25,9 +25,23 @@ Im Spiel [Schlag das Krokodil](https://www.stefanseegerer.de/schlag-das-krokodil
 ::: details Auflösung: Wie lernt das Krokodil?
 - Für jede Spielsituation gibt es einen „Becher“ mit farbigen Kugeln, eine Farbe pro möglichem Zug.
 - Der Computer zieht **zufällig eine Kugel**. Je mehr Kugeln einer Farbe, desto wahrscheinlicher der Zug.
-- **Gewonnen → Belohnung:** Für die gespielten Züge kommt eine Kugel **dazu**. Der Zug wird wahrscheinlicher.
-- **Verloren → Bestrafung:** Die Kugel des verlustbringenden Zugs wird **entfernt**. Der Zug wird unwahrscheinlicher.
+- **Gewonnen → Belohnung:** Der letzte Zug, der zum Sieg geführt hat, bekommt eine Kugel **dazu**. Er wird wahrscheinlicher.
+- **Verloren → Bestrafung:** Die Kugel des letzten, verlustbringenden Zugs wird **entfernt**. Der Zug wird unwahrscheinlicher. Ist der Becher danach leer, verliert auch der Zug davor eine Kugel.
 - Nach vielen Spielen bleiben fast nur noch gute Züge übrig.
+:::
+
+## Beispiel: Ein Roboterhund lernt laufen
+
+Bestärkendes Lernen funktioniert nicht nur in Spielen. Forschende der University of California in Berkeley haben einen vierbeinigen Roboter auf den Rücken gelegt und ihn **ohne jedes Vorwissen** lernen lassen. Niemand hat ihm einprogrammiert, wie man die Beine bewegt. Er bekam nur eine Rückmeldung, wie gut er gerade ist: Belohnung gab es, wenn er sich aufrichtete und vorwärtskam.
+
+Am Anfang strampelt der Roboter wild und ziellos. Doch nach etwa **einer Stunde Ausprobieren in der echten Welt** kann er sich umdrehen, aufstehen und laufen. Wird er danach umgeschubst, lernt er innerhalb weniger Minuten, das Gleichgewicht zu halten oder schnell wieder aufzustehen.
+
+<VideoBox title="Ein Roboter lernt in einer Stunde laufen" youtube="xAXvfVTgqr0" lang="de" />
+
+<small>Quelle: [Philipp Wu, Alejandro Escontrela, Danijar Hafner u. a. (UC Berkeley): „Learning to Walk in the Real World in 1 Hour (No Simulator)“](https://www.youtube.com/watch?v=xAXvfVTgqr0), YouTube, zum Forschungsprojekt [DayDreamer](https://danijar.com/project/daydreamer/) (2022). Das Video ist auf Englisch, die Bilder sprechen aber für sich.</small>
+
+::: tip Der Trick dabei
+Eine Stunde ist für bestärkendes Lernen sehr schnell. Der Roboter baut sich nebenbei ein eigenes **Modell der Welt** auf: Er lernt vorherzusagen, was passiert, wenn er ein Bein bewegt. Mit diesem Modell kann er viele Bewegungen „im Kopf“ durchspielen, statt jede einzelne in der Wirklichkeit auszuprobieren.
 :::
 
 ## Exploration vs. Exploitation
@@ -52,3 +66,5 @@ Auf **[bandit.tinfo.space](https://bandit.tinfo.space/)** spielst du selbst an v
 :::
 
 **Vertiefung**: Beim **Q-Learning** speichert der Agent in einer Tabelle (*Q-Table*), wie viel Belohnung er für jede Aktion in jedem Zustand erwartet, und aktualisiert diese Werte nach jedem Schritt.
+
+<small>📖 Zum Weiterlesen: [SRF 3: Maschine gegen Mensch (AlphaGo)](https://www.srf.ch/radio-srf-3/digital-maschine-gegen-mensch-ein-durchbruch-ist-nah)</small>

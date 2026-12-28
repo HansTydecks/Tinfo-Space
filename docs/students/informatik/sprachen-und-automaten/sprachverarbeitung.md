@@ -44,7 +44,7 @@ So erklären sich auch Fehlermeldungen: `SyntaxError` kommt vom **Parser**, `Nam
 
 ## Natürliche Sprache verarbeiten
 
-Sprachassistenten, Übersetzer, Chatbots und Sprachsteuerung im Auto verarbeiten **natürliche Sprache**, die mehrdeutig ist, Dialekte hat und sich ständig verändert. Heute geschieht das meist mit [maschinellem Lernen](../kuenstliche-intelligenz/generative-ki) statt mit festen Grammatiken.
+Sprachassistenten, Übersetzer, Chatbots und Sprachsteuerung im Auto verarbeiten **natürliche Sprache**, die mehrdeutig ist, Dialekte hat und sich ständig verändert. Heute geschieht das meist mit [maschinellem Lernen](../kuenstliche-intelligenz/text-generieren) statt mit festen Grammatiken.
 
 ::: info Merke: Turing-Test
 Alan Turing schlug 1950 vor: Eine Person unterhält sich schriftlich mit einem Menschen und einer Maschine, ohne zu wissen, wer wer ist. **Kann sie die Maschine nicht zuverlässig erkennen**, hat die Maschine den Test bestanden.

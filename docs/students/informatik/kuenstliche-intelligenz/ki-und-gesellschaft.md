@@ -45,3 +45,5 @@ Frag bei überraschenden Bildern, Videos und Zitaten: **Wer** hat es veröffentl
 Zwei Grundfragen stehen hinter vielen Debatten über KI:
 - **Nachvollziehbarkeit und Erklärbarkeit:** Darf eine KI über Kredite, Bewerbungen oder Diagnosen entscheiden, wenn niemand erklären kann, *warum* sie so entschieden hat?
 - **Quantifizierung der Welt:** Ein Modell beruht auf Annahmen, die Menschen getroffen haben. Werden seine Zahlen als **objektive Tatsachen** wahrgenommen, geraten diese subjektiven Annahmen leicht aus dem Blick.
+
+<small>📖 Zum Weiterlesen: [SRF: KI und Vorurteile](https://www.srf.ch/news/gesellschaft/ki-und-vorurteile-so-sehen-flight-attendants-aus-wenn-eine-ki-sie-generiert)</small>

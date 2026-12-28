@@ -31,4 +31,6 @@ Ein Prompt muss nicht beim ersten Mal perfekt sein. Frage nach („Begründe Pun
 ## Weiterlesen
 
 - Weitere Prompt-Strategien: [Informatikbuch: Prompting](https://buch.informatik.cc/ki/prompting)
-- Wie ein Sprachmodell überhaupt antwortet: [Generative KI](./generative-ki)
+- Wie ein Sprachmodell überhaupt antwortet: [Generative KI: Text](./text-generieren)
+
+<small>📖 Zum Weiterlesen: [Planet Schule: So nutzt du KI zum Lernen](https://www.planet-schule.de/schwerpunkt/leben-in-der-digitalen-welt/erklaers-mir-so-nutzt-du-ki-zum-lernen-film-100.html)</small>

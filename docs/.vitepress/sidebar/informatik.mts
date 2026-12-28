@@ -354,9 +354,12 @@ const kuenstlicheIntelligenz: DefaultTheme.SidebarItem[] = [
     ]
   },
   {
-    text: 'Generative KI & Gesellschaft · Grundlagen',
+    text: 'Generative KI & Gesellschaft',
     items: [
-      { text: 'Generative KI', link: `${K}/generative-ki` },
+      { text: 'Generative KI: Text', link: `${K}/text-generieren` },
+      { text: 'Generative KI: Bilder', link: `${K}/bilder-generieren` },
+      { text: 'Generative KI: Videos', link: `${K}/videos-generieren` },
+      { text: 'Generative KI: Musik', link: `${K}/musik-generieren` },
       { text: 'Prompting', link: `${K}/prompting` },
       { text: 'KI & Gesellschaft', link: `${K}/ki-und-gesellschaft` }
     ]

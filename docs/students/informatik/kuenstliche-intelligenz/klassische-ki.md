@@ -33,3 +33,5 @@ Solche **Expertensysteme** wurden z. B. in der Medizin oder bei der Fehlersuche 
 ## Weiterlesen
 
 Wie Computer Regeln stattdessen **selbst aus Daten** finden: [Maschinelles Lernen](./maschinelles-lernen)
+
+<small>📖 Zum Weiterlesen: [SRF Wissen: „Deep Blue“ gegen Kasparow](https://www.srf.ch/wissen/technik/deep-blue-versus-kasparow-wie-ein-computer-das-menschliche-genie-schachmatt-setzte-1)</small>

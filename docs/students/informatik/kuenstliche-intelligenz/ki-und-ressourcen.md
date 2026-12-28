@@ -35,3 +35,5 @@ Stelle dir bei jeder Zahl diese Fragen:
 ## Weiterlesen
 
 - [Nachhaltige Hardware](../technische-informatik/nachhaltige-hardware)
+
+<small>📖 Zum Weiterlesen: [logo!: Warum verbraucht KI so viel Strom und Wasser?](https://www.logo.de/ki-stromverbrauch-einfach-erklaert-100.html)</small>

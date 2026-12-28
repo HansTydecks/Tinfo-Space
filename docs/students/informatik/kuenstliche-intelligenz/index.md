@@ -12,7 +12,7 @@ Sprachassistenten, Gesichtserkennung, Übersetzungsprogramme, Chatbots: KI-Syste
 | Worum geht es? | Seiten |
 |---|---|
 | Was ist Intelligenz? Starke/schwache KI, klassische KI vs. maschinelles Lernen, drei Lernverfahren | [Was ist KI?](./was-ist-ki) · [Klassische KI](./klassische-ki) · [Maschinelles Lernen](./maschinelles-lernen) · [Bestärkend](./bestaerkendes-lernen) · [Überwacht](./ueberwachtes-lernen) · [Unüberwacht](./unueberwachtes-lernen) |
-| Bilder und Texte generieren, gute Prompts, Bias und Verantwortung | [Generative KI](./generative-ki) · [Prompting](./prompting) · [KI & Gesellschaft](./ki-und-gesellschaft) |
+| Texte, Bilder, Videos und Musik generieren, gute Prompts, Bias und Verantwortung | [Text](./text-generieren) · [Bilder](./bilder-generieren) · [Videos](./videos-generieren) · [Musik](./musik-generieren) · [Prompting](./prompting) · [KI & Gesellschaft](./ki-und-gesellschaft) |
 | künstliche Neuronen und Netze, Lernregeln, Ressourcenverbrauch | [Neuronale Netze](./neuronale-netze) · [KI & Ressourcen](./ki-und-ressourcen) |
 
 ::: tip Wiedereinstieg
@@ -28,3 +28,5 @@ Der Fortgeschrittenen-Teil baut direkt auf den drei Arten des maschinellen Lerne
 - [Teachable Machine](https://teachablemachine.withgoogle.com/): eigenes Bilderkennungsmodell trainieren
 - [TensorFlow Playground](https://playground.tensorflow.org/): neuronale Netze im Browser
 - [Informatikbuch – KI](https://buch.informatik.cc/ki/): weitere Erklärungen und Infografiken
+
+<small>📖 Zum Weiterlesen: [Klexikon: Künstliche Intelligenz](https://klexikon.zum.de/wiki/K%C3%BCnstliche_Intelligenz)</small>

@@ -84,6 +84,8 @@ Für XOR (genau ein Eingang ist 1) gibt es **keine einzelne Gerade**, die die F�
 
 Öffne den [TensorFlow Playground](https://playground.tensorflow.org/):
 1. Reduziere auf **1 hidden layer** mit **3 Neuronen** und wähle die kreisförmige Punktmenge.
-2. Lass das Netz schrittweise lernen: Nach wie vielen Schritten liegt der *Training loss* unter 10 %?
+2. Lass das Netz schrittweise lernen: Nach wie vielen Schritten liegt der *Training loss* unter 0,1?
 3. Fahre mit der Maus über die Neuronen der versteckten Schicht: Welche „Teilentscheidung“ trifft jedes?
 4. Wie wenige Neuronen reichen für andere Datensätze?
+
+<small>📖 Zum Weiterlesen: [Planet Schule: Ist uns Künstliche Intelligenz überlegen?](https://www.planet-schule.de/schwerpunkt/dimension-ralph/dimension-ralph-ki-film-100.html)</small>
