@@ -1475,6 +1475,83 @@
   },
   {
     "fach": "Informatik",
+    "gruppe": "KI-Unterrichtsreihe",
+    "stufe": "Klasse 9",
+    "titel": "Schlag den Roboter",
+    "seite": "/students/informatik/kuenstliche-intelligenz/bestaerkendes-lernen",
+    "quelle": "docs/students/informatik/kuenstliche-intelligenz/bestaerkendes-lernen.md",
+    "ordner": "arbeitsblaetter/informatik/ki-reihe",
+    "datei": "AB_SchlagDenRoboter",
+    "pdf": "/ab/informatik/AB_SchlagDenRoboter.pdf"
+  },
+  {
+    "fach": "Informatik",
+    "gruppe": "KI-Unterrichtsreihe",
+    "stufe": "Klasse 9",
+    "titel": "Äffchen und Goldrausch",
+    "seite": "/students/informatik/kuenstliche-intelligenz/ueberwachtes-lernen",
+    "quelle": "docs/students/informatik/kuenstliche-intelligenz/ueberwachtes-lernen.md",
+    "ordner": "arbeitsblaetter/informatik/ki-reihe",
+    "datei": "AB_AeffchenUndGoldrausch",
+    "pdf": "/ab/informatik/AB_AeffchenUndGoldrausch.pdf"
+  },
+  {
+    "fach": "Informatik",
+    "gruppe": "KI-Unterrichtsreihe",
+    "stufe": "Klasse 9",
+    "titel": "Im Dialog mit KI",
+    "seite": "/students/informatik/kuenstliche-intelligenz/text-generieren",
+    "quelle": "docs/students/informatik/kuenstliche-intelligenz/text-generieren.md",
+    "ordner": "arbeitsblaetter/informatik/ki-reihe",
+    "datei": "AB_ImDialogMitKi",
+    "pdf": "/ab/informatik/AB_ImDialogMitKi.pdf"
+  },
+  {
+    "fach": "Informatik",
+    "gruppe": "KI-Unterrichtsreihe",
+    "stufe": "Klasse 9",
+    "titel": "Wenn KI unfair entscheidet",
+    "seite": "/students/informatik/kuenstliche-intelligenz/ki-und-gesellschaft",
+    "quelle": "docs/students/informatik/kuenstliche-intelligenz/ki-und-gesellschaft.md",
+    "ordner": "arbeitsblaetter/informatik/ki-reihe",
+    "datei": "AB_KiUnfair",
+    "pdf": "/ab/informatik/AB_KiUnfair.pdf"
+  },
+  {
+    "fach": "Informatik",
+    "gruppe": "KI-Unterrichtsreihe",
+    "stufe": "Klasse 9",
+    "titel": "Ein Dienstag mit KORA",
+    "seite": "/students/informatik/kuenstliche-intelligenz/geschichte-agi",
+    "quelle": "docs/students/informatik/kuenstliche-intelligenz/geschichte-agi.md",
+    "ordner": "arbeitsblaetter/informatik/ki-reihe",
+    "datei": "AB_EinTagMitAgi",
+    "pdf": "/ab/informatik/AB_EinTagMitAgi.pdf"
+  },
+  {
+    "fach": "Informatik",
+    "gruppe": "KI-Unterrichtsreihe",
+    "stufe": "Klasse 9",
+    "titel": "Forschungsheft: Leben mit KI",
+    "seite": "/students/informatik/kuenstliche-intelligenz/forschungsprojekt-zukunft",
+    "quelle": "docs/students/informatik/kuenstliche-intelligenz/forschungsprojekt-zukunft.md",
+    "ordner": "arbeitsblaetter/informatik/ki-reihe",
+    "datei": "AB_Forschungsheft",
+    "pdf": "/ab/informatik/AB_Forschungsheft.pdf"
+  },
+  {
+    "fach": "Informatik",
+    "gruppe": "KI-Unterrichtsreihe",
+    "stufe": "Klasse 9",
+    "titel": "Zukunftskonferenz",
+    "seite": "/students/informatik/kuenstliche-intelligenz/forschungsprojekt-zukunft",
+    "quelle": "docs/students/informatik/kuenstliche-intelligenz/forschungsprojekt-zukunft.md",
+    "ordner": "arbeitsblaetter/informatik/ki-reihe",
+    "datei": "AB_Zukunftskonferenz",
+    "pdf": "/ab/informatik/AB_Zukunftskonferenz.pdf"
+  },
+  {
+    "fach": "Informatik",
     "gruppe": "Sprachen & Automaten",
     "stufe": "Klasse 10",
     "titel": "Syntax & Semantik",

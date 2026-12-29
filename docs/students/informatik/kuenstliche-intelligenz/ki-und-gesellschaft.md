@@ -40,6 +40,10 @@ Täglich begegnen uns Bilder, Texte, Stimmen und Videos, die von KI erzeugt wurd
 Frag bei überraschenden Bildern, Videos und Zitaten: **Wer** hat es veröffentlicht? Gibt es **seriöse Quellen**, die berichten? Passt es zu dem, was ich sicher weiß? (→ [Informationen beurteilen](../daten-und-informationen/informationen-beurteilen))
 :::
 
+## Und in Zukunft?
+
+Was wäre, wenn eine KI fast alles so gut könnte wie wir? Wie sähe dann ein ganz normaler Tag aus, und wer hätte das Sagen? Lies dazu die Kurzgeschichte **[Ein Dienstag mit KORA](./geschichte-agi)** oder geh im **[Forschungsprojekt](./forschungsprojekt-zukunft)** selbst einer Zukunftsfrage nach.
+
 ## Für Fortgeschrittene
 
 Zwei Grundfragen stehen hinter vielen Debatten über KI:

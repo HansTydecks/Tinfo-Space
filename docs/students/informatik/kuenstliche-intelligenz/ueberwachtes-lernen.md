@@ -20,7 +20,7 @@ Du bist Tierpfleger:in im Zoo. Von den Affen, die schon da sind, weißt du, welc
 Öffne das [Affen-Spiel](https://www.stefanseegerer.de/decision-tree-monkey-game/) (zuerst Anfänger, dann Fortgeschritten).
 1. **Merkmale untersuchen:** Worin unterscheiden sich beißende und nicht beißende Affen?
 2. **Regeln finden:** Baue einen Entscheidungsbaum.
-3. **An neuen Daten prüfen:** Wie viele neue Affen ordnet dein Baum richtig ein?
+3. **An neuen Daten prüfen** (den *Testdaten*): Wie viele neue Affen ordnet dein Baum richtig ein?
 :::
 
 Ein **Entscheidungsbaum** stellt Fragen zu Merkmalen, bis eine Entscheidung feststeht. So könnte ein Baum aussehen. Schick einen neuen Affen hindurch:

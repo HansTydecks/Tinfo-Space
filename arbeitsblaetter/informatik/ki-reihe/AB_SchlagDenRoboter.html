@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Schlag den Roboter – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Künstliche Intelligenz" data-thema="Schlag den Roboter" data-url="https://tinfo.space/students/informatik/kuenstliche-intelligenz/bestaerkendes-lernen">
+
+<section class="seite">
+  <header class="kopf"><div class="titelzeile"><h1>Schlag den Roboter I: Gewinnen nach Regeln</h1></div></header>
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann nach festen Regeln spielen, Regeln ergänzen und erklären, wo dieses Vorgehen scheitert.</p>
+
+    <div class="einstieg">
+      <figure><svg width="118" height="118" viewBox="-2 -2 118 118" aria-label="Spielfeld mit drei mal drei Feldern, oben drei Äffchen M, unten drei Roboter R"><rect x="0" y="0" width="114" height="114" fill="#fff" stroke="#1F2433" stroke-width="2"/><path d="M38 0V114M0 38H114" stroke="#1F2433" stroke-width="1"/><path d="M76 0V114M0 76H114" stroke="#1F2433" stroke-width="1"/><rect x="6.5" y="82.5" width="25.1" height="25.1" rx="2" fill="#1F2433"/><text x="19.0" y="99.6" text-anchor="middle" font-size="13.7" font-weight="700" fill="#fff">R</text><rect x="44.5" y="82.5" width="25.1" height="25.1" rx="2" fill="#1F2433"/><text x="57.0" y="99.6" text-anchor="middle" font-size="13.7" font-weight="700" fill="#fff">R</text><rect x="82.5" y="82.5" width="25.1" height="25.1" rx="2" fill="#1F2433"/><text x="95.0" y="99.6" text-anchor="middle" font-size="13.7" font-weight="700" fill="#fff">R</text><circle cx="19.0" cy="19.0" r="12.5" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.3"/><text x="19.0" y="23.6" text-anchor="middle" font-size="13.7" font-weight="700" fill="#1F2433">M</text><circle cx="57.0" cy="19.0" r="12.5" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.3"/><text x="57.0" y="23.6" text-anchor="middle" font-size="13.7" font-weight="700" fill="#1F2433">M</text><circle cx="95.0" cy="19.0" r="12.5" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.3"/><text x="95.0" y="23.6" text-anchor="middle" font-size="13.7" font-weight="700" fill="#1F2433">M</text></svg></figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Minischach <span style="margin-left:auto" class="sozial einzel">Einzelarbeit</span></h2>
+      <p>Drei Äffchen (M) treten gegen drei Roboter (R) an, die Äffchen beginnen. Eine Figur zieht <b>ein Feld geradeaus</b>, wenn es frei ist, oder <b>schlägt schräg</b> nach vorn.</p>
+      <p>Es gewinnt, wer die andere Seite erreicht, alle Gegner schlägt oder dem Gegner keinen Zug mehr lässt.</p>
+      <p><b class="op">Vermute</b>, ob ein Roboter mit einer guten Regelliste immer gewinnen kann.</p>
+      <div class="linien" style="--z:1"><span class="loes">Zum Beispiel: Ja, weil das Feld klein ist und man alle Fälle durchdenken kann.</span></div>
+      </div>
+    </div>
+
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Spielen und mitzählen</h2><div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Spielt</b> je vier Partien ohne und mit Regelblatt. <b class="op">Tragt</b> ein, wer gewinnt (M oder R). <span class="afb">AFB I</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:34%"></th><th>Partie 1</th><th>Partie 2</th><th>Partie 3</th><th>Partie 4</th></tr>
+        <tr><td>ohne Regelblatt</td><td><span class="loes">M</span></td><td><span class="loes">R</span></td><td><span class="loes">R</span></td><td><span class="loes">M</span></td></tr>
+        <tr><td>Roboter mit Regelblatt</td><td><span class="loes">R</span></td><td><span class="loes">R</span></td><td><span class="loes">R</span></td><td><span class="loes">R</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erklärt</b>, warum das Ergebnis mit Regelblatt so ausfällt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Für jede Spielsituation steht ein Zug fest, der zum Sieg führt. Menschen haben das vorher durchdacht, der Roboter muss die Regel nur noch befolgen. (Zeile 1: Beispielwerte)</span></div>
+    </section>
+
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Regeln ergänzen</h2><div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil" style="padding-left:0;text-indent:0"><b class="op">Zeichne</b> für jede Situation einen Pfeil ein, mit dem der Roboter sicher gewinnt. <span class="afb">AFB II</span></p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 4px 19px"><figure style="display:flex;align-items:center;gap:10px"><svg width="106" height="106" viewBox="-2 -2 106 106" aria-label="Spielsituation 1"><rect x="0" y="0" width="102" height="102" fill="#fff" stroke="#1F2433" stroke-width="2"/><path d="M34 0V102M0 34H102" stroke="#1F2433" stroke-width="1"/><path d="M68 0V102M0 68H102" stroke="#1F2433" stroke-width="1"/><rect x="5.8" y="73.8" width="22.4" height="22.4" rx="2" fill="#1F2433"/><text x="17.0" y="89.1" text-anchor="middle" font-size="12.2" font-weight="700" fill="#fff">R</text><rect x="39.8" y="73.8" width="22.4" height="22.4" rx="2" fill="#1F2433"/><text x="51.0" y="89.1" text-anchor="middle" font-size="12.2" font-weight="700" fill="#fff">R</text><rect x="73.8" y="73.8" width="22.4" height="22.4" rx="2" fill="#1F2433"/><text x="85.0" y="89.1" text-anchor="middle" font-size="12.2" font-weight="700" fill="#fff">R</text><circle cx="17.0" cy="51.0" r="11.2" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.3"/><text x="17.0" y="55.1" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1F2433">M</text><circle cx="51.0" cy="17.0" r="11.2" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.3"/><text x="51.0" y="21.1" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1F2433">M</text><circle cx="85.0" cy="17.0" r="11.2" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.3"/><text x="85.0" y="21.1" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1F2433">M</text><g class="loes"><path d="M43.9 77.9L23.4 57.4" stroke="#C0262D" stroke-width="3" fill="none"/><path d="M18.4 52.4L28.3 55.2L21.2 62.3Z" fill="#C0262D"/></g></svg><figcaption style="font-size:12px"><b>Situation 1</b><br>Der Roboter ist am Zug.</figcaption></figure><figure style="display:flex;align-items:center;gap:10px"><svg width="106" height="106" viewBox="-2 -2 106 106" aria-label="Spielsituation 2"><rect x="0" y="0" width="102" height="102" fill="#fff" stroke="#1F2433" stroke-width="2"/><path d="M34 0V102M0 34H102" stroke="#1F2433" stroke-width="1"/><path d="M68 0V102M0 68H102" stroke="#1F2433" stroke-width="1"/><rect x="5.8" y="73.8" width="22.4" height="22.4" rx="2" fill="#1F2433"/><text x="17.0" y="89.1" text-anchor="middle" font-size="12.2" font-weight="700" fill="#fff">R</text><rect x="73.8" y="73.8" width="22.4" height="22.4" rx="2" fill="#1F2433"/><text x="85.0" y="89.1" text-anchor="middle" font-size="12.2" font-weight="700" fill="#fff">R</text><circle cx="51.0" cy="51.0" r="11.2" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.3"/><text x="51.0" y="55.1" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1F2433">M</text><circle cx="85.0" cy="51.0" r="11.2" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.3"/><text x="85.0" y="55.1" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1F2433">M</text><circle cx="51.0" cy="17.0" r="11.2" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.3"/><text x="51.0" y="21.1" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1F2433">M</text><g class="loes"><path d="M24.1 77.9L44.6 57.4" stroke="#C0262D" stroke-width="3" fill="none"/><path d="M49.6 52.4L46.8 62.3L39.7 55.2Z" fill="#C0262D"/></g></svg><figcaption style="font-size:12px"><b>Situation 2</b><br>Der Roboter ist am Zug.</figcaption></figure><figure style="display:flex;align-items:center;gap:10px"><svg width="106" height="106" viewBox="-2 -2 106 106" aria-label="Spielsituation 3"><rect x="0" y="0" width="102" height="102" fill="#fff" stroke="#1F2433" stroke-width="2"/><path d="M34 0V102M0 34H102" stroke="#1F2433" stroke-width="1"/><path d="M68 0V102M0 68H102" stroke="#1F2433" stroke-width="1"/><rect x="5.8" y="73.8" width="22.4" height="22.4" rx="2" fill="#1F2433"/><text x="17.0" y="89.1" text-anchor="middle" font-size="12.2" font-weight="700" fill="#fff">R</text><rect x="39.8" y="73.8" width="22.4" height="22.4" rx="2" fill="#1F2433"/><text x="51.0" y="89.1" text-anchor="middle" font-size="12.2" font-weight="700" fill="#fff">R</text><circle cx="17.0" cy="51.0" r="11.2" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.3"/><text x="17.0" y="55.1" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1F2433">M</text><circle cx="85.0" cy="51.0" r="11.2" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.3"/><text x="85.0" y="55.1" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1F2433">M</text><circle cx="85.0" cy="17.0" r="11.2" fill="#FDF2E0" stroke="#1F2433" stroke-width="1.3"/><text x="85.0" y="21.1" text-anchor="middle" font-size="12.2" font-weight="700" fill="#1F2433">M</text><g class="loes"><path d="M58.1 77.9L78.6 57.4" stroke="#C0262D" stroke-width="3" fill="none"/><path d="M83.6 52.4L80.8 62.3L73.7 55.2Z" fill="#C0262D"/></g></svg><figcaption style="font-size:12px"><b>Situation 3</b><br>Der Roboter ist am Zug.</figcaption></figure></div>
+    </section>
+
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Reicht ein Regelblatt auch für Schach?</h2><div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Berechne</b>, wie viele Spielverläufe es nach zwei und nach vier Zügen ungefähr gibt. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:26%">Spiel</th><th style="width:26%">Auswahl pro Zug (etwa)</th><th>nach 2 Zügen</th><th>nach 4 Zügen</th></tr>
+        <tr><td>Minischach 3 × 3</td><td>4</td><td>4 · 4 = 16</td><td><span class="loes">256</span></td></tr>
+        <tr><td>Schach</td><td>35</td><td><span class="loes">1 225</span></td><td><span class="loes">1 500 625</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Beurteile</b>, ob man für Schach ein vollständiges Regelblatt schreiben könnte. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Nein. Die Zahl der Verläufe explodiert schon nach wenigen Zügen. Ein Schachprogramm rechnet daher nur begrenzt weit voraus und schätzt dann, wie gut eine Stellung ist.</span></div>
+    </section>
+
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Klassische KI</div>
+      <p class="lueckentext">Bei der <b>klassischen KI</b> schreiben <span class="luecke" style="--b:24mm"><span class="loes">Menschen</span></span> die Regeln, das Programm <span class="luecke" style="--b:24mm"><span class="loes">befolgt</span></span> sie. In derselben Situation entscheidet es immer <span class="luecke" style="--b:18mm"><span class="loes">gleich</span></span>. Gibt es zu viele Situationen, wird die Regelliste <span class="luecke" style="--b:30mm"><span class="loes">unmöglich lang</span></span>.</p>
+    </div>
+
+  </main>
+</section>
+
+<section class="seite">
+  <header class="kopf"><div class="titelzeile"><h1>Schlag den Roboter II: Der Roboter lernt</h1></div></header>
+  <main class="inhalt">
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Lernprotokoll</h2><div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Spielt</b> 10 bis 15 Partien gegen den Roboter mit Spielsteinen. <b class="op">Führt</b> eine Strichliste. <span class="afb">AFB I</span></p>
+      <div class="spalten" style="grid-template-columns:1fr 300px;margin-left:19px">
+<div>
+      <table class="raster zentriert hoch" style="">
+        <tr><th>Partien</th><th>Siege Mensch</th><th>Siege Roboter</th></tr>
+        <tr><td>1 bis 5</td><td><span class="loes">||||</span></td><td><span class="loes">|</span></td></tr>
+        <tr><td>6 bis 10</td><td><span class="loes">||</span></td><td><span class="loes">|||</span></td></tr>
+        <tr><td>11 bis 15</td><td><span class="loes">|</span></td><td><span class="loes">||||</span></td></tr>
+      </table>
+</div>
+<svg width="300" height="150" viewBox="0 0 300 150" aria-label="Leeres Säulendiagramm für die Siege des Roboters in drei Blöcken zu je fünf Partien"><line x1="34" y1="120" x2="292" y2="120" stroke="#1F2433" stroke-width="1.2"/><text x="28" y="124" text-anchor="end" font-size="10.5" fill="#5B6272">0</text><line x1="34" y1="100" x2="292" y2="100" stroke="#C6CBD4" stroke-width="1.2"/><text x="28" y="104" text-anchor="end" font-size="10.5" fill="#5B6272">1</text><line x1="34" y1="80" x2="292" y2="80" stroke="#C6CBD4" stroke-width="1.2"/><text x="28" y="84" text-anchor="end" font-size="10.5" fill="#5B6272">2</text><line x1="34" y1="60" x2="292" y2="60" stroke="#C6CBD4" stroke-width="1.2"/><text x="28" y="64" text-anchor="end" font-size="10.5" fill="#5B6272">3</text><line x1="34" y1="40" x2="292" y2="40" stroke="#C6CBD4" stroke-width="1.2"/><text x="28" y="44" text-anchor="end" font-size="10.5" fill="#5B6272">4</text><line x1="34" y1="20" x2="292" y2="20" stroke="#C6CBD4" stroke-width="1.2"/><text x="28" y="24" text-anchor="end" font-size="10.5" fill="#5B6272">5</text><line x1="34" y1="120" x2="34" y2="14" stroke="#1F2433" stroke-width="1.2"/><text x="34" y="9" font-size="10.5" fill="#5B6272">Siege des Roboters</text><text x="77" y="136" text-anchor="middle" font-size="10.5" fill="#1F2433">Partie 1–5</text><rect class="loes" x="57" y="100" width="40" height="20" fill="#FBEAEA" stroke="#C0262D" stroke-width="1.5"/><text x="163" y="136" text-anchor="middle" font-size="10.5" fill="#1F2433">Partie 6–10</text><rect class="loes" x="143" y="60" width="40" height="60" fill="#FBEAEA" stroke="#C0262D" stroke-width="1.5"/><text x="249" y="136" text-anchor="middle" font-size="10.5" fill="#1F2433">Partie 11–15</text><rect class="loes" x="229" y="40" width="40" height="80" fill="#FBEAEA" stroke="#C0262D" stroke-width="1.5"/></svg>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Zeichnet</b> die Siege des Roboters als Säulen in das Diagramm. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">c)</span><b class="op">Beschreibt</b>, wie sich der Roboter im Lauf der Partien verändert. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Am Anfang zieht er zufällig und verliert oft. Mit jeder Partie verschwinden schlechte Züge, er gewinnt immer häufiger. (Zahlen: Beispielwerte)</span></div>
+    </section>
+
+    <section class="aufgabe">
+      <header><span class="badge">A5</span><h2>Fachbegriffe im Spiel wiederfinden</h2><div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil" style="padding-left:0;text-indent:0"><b class="op">Ordne</b> jedem Fachbegriff den passenden Teil des Spiels <b class="op">zu</b>. <span class="afb">AFB II</span></p>
+      <div class="zuordnen" style="margin-left:19px;grid-template-columns:1fr 2fr">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">E</span></span> 1 Agent</div><div class="eintrag"><b>A</b> der Zug, den ein Stein vorgibt</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">D</span></span> 2 Umgebung</div><div class="eintrag"><b>B</b> ein gleichfarbiger Stein kommt dazu</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">A</span></span> 3 Aktion</div><div class="eintrag"><b>C</b> der zuletzt gezogene Stein kommt weg</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">B</span></span> 4 Belohnung</div><div class="eintrag"><b>D</b> das Spielfeld mit dem Gegner</div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">C</span></span> 5 Bestrafung</div><div class="eintrag"><b>E</b> der Roboter</div>
+      </div>
+    </section>
+
+    <section class="aufgabe">
+      <header><span class="badge">A6</span><h2>Regelblatt oder Spielsteine?</h2><div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vergleicht</b> die beiden Roboter in der Tabelle. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:32%"></th><th style="width:34%">Roboter mit Regelblatt</th><th>Roboter mit Spielsteinen</th></tr>
+        <tr><td>Woher kommen die Regeln?</td><td><span class="loes">von Menschen</span></td><td><span class="loes">aus dem Ausprobieren</span></td></tr>
+        <tr><td>Wie gut spielt er in der 1. Partie?</td><td><span class="loes">perfekt</span></td><td><span class="loes">zufällig, oft schlecht</span></td></tr>
+        <tr><td>Verändert er sich?</td><td><span class="loes">nein</span></td><td><span class="loes">ja, nach jeder Partie</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span>Ein Roboter hat 50 Partien gegen jemanden trainiert, der immer mit dem mittleren Äffchen beginnt. <b class="op">Beurteilt</b>, wie gut er gegen andere Menschen spielt. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:3"><span class="loes">Er spielt nur in den Situationen gut, die er geübt hat. Beginnt jemand mit einem äußeren Äffchen, liegen dort noch alle Steine, und er zieht wieder zufällig. Gutes Training braucht deshalb viele verschiedene Gegner und Situationen.</span></div>
+    </section>
+
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Bestärkendes Lernen</div>
+      <p class="lueckentext">Beim <b>bestärkenden Lernen</b> probiert ein <span class="luecke" style="--b:20mm"><span class="loes">Agent</span></span> verschiedene <span class="luecke" style="--b:24mm"><span class="loes">Aktionen</span></span> aus. Gute Ergebnisse werden <span class="luecke" style="--b:22mm"><span class="loes">belohnt</span></span>, schlechte <span class="luecke" style="--b:22mm"><span class="loes">bestraft</span></span>. Mit der Zeit wählt er häufiger, was sich <span class="luecke" style="--b:26mm"><span class="loes">gelohnt hat</span></span>. Die Regeln schreibt niemand vor.</p>
+    </div>
+
+  </main>
+</section>
+
+</body>
+</html>

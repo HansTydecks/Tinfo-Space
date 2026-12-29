@@ -131,3 +131,25 @@
   pointer-events: none;
 }
 
+
+/* Verlaufspläne und Reihenübersicht (Stundenentwürfe): breite Tabellen
+   Verwendung: <div class="verlaufsplan"> … Markdown-Tabelle … </div> */
+.vp-doc .verlaufsplan th,
+.vp-doc .verlaufsplan td {
+  padding: 8px 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  vertical-align: top;
+}
+.vp-doc .verlaufsplan th:first-child,
+.vp-doc .verlaufsplan td:first-child {
+  white-space: nowrap;
+}
+.vp-doc .verlaufsplan.stunde td:nth-child(3) {
+  min-width: 260px;
+}
+@media (min-width: 960px) {
+  .vp-doc .verlaufsplan.stunde td:nth-child(3) {
+    width: 50%;
+  }
+}

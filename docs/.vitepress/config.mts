@@ -265,7 +265,26 @@ export default defineConfig({
             {
               text: 'Stundenentwürfe',
               items: [
-                { text: 'Stundenentwürfe', link: '/teachers/Stundenentwuerfe/index' }
+                { text: 'Stundenentwürfe', link: '/teachers/Stundenentwuerfe/index' },
+                {
+                  text: 'KI-Reihe Klasse 9',
+                  link: '/teachers/Stundenentwuerfe/ki-reihe/',
+                  collapsed: true,
+                  items: [
+                    { text: '1 · Finde die KI', link: '/teachers/Stundenentwuerfe/ki-reihe/stunde-01' },
+                    { text: '2 · Schlag den Roboter I: feste Regeln', link: '/teachers/Stundenentwuerfe/ki-reihe/stunde-02' },
+                    { text: '3 · Schlag den Roboter II: Der Roboter lernt', link: '/teachers/Stundenentwuerfe/ki-reihe/stunde-03' },
+                    { text: '4 · Gute Äffchen, böse Äffchen', link: '/teachers/Stundenentwuerfe/ki-reihe/stunde-04' },
+                    { text: '5 · Goldrausch', link: '/teachers/Stundenentwuerfe/ki-reihe/stunde-05' },
+                    { text: '6 · Was passiert, wenn ich „Hey …“ sage?', link: '/teachers/Stundenentwuerfe/ki-reihe/stunde-06' },
+                    { text: '7 · Mensch oder Maschine?', link: '/teachers/Stundenentwuerfe/ki-reihe/stunde-07' },
+                    { text: '8 · Wenn KI unfair entscheidet', link: '/teachers/Stundenentwuerfe/ki-reihe/stunde-08' },
+                    { text: '9 · Ein Tag mit AGI', link: '/teachers/Stundenentwuerfe/ki-reihe/stunde-09' },
+                    { text: '10 · Forschen', link: '/teachers/Stundenentwuerfe/ki-reihe/stunde-10' },
+                    { text: '11 · Plakat und Position', link: '/teachers/Stundenentwuerfe/ki-reihe/stunde-11' },
+                    { text: '12 · Zukunftskonferenz', link: '/teachers/Stundenentwuerfe/ki-reihe/stunde-12' }
+                  ]
+                }
               ]
             },
             {

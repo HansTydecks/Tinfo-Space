@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Im Dialog mit KI – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Künstliche Intelligenz" data-thema="Im Dialog mit KI" data-url="https://tinfo.space/students/informatik/kuenstliche-intelligenz/text-generieren">
+
+<section class="seite">
+  <header class="kopf"><div class="titelzeile"><h1>Was passiert, wenn ich „Hey …“ sage?</h1></div></header>
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann den Weg eines Sprachbefehls beschreiben und beurteilen, welche Daten dabei das Zimmer verlassen.</p>
+
+    <div class="einstieg">
+      <figure><svg width="210" height="92" viewBox="0 0 210 92" aria-label="Lautsprecher zu Hause, Pfeil hin und zurück, Wolke mit Fragezeichen"><rect x="10" y="22" width="44" height="58" rx="12" fill="#F3F4F7" stroke="#1F2433" stroke-width="1.6"/><circle cx="32" cy="58" r="12" fill="#fff" stroke="#1F2433" stroke-width="1.4"/><circle cx="32" cy="34" r="4" fill="#1F2433"/><path d="M64 44h48m-7 -5l7 5l-7 5M112 62H64m7 -5l-7 5l7 5" fill="none" stroke="#1F2433" stroke-width="1.6"/><path d="M136 74a16 16 0 0 1 -2 -32a24 24 0 0 1 45 -5a19 19 0 0 1 2 37z" fill="#EAF2FD" stroke="#1F2433" stroke-width="1.6"/><text x="157" y="63" text-anchor="middle" font-size="22" font-weight="700" fill="#1F2433">?</text></svg></figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Moin ReKI! <span style="margin-left:auto" class="sozial einzel">Einzelarbeit</span></h2>
+      <p>Du sagst: „Moin ReKI, stelle einen Timer auf zwei Minuten.“ Das Gerät antwortet sofort.</p>
+      <p><b class="op">Vermute</b>, wo dein Satz verstanden wird.</p>
+      <div class="linien" style="--z:1"><span class="loes">Woanders: auf Computern im Internet, in der Cloud.</span></div>
+      </div>
+    </div>
+
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Der Weg des Satzes</h2><div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil" style="padding-left:0;text-indent:0"><b class="op">Ordnet</b> die Schritte aus dem Planspiel von 1 bis 8. <span class="afb">AFB I</span></p>
+      <div class="zuordnen" style="margin-left:19px;gap:6px 14px;font-size:12px;gap:3px 14px">
+        <div class="eintrag"><span class="kaestchen"><span class="loes">5</span></span> <span>Die NLU erkennt die Absicht: Timer stellen.</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">1</span></span> <span>Das Mikrofon nimmt den Satz auf.</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">7</span></span> <span>Die Antwort wandert zurück ins Zimmer.</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">3</span></span> <span>Die Aufnahme wandert über den Router ins Netz.</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">2</span></span> <span>Das Gerät erkennt das Signalwort „Moin ReKI“.</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">8</span></span> <span>Der Lautsprecher spricht: „Okay, zwei Minuten.“</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">4</span></span> <span>Die ASR schreibt auf, was sie gehört hat.</span></div>
+        <div class="eintrag"><span class="kaestchen"><span class="loes">6</span></span> <span>Die TTS macht aus der Antwort Sprache.</span></div>
+      </div>
+      <p class="klein" style="margin:5px 0 0 19px">ASR: Sprache in Text · NLU: Absicht verstehen · TTS: Text in Sprache</p>
+    </section>
+
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Die Spracherkennung rät</h2><div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <div class="spalten" style="grid-template-columns:270px 1fr">
+<div>      <table class="raster" style="">
+        <tr><th style="width:70%">Gehört (Beispielwerte)</th><th>Chance</th></tr>
+        <tr><td>„Ruf Mama an.“</td><td>71 %</td></tr>
+        <tr><td>„Ruf Marla an.“</td><td>16 %</td></tr>
+        <tr><td>„Ruf Mama ab.“</td><td>9 %</td></tr>
+        <tr><td>„Such Mama an.“</td><td>4 %</td></tr>
+      </table>
+</div>
+<div>      <p class="teil"><span class="tb">a)</span><b class="op">Nenne</b> den Satz, mit dem das System weiterarbeitet. <span class="afb">AFB I</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">„Ruf Mama an.“ (höchste Chance)</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum das System mit Wahrscheinlichkeiten arbeitet. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Es hat aus vielen Aufnahmen gelernt. Laute sind undeutlich, sicher ist es sich deshalb nie.</span></div>
+</div>
+      </div>
+    </section>
+
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Was verlässt das Zimmer?</h2><div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuzt an</b>: Was bleibt normalerweise im Zimmer, was geht ins Netz? <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th>Daten</th><th class="kreuz" style="width:90px">im Zimmer</th><th class="kreuz" style="width:90px">ins Netz</th></tr>
+        <tr><td>Der Satz nach dem Signalwort</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>Die Internetadresse (IP) eures Anschlusses</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>Gespräche, bevor das Signalwort fällt</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Beurteilt</b>, ob ein Sprachassistent in ein Kinderzimmer gehört. <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Praktisch, aber: Er kann sein Signalwort falsch verstehen und dann mithören. Aufnahmen können gespeichert werden, und kleine Kinder können das nicht überblicken.</span></div>
+    </section>
+
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Sprachassistent</div>
+      <p class="lueckentext">Das Gerät reagiert auf sein <span class="luecke" style="--b:26mm"><span class="loes">Signalwort</span></span>. Verstanden wird der Satz meist in der <span class="luecke" style="--b:18mm"><span class="loes">Cloud</span></span> von gelernten <span class="luecke" style="--b:22mm"><span class="loes">Modellen</span></span>.</p>
+    </div>
+
+  </main>
+</section>
+
+<section class="seite">
+  <header class="kopf"><div class="titelzeile"><h1>Mensch oder Maschine? Der Turing-Test heute</h1></div></header>
+  <main class="inhalt">
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Befragen und vermuten</h2><div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <p class="mb">Hinter A und B stecken ein Mensch und ein Chatbot. Die Klasse stellt reihum Fragen, notiert drei davon.</p>
+      <p class="teil"><span class="tb">a)</span><b class="op">Notiert</b> die Fragen. <b class="op">Kreuzt an</b>, wer nach der Antwort eher wie ein Mensch klingt. <span class="afb">AFB II</span></p>
+      <table class="raster hoch" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:52%">Frage</th><th class="kreuz">A</th><th class="kreuz">B</th><th>Das fiel uns auf</th></tr>
+        <tr><td><span class="loes">Was hast du heute gefrühstückt?</span></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td><span class="loes">B weicht aus</span></td></tr>
+        <tr><td><span class="loes">Was riecht man gerade in unserem Flur?</span></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td><span class="loes">B kann es nicht wissen</span></td></tr>
+        <tr><td><span class="loes">Was ist 17 · 24?</span></td><td class="kreuz"></td><td class="kreuz"></td><td><span class="loes">beide richtig, hilft nicht</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Begründet</b>, welche Frage am meisten geholfen hat. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Beispiel: die Frage nach dem Flur. Sie verlangt etwas, das man nur wissen kann, wenn man gerade hier ist. Allgemeinwissen hilft dagegen nicht weiter.</span></div>
+    </section>
+
+    <section class="aufgabe">
+      <header><span class="badge">A5</span><h2>Warum es so schwer geworden ist</h2><div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuze</b> die richtigen Aussagen <b class="op">an</b>. <span class="afb">AFB I</span></p>
+      <div class="ankreuzen">
+        <span class="richtig">Alan Turing schlug seinen Test im Jahr 1950 vor.</span>
+        <span>Wer den Turing-Test besteht, hat ein Bewusstsein.</span>
+        <span class="richtig">Ein Chatbot kann Tippfehler und Witze nachmachen.</span>
+        <span>Ein Chatbot weiß immer, ob seine Antwort stimmt.</span>
+      </div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Erkläre</b>, warum heutige Chatbots so menschlich klingen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Sie wurden mit riesigen Mengen menschlicher Texte trainiert und berechnen Stück für Stück, was wahrscheinlich als Nächstes kommt.</span></div>
+    </section>
+
+    <section class="aufgabe wachsen">
+      <header><span class="badge">A6</span><h2>Müssen Chatbots sich zu erkennen geben?</h2><div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <div class="info mb">In der EU müssen Anbieter seit dem 2. August 2026 deutlich machen, dass man mit einer KI schreibt oder spricht. Eine Ausnahme gilt, wenn das ohnehin offensichtlich ist.<span class="quelle">Nach: Verbraucherzentrale NRW, „AI Act: Was regelt die neue europäische KI-Verordnung?“, 2026</span></div>
+      <p class="teil"><span class="tb">a)</span><b class="op">Nennt</b> zwei Situationen, in denen euch dieser Hinweis wichtig wäre. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Zum Beispiel beim Chat mit einer Beratungsstelle, beim Schreiben mit einer neuen Bekanntschaft im Netz oder am Telefon mit der Bank.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Formuliert</b> eine Regel für eure Schule: Wann muss man sagen, dass KI beteiligt war? <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Beispiel: „Wer Sätze oder Ideen einer KI übernimmt, schreibt darunter, welches Programm es war und wofür.“</span></div>
+    </section>
+
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Turing-Test</div>
+      <p class="lueckentext">Beim <b>Turing-Test</b> versucht ein Mensch, im <span class="luecke" style="--b:22mm"><span class="loes">Gespräch</span></span> herauszufinden, ob er mit einem Menschen oder einer <span class="luecke" style="--b:24mm"><span class="loes">Maschine</span></span> spricht. Der Test prüft das <span class="luecke" style="--b:24mm"><span class="loes">Verhalten</span></span>, nicht das <span class="luecke" style="--b:26mm"><span class="loes">Verstehen</span></span>.</p>
+    </div>
+
+  </main>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Äffchen und Goldrausch – Arbeitsblatt</title>
+<!-- worksheet.css und Schriften werden vom Render-Skript (Skill „arbeitsblatt“) eingefügt -->
+</head>
+<body data-fach="Informatik · Künstliche Intelligenz" data-thema="Äffchen und Goldrausch" data-url="https://tinfo.space/students/informatik/kuenstliche-intelligenz/ueberwachtes-lernen">
+
+<section class="seite">
+  <header class="kopf"><div class="titelzeile"><h1>Gute Äffchen, böse Äffchen: Lernen aus Beispielen</h1></div></header>
+  <main class="inhalt">
+    <p class="ziele"><b>Ziele:</b> Ich kann aus Beispielen Regeln ableiten, sie an neuen Daten testen und Grenzen des überwachten Lernens beurteilen.</p>
+
+    <div class="einstieg">
+      <figure><svg width="226" height="124" viewBox="0 0 226 124" aria-label="Zwei Äffchen mit gleichen Augen. Das linke zeigt die Zähne, das rechte lächelt mit geschlossenem Mund."><g transform="translate(4 0)"><circle cx="12" cy="52" r="10" fill="#E9D5B5" stroke="#1F2433" stroke-width="1.3"/><circle cx="88" cy="52" r="10" fill="#E9D5B5" stroke="#1F2433" stroke-width="1.3"/><circle cx="50" cy="48" r="38" fill="#8A6A4A" stroke="#1F2433" stroke-width="1.3"/><ellipse cx="50" cy="54" rx="29" ry="26" fill="#F2E3CB"/><circle cx="39" cy="42" r="7" fill="#fff" stroke="#1F2433"/><circle cx="40" cy="46" r="3" fill="#1F2433"/><path d="M55 45q7 5 13 0" fill="none" stroke="#1F2433" stroke-width="1.8"/><rect x="31" y="60" width="38" height="12" rx="6" fill="#fff" stroke="#1F2433" stroke-width="1.4"/><path d="M38 60v12M46 60v12M54 60v12M62 60v12M31 66h38" stroke="#1F2433" stroke-width=".9"/><text x="50" y="104" text-anchor="middle" font-size="11" fill="#1F2433" font-weight="700">wie Karte 02</text><text x="50" y="119" text-anchor="middle" font-size="11" fill="#5B6272">beißt nicht</text></g><g transform="translate(120 0)"><circle cx="12" cy="52" r="10" fill="#E9D5B5" stroke="#1F2433" stroke-width="1.3"/><circle cx="88" cy="52" r="10" fill="#E9D5B5" stroke="#1F2433" stroke-width="1.3"/><circle cx="50" cy="48" r="38" fill="#8A6A4A" stroke="#1F2433" stroke-width="1.3"/><ellipse cx="50" cy="54" rx="29" ry="26" fill="#F2E3CB"/><circle cx="39" cy="42" r="7" fill="#fff" stroke="#1F2433"/><circle cx="40" cy="46" r="3" fill="#1F2433"/><path d="M55 45q7 5 13 0" fill="none" stroke="#1F2433" stroke-width="1.8"/><path d="M31 62q19 13 38 0" fill="none" stroke="#1F2433" stroke-width="2"/><text x="50" y="104" text-anchor="middle" font-size="11" fill="#1F2433" font-weight="700">wie Karte 06</text><text x="50" y="119" text-anchor="middle" font-size="11" fill="#5B6272">beißt</text></g></svg></figure>
+      <div>
+        <h2><span class="badge">Einstieg</span> Welches beißt? <span style="margin-left:auto" class="sozial einzel">Einzelarbeit</span></h2>
+      <p>Im Zoo gibt es Äffchen, die beißen, und solche, die nicht beißen.</p>
+      <p><b class="op">Nenne</b> den Unterschied zwischen den beiden Äffchen. <b class="op">Vermute</b>, woran man ein beißendes erkennt.</p>
+      <div class="linien" style="--z:1"><span class="loes">Nur der Mund ist anders. Vielleicht beißen die, die lächeln.</span></div>
+      </div>
+    </div>
+
+    <section class="aufgabe">
+      <header><span class="badge">A1</span><h2>Regeln aus den Trainingskarten ableiten</h2><div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Vergleicht</b> die zwölf Trainingskarten. <b class="op">Ergänzt</b> damit den Entscheidungsbaum. <span class="afb">AFB II</span></p>
+<svg width="600" height="138" viewBox="0 -1 600 138" style="margin-left:19px" aria-label="Entscheidungsbaum mit zwei Fragen und drei Ergebnissen, zum Teil leer"><g stroke="#1F2433" stroke-width="1.3" fill="none"><path d="M230 30L110 48M330 30L440 48M400 78L320 106M480 78L550 106"/></g><g font-size="11" fill="#5B6272"><text x="150" y="37" text-anchor="end">ja</text><text x="396" y="37">nein</text><text x="346" y="92" text-anchor="end">ja</text><text x="526" y="92">nein</text></g><rect x="180" y="0" width="200" height="30" rx="6" fill="#fff" stroke="#1F2433" stroke-width="1.3" stroke-dasharray="5 3"/><text class="loes" x="280.0" y="19" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2433">Hat es X-Augen?</text><rect x="60" y="48" width="110" height="30" rx="6" fill="#fff" stroke="#1F2433" stroke-width="1.3" stroke-dasharray="5 3"/><text class="loes" x="115.0" y="67" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2433">beißt</text><rect x="320" y="48" width="240" height="30" rx="6" fill="#fff" stroke="#1F2433" stroke-width="1.3" stroke-dasharray="5 3"/><text class="loes" x="440.0" y="67" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2433">Lächelt es mit geschlossenem Mund?</text><rect x="260" y="106" width="110" height="30" rx="6" fill="#fff" stroke="#1F2433" stroke-width="1.3" stroke-dasharray="5 3"/><text class="loes" x="315.0" y="125" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2433">beißt</text><rect x="484" y="106" width="112" height="30" rx="6" fill="#fff" stroke="#1F2433" stroke-width="1.3" stroke-dasharray="5 3"/><text class="loes" x="540.0" y="125" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1F2433">beißt nicht</text></svg>
+      <p class="teil"><span class="tb">b)</span><b class="op">Formuliert</b> eure Regel in einem Satz, sodass ein anderes Team damit arbeiten kann. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Ein Äffchen beißt, wenn es X-Augen hat oder mit geschlossenem Mund lächelt. Alle anderen beißen nicht.</span></div>
+    </section>
+
+    <section class="aufgabe">
+      <header><span class="badge">A2</span><h2>Das Modell testen</h2><div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span>Tauscht eure Regel mit einem anderen Team. <b class="op">Sagt</b> damit <b class="op">voraus</b>, welche Testkarten beißen. <span class="afb">AFB II</span></p>
+      <table class="raster zentriert" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:18%">Karte</th><th>03</th><th>05</th><th>10</th><th>11</th><th>13</th><th>16</th><th>19</th><th>20</th></tr>
+        <tr><td>Vorhersage</td><td><span class="loes">ja</span></td><td><span class="loes">ja</span></td><td><span class="loes">nein</span></td><td><span class="loes">ja</span></td><td><span class="loes">nein</span></td><td><span class="loes">nein</span></td><td><span class="loes">ja</span></td><td><span class="loes">nein</span></td></tr>
+        <tr><td>Auflösung</td><td><span class="loes">ja</span></td><td><span class="loes">ja</span></td><td><span class="loes">nein</span></td><td><span class="loes">ja</span></td><td><span class="loes">nein</span></td><td><span class="loes">nein</span></td><td><span class="loes">ja</span></td><td><span class="loes">nein</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Berechnet</b> die Trefferquote: <span class="luecke" style="--b:10mm"><span class="loes">8</span></span> von 8 Karten richtig, das sind <span class="luecke" style="--b:14mm"><span class="loes">100</span></span> %. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">c)</span><b class="op">Erklärt</b>, warum man mit neuen Karten testet und nicht mit den Trainingskarten. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Bei bekannten Karten könnte man die Antworten einfach auswendig wissen. Erst neue Karten zeigen, ob die Regel wirklich allgemein gilt.</span></div>
+    </section>
+
+    <section class="aufgabe">
+      <header><span class="badge">A3</span><h2>Und das Krokodil?</h2><div class="rechts"><span class="sozial austausch">Austausch</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Wendet</b> eure Regel auf das Krokodil <b class="op">an</b>. <b class="op">Erklärt</b>, was dabei schiefgeht. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Die Regel sagt „beißt nicht“. Das Modell kennt nur Äffchen und muss trotzdem antworten.</span></div>
+      <p class="teil"><span class="tb">b)</span><b class="op">Übertragt</b> das auf ein selbstfahrendes Auto. Welches „Krokodil“ könnte ihm begegnen? <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">Zum Beispiel ein Mensch im Karnevalskostüm oder ein umgekippter Lkw auf der Fahrbahn.</span></div>
+    </section>
+
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Überwachtes Lernen</div>
+      <p class="lueckentext">Beim <b>überwachten Lernen</b> bekommt der Computer <span class="luecke" style="--b:24mm"><span class="loes">Beispiele</span></span> mit der richtigen <span class="luecke" style="--b:22mm"><span class="loes">Antwort</span></span>. Daraus leitet er ein <span class="luecke" style="--b:20mm"><span class="loes">Modell</span></span> ab, das mit neuen <span class="luecke" style="--b:22mm"><span class="loes">Testdaten</span></span> geprüft wird.</p>
+    </div>
+
+  </main>
+</section>
+
+<section class="seite">
+  <header class="kopf"><div class="titelzeile"><h1>Goldrausch: Gruppen finden ohne Lösung</h1></div></header>
+  <main class="inhalt">
+    <section class="aufgabe">
+      <header><span class="badge">A4</span><h2>Auswertung des Spiels</h2><div class="rechts"><span class="sozial gruppe">Gruppenarbeit</span></div></header>
+      <div style="display:grid;grid-template-columns:404px 1fr;gap:12px">
+<svg width="404" height="312" viewBox="0 0 404 312" aria-label="Koordinatennetz mit den zwanzig Goldfunden"><line x1="24.0" y1="289.4" x2="24.0" y2="12.0" stroke="#1F2433"/><line x1="38.6" y1="289.4" x2="38.6" y2="12.0" stroke="#DDE1E8"/><line x1="53.2" y1="289.4" x2="53.2" y2="12.0" stroke="#DDE1E8"/><line x1="67.8" y1="289.4" x2="67.8" y2="12.0" stroke="#DDE1E8"/><line x1="82.4" y1="289.4" x2="82.4" y2="12.0" stroke="#DDE1E8"/><line x1="97.0" y1="289.4" x2="97.0" y2="12.0" stroke="#DDE1E8"/><line x1="111.6" y1="289.4" x2="111.6" y2="12.0" stroke="#DDE1E8"/><line x1="126.2" y1="289.4" x2="126.2" y2="12.0" stroke="#DDE1E8"/><line x1="140.8" y1="289.4" x2="140.8" y2="12.0" stroke="#DDE1E8"/><line x1="155.4" y1="289.4" x2="155.4" y2="12.0" stroke="#DDE1E8"/><line x1="170.0" y1="289.4" x2="170.0" y2="12.0" stroke="#DDE1E8"/><line x1="184.6" y1="289.4" x2="184.6" y2="12.0" stroke="#DDE1E8"/><line x1="199.2" y1="289.4" x2="199.2" y2="12.0" stroke="#DDE1E8"/><line x1="213.79999999999998" y1="289.4" x2="213.79999999999998" y2="12.0" stroke="#DDE1E8"/><line x1="228.4" y1="289.4" x2="228.4" y2="12.0" stroke="#DDE1E8"/><line x1="243.0" y1="289.4" x2="243.0" y2="12.0" stroke="#DDE1E8"/><line x1="257.6" y1="289.4" x2="257.6" y2="12.0" stroke="#DDE1E8"/><line x1="272.2" y1="289.4" x2="272.2" y2="12.0" stroke="#DDE1E8"/><line x1="286.8" y1="289.4" x2="286.8" y2="12.0" stroke="#DDE1E8"/><line x1="301.4" y1="289.4" x2="301.4" y2="12.0" stroke="#DDE1E8"/><line x1="316.0" y1="289.4" x2="316.0" y2="12.0" stroke="#DDE1E8"/><line x1="330.59999999999997" y1="289.4" x2="330.59999999999997" y2="12.0" stroke="#DDE1E8"/><line x1="345.2" y1="289.4" x2="345.2" y2="12.0" stroke="#DDE1E8"/><line x1="359.8" y1="289.4" x2="359.8" y2="12.0" stroke="#DDE1E8"/><line x1="374.4" y1="289.4" x2="374.4" y2="12.0" stroke="#DDE1E8"/><line x1="389.0" y1="289.4" x2="389.0" y2="12.0" stroke="#DDE1E8"/><line x1="24.0" y1="289.4" x2="389.0" y2="289.4" stroke="#1F2433"/><line x1="24.0" y1="274.8" x2="389.0" y2="274.8" stroke="#DDE1E8"/><line x1="24.0" y1="260.2" x2="389.0" y2="260.2" stroke="#DDE1E8"/><line x1="24.0" y1="245.6" x2="389.0" y2="245.6" stroke="#DDE1E8"/><line x1="24.0" y1="231.0" x2="389.0" y2="231.0" stroke="#DDE1E8"/><line x1="24.0" y1="216.4" x2="389.0" y2="216.4" stroke="#DDE1E8"/><line x1="24.0" y1="201.79999999999998" x2="389.0" y2="201.79999999999998" stroke="#DDE1E8"/><line x1="24.0" y1="187.2" x2="389.0" y2="187.2" stroke="#DDE1E8"/><line x1="24.0" y1="172.6" x2="389.0" y2="172.6" stroke="#DDE1E8"/><line x1="24.0" y1="158.0" x2="389.0" y2="158.0" stroke="#DDE1E8"/><line x1="24.0" y1="143.4" x2="389.0" y2="143.4" stroke="#DDE1E8"/><line x1="24.0" y1="128.8" x2="389.0" y2="128.8" stroke="#DDE1E8"/><line x1="24.0" y1="114.2" x2="389.0" y2="114.2" stroke="#DDE1E8"/><line x1="24.0" y1="99.6" x2="389.0" y2="99.6" stroke="#DDE1E8"/><line x1="24.0" y1="85.0" x2="389.0" y2="85.0" stroke="#DDE1E8"/><line x1="24.0" y1="70.4" x2="389.0" y2="70.4" stroke="#DDE1E8"/><line x1="24.0" y1="55.8" x2="389.0" y2="55.8" stroke="#DDE1E8"/><line x1="24.0" y1="41.2" x2="389.0" y2="41.2" stroke="#DDE1E8"/><line x1="24.0" y1="26.6" x2="389.0" y2="26.6" stroke="#DDE1E8"/><line x1="24.0" y1="12.0" x2="389.0" y2="12.0" stroke="#DDE1E8"/><text x="24.0" y="303.4" text-anchor="middle" font-size="10.5" fill="#5B6272">0</text><text x="53.2" y="303.4" text-anchor="middle" font-size="10.5" fill="#5B6272">2</text><text x="82.4" y="303.4" text-anchor="middle" font-size="10.5" fill="#5B6272">4</text><text x="111.6" y="303.4" text-anchor="middle" font-size="10.5" fill="#5B6272">6</text><text x="140.8" y="303.4" text-anchor="middle" font-size="10.5" fill="#5B6272">8</text><text x="170.0" y="303.4" text-anchor="middle" font-size="10.5" fill="#5B6272">10</text><text x="199.2" y="303.4" text-anchor="middle" font-size="10.5" fill="#5B6272">12</text><text x="228.4" y="303.4" text-anchor="middle" font-size="10.5" fill="#5B6272">14</text><text x="257.6" y="303.4" text-anchor="middle" font-size="10.5" fill="#5B6272">16</text><text x="286.8" y="303.4" text-anchor="middle" font-size="10.5" fill="#5B6272">18</text><text x="316.0" y="303.4" text-anchor="middle" font-size="10.5" fill="#5B6272">20</text><text x="345.2" y="303.4" text-anchor="middle" font-size="10.5" fill="#5B6272">22</text><text x="374.4" y="303.4" text-anchor="middle" font-size="10.5" fill="#5B6272">24</text><text x="19.0" y="264.2" text-anchor="end" font-size="10.5" fill="#5B6272">2</text><text x="19.0" y="235.0" text-anchor="end" font-size="10.5" fill="#5B6272">4</text><text x="19.0" y="205.79999999999998" text-anchor="end" font-size="10.5" fill="#5B6272">6</text><text x="19.0" y="176.6" text-anchor="end" font-size="10.5" fill="#5B6272">8</text><text x="19.0" y="147.4" text-anchor="end" font-size="10.5" fill="#5B6272">10</text><text x="19.0" y="118.2" text-anchor="end" font-size="10.5" fill="#5B6272">12</text><text x="19.0" y="89.0" text-anchor="end" font-size="10.5" fill="#5B6272">14</text><text x="19.0" y="59.8" text-anchor="end" font-size="10.5" fill="#5B6272">16</text><text x="19.0" y="30.6" text-anchor="end" font-size="10.5" fill="#5B6272">18</text><path d="M53.2 239.6l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M67.8 195.79999999999998l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M82.4 181.2l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M97.0 195.79999999999998l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M111.6 210.4l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M155.4 166.6l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M53.2 64.4l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M170.0 35.2l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M184.6 49.8l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M199.2 64.4l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M213.79999999999998 20.6l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M257.6 239.6l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M330.59999999999997 268.8l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M286.8 64.4l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M301.4 108.2l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M316.0 79.0l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M345.2 93.6l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M345.2 64.4l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M359.8 108.2l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><path d="M374.4 79.0l6 6l-6 6l-6 -6z" fill="#F2A12E" stroke="#1F2433" stroke-width="1.1"/><g class="loes"><ellipse cx="82.4" cy="210.56" rx="46.72" ry="43.8" fill="none" stroke="#C0262D" stroke-width="1.8" stroke-dasharray="6 3"/><path d="M76.4 204.56l12 12m0 -12l-12 12" stroke="#C0262D" stroke-width="2.6"/></g><g class="loes"><ellipse cx="191.9" cy="48.5" rx="39.42" ry="35.04" fill="none" stroke="#C0262D" stroke-width="1.8" stroke-dasharray="6 3"/><path d="M185.9 42.5l12 12m0 -12l-12 12" stroke="#C0262D" stroke-width="2.6"/></g><g class="loes"><ellipse cx="332.06" cy="90.84" rx="58.4" ry="37.96" fill="none" stroke="#C0262D" stroke-width="1.8" stroke-dasharray="6 3"/><path d="M326.06 84.84l12 12m0 -12l-12 12" stroke="#C0262D" stroke-width="2.6"/></g></svg>
+<div>      <p class="teil"><span class="tb">a)</span><b class="op">Zeichnet</b> eure drei Grabungsorte als Kreuze <b class="op">ein</b>. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">b)</span><b class="op">Kreist</b> zusammengehörende Funde <b class="op">ein</b>. <span class="afb">AFB I</span></p>
+      <p class="teil"><span class="tb">c)</span><b class="op">Nennt</b> die vier Funde, die zu keiner Gruppe passen. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:1"><span class="loes">(9|8), (2|15), (16|3), (21|1)</span></div>
+      <p class="teil"><span class="tb">d)</span><b class="op">Erklärt</b>, wie ihr die Münzen verschoben habt und warum das ohne Aufschreiben klappt. <span class="afb">AFB II</span></p>
+      <div class="linien eingerueckt" style="--z:4"><span class="loes">Immer den nächsten Ort etwa den halben Weg zum neuen Fund. In der Lage der Münze stecken so auch die früheren Funde.</span></div>
+</div>
+      </div>
+    </section>
+
+    <section class="aufgabe">
+      <header><span class="badge">A5</span><h2>Drei Arten zu lernen</h2><div class="rechts"><span class="sozial einzel">Einzelarbeit</span></div></header>
+      <p class="teil" style="padding-left:0;text-indent:0"><b class="op">Ergänze</b> die Tabelle mit dem, was du aus den Spielen weißt. <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th style="width:25%"></th><th style="width:25%">bestärkend</th><th style="width:25%">überwacht</th><th>unüberwacht</th></tr>
+        <tr><td>Unser Spiel</td><td>Schlag den Roboter</td><td><span class="loes">Äffchen</span></td><td><span class="loes">Goldrausch</span></td></tr>
+        <tr><td>Er bekommt …</td><td><span class="loes">Belohnung und Strafe</span></td><td><span class="loes">Beispiele mit Antworten</span></td><td><span class="loes">nur Daten</span></td></tr>
+        <tr><td>Er findet …</td><td><span class="loes">gute Aktionen</span></td><td><span class="loes">eine Regel für Neues</span></td><td><span class="loes">Gruppen, Ausreißer</span></td></tr>
+      </table>
+    </section>
+
+    <section class="aufgabe">
+      <header><span class="badge">A6</span><h2>Welches Verfahren passt?</h2><div class="rechts"><span class="sozial partner">Partnerarbeit</span></div></header>
+      <p class="teil"><span class="tb">a)</span><b class="op">Kreuzt an</b>: klassische KI (K), bestärkend (B), überwacht (Ü) oder unüberwacht (U). <span class="afb">AFB II</span></p>
+      <table class="raster" style="margin-left:19px; width:calc(100% - 19px)">
+        <tr><th>Beispiel</th><th class="kreuz">K</th><th class="kreuz">B</th><th class="kreuz">Ü</th><th class="kreuz">U</th></tr>
+        <tr><td>Ein Navi berechnet mit einem festen Verfahren den kürzesten Weg.</td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="kreuz"></td><td class="kreuz"></td></tr>
+        <tr><td>Ein Programm lernt ein Videospiel, indem es Punkte sammelt.</td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td><td class="kreuz"></td></tr>
+        <tr><td>Ein Spamfilter lernt aus E-Mails, die als Spam markiert sind.</td><td class="kreuz"></td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td><td class="kreuz"></td></tr>
+        <tr><td>Ein Onlineshop sucht in Kaufdaten nach noch unbekannten Kundengruppen.</td><td class="kreuz"></td><td class="kreuz"></td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+        <tr><td>Eine Bank sucht nach auffälligen Zahlungen, ohne Betrugsfälle zu kennen.</td><td class="kreuz"></td><td class="kreuz"></td><td class="kreuz"></td><td class="kreuz"><span class="loes">✗</span></td></tr>
+      </table>
+      <p class="teil"><span class="tb">b)</span><b class="op">Begründet</b> eure Entscheidung bei der Bank. Was müsste anders sein, damit es überwachtes Lernen wäre? <span class="afb">AFB III</span></p>
+      <div class="linien eingerueckt" style="--z:2"><span class="loes">Niemand gibt vor, was Betrug ist, gesucht wird nur Ungewöhnliches. Mit vielen Zahlungen, die als „Betrug“ oder „kein Betrug“ markiert sind, wäre es überwacht.</span></div>
+    </section>
+
+    <div class="merke">
+      <div class="merke-titel"><span class="badge">Merke</span> Unüberwachtes Lernen</div>
+      <p class="lueckentext">Beim <b>unüberwachten Lernen</b> gibt es nur Daten, aber keine <span class="luecke" style="--b:26mm"><span class="loes">Antworten</span></span>. Das Verfahren findet selbst <span class="luecke" style="--b:20mm"><span class="loes">Gruppen</span></span> und <span class="luecke" style="--b:24mm"><span class="loes">Ausreißer</span></span>. Was sie bedeuten, müssen <span class="luecke" style="--b:22mm"><span class="loes">Menschen</span></span> klären.</p>
+    </div>
+
+  </main>
+</section>
+
+</body>
+</html>
