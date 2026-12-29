@@ -1,16 +1,12 @@
 ---
 title: "Stundenentwürfe"
-description: "Sammlung von Stundenentwürfen und Unterrichtsideen"
+description: "Fertige Unterrichtsreihen mit Verlaufsplänen, Arbeitsblättern und Musterlösungen"
 ---
 
 # Stundenentwürfe
 
-Hier können Stundenentwürfe nach Fach und Klasse gesammelt werden.
+Hier findest du fertige Unterrichtsreihen mit Verlaufsplänen, Arbeitsblättern und Musterlösungen.
 
-## Beispiele (Platzhalter)
-
-- Informatik: Einsteigerprojekt Python
-- Englisch: Lektüreprojekt
-- DaZ: Wortschatzarbeit
-
-Lege Unterseiten im Ordner an, z.B. `inf_klasse_9_stunde1.md`.
+| Fach | Klasse | Reihe | Umfang |
+|---|---|---|---|
+| Informatik | 9 | [KI: Spielen, verstehen, mitreden](./ki-reihe/index) | 12 Stunden (Kern: 5 Stunden) |

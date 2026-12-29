@@ -13,6 +13,7 @@ Sprachassistenten, Gesichtserkennung, Übersetzungsprogramme, Chatbots: KI-Syste
 |---|---|
 | Was ist Intelligenz? Starke/schwache KI, klassische KI vs. maschinelles Lernen, drei Lernverfahren | [Was ist KI?](./was-ist-ki) · [Klassische KI](./klassische-ki) · [Maschinelles Lernen](./maschinelles-lernen) · [Bestärkend](./bestaerkendes-lernen) · [Überwacht](./ueberwachtes-lernen) · [Unüberwacht](./unueberwachtes-lernen) |
 | Texte, Bilder, Videos und Musik generieren, gute Prompts, Bias und Verantwortung | [Text](./text-generieren) · [Bilder](./bilder-generieren) · [Videos](./videos-generieren) · [Musik](./musik-generieren) · [Prompting](./prompting) · [KI & Gesellschaft](./ki-und-gesellschaft) |
+| Wie leben wir in Zukunft mit KI? Eine Geschichte und ein Projekt zum Mitforschen | [Ein Dienstag mit KORA](./geschichte-agi) · [Forschungsprojekt](./forschungsprojekt-zukunft) |
 | künstliche Neuronen und Netze, Lernregeln, Ressourcenverbrauch | [Neuronale Netze](./neuronale-netze) · [KI & Ressourcen](./ki-und-ressourcen) |
 
 ::: tip Wiedereinstieg

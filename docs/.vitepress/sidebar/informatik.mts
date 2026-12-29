@@ -361,7 +361,9 @@ const kuenstlicheIntelligenz: DefaultTheme.SidebarItem[] = [
       { text: 'Generative KI: Videos', link: `${K}/videos-generieren` },
       { text: 'Generative KI: Musik', link: `${K}/musik-generieren` },
       { text: 'Prompting', link: `${K}/prompting` },
-      { text: 'KI & Gesellschaft', link: `${K}/ki-und-gesellschaft` }
+      { text: 'KI & Gesellschaft', link: `${K}/ki-und-gesellschaft` },
+      { text: 'Geschichte: Ein Dienstag mit KORA', link: `${K}/geschichte-agi` },
+      { text: 'Forschungsprojekt: Leben mit KI', link: `${K}/forschungsprojekt-zukunft` }
     ]
   },
   {

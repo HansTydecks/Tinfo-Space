@@ -207,11 +207,23 @@ Kontrolliere deine Antworten am Ende mit der Musterlösung.
 | [Bestärkendes Lernen](/students/informatik/kuenstliche-intelligenz/bestaerkendes-lernen) | Klasse 9 | [📄 PDF](/ab/informatik/AB_BestaerkendesLernen.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_BestaerkendesLernen_Musterloesung.pdf){target="_blank"} |
 | [Überwachtes Lernen](/students/informatik/kuenstliche-intelligenz/ueberwachtes-lernen) | Klasse 9 | [📄 PDF](/ab/informatik/AB_UeberwachtesLernen.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_UeberwachtesLernen_Musterloesung.pdf){target="_blank"} |
 | [Unüberwachtes Lernen](/students/informatik/kuenstliche-intelligenz/unueberwachtes-lernen) | Klasse 9 | [📄 PDF](/ab/informatik/AB_UnueberwachtesLernen.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_UnueberwachtesLernen_Musterloesung.pdf){target="_blank"} |
-| [Generative KI](/students/informatik/kuenstliche-intelligenz/text-generieren) | Klasse 9 | [📄 PDF](/ab/informatik/AB_GenerativeKi.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_GenerativeKi_Musterloesung.pdf){target="_blank"} |
+| [Generative KI](/students/informatik/kuenstliche-intelligenz/generative-ki) | Klasse 9 | [📄 PDF](/ab/informatik/AB_GenerativeKi.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_GenerativeKi_Musterloesung.pdf){target="_blank"} |
 | [Prompting](/students/informatik/kuenstliche-intelligenz/prompting) | Klasse 9 | [📄 PDF](/ab/informatik/AB_Prompting.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_Prompting_Musterloesung.pdf){target="_blank"} |
 | [KI & Gesellschaft](/students/informatik/kuenstliche-intelligenz/ki-und-gesellschaft) | Klasse 9 | [📄 PDF](/ab/informatik/AB_KiUndGesellschaft.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_KiUndGesellschaft_Musterloesung.pdf){target="_blank"} |
 | [Künstliche neuronale Netze](/students/informatik/kuenstliche-intelligenz/neuronale-netze) | Oberstufe | [📄 PDF](/ab/informatik/AB_NeuronaleNetze.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_NeuronaleNetze_Musterloesung.pdf){target="_blank"} |
 | [KI & Ressourcen](/students/informatik/kuenstliche-intelligenz/ki-und-ressourcen) | Oberstufe | [📄 PDF](/ab/informatik/AB_KiUndRessourcen.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_KiUndRessourcen_Musterloesung.pdf){target="_blank"} |
+
+### KI-Unterrichtsreihe
+
+| Thema | Stufe | Arbeitsblatt | Musterlösung |
+|---|---|---|---|
+| [Schlag den Roboter](/students/informatik/kuenstliche-intelligenz/bestaerkendes-lernen) | Klasse 9 | [📄 PDF](/ab/informatik/AB_SchlagDenRoboter.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_SchlagDenRoboter_Musterloesung.pdf){target="_blank"} |
+| [Äffchen und Goldrausch](/students/informatik/kuenstliche-intelligenz/ueberwachtes-lernen) | Klasse 9 | [📄 PDF](/ab/informatik/AB_AeffchenUndGoldrausch.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_AeffchenUndGoldrausch_Musterloesung.pdf){target="_blank"} |
+| [Im Dialog mit KI](/students/informatik/kuenstliche-intelligenz/text-generieren) | Klasse 9 | [📄 PDF](/ab/informatik/AB_ImDialogMitKi.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_ImDialogMitKi_Musterloesung.pdf){target="_blank"} |
+| [Wenn KI unfair entscheidet](/students/informatik/kuenstliche-intelligenz/ki-und-gesellschaft) | Klasse 9 | [📄 PDF](/ab/informatik/AB_KiUnfair.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_KiUnfair_Musterloesung.pdf){target="_blank"} |
+| [Ein Dienstag mit KORA](/students/informatik/kuenstliche-intelligenz/geschichte-agi) | Klasse 9 | [📄 PDF](/ab/informatik/AB_EinTagMitAgi.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_EinTagMitAgi_Musterloesung.pdf){target="_blank"} |
+| [Forschungsheft: Leben mit KI](/students/informatik/kuenstliche-intelligenz/forschungsprojekt-zukunft) | Klasse 9 | [📄 PDF](/ab/informatik/AB_Forschungsheft.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_Forschungsheft_Musterloesung.pdf){target="_blank"} |
+| [Zukunftskonferenz](/students/informatik/kuenstliche-intelligenz/forschungsprojekt-zukunft) | Klasse 9 | [📄 PDF](/ab/informatik/AB_Zukunftskonferenz.pdf){target="_blank"} | [✅ PDF](/ab/informatik/AB_Zukunftskonferenz_Musterloesung.pdf){target="_blank"} |
 
 ### Sprachen & Automaten
 
