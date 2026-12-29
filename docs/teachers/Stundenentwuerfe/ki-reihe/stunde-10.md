@@ -10,21 +10,38 @@ aside: false
 
 **Vorbereitung:** Geräte mit Internet, je Gruppe mindestens zwei. Die beiden bpb-Podcasts nur mit Kopfhörern.
 
+[Auftrag und Wahlaufgaben für die Klasse](/students/informatik/kuenstliche-intelligenz/ki-werkstatt#stunde-10) · vorab anzeigen oder ausdrucken.
+
 ## Verlauf
 
 <div class="verlaufsplan stunde">
 
 | Zeit | Phase | Inhalt | Sozialform | Material |
 |---|---|---|---|---|
-| 6 Min. | **Einstieg** | Drei Sätze an der Tafel: Welcher ist eine Tatsache, welcher eine Vorhersage, welcher eine Meinung? Merkkasten ausfüllen. | Plenum | [Forschungsheft](/ab/informatik/AB_Forschungsheft.pdf){target="_blank"}, S. 1 ([Lösung](/ab/informatik/AB_Forschungsheft_Musterloesung.pdf){target="_blank"}) |
-| 4 Min. | **Auftrag** | Quellencheck auf der [Projektseite](/students/informatik/kuenstliche-intelligenz/forschungsprojekt-zukunft) durchgehen, Unterfragen und Quellen in der Gruppe aufteilen. | Gruppenarbeit | Projektseite |
-| 25 Min. | **Recherche** | Mindestens drei Quellen lesen, die wichtigste Aussage in eigenen Worten festhalten (A2). | Partnerarbeit in der Gruppe | Projektseite, Forschungsheft A2 |
-| 7 Min. | **Austausch** | Ergebnisse zusammentragen: Wo sind sich die Quellen einig, wo nicht? | Gruppenarbeit | Forschungsheft A2 |
+| 5 Min. | **Einstieg** | Drei Sätze an der Tafel: Welcher ist eine Tatsache, welcher eine Vorhersage, welcher eine Meinung? Merkkasten ausfüllen. | Plenum | [Forschungsheft](/ab/informatik/AB_Forschungsheft.pdf){target="_blank"}, S. 1 ([Lösung](/ab/informatik/AB_Forschungsheft_Musterloesung.pdf){target="_blank"}) |
+| 4 Min. | **Auftrag** | Startkarte der [Projektseite](/students/informatik/kuenstliche-intelligenz/forschungsprojekt-zukunft) lesen und zwei unterschiedliche Quellen aufteilen. | Gruppenarbeit | Projektseite |
+| 20 Min. | **Recherche** | Zwei Paare lesen parallel je eine Passage. Pro Quelle eine Aussage mit Fundstelle, Art und Grenze notieren (A2). | Partnerarbeit in der Gruppe | Projektseite, Forschungsheft A2 |
+| 8 Min. | **Austausch** | Befunde vergleichen und für den wichtigsten Beleg A3 einzeln ausfüllen und vergleichen. Dritte Quelle optional. | Gruppenarbeit | Forschungsheft A2, A3 |
 | 3 Min. | **Abschluss** | Jede Gruppe nennt den überraschendsten Fund in einem Satz. | Plenum | – |
+| 5 Min. | **Puffer** | Wechsel und Rückfragen, bei freier Zeit die Reserve. | nach Bedarf | Werkstatt |
 
 </div>
 
-**Hausaufgabe oder Übung:** eine Quelle zu Ende lesen, Quellencheck (Forschungsheft A3)
+## Differenzierung und Auswertung
+
+**Bei Zeitdruck** · Je eine vorab markierte Passage pro Quelle verwenden. Die dritte Tabellenzeile bleibt optional.
+
+**Hilfsimpuls** · „Die Quelle sagt … Sie stützt sich auf … Daraus folgt noch nicht …“
+
+**Didaktische Reserve (3–5 Min.)** · Verwandle eine Prognose in eine überprüfbare Aussage über die Quelle, die sie veröffentlicht hat.
+
+**Vertiefung für Leistungsstarke (8–12 Min.)** · Prüfe einen scheinbaren Widerspruch. Vergleiche Frage, Zeitraum, untersuchte Gruppe und Methode. Formuliere eine Bedingung, unter der beide Aussagen zutreffen können.
+
+Parallel zur Übung oder als Anschlussaufgabe einsetzen. Die gemeinsame Sicherung bleibt für alle verbindlich.
+
+**Erwartung zum Werkstattauftrag und den Varianten** · „Die Studie berichtet eine Prognose“ ist überprüfbar. Die Prognose selbst bleibt unsicher. Automatisierbare Tätigkeiten und Zahl der Arbeitsplätze messen Verschiedenes. Neue Aufgaben können wegfallende Tätigkeiten ausgleichen.
+
+**Hausaufgabe oder Übung:** freiwillig eine dritte Quelle mit A3 prüfen
 
 ## Hinweise und Lösungen
 

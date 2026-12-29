@@ -53,7 +53,7 @@ Intelligenz beschreibt die **geistige Leistungsfähigkeit**, besonders beim **L�
 
 ::: info Merke: Unsere Unterscheidung
 Wird die Lösung **explizit programmiert** oder **aus Daten gelernt**?
-Wir nennen ein System KI im engeren Sinn, wenn es sein Verhalten **auf Basis von Daten verändert**, ohne dass alle Regeln einprogrammiert wurden.
+**Klassische KI** kann mit vorgegebenem Wissen nach Lösungen suchen. Beim **maschinellen Lernen** entsteht im Training aus Daten ein Modell. Beide Ansätze lassen sich kombinieren. Aus einem einzelnen Spielzug erkennst du den Unterschied kaum. Eine neue Eingabe bei der Anwendung verändert das trainierte Modell nicht automatisch.
 :::
 
 Weiter geht es mit KI, die nicht aus Daten lernt: [Klassische KI](./klassische-ki), und mit KI, die aus Daten lernt: [Maschinelles Lernen](./maschinelles-lernen).
