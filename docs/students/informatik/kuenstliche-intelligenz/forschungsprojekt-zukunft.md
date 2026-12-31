@@ -23,8 +23,8 @@ Zum Einstimmen könnt ihr die Kurzgeschichte **[Ein Dienstag mit KORA](./geschic
 | Schritt | Was ihr macht | Was am Ende da ist |
 |---|---|---|
 | **1. Frage wählen** | Forschungsfrage aussuchen, Vermutung aufschreiben | eine Vermutung und zwei Unterfragen |
-| **2. Forschen** | mindestens drei Quellen lesen und prüfen | ausgefülltes Rechercheprotokoll |
-| **3. Plakat** | Antwort formulieren, Belege auswählen | Plakat mit Antwort, drei Belegen und einer offenen Frage |
+| **2. Forschen** | zwei Quellen arbeitsteilig lesen, eine vertieft prüfen | ausgefülltes Rechercheprotokoll |
+| **3. Plakat** | Antwort formulieren, Belege auswählen | Plakat mit Antwort, zwei Belegen, technischer Skizze, Gegenstimme und offener Frage |
 | **4. Konferenz** | Plakate zeigen, danach in Rollen diskutieren | eine begründete eigene Meinung |
 
 Zum Mitschreiben gibt es das [Forschungsheft als PDF](/ab/informatik/AB_Forschungsheft.pdf){target="_blank"}.
@@ -36,6 +36,10 @@ Zum Mitschreiben gibt es das [Forschungsheft als PDF](/ab/informatik/AB_Forschun
 **Darum geht es:** Manche Firmenchefs sprechen von wenigen Jahren, manche Forschende von Jahrzehnten, andere halten den heutigen Weg für eine Sackgasse. Wie kann es sein, dass sich Fachleute so uneinig sind?
 
 **Unterfragen:** Woran würde man merken, dass eine KI „allgemein“ intelligent ist? Wer sagt frühe Termine voraus, wer späte, und wer verdient daran?
+
+::: tip Startkarte
+Vergleicht die Definition im Überblick von Lernende Systeme mit der Umfrage im Kasten unten. Markiert, wie sich „jede Aufgabe“ von „allen Berufen“ unterscheidet. Zeichnet, was der Test eines einzelnen Spezialisten über andere Aufgaben offenlässt.
+:::
 
 **Quellen:**
 - Plattform Lernende Systeme: [KI Kompakt: AGI (PDF)](https://www.plattform-lernende-systeme.de/files/Downloads/Publikationen/KI_Kompakt/KI_Kompakt_AGI_Plattform_Lernende_Systeme_2025.pdf). Übersicht mit Aussagen bekannter Forschender. *Anspruchsvoll, lest zuerst die Zusammenfassung und die Einschätzungen der Fachleute.*
@@ -54,6 +58,10 @@ Fast dieselbe Frage, fast 70 Jahre Unterschied. Was sagt das über solche Vorher
 
 **Unterfragen:** Welche Tätigkeiten in eurem Wunschberuf könnte heute schon eine Maschine erledigen? Welche Arbeit kommt dazu? Was wäre anders, wenn es AGI gäbe?
 
+::: tip Startkarte
+Wählt im Job-Futuromat einen Beruf und zwei Tätigkeiten. Vergleicht mit der Zusammenfassung des IAB-Szenarios. Trennt technisch machbar von tatsächlich ersetzt. Zeichnet für eine Tätigkeit Eingabe und Ausgabe.
+:::
+
 **Quellen:**
 - Institut für Arbeitsmarkt- und Berufsforschung (IAB): [Job-Futuromat](https://job-futuromat.iab.de/). Beruf eingeben und nachsehen, wie viele Tätigkeiten heute automatisierbar wären. *Leicht, guter Einstieg.*
 - Bundeszentrale für politische Bildung (bpb): [KI und Roboter: Geht uns die Arbeit aus?](https://www.bpb.de/mediathek/podcasts/science-fiction-trifft-auf-realitaet/544823/ki-und-roboter-geht-uns-die-arbeit-aus-kurzerklaert/) *Kurzer Podcast zum Hören.*
@@ -71,6 +79,10 @@ Der IAB-Bericht rechnet ein **Szenario** durch, also „Was wäre, wenn …“. 
 
 **Unterfragen:** Sollte es eine Robotersteuer geben? Was spricht für, was gegen ein bedingungsloses Grundeinkommen?
 
+::: tip Startkarte
+Lest je ein Argument zur Robotersteuer und zum Grundeinkommen bei der bpb. Wer zahlt, wer erhält etwas? Prüft, ob der Vorschlag auch bei einem reinen Softwaremodell greifen würde. Zeichnet, wie Trainingsdaten zur Leistung beitragen.
+:::
+
 **Quellen:**
 - bpb: [Pro und Contra zur Robotersteuer](https://www.bpb.de/themen/medien-journalismus/netzdebatte/253494/pro-und-contra-zur-robotersteuer/). Zwei Forscher im Interview.
 - bpb: [Was für ein Grundeinkommen spricht](https://www.bpb.de/themen/medien-journalismus/netzdebatte/217822/was-fuer-ein-grundeinkommen-spricht/) und [Das Grundeinkommen zerstört den Wohlfahrtsstaat](https://www.bpb.de/themen/medien-journalismus/netzdebatte/217778/das-bedingungslose-grundeinkommen-zerstoert-den-wohlfahrtsstaat/). Zwei Meinungen, die sich widersprechen. *Schwere Sprache, teilt euch Pro und Contra auf.*
@@ -81,6 +93,10 @@ Der IAB-Bericht rechnet ein **Szenario** durch, also „Was wäre, wenn …“. 
 **Darum geht es:** Wenige große Firmen entwickeln die stärksten KI-Systeme. Die Europäische Union hat ihnen mit der KI-Verordnung (*AI Act*) Regeln gegeben. Reicht das?
 
 **Unterfragen:** Was ist in der EU verboten, was muss gekennzeichnet werden? Wer kontrolliert das? Bei welchen Entscheidungen soll immer ein Mensch das letzte Wort haben?
+
+::: tip Startkarte
+Sucht bei Verbraucherzentrale und Bundesregierung je eine Regel für Anbieter. Unterscheidet Kennzeichnung und Erlaubnis. Prüft am Notenfall, welche Fehler trotz Kennzeichnung möglich bleiben.
+:::
 
 **Quellen:**
 - Verbraucherzentrale NRW: [AI Act: Was regelt die europäische KI-Verordnung?](https://www.verbraucherzentrale.nrw/wissen/digitale-welt/onlinedienste/ai-act-was-regelt-die-neue-europaeische-kiverordnung-95824) *Verständlich, mit Beispielen aus dem Alltag.*
@@ -93,16 +109,24 @@ Der IAB-Bericht rechnet ein **Szenario** durch, also „Was wäre, wenn …“. 
 
 **Unterfragen:** Wann hilft KI beim Lernen, wann schadet sie? Was sollte jeder Mensch auch ohne KI können?
 
+::: tip Startkarte
+Vergleicht in beiden Schulportal-Texten, ob Leistung mit oder ohne Hilfe gemessen wurde. Was könnte außer KI die Unterschiede erklären? Zeichnet den Weg von der Eingabe zur plausiblen, aber falschen Antwort.
+:::
+
 **Quellen:**
 - Deutsches Schulportal: [Wann KI beim Lernen hilft und wann sie schadet](https://deutsches-schulportal.de/bildungsforschung/wann-ki-beim-lernen-hilft-und-wann-sie-schadet/)
 - Deutsches Schulportal: [Was die PISA-Studie über KI-Nutzung und Lernerfolg verrät](https://deutsches-schulportal.de/unterricht/was-die-pisa-studie-ueber-den-zusammenhang-von-ki-nutzung-und-lernerfolg-verraet/). *Hier lauert eine Falle: Denkt an [Korrelation und Kausalität](./ki-und-gesellschaft#korrelation-ist-nicht-kausalitat).*
-- Macht selbst eine kleine Umfrage in der Klasse: Wofür nutzt ihr KI beim Lernen, und was habt ihr danach wirklich gekonnt?
+- Freiwillig und anonym, mit zusätzlicher Zeit: Macht eine kleine Umfrage in der Klasse: Wofür nutzt ihr KI beim Lernen, und was habt ihr danach wirklich gekonnt?
 
 ### 6 · Kann KI ein Freund sein?
 
 **Darum geht es:** Chatbots haben immer Zeit und sind nie beleidigt. In einer Umfrage aus Österreich (2026) sagten 29 % der befragten 11- bis 17-Jährigen, KI könne eine Art Freundin oder Freund sein.
 
 **Unterfragen:** Was gehört für euch zu einer Freundschaft? Welche Vorteile und welche Gefahren sehen Fachleute? Welche Regeln sollten für solche Apps gelten?
+
+::: tip Startkarte
+Vergleicht die österreichische Befragung mit dem Bericht im Ärzteblatt. Unterscheidet Nutzung, empfundenen Trost und nachgewiesene Wirkung. Erklärt mit dem Turing-Test, was eine freundlich klingende Antwort offenlässt. Persönliche Erfahrungen bleiben privat.
+:::
 
 **Quellen:**
 - Saferinternet.at: [94 Prozent der Jugendlichen nutzen KI-Chatbots (PDF)](https://www.saferinternet.at/fileadmin/redakteure/Footer/Presse/SID2026/Presseaussendung_KI-Chatbots_als_Alltagsbegleiter_fuer_Jugendliche.pdf). Umfrage unter 500 Kindern und Jugendlichen in Österreich.
@@ -139,14 +163,15 @@ Bei Zukunftsfragen geraten diese drei leicht durcheinander. Sortiert eure Fundst
 - **Vorhersage:** könnte so kommen, hängt aber von Annahmen ab. *„Bis 2047 gibt es Maschinen, die jede Aufgabe besser können.“*
 - **Meinung:** sagt, was jemand gut oder richtig findet. *„Eine Robotersteuer ist nur gerecht.“*
 
-Auf ein gutes Plakat gehören alle drei, aber **erkennbar getrennt**.
+Kennzeichnet jede Aussage passend. Eine dritte Quelle ist freiwillig.
 
 ## Das Plakat
 
 Euer Plakat soll man im Vorbeigehen verstehen. Darauf stehen:
 1. eure **Forschungsfrage**, groß,
 2. eure **Antwort** in zwei bis drei eigenen Sätzen,
-3. **drei Belege**, jeweils mit Quelle,
+3. **zwei Belege** mit Quelle und genauer Fundstelle,
+   dazu eine **Skizze** zur Technik und eine Grenze des Verfahrens,
 4. **eine Gegenstimme** oder etwas, das dagegen spricht,
 5. **eine Frage**, die offen geblieben ist.
 
@@ -154,7 +179,9 @@ Euer Plakat soll man im Vorbeigehen verstehen. Darauf stehen:
 
 Zuerst wandert ihr von Plakat zu Plakat. Danach diskutiert ihr eine gemeinsame Streitfrage:
 
-> **Soll eine KI, die alles besser kann als wir, auch für uns entscheiden dürfen?**
+> **Wo darf KORA selbst entscheiden, wo beraten und wo soll sie außen vor bleiben?**
+
+Entscheidet getrennt über Schulnoten und den Abriss der Brücke. Vereinbart eine Regel, die auch festlegt, wer Beschwerden prüft.
 
 Dabei sprecht ihr nicht für euch selbst, sondern in einer **Rolle**: Gewerkschaft, KI-Firma, Pflegekraft, Ministerium, Schülervertretung oder Forschung. Ganz am Ende legt ihr die Rolle ab und sagt, was **ihr** denkt.
 

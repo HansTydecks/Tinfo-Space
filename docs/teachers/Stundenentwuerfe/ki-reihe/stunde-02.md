@@ -10,6 +10,8 @@ aside: false
 
 **Vorbereitung:** Je Gruppe ein Minischach 3 × 3 (KI-B3.2.1) und ein Regelblatt (KI-B3.2.2b), ein 4 × 4-Feld für vorn. Vor Aufgabe A2 die Regelblätter einsammeln.
 
+[Auftrag und Wahlaufgaben für die Klasse](/students/informatik/kuenstliche-intelligenz/ki-werkstatt#stunde-2) · vorab anzeigen oder ausdrucken.
+
 ## Verlauf
 
 <div class="verlaufsplan stunde">
@@ -17,13 +19,28 @@ aside: false
 | Zeit | Phase | Inhalt | Sozialform | Material |
 |---|---|---|---|---|
 | 5 Min. | **Einstieg** | Eine Partie Minischach vorführen, Regeln klären. Das Äffchen beginnt immer. | Plenum | Spielfeld KI-B3.2.1 |
-| 8 Min. | **Erarbeitung I** | Vier Partien frei spielen, Ergebnis notieren (Einstieg und A1). | Partnerarbeit | [AB Schlag den Roboter](/ab/informatik/AB_SchlagDenRoboter.pdf){target="_blank"}, S. 1 ([Lösung](/ab/informatik/AB_SchlagDenRoboter_Musterloesung.pdf){target="_blank"}) |
-| 9 Min. | **Erarbeitung II** | Vier Partien, in denen der Roboter stur dem Regelblatt folgt. Warum gewinnt er immer? | Partnerarbeit | Regelblatt KI-B3.2.2b, AB A1 |
-| 8 Min. | **Übung** | Regeln für drei Situationen ergänzen (A2), Spielverläufe berechnen (A3). | Einzelarbeit | AB A2, A3 |
-| 10 Min. | **Diskussion** | Regeln für das 4 × 4-Feld suchen, nach fünf Minuten abbrechen. „Warum klappt das nicht? Und wie schafft es ein Schachprogramm?“ | Gruppenarbeit, Plenum | 4 × 4-Feld, Schaubild KI-B3.2.4 |
+| 7 Min. | **Erarbeitung I** | Vier Partien frei spielen, Ergebnis notieren (Einstieg und A1). | Partnerarbeit | [AB Schlag den Roboter](/ab/informatik/AB_SchlagDenRoboter.pdf){target="_blank"}, S. 1 ([Lösung](/ab/informatik/AB_SchlagDenRoboter_Musterloesung.pdf){target="_blank"}) |
+| 8 Min. | **Erarbeitung II** | Vier Partien, in denen der Roboter stur dem Regelblatt folgt. Warum gewinnt er immer? | Partnerarbeit | Regelblatt KI-B3.2.2b, AB A1 |
+| 7 Min. | **Übung** | Regeln für drei Situationen ergänzen (A2), Spielverläufe berechnen (A3). | Einzelarbeit | AB A2, A3 |
+| 8 Min. | **Diskussion** | Für 4 × 4 eine allgemeine Faustregel formulieren und an zwei Stellungen testen. Möglichkeiten der Suche diskutieren. | Gruppenarbeit, Plenum | 4 × 4-Feld, Schaubild KI-B3.2.4 |
 | 5 Min. | **Sicherung** | Merkkasten ausfüllen, mit [Klassische KI](/students/informatik/kuenstliche-intelligenz/klassische-ki) vergleichen. | Einzelarbeit | AB, Website |
+| 5 Min. | **Puffer** | Wechsel und Rückfragen, bei freier Zeit die Reserve. | nach Bedarf | Werkstatt |
 
 </div>
+
+## Differenzierung und Auswertung
+
+**Bei Zeitdruck** · Je zwei Partien und eine Stellung aus A2 genügen. A3 später bearbeiten.
+
+**Hilfsimpuls** · Prüfe zuerst, ob du sofort gewinnen kannst.
+
+**Didaktische Reserve (3–5 Min.)** · Findet zwei Stellungen, in denen dieselbe Faustregel hilft. Zeigt die Züge.
+
+**Vertiefung für Leistungsstarke (8–12 Min.)** · Erfinde eine Stellung, in der „Schlage immer, wenn du kannst“ einen sicheren Sieg verschenkt. Zeichne zwei Zugfolgen. Verbessere die Regel und nenne eine Grenze.
+
+Parallel zur Übung oder als Anschlussaufgabe einsetzen. Die gemeinsame Sicherung bleibt für alle verbindlich.
+
+**Erwartung zum Werkstattauftrag und den Varianten** · Hier entscheidet das Regelblatt. Klassische KI kann auch suchen und bewerten. Auf dem 4 × 4-Feld zieht R in Richtung Reihe 1. R steht auf a2 und d4, M auf c3 und b3. Mit a2–a1 gewinnt R sofort. Schlägt R von d4 aus auf c3, gewinnt M mit b3–b4. Sofortsieg zuerst prüfen hilft, garantiert aber keine längerfristige Strategie.
 
 **Hausaufgabe oder Übung:** [Klassische KI](/ab/informatik/AB_KlassischeKi.pdf){target="_blank"} ([Lösung](/ab/informatik/AB_KlassischeKi_Musterloesung.pdf){target="_blank"}) oder Pilzland (KI-B3.3)
 
