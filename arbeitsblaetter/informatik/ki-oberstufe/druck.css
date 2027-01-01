@@ -1,0 +1,16 @@
+@page {size:A4; margin:0}
+* {box-sizing:border-box}
+body {margin:0;color:#163040;font:15px/1.38 'Liberation Sans',sans-serif}
+main {padding:12mm 15mm 0}
+header,footer {display:flex;justify-content:space-between;font-size:12px;letter-spacing:1px;color:#136464;font-weight:bold}
+h1 {font-size:25px;line-height:1.15;border-bottom:3px solid #197875;margin:12px 0;padding-bottom:8px}
+aside {background:#e8f4f3;padding:10px 12px;border-left:4px solid #197875}
+section {padding:10px 0 0 36px;position:relative}
+b {position:absolute;left:0;background:#146561;color:white;font-size:13px;border-radius:4px;padding:2px 6px}
+p {margin:0 0 5px}
+.answer {color:#963226;background:#fff3ec;padding:6px 10px}
+.lines {background:linear-gradient(transparent 25px,#b0c1cc 25px) 0 0 / 100% 26px}
+.graph {background-image:linear-gradient(#cbdbe3 1px,transparent 1px),linear-gradient(90deg,#cbdbe3 1px,transparent 1px);background-size:5mm 5mm;border:1px solid #cbdbe3}
+footer {position:fixed;bottom:9mm;left:15mm;right:15mm;border-top:1px solid #abc;padding-top:6px}
+.formeln section {padding-top:26px;font-size:17px}
+.formeln h2 {font-size:18px;margin:0 0 8px;color:#116460}

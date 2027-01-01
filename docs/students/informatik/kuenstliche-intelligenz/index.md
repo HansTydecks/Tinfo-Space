@@ -7,6 +7,8 @@ description: "Kapitelübersicht Künstliche Intelligenz: Intelligenzbegriff, kla
 
 Sprachassistenten, Gesichtserkennung, Übersetzungsprogramme, Chatbots: KI-Systeme sind Teil unseres Alltags. In diesem Kapitel findest du heraus, **wie Maschinen „lernen“**, wo ihre Grenzen liegen und warum wir ihren Ergebnissen nicht blind vertrauen sollten.
 
+[Oberstufe · Vom Schalter zum Sprachmodell](./oberstufe/) · 18 Untersuchungen mit dem Perceptron Lab
+
 ## Dein Lernweg
 
 | Worum geht es? | Seiten |

@@ -343,6 +343,29 @@ const K = `${B}/kuenstliche-intelligenz`
 const kuenstlicheIntelligenz: DefaultTheme.SidebarItem[] = [
   { text: 'Künstliche Intelligenz', link: `${K}/` },
   {
+    text: 'KI in der Oberstufe', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/', collapsed: true,
+    items: [
+      { text: '1 · Wer legt die Regeln fest?', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-01' },
+      { text: '2 · Drei Arten der Rückmeldung', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-02' },
+      { text: '3 · Wie gut ist unsere Regel?', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-03' },
+      { text: '4 · Wie viel zählt ein Schalter?', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-04' },
+      { text: '5 · T oder J?', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-05' },
+      { text: '6 · Wir sind der Lernalgorithmus', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-06' },
+      { text: '7 · Was verschiebt der Bias?', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-07' },
+      { text: '8 · Logik aus Gewichten', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-08' },
+      { text: '9 · Die Grenze im Koordinatensystem', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-09' },
+      { text: '10 · Warum scheitert XOR?', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-10' },
+      { text: '11 · Ziffern im Test', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-11' },
+      { text: '12 · Wie weit daneben?', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-12' },
+      { text: '13 · Bergab zum Minimum', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-13' },
+      { text: '14 · Drei Neuronen für XOR', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-14' },
+      { text: '15 · Wie lernt eine verborgene Schicht?', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-15' },
+      { text: '16 · Was bedeutet „Bank“?', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-16' },
+      { text: '17 · 95 Prozent für wen?', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-17' },
+      { text: '18 · Modellprüfung im Schulrat', link: '/students/informatik/kuenstliche-intelligenz/oberstufe/stunde-18' },
+    ]
+  },
+  {
     text: 'Grundlagen',
     items: [
       { text: 'Was ist KI?', link: `${K}/was-ist-ki` },

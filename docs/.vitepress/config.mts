@@ -267,6 +267,30 @@ export default defineConfig({
               items: [
                 { text: 'Stundenentwürfe', link: '/teachers/Stundenentwuerfe/index' },
                 {
+                  text: 'KI in der Oberstufe', link: '/teachers/Stundenentwuerfe/ki-oberstufe/', collapsed: true,
+                  items: [
+                    { text: 'Grundkurs · 8 Stunden', link: '/teachers/Stundenentwuerfe/ki-oberstufe/grundkurs' },
+                    { text: '1 · Wer legt die Regeln fest?', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-01' },
+                    { text: '2 · Drei Arten der Rückmeldung', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-02' },
+                    { text: '3 · Wie gut ist unsere Regel?', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-03' },
+                    { text: '4 · Wie viel zählt ein Schalter?', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-04' },
+                    { text: '5 · T oder J?', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-05' },
+                    { text: '6 · Wir sind der Lernalgorithmus', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-06' },
+                    { text: '7 · Was verschiebt der Bias?', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-07' },
+                    { text: '8 · Logik aus Gewichten', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-08' },
+                    { text: '9 · Die Grenze im Koordinatensystem', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-09' },
+                    { text: '10 · Warum scheitert XOR?', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-10' },
+                    { text: '11 · Ziffern im Test', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-11' },
+                    { text: '12 · Wie weit daneben?', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-12' },
+                    { text: '13 · Bergab zum Minimum', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-13' },
+                    { text: '14 · Drei Neuronen für XOR', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-14' },
+                    { text: '15 · Wie lernt eine verborgene Schicht?', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-15' },
+                    { text: '16 · Was bedeutet „Bank“?', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-16' },
+                    { text: '17 · 95 Prozent für wen?', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-17' },
+                    { text: '18 · Modellprüfung im Schulrat', link: '/teachers/Stundenentwuerfe/ki-oberstufe/stunde-18' },
+                  ]
+                },
+                {
                   text: 'KI-Reihe Klasse 9',
                   link: '/teachers/Stundenentwuerfe/ki-reihe/',
                   collapsed: true,
